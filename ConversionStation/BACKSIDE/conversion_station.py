@@ -21,9 +21,10 @@ from typing import Any, Iterable
 
 
 STATION = Path(__file__).resolve().parent.parent
-ENGINE_SRC = STATION / "conversion_engine" / "src"
+ENGINES = STATION / "BACKSIDE" / "ENGINES"
+ENGINE_SRC = ENGINES / "conversion_engine" / "src"
 sys.path.insert(0, str(ENGINE_SRC))
-READABLE_SRC = STATION / "ReadableProseConverter"
+READABLE_SRC = ENGINES / "ReadableProseConverter"
 sys.path.insert(0, str(READABLE_SRC))
 
 from theophysics_conversion.convert import convert  # noqa: E402
@@ -121,10 +122,8 @@ def preserve_source(path: Path, digest: str) -> Path:
 
 
 def lane_for(fmt: Format) -> str:
-    if fmt in {Format.AUDIO, Format.VIDEO}:
+    if fmt in {Format.AUDIO, Format.VIDEO, Format.SUBTITLE}:
         return "02_TRANSCRIPTS"
-    if fmt is Format.HTML:
-        return "05_HTML"
     return "01_MARKDOWN"
 
 
@@ -148,9 +147,8 @@ def convert_readable_transcript(path: Path, relative: Path) -> tuple[str, list[s
     )
     if not any(block["paragraphs"] for block in blocks):
         raise ValueError("Transcript cleaning produced no readable paragraphs.")
-    lane_names = {"00_PRIORITY", "01_SERIES", "02_GENERAL"}
     channel = path.parent.name
-    if channel in lane_names:
+    if channel.casefold() == "inbox":
         channel = "Imported Transcript"
     raw_title = video.get("title", "") or path.stem
     publish_date = video.get("publish_date") or video.get("upload_date") or video.get("date") or ""
@@ -264,24 +262,124 @@ def process_one(path: Path, source: Path, whisper_available: bool) -> dict[str, 
 
 def prepare() -> None:
     for path in (
-        INBOX / "00_PRIORITY",
-        INBOX / "01_SERIES",
-        INBOX / "02_GENERAL",
+        INBOX,
         OUTBOX / "01_MARKDOWN",
         OUTBOX / "02_TRANSCRIPTS",
-        OUTBOX / "03_AUDIO",
-        OUTBOX / "04_VIDEO",
-        OUTBOX / "05_HTML",
+        OUTBOX / "03_BY_TOPIC",
         REVIEW,
         PRESERVED,
         RECEIPTS,
         LOGS,
         BACKSIDE / "STATE",
         BACKSIDE / "CONFIG",
-        BACKSIDE / "ENGINES",
-        BACKSIDE / "SYSTEM",
     ):
         path.mkdir(parents=True, exist_ok=True)
+
+
+AUDIO_VIDEO_EXT = {".mp3", ".m4a", ".wav", ".ogg", ".flac", ".aac", ".wma", ".opus",
+                   ".mp4", ".mov", ".mkv", ".webm", ".avi", ".wmv", ".m4v"}
+SUBTITLE_EXT = {".srt", ".vtt"}
+STATUS_LABELS = {
+    "converted": "done",
+    "already_converted": "already done earlier (skipped)",
+    "review_required": "needs review (see OUTBOX\\90_NEEDS_REVIEW)",
+    "failed": "FAILED (see OUTBOX\\90_NEEDS_REVIEW)",
+}
+
+
+def describe_action(path: Path) -> str:
+    ext = path.suffix.lower()
+    if ext in AUDIO_VIDEO_EXT:
+        return "Transcribing (this can take a few minutes)"
+    if ext in SUBTITLE_EXT:
+        return "Cleaning transcript"
+    return "Converting to Markdown"
+
+
+class Heartbeat:
+    """Prints a live elapsed-time line so long jobs (Whisper) visibly keep working."""
+
+    def __init__(self, label: str, interval: float = 1.0) -> None:
+        import threading
+
+        self.label = label.split(" (")[0]
+        self.interval = interval
+        self._stop = threading.Event()
+        self._thread = threading.Thread(target=self._run, daemon=True)
+
+    def _run(self) -> None:
+        import time
+
+        start = time.monotonic()
+        spinner = "|/-\\"
+        tick = 0
+        while not self._stop.wait(self.interval):
+            elapsed = int(time.monotonic() - start)
+            sys.stdout.write(f"\r        {spinner[tick % 4]} {self.label}... {elapsed // 60}:{elapsed % 60:02d} elapsed   ")
+            sys.stdout.flush()
+            tick += 1
+
+    def __enter__(self) -> "Heartbeat":
+        self._thread.start()
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self._stop.set()
+        self._thread.join()
+        sys.stdout.write("\r" + " " * 60 + "\r")
+        sys.stdout.flush()
+
+
+def ensure_ffmpeg() -> None:
+    """Whisper shells out to `ffmpeg`; supply the bundled imageio-ffmpeg binary if none is on PATH."""
+    import shutil
+
+    if shutil.which("ffmpeg"):
+        return
+    try:
+        import imageio_ffmpeg
+    except ImportError:
+        return
+    tools = BACKSIDE / "TOOLS"
+    target = tools / "ffmpeg.exe"
+    if not target.exists():
+        tools.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(imageio_ffmpeg.get_ffmpeg_exe(), target)
+    os.environ["PATH"] = str(tools) + os.pathsep + os.environ.get("PATH", "")
+
+
+TOPIC_ROUTER = Path(r"D:\GitHub\Research-Acquisition\yt-transcript-downloader\files\auto_route_transcript.py")
+TOPIC_PYTHON = Path(r"D:\NLP-Inbox-Pipeline\.venv313\Scripts\python.exe")
+
+
+def start_topic_router() -> "subprocess.Popen | None":
+    """Background NLP classifier: loads its model once, then sorts each new transcript
+    into OUTBOX\\03_BY_TOPIC as soon as it is written. Optional; skipped if missing."""
+    import subprocess
+
+    if not (TOPIC_ROUTER.exists() and TOPIC_PYTHON.exists()):
+        return None
+    log = (LOGS / f"topic-router-{datetime.now().strftime('%Y%m%d-%H%M%S')}.log").open("w", encoding="utf-8")
+    return subprocess.Popen(
+        [str(TOPIC_PYTHON), str(TOPIC_ROUTER), "--stdin", "--dest", str(OUTBOX / "03_BY_TOPIC")],
+        cwd=str(TOPIC_ROUTER.parent),
+        stdin=subprocess.PIPE,
+        stdout=log,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+    )
+
+
+def send_to_router(router: "subprocess.Popen | None", output: str) -> bool:
+    if router is None or router.poll() is not None:
+        return False
+    try:
+        router.stdin.write(output + "\n")
+        router.stdin.flush()
+        return True
+    except OSError:
+        return False
 
 
 def main() -> int:
@@ -289,6 +387,7 @@ def main() -> int:
     parser.add_argument("source", nargs="?", default=str(INBOX))
     args = parser.parse_args()
     prepare()
+    ensure_ffmpeg()
 
     raw = args.source.strip().strip('"')
     source = Path(raw)
@@ -307,11 +406,33 @@ def main() -> int:
     print(f"ConversionStation: {len(candidates)} file(s)")
     print(f"Source: {source}")
     print(f"Audio/video transcription: {'ready' if whisper_available else 'not installed; routes to review'}")
+    router = start_topic_router()
+    print(f"Topic routing: {'on (OUTBOX' + chr(92) + '03_BY_TOPIC)' if router else 'off (NLP router not found)'}")
+    print()
     results = []
+    total = len(candidates)
     for index, path in enumerate(candidates, 1):
-        result = process_one(path, source, whisper_available)
+        if not path.exists():
+            print(f"[{index}/{total}] Skipped (file was moved or deleted): {path.name}\n", flush=True)
+            results.append({"source": str(path), "status": "missing"})
+            continue
+        action = describe_action(path)
+        print(f"[{index}/{total}] {action}: {path.name}", flush=True)
+        with Heartbeat(action):
+            result = process_one(path, source, whisper_available)
         results.append(result)
-        print(f"[{index}/{len(candidates)}] {path.name} -> {result['status']}")
+        print(f"        -> {STATUS_LABELS.get(result['status'], result['status'])}", flush=True)
+        if result.get("output"):
+            print(f"           {Path(result['output']).relative_to(STATION) if Path(result['output']).is_relative_to(STATION) else result['output']}", flush=True)
+            if Path(result["output"]).parent.is_relative_to(OUTBOX / "02_TRANSCRIPTS") and send_to_router(router, result["output"]):
+                print("           -> sorting by topic in the background", flush=True)
+        print(flush=True)
+
+    if router is not None:
+        router.stdin.close()
+        print("Finishing topic sorting (loading the NLP model can take a few minutes)...", flush=True)
+        router.wait()
+        print(f"Topic sorting done. See OUTBOX\\03_BY_TOPIC (log in {LOGS})", flush=True)
 
     counts: dict[str, int] = {}
     for result in results:
