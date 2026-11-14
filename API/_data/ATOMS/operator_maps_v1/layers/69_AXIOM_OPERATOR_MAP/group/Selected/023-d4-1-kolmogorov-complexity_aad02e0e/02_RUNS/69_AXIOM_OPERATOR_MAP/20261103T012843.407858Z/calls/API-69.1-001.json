@@ -1,0 +1,233 @@
+{
+  "goal_id": "API-69.1",
+  "task": "axiom_operator_map",
+  "ok": true,
+  "error": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "tokens": 8771,
+  "reply": {
+    "node_id": "D4.1",
+    "node_title": "Kolmogorov Complexity",
+    "node_kind": "definition",
+    "summary": "A scaffold definition that introduces Kolmogorov complexity as the shortest program length producing a string x under a universal machine U, i.e. K(x) = min{|p| : U(p) = x}. The node itself only stipulates the definition; it supplies no physical state space, no empirical claim, no formal proof, and no admitted bridge. Its downstream function is to license compression-ratio reasoning (D4.2) within the framework.",
+    "lenses": {
+      "physics": {
+        "mapping_status": "no_mapping",
+        "confidence": "high",
+        "operations": [],
+        "why_this_status": "The node provides no state space, no allowed transformation, no observable, no scale, and no proposed measurement. K(x) is a well-defined function on finite strings under a fixed universal machine, not a physical dynamical law. The node's own scientific layer says only that 'Scientific theories in the Ontological domain observe and formalize the empirical regularities associated with Kolmogorov Complexity' — an assertion with no physical content.",
+        "what_would_verify_it": [
+          "A specified physical state space and a specified measurement procedure that returns a program-length value for a physical object.",
+          "An invariance theorem showing the measured quantity is machine-independent up to an additive constant within the stated physical protocol.",
+          "A pre-registered experiment where the measured quantity predicts a physical observable (e.g., minimal work, thermodynamic entropy floor)."
+        ],
+        "nearest_overclaim": "Treating 'algorithmic information content' as if it were a physical observable, or conflating K(x) with thermodynamic entropy without a stated physical instantiation."
+      },
+      "mathematics": {
+        "mapping_status": "native_operation",
+        "confidence": "high",
+        "operations": [
+          {
+            "name": "Kolmogorov complexity",
+            "symbol_or_equation": "K(x) = min{|p| : U(p) = x}",
+            "input": "A finite binary string x (or description-target); a fixed universal machine U.",
+            "transformation": "Search over all programs p accepted by U that output x; select the program of minimum length.",
+            "output": "A non-negative integer: the length |p| of the shortest such program.",
+            "invariant_or_constraint": "Invariance up to an additive constant across choices of universal U (K_U(x) = K_V(x) + O(1)).",
+            "boundary_conditions": [
+              "Requires a fixed universal machine U; unparameterized K(x) is machine-relative up to O(1).",
+              "Undefined for infinite strings; uncomputable as a total function.",
+              "Requires x to be finite and U to be a well-defined universal partial function."
+            ],
+            "domain_and_scale": "All finite strings; values are unbounded in principle, meaningful in bits; uncomputable in general.",
+            "source_quote": "K(x) = min{|p| : U(p) = x} — shortest program producing x"
+          }
+        ],
+        "why_this_status": "The minimum-over-programs construction is a standard, natively mathematical definition of algorithmic information content. It is well-formed as a definition, though the node supplies no proof, no invariance argument, and no computation. The node's own ledger classifies it under NO_EXPLICIT_MATH / test route NONE, which is consistent with treating the equation as a definition rather than a tested theorem.",
+        "what_would_verify_it": [
+          "An explicit derivation of the invariance theorem K_U(x) = K_V(x) + C_{U,V}.",
+          "A formal treatment of the uncomputability of K.",
+          "A stated convention for encoding pairs and the machine U."
+        ],
+        "nearest_overclaim": "Treating the displayed equation as if it certified a physical or theological claim, or treating 'definition' as proof."
+      },
+      "language": {
+        "mapping_status": "structural_correspondence",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Shortest-description selection",
+            "symbol_or_equation": "argmin_{p : U(p)=x} |p|",
+            "input": "A description target x (a string, and by loose analogy a phrase or text).",
+            "transformation": "Select the shortest description (program) that yields x under a fixed decoder U.",
+            "output": "A description of minimal length; its length is the complexity score.",
+            "invariant_or_constraint": "Machine/decoder invariance only up to an additive constant.",
+            "boundary_conditions": [
+              "Requires a fixed grammar/decoder U; without it the measure is not well-defined.",
+              "Not computationally extractable in general.",
+              "Applies to encodeable objects, not to semantic content."
+            ],
+            "domain_and_scale": "Syntactic strings; does not address meaning, reference, or pragmatic force.",
+            "source_quote": "Kolmogorov complexity defined — algorithmic information content."
+          }
+        ],
+        "why_this_status": "The term 'shortest program' weakly corresponds to 'shortest description' in linguistic terms, and the framework's own lexicon ('compression', 'description') invites the analogy. But no term-by-term linguistic mapping or shared invariant (semantic meaning, grammar, pragmatics) is provided; the correspondence is lexical only, so this is a low-confidence structural correspondence and could equally be recorded as no_mapping.",
+        "what_would_verify_it": [
+          "A stated linguistic grammar and decoder fixed as U, plus a defined invariant (e.g., semantic equivalence classes).",
+          "A demonstrated correspondence between shortest-description length and a linguistic measure (e.g., minimum description in a specified grammar)."
+        ],
+        "nearest_overclaim": "Equating 'algorithmic information content' with semantic content, meaning, or 'information' as used in ordinary language."
+      },
+      "consciousness": {
+        "mapping_status": "no_mapping",
+        "confidence": "high",
+        "operations": [],
+        "why_this_status": "The node makes no claim about consciousness, subjective experience, or cognitive access. The 'Rhetorical / Human Layer' offering ('order, intelligibility, and consistency are maintained in thought and observation') is a rhetorical gesture, not an operation on a mental state. No first-person data, no model of awareness, no mapping of K(x) onto any mental process is provided.",
+        "what_would_verify_it": [
+          "An explicit model mapping K(x) onto a measurable cognitive quantity (e.g., perceived complexity in a psychophysics task).",
+          "A pre-registered study with defined stimuli, a defined decoder, and a defined readout of conscious content."
+        ],
+        "nearest_overclaim": "Inferring that algorithmic compression explains 'intelligibility' as a form of consciousness, or that K(x) captures understanding."
+      },
+      "emotion": {
+        "mapping_status": "no_mapping",
+        "confidence": "high",
+        "operations": [],
+        "why_this_status": "The node contains no affective vocabulary tied to an operation. 'Order, intelligibility, and consistency' are epistemic terms, not emotion terms. No scalar is being proposed as an emotion measure; the only scalar in the node is program length, which is not a psychological scale. The rules explicitly forbid reducing persons to a scalar merely because the node uses one.",
+        "what_would_verify_it": [
+          "A stated affect model with named dimensions and a defined mapping from K(x) to those dimensions.",
+          "Empirical criteria distinguishing affect from mere descriptive complexity."
+        ],
+        "nearest_overclaim": "Reading the word 'order' as a felt quality, or treating compression efficiency as an emotional valence."
+      },
+      "logic": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Definitional introduction (scaffold)",
+            "symbol_or_equation": "K := λx. min{|p| : U(p) = x}",
+            "input": "A candidate expression at a downstream node that invokes 'Kolmogorov complexity'.",
+            "transformation": "Discharge the term by substituting the defining λ-expression under the assumed U.",
+            "output": "A well-formed term in the formal language, or a type error if U or x are unspecified.",
+            "invariant_or_constraint": "Conservativity: the definition introduces no new content beyond the definiens.",
+            "boundary_conditions": [
+              "Requires U to be explicitly fixed.",
+              "Requires x to be a finite string/encodeable object.",
+              "Does not assert existence or computability of the minimum; only defines it."
+            ],
+            "domain_and_scale": "Definitional logic / formal language; not a proof of any downstream claim.",
+            "source_quote": "Kolmogorov complexity defined — algorithmic information content."
+          }
+        ],
+        "why_this_status": "The node functions logically as a definition, which is a legitimate logical move: it introduces a term and licenses substitution. The Lean/Z3 testing note explicitly states 'Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges.' Consistency-by-definition, however, is not a proof of anything downstream. Hence weak formal analogue rather than native logical operation on the substantive claim.",
+        "what_would_verify_it": [
+          "A Lean/Z3 check that the definition is properly formed under the stated axioms.",
+          "A demonstration that downstream nodes (e.g., D4.2 compression ratio) follow from the definition without smuggled premises."
+        ],
+        "nearest_overclaim": "Treating Lean/Z3 satisfiability of the definition as evidence that the framework's downstream theorems are true."
+      }
+    },
+    "cross_lens": {
+      "direct_mappings": [
+        {
+          "from": "mathematics",
+          "to": "logic",
+          "description": "K is a definition, and definitions are legitimately exportable to logic as conservative extensions. The displayed equation is the definiens.",
+          "invariant": "Term/definiens substitution; machine invariance up to O(1)."
+        }
+      ],
+      "proposed_bridges": [
+        {
+          "from": "mathematics",
+          "to": "physics",
+          "bridge": "K(x) → physical information content",
+          "required_premise": "A physical instantiation of 'program' and 'universal machine' (e.g., a specified physical computer or thermodynamic work protocol), plus a measured observable whose value tracks K up to a stated bound. Not supplied.",
+          "status": "not_admitted"
+        },
+        {
+          "from": "mathematics",
+          "to": "theology",
+          "bridge": "algorithmic information → divine Logos / wisdom ordering creation",
+          "required_premise": "A theological premise that creaturely order manifests divine wisdom, plus a mapping of K onto a created-order quantity. The node explicitly refuses to admit this bridge ('None admitted by this companion page').",
+          "status": "not_admitted"
+        },
+        {
+          "from": "language",
+          "to": "mathematics",
+          "bridge": "'shortest description' ↔ shortest program",
+          "required_premise": "Fixing a linguistic grammar/decoder as U and specifying a semantic-equivalence invariant. Currently lexical only.",
+          "status": "weak"
+        }
+      ],
+      "conflicts": [
+        {
+          "conflict": "The node's 'Native domains' field lists Physics and Information Theory, but the same node's ledger places it in NO_EXPLICIT_MATH with test route NONE. The claimed native domain contradicts the acknowledged evidentiary status.",
+          "resolution_needed": "Either downgrade 'Native domains' to 'interpretive domains' or supply the missing physical state space and test protocol."
+        },
+        {
+          "conflict": "The 'Mathematical / Structural Form' block is labeled NO_EXPLICIT_MATH despite containing an explicit formula. The screen appears to flag absence of downstream physical/mathematical elaboration, not absence of an expression; the label risks misleading readers into thinking there is no formal content when there is a definition.",
+          "resolution_needed": "Rename the screen to distinguish 'no formal definition' from 'no formal proof or physical model'."
+        }
+      ],
+      "missing_definitions": [
+        "Universal machine U — no specific U is fixed in the node.",
+        "Encoding convention for strings and programs.",
+        "What counts as 'algorithmic information content' in an ontological (not computer-theoretic) register — the node gestures at Ontological domain but supplies no ontology-specific predicate.",
+        "The relationship between D4.1 and A2.2 (the stated upstream) is asserted but not explained.",
+        "Compression ratio (the stated downstream D4.2) has no definition here of how it is computed from K."
+      ],
+      "priority_tests": [
+        "Formal: state U explicitly and re-run the Lean/Z3 check of the definition; record whether invariance up to O(1) is retained.",
+        "Crosswalk: verify that D4.2 (compression ratio) is derivable from the definition here without added premises.",
+        "Boundary test: enumerate any context in the corpus where 'Kolmogorov complexity' is being used as if it were a physical or theological observable; flag each.",
+        "Terminology test: search for 'information' used in everyday sense vs. algorithmic sense elsewhere in the chain to prevent drift.",
+        "Uncomputability audit: ensure no downstream argument implicitly assumes K is computable."
+      ]
+    },
+    "axiom_black": {
+      "primary_operation": "Definitional introduction of Kolmogorov complexity as minimum program length under a fixed universal machine.",
+      "operation_badges": [
+        "DEFINITION",
+        "NO_EXPLICIT_MATH",
+        "TEST_ROUTE_NONE",
+        "SCAFFOLD"
+      ],
+      "warning_badges": [
+        "IMPLIED_PHYSICS_WITHOUT_STATE_SPACE",
+        "LISTED_NATIVE_NON_MATH_DOMAINS_WITHOUT_BRIDGE",
+        "MACHINE_DEPENDENCE_UNSTATED",
+        "UNCOMPUTABILITY_UNFLAGGED",
+        "THEOLOGY_BRIDGE_CANDIDATE_ONLY"
+      ],
+      "one_sentence_boundary": "D4.1 defines K(x) as a shortest-program length under a chosen universal machine; it makes no physical, psychological, or theological claim, admits no bridge, and should not be cited as evidence of any such instantiation."
+    },
+    "focus_findings": {
+      "distinction_preserved": "The node itself preserves the distinction: §2.3 calls theological links 'explicit bridge candidates', §7 states 'Admitted bridges: None admitted by this companion page', and the Court of Attention (Warrant Panel) restricts evidence to NO_EXPLICIT_MATH / test route NONE. The classification above keeps mathematics native (the definition), everything else non-native, and records the offered bridges as not_admitted.",
+      "no_manufactured_operations": "physics, consciousness, and emotion are recorded as no_mapping with empty operations, because the node supplies no state space, no mental-state model, and no affect term. The rhetorical 'order, intelligibility, and consistency are maintained in thought and observation' (§2.1) was considered but rejected as native consciousness/emotion content.",
+      "equation_audited_not_accepted": "K(x) = min{|p| : U(p) = x} is treated as a definition, not a physical law. It is well-formed only with a stated U, and the node leaves U implicit. The Audit Trail itself flags 'Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges.'",
+      "axiom_black_ready_fields": "Primary operation, warning badges, and the one-sentence boundary are supplied above; the two most consequential warnings are IMPLIED_PHYSICS_WITHOUT_STATE_SPACE and LISTED_NATIVE_NON_MATH_DOMAINS_WITHOUT_BRIDGE.",
+      "most_important_unasked_findings": [
+        "The node lists 'Physics, Mathematics, Theology, Information Theory' as 'Native domains' (§7 Bridges table) while simultaneously carrying a NO_EXPLICIT_MATH / test NONE label — a self-contradiction that will propagate downstream if not fixed.",
+        "The 'Recovery-Supplied / Pending Crosswalk' fields (§0C) explicitly admit that earlier chain position, enables list, and crosswalk status are superseded or pending, which means any argument relying on D4.1's stated downstream (D4.2) is currently resting on incomplete provenance.",
+        "The node's kill condition (§4) — 'Rigorous countermodels or empirical disproof of the stated relation' — cannot be applied to a definition, because a definition cannot be empirically disconfirmed; this is a category error in the warrant panel.",
+        "Source SHA-256 is empty in both §0A and §9 receipts, so the 'sealed chain authority' cannot currently verify the provenance it claims.",
+        "The 'Seventh lens is intentionally not yet named' rule of the Axiom Black prompt is respected here; the node's own '6-layer' framework (§2) similarly stops at six, which is worth noting as an alignment between node structure and prompt discipline."
+      ],
+      "notes_for_series": [
+        "NOTE: Pattern — many AX_SCAFFOLD definition nodes may list Physics/Theology as 'Native domains' in their Bridges table while their ledger classifies them as NO_EXPLICIT_MATH/NONE; consider an automated cross-lint to catch this across the corpus.",
+        "NOTE: Contradiction to watch — the Warrant Panel's 'kill condition' clause ('empirical disproof of the stated relation') presumes empirically-testable content, but ~all AX_SCAFFOLD definitions lack such content; a generic defect likely repeated on sibling nodes.",
+        "NOTE: Term used two ways — 'information' appears in this node as algorithmic (K(x)) and, in §2.3–2.6 and Bridges, as loose 'information theory' / 'creaturely order'; downstream D4.2 (Compression Ratio) will need a fixed sense.",
+        "NOTE: Source worth checking — OLD_AXIOM_MATH_RECOVERY_LEDGER.csv row 029 (029_D4.1_Kolmogorov-Complexity.md) is the authority for NO_EXPLICIT_MATH; verifying it directly would settle whether the 'no explicit math' label is a strict file-level audit or a screen for missing elaboration.",
+        "NOTE: Provenance gap — empty SHA-256 in front-identity and receipts blocks; crosswalking against AXIOM_CHAIN_MASTER_v2.3_SEALED.md should include a hash-population pass to make the sealed chain falsifiable."
+      ],
+      "processes": [
+        "PROCESS: Compression of a target to its shortest encoder, taken by the node as the reading of algorithmic information. Closest formal analogue: minimum description length (Rissanen) / Shannon source coding lower bound — both pick the shortest admissible description subject to a fixed decoder. Closest theological process: Logos as the wise brevity by which the divine word orders multiplicity. Rung: ANALOGY (the decoding grammar is formal, not theological; no shared checkable prediction).",
+        "PROCESS: Dependency flow from upstream A2.2 into D4.1 and on to D4.2 compression ratio, i.e., definitional introduction followed by downstream specialization. Closest formal analogue: definitional extension then instantiation in a formal language (conservative extension). Closest theological process: doctrinal formulation then applicational derivation. Rung: PARALLEL (both preserve content across the step) but not ISOMORPHISM — no checkable prediction distinguishes the two.",
+        "PROCESS: Candidate bridge crossing from mathematics to theology ('divine Logos reflected in creaturely order'). Closest formal analogue: cross-domain functor transport between categories — requires an explicit functor. Closest theological process: the doctrine of creation-as-attestation. Rung: ANALOGY only; no functor is specified, so the node explicitly refuses admission."
+      ]
+    },
+    "review_status": "AI_ANALYSIS_FOR_REVIEW"
+  }
+}

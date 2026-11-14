@@ -1,0 +1,299 @@
+{
+  "node_id": "A8.1",
+  "node_title": "Binary Distinction",
+  "node_kind": "axiom",
+  "summary": "Framework commitment that moral orientation takes only two values, σ∈{+1,-1} with no neutral, modeled informally via Z₂, the sign operator, Stern-Gerlach spin-1/2, and classical excluded middle. The formal core is a finite-domain constraint; the physics, topology, Boolean, and theological claims are candidate bridges, not established operations.",
+  "lenses": {
+    "physics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Two-outcome Stern-Gerlach spin measurement (σ_z)",
+          "symbol_or_equation": "σ_z = [[1,0],[0,-1]], S_z = ±ℏ/2",
+          "input": "Silver atom / spin-1/2 state |ψ⟩ = α|↑⟩ + β|↓⟩",
+          "transformation": "Inhomogeneous magnetic field separates spin states; projective measurement onto σ_z eigenbasis",
+          "output": "Exactly one of two eigenvalues +1 or -1 (two detector spots)",
+          "invariant_or_constraint": "Hermitian 2×2 spectrum has exactly two real eigenvalues; no intermediate value",
+          "boundary_conditions": [
+            "single measurement axis fixed",
+            "spin-1/2 system",
+            "no additional degrees of freedom measured"
+          ],
+          "domain_and_scale": "Atomic/molecular single-electron spin; Å–cm apparatus scale",
+          "source_quote": "Exactly TWO spots on the detector—atoms deflected up OR down, nothing in between."
+        }
+      ],
+      "why_this_status": "Stern-Gerlach is genuinely native physics, but the node uses it only as a template for moral orientation. The mapping 'moral σ ↔ physical spin' has no specified state space, observable, or test for moral orientation, so the node's operation is a formal analogue, not a native physics mapping of morality.",
+      "what_would_verify_it": [
+        "An operational definition of a measurable moral-orientation observable with state space, scale, and repeatable measurement protocol",
+        "A stated experimental prediction distinguishing binary from continuous moral orientation",
+        "Independent replication of any proposed empirical correlation"
+      ],
+      "nearest_overclaim": "Treating the Stern-Gerlach discreteness as physical grounding for the moral excluded middle, i.e., 'the universe is digitized at the moral level.'"
+    },
+    "mathematics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "high",
+      "operations": [
+        {
+          "name": "Binary domain constraint / exclusive-or restriction",
+          "symbol_or_equation": "σ ∈ {+1, -1}; ¬∃σ=0",
+          "input": "Variable σ in some ambient domain (implicitly ℝ or an operator algebra)",
+          "transformation": "Restriction of domain to the two-point set {+1,-1}",
+          "output": "Definite sign, no neutral value",
+          "invariant_or_constraint": "Z₂ closure under multiplication is consistent; +1 identity, -1 self-inverse",
+          "boundary_conditions": [
+            "exclusion of 0",
+            "sign-preserving operations only"
+          ],
+          "domain_and_scale": "Finite algebraic model (Z₂); no scale",
+          "source_quote": "σ ∈ {+1, -1}; ¬∃σ=0"
+        },
+        {
+          "name": "Sign operator σ̂ (Pauli σ_z)",
+          "symbol_or_equation": "σ̂ = [[1,0],[0,-1]]",
+          "input": "Vector |ψ⟩ = α|+1⟩ + β|-1⟩ in ℂ²",
+          "transformation": "Hermitian action; spectral decomposition",
+          "output": "Eigenvalues +1, -1; probabilities |α|², |β|²",
+          "invariant_or_constraint": "Hermiticity; normalization |α|²+|β|²=1; two-point spectrum",
+          "boundary_conditions": [
+            "2-dimensional Hilbert space",
+            "Born rule assumed"
+          ],
+          "domain_and_scale": "Formal linear algebra; scale-free",
+          "source_quote": "The sign operator σ̂ has the same structure as σ_z."
+        },
+        {
+          "name": "Z₂ group structure",
+          "symbol_or_equation": "Z₂ = {+1,-1} under multiplication",
+          "input": "Pair of signs",
+          "transformation": "Multiplication",
+          "output": "Element of {+1,-1}",
+          "invariant_or_constraint": "Closure, identity, self-inverse",
+          "boundary_conditions": [
+            "two-element set only"
+          ],
+          "domain_and_scale": "Finite group",
+          "source_quote": "The sign group: Z₂ = {+1, -1} under multiplication."
+        },
+        {
+          "name": "Two-valuedness theorem for Hermitian operators",
+          "symbol_or_equation": "Hermitian H with two distinct eigenvalues ⇒ spectrum {λ₁,λ₂}, no intermediates",
+          "input": "2×2 Hermitian operator",
+          "transformation": "Spectral theorem",
+          "output": "Discrete two-point spectrum",
+          "invariant_or_constraint": "Real eigenvalues; multiplicity counting",
+          "boundary_conditions": [
+            "dimension 2",
+            "distinct eigenvalues; zero multiplicity excluded"
+          ],
+          "domain_and_scale": "Operator theory",
+          "source_quote": "Any Hermitian operator with two distinct eigenvalues has spectrum {λ₁, λ₂} with no intermediate values."
+        },
+        {
+          "name": "sgn function with excluded zero (claim)",
+          "symbol_or_equation": "sgn(x)=+1 if x>0, -1 if x<0, undefined at 0",
+          "input": "Real x",
+          "transformation": "sign extraction",
+          "output": "±1",
+          "invariant_or_constraint": "Defined only on ℝ∖{0}",
+          "boundary_conditions": [
+            "x=0 excluded by fiat"
+          ],
+          "domain_and_scale": "Real line minus origin",
+          "source_quote": "The sign function: sgn(x) = +1 if x > 0, -1 if x < 0, undefined at x = 0."
+        }
+      ],
+      "why_this_status": "The algebra is standard and internally consistent (Z₂, Pauli σ_z, spectral theorem, Boolean isomorphism). The node's own label 'ALGEBRAIC_OR_FINITE_MODEL' supports formal-analogue status; nothing here proves that the moral domain is such an algebra. Z3/Lean consistency would confirm the constraint, not instantiate it.",
+      "what_would_verify_it": [
+        "An explicit statement of the ambient domain and the operation that produces σ (e.g., what makes σ=0 impossible rather than merely excluded)",
+        "A stated mapping from moral propositions to the algebra with defined composition",
+        "A proof that any candidate competing model with a neutral value fails a documented constraint"
+      ],
+      "nearest_overclaim": "That Boolean/Z₂ isomorphisms of the sign algebra make truth values and moral orientation 'the same logical structure' in a non-trivial sense — that requires a semantic bridge not supplied."
+    },
+    "language": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Binary predicate labeling of linguistic agents",
+          "symbol_or_equation": "agent A ↦ σ(A) ∈ {+1,-1}",
+          "input": "An agent described in moral-linguistic register",
+          "transformation": "Classification as 'aligned' or 'opposed'",
+          "output": "Moral predicate (approved/disapproved in the Logos frame)",
+          "invariant_or_constraint": "No neutral predicate permitted by the framework",
+          "boundary_conditions": [
+            "framework-internal vocabulary (Logos, χ-field)",
+            "presupposes theological semantic anchor"
+          ],
+          "domain_and_scale": "Discourse-level classification; not measurable",
+          "source_quote": "For any agent A, either σ(A) = +1 or σ(A) = -1. No middle."
+        }
+      ],
+      "why_this_status": "The node re-encodes classical excluded middle in moral vocabulary and offers a compass/Stern-Gerlach lexicon. The step from formal predicate to real linguistic classification of persons requires a semantic and theological premise not supplied here.",
+      "what_would_verify_it": [
+        "An operational coding scheme for classifying statements/agents as +1 or -1 with inter-rater reliability",
+        "Evidence that natural moral language does not in practice use a stable intermediate class (e.g., 'morally ambiguous')"
+      ],
+      "nearest_overclaim": "Reading 'he who is not with me is against me' as a linguistic proof of exclusive binary semantics rather than as a rhetorical/theological utterance."
+    },
+    "consciousness": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Superposition-to-collapse of moral orientation (claimed)",
+          "symbol_or_equation": "α|+1⟩+β|-1⟩ → |+1⟩ or |-1⟩ upon 'judgment'",
+          "input": "Agent said to be in 'moral superposition' (uncertain orientation)",
+          "transformation": "Definitive choice / ultimate judgment",
+          "output": "Definite σ value",
+          "invariant_or_constraint": "No intermediate post-measurement state",
+          "boundary_conditions": [
+            "final judgment presumed to occur",
+            "no specified measurement operator on persons"
+          ],
+          "domain_and_scale": "Agent-level metaphor; no scale specified",
+          "source_quote": "A person may be in moral superposition (uncertain orientation) until a definitive choice collapses them to σ = +1 or σ = -1."
+        }
+      ],
+      "why_this_status": "Consciousness/free-choice language is used only metaphorically ('moral superposition', 'collapse'). No state space, observable, or measurement protocol for a person is defined, and rule 9 forbids reducing persons to a scalar. Requires a philosophical/theological premise (agent freedom + eschatological judgment) to even be intelligible.",
+      "what_would_verify_it": [
+        "A specified model of agency where choices are provably binary with no intermediate state",
+        "Longitudinal data showing agents occupy two stable attractors rather than a moral continuum"
+      ],
+      "nearest_overclaim": "Assigning a scalar sign σ to a person, conflating moral status with a quantum amplitude."
+    },
+    "emotion": {
+      "mapping_status": "no_mapping",
+      "confidence": "high",
+      "operations": [],
+      "why_this_status": "The node does not model affect, valence, arousal, or emotional dynamics. 'Valence' appears only in a metaphysical aside ('Brute Valence') and does not constitute an emotion operation. Manufacturing one would violate rule 9 and rule 3.",
+      "what_would_verify_it": [
+        "If the corpus later defines an affective observable with dimensions and testable dynamics, revisit this lens"
+      ],
+      "nearest_overclaim": "Treating 'positive or negative' as an emotion claim rather than a sign/moral-orientation claim."
+    },
+    "logic": {
+      "mapping_status": "formal_analogue",
+      "confidence": "high",
+      "operations": [
+        {
+          "name": "Excluded middle restricted to a moral predicate",
+          "symbol_or_equation": "∀A: (σ(A)=+1) ∨ (σ(A)=-1); ¬(σ(A)=+1 ∧ σ(A)=-1)",
+          "input": "Agent A in the domain",
+          "transformation": "Application of classical LEM to the sign predicate",
+          "output": "Disjunction of two alternatives",
+          "invariant_or_constraint": "Bivalence assumed; domain membership assumed total",
+          "boundary_conditions": [
+            "A must be in the domain",
+            "σ must be total and functional"
+          ],
+          "domain_and_scale": "Propositional/quantifier logic; Z3-checkable",
+          "source_quote": "The law of excluded middle applies to moral orientation."
+        },
+        {
+          "name": "Boolean ↔ sign isomorphism",
+          "symbol_or_equation": "{T,F} ≅ {+1,-1} via T↔+1, F↔-1",
+          "input": "Boolean algebra",
+          "transformation": "Bijective correspondence of the two-element algebras",
+          "output": "Same algebra up to naming",
+          "invariant_or_constraint": "Isomorphism preserves operations and constants",
+          "boundary_conditions": [
+            "two-element algebra only"
+          ],
+          "domain_and_scale": "Finite algebra",
+          "source_quote": "Map +1 ↔ True, -1 ↔ False. The algebras are isomorphic."
+        }
+      ],
+      "why_this_status": "The propositional skeleton is valid and Z3-checkable. However, LEM applied to a moral predicate only says: IF the predicate is bivalent and total, THEN responses are two-valued. It does not establish that the moral predicate is in fact bivalent or that premises (God as root, Logos field) are true. Rule 10 applies.",
+      "what_would_verify_it": [
+        "Formal statement of the domain and proof obligations (totality and functionality of σ)",
+        "A countermodel search for whether a 3-valued or partial logic fits the moral data better"
+      ],
+      "nearest_overclaim": "Concluding 'sin is a state of being' from LEM; LEM constrains the logic, not the moral ontology."
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      "σ̂ (mathematics, Hermitian operator) ↔ σ_z (physics, Stern-Gerlach spin) — literal matrix identity, both labeled +1/-1 spectrum",
+      "Z₂ group (mathematics) ↔ Boolean algebra {T,F} (logic) — algebraic isomorphism",
+      "Excluded middle (logic) ↔ no neutral σ (mathematics constraint) — same bivalent structure",
+      "Sign +1/-1 ↔ 'Toward/Against Logos' (theology/emotion label) — label-level correspondence only, not operational"
+    ],
+    "proposed_bridges": [
+      "Moral orientation as a Hermitian observable in a 2D moral Hilbert space (requires: observable definition, measurement operator, Born-rule analogue for agents)",
+      "σ as local χ-field alignment gradient sign (requires: χ-field definition with units, gradient operator, empirical access)",
+      "Discreteness of moral space via π₀({N,S})=Z₂ (requires: topology specified, a named invariant that corresponds across domains — currently only a shared symbol Z₂)",
+      "Stern-Gerlach as physical 'grounding' of moral excluded middle (requires: causal/supervenience relation between spin discreteness and agent choice)"
+    ],
+    "conflicts": [
+      "Node asserts 'no neutral' but also says sgn is 'undefined at x=0' and 'neutral point is unstable (measure zero)'. That is a measure-zero domain rather than an absolute exclusion; the algebra and the rhetoric differ.",
+      "Secular-humanism rebuttal treats Evil as 'not just privation' — but the node's own Z₂ structure is consistent with symmetric ±1, whereas classical privation is asymmetric (0 absent, only + present). Framework does not resolve this.",
+      "Spin statistics invoked as justification ('Why not more than two?') is a physical argument used to defend a moral axiom; this crosses domains without bridge discipline.",
+      "Node claims 'Topology of moral space is discrete' while also using S¹ and π₁(S¹)=ℤ — these are the continua that are being rejected; the node uses them rhetorically, not as part of the model."
+    ],
+    "missing_definitions": [
+      "What exactly is 'moral orientation' operationally — a property of an act, an agent, a state, a trajectory?",
+      "What 'Logos' or 'χ-field' is, stated with units, gradient definition, and observable proxy",
+      "What operation produces σ — how do you measure or infer it from behavior, testimony, or any datum?",
+      "What 'moral superposition' means for a person, given no Hilbert space is defined over agents",
+      "What 'alignment' means under change of frame — is σ frame-relative (like spin axis) or absolute?",
+      "The bridging premise between BC6 and A8.1 is named but not quoted; the derivation link is opaque from this node alone"
+    ],
+    "priority_tests": [
+      "Z3/Lean: verify consistency of σ ∈ {+1,-1} ∧ ¬∃σ=0 alongside the Z₂, Boolean, and operator claims — and construct a 3-valued countermodel to see what would break",
+      "Operationalize σ for a narrow moral category (e.g., truth-telling vs. deception by an agent in a scenario) and report whether inter-rater classification is genuinely binary or graded",
+      "Test the 'unstable neutral' claim empirically: are measured moral judgments bimodal or unimodal in standardized psychometric scales?",
+      "Check whether 'no perpendicular option' (σ ⊥ Logos) is actually excluded by the model or simply asserted — attempt to write a Hermitian operator with three eigenvalues and see whether nothing in the node forbids it",
+      "Recover and read the BC6 upstream record to check whether A8.1 is derived or merely restated"
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "Restriction of a sign/moral-orientation variable to a two-point domain {+1,-1} with no neutral value, framed as the moral Z₂ boundary condition of the framework.",
+    "operation_badges": [
+      "FW_EXTENDED",
+      "framework_commitment",
+      "FORMAL_ANALOGUE",
+      "ALGEBRAIC_OR_FINITE_MODEL",
+      "Z2_BINARY_CONSTRAINT",
+      "THEOLOGICAL_BRIDGE_CANDIDATE"
+    ],
+    "warning_badges": [
+      "NO_NEUTRAL_ASSERTED_NOT_DERIVED",
+      "SPIN_STATISTICS_CROSSES_DOMAIN",
+      "PERSON_REDUCED_TO_SCALAR_RISK",
+      "LEM_DOES_NOT_ESTABLISH_PREMISES",
+      "Z3_LEAN_NOT_EMPIRICAL_EVIDENCE",
+      "NO_BUILT_IN_EMPIRICAL_TEST",
+      "BRIDGES_UNDECLARED_AT_BRIDGE_TABLE"
+    ],
+    "one_sentence_boundary": "A8.1 encodes a two-point domain constraint on σ and illustrates it with standard Z₂, Boolean, and spin-1/2 mathematics; it does not derive the moral binary, does not measure σ on persons, and its physics and theological links remain labeled bridges."
+  },
+  "focus_findings": {
+    "preserve_distinctions": "Native science: Stern-Gerlach spin quantization (§2.4/§ 'The Stern-Gerlach Experiment'). Native mathematics: Z₂, Pauli σ_z, two-valuedness theorem. Formal analogue: treating moral orientation as a Hermitian observable. Structural correspondence: Boolean ↔ Z₂ (term-by-term, invariant = algebra structure). Interpretive bridge: 'σ ↔ alignment with Logos'. Theology: 'God is admitted root', Matthew 12:30 quotation. These are mixed in the source without all boundaries restated at each paragraph.",
+    "no_manufactured_operations": "The emotion lens was returned as no_mapping; the consciousness lens is only interpretively bridged, not upgraded, because the node offers 'moral superposition' as metaphor rather than agent-state space.",
+    "equations_as_claims": "σ ∈ {+1,-1}, σ̂ = diag(1,-1), the Pauli matrices, LEM, Boolean isomorphism, π₀, and 'two-valuedness theorem' were all classified rather than assumed true in their proposed bridged domains. The spectral theorem is a genuine math result; its application to 'moral Hilbert space' is not.",
+    "interface_suitability": "Fields preserve source quotes, an explicit 'primary_operation', operation and warning badges, and a one-sentence boundary — all consumable by the Axiom Black UI.",
+    "five_most_important_things": [
+      "1. The framework status is explicitly 'framework_commitment' and 'FW_EXTENDED' with 'Canon admission by this page: none' — the node is scaffold, not proven (§0A, §2 'Candidate / Canon Boundary'). It matters because downstream nodes that treat A8.1 as established would inherit a category error.",
+      "2. The 'neutral point is unstable… knife edge' claim (§ sign function / fixed point analysis) is arguably the strongest nontrivial content: it is a stability statement about σ=0 which could, in principle, be tested, but the node does not propose a test. It matters because this is the nearest thing to a falsifiable claim.",
+      "3. 'Spin statistics / fermions' is invoked to answer 'Why not more than two?' — this imports a physical selection principle (half-integer spin) into a moral axiom, which is the clearest cross-domain overreach in the node.",
+      "4. The chi-field bridge ('σ=+1: local χ gradient points toward Logos') is asserted in a boxed bullet but χ-field is not defined here; the bridge depends on D2.2 which this node does not resolve. It matters for whether A8.1 is genuinely derived from BC6 or just co-labeled.",
+      "5. The self-acknowledged test route Z3_AND_LEAN_under ALGEBRAIC_OR_FINITE_MODEL (§0C, §4) checks only 'consistency of the displayed formal conditional under specified premises' — so formal verification cannot, per the node's own text, upgrade A8.1 to canon. It matters because many downstream arguments may lean on Lean.",
+      "NOTE: The node uses the word 'valence' twice in different senses — moral valence (Bridge/§2.2 'Brute Valence') and physical valence is not touched; also 'sign' is used for the algebraic sign, for a moral predicate, and for χ-field alignment, with no stated mapping between the three. This terminological overload should be flagged in other papers that reuse 'sign'.",
+      "NOTE: The 'Why not more than two?' argument based on fermion spin statistics is a pattern likely repeated in other nodes (A8.2 Sign Conservation is next) and should be audited as a class — importing physics selection principles as moral axioms.",
+      "NOTE: The compass analogy (mile vs. facing-North) distinguishes magnitude from sign — a useful, reusable disambiguation pattern worth preserving across A4.x/A8.x.",
+      "NOTE: The node does not resolve what 'alignment' is under change of frame (is σ frame-relative like spin axis or absolute like a scalar?). This is likely a live contradiction with the chi-field gradient language, which implies a frame defined by the attractor.",
+      "PROCESS: (1) Restriction to a two-point domain — from a continuous/ℝ variable to {+1,-1} by excluding 0. Closest math: projection onto a two-element subgroup or quotient ℝ∖{0} → Z₂ via sgn. Closest theology: creation as separation/division into 'this not that' (Gen 1). Rung: ANALOGY — the shared shape is 'partition into two', but the node's exclusion of 0 and the creation narrative's ex nihilo distinction are not the same operation.",
+      "PROCESS: (2) Projective measurement / collapse — superposition resolves to one eigenstate on observation. Closest physics: Born rule + projector P_± acting on |ψ⟩. Closest theology: eschatological judgment ('measurement is the ultimate judgment'). Rung: PARALLEL — same step sequence (pre-state, act, single outcome), but no shared equation and no checkable prediction on the moral side.",
+      "PROCESS: (3) Sign-preserving operations preserving Z₂ symmetry — moral orientation invariant under operations that multiply signs. Closest math: Z₂ action under multiplication, invariant = sign class. Closest theology: perseverance/sanctification keeping the sign stable through transformation. Rung: ANALOGY — the symmetry statement is about algebra; the moral version would be 'no sign change without an event that flips it,' which the node does not test."
+    ]
+  },
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "091_A8_1_Binary_Distinction.md",
+  "source_hash": "425269e4e853a4dfb538d70c8f1a565e8c18e331e5ad803dfb9f43d466a297b2",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}

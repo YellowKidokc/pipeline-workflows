@@ -1,0 +1,42 @@
+{
+  "station": "69_AXIOM_OPERATOR_MAP",
+  "item": "B301DDE9A449",
+  "kind": "paper",
+  "source_hash": "b301dde9a4492b6ccfec05b5102582e19c73384345508459bd75f5162e6109a2",
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "prompt_version": "53bcc20efd1f9362",
+  "focus_text": "## EXTRA FOCUS FROM DAVID:\n\nFocus adds attention; it never replaces or narrows the normal job. Return the full normal output, then add a `## Focus findings` section (or a \"focus_findings\" field when the reply is JSON) that answers each point below, citing sentence ids, paragraph ids or timestamps.\n\n- Preserve the distinction between native science, mathematics, formal analogy, structural correspondence, interpretive bridge, and theology.\n- Never manufacture an operation merely to fill a lens; `no_mapping` is a valid and often stronger result.\n- Treat equations already present in the node as claims to classify and audit, not as automatically accepted physics.\n- Return concrete fields suitable for the Axiom Black interface while preserving source quotes and uncertainty.\n- Name the five most important things in this material that the questions above did not ask about - each in one sentence, with the sentence, paragraph or timestamp where it shows up, and why it matters.\n- If you notice anything worth remembering for other papers in this series or the wider corpus, write it as its own line starting with \"NOTE:\" (a pattern, a contradiction with another paper, a term used two ways, a source worth checking).\n- Scan for PROCESSES (how something changes over time, not just what it is). Report at most THREE — the ones that carry the most weight in this material — one line each, starting with \"PROCESS:\" and kept under 60 words: the process in plain words; the closest physics or mathematical process with the same steps in the same order (name the equation or law if you can); the closest theological process with the same steps; and a rung — ANALOGY (sounds alike), PARALLEL (same steps), or ISOMORPHISM (same steps AND the mapping predicts something checkable on both sides; say what). If you find none, write \"PROCESS: NONE\". Never force a match: a wrong match is worse than none.",
+  "focus_hash": "87efd1db942e7fa352995e8dc5deb54fe274e038432e7987cef445c4c9975063",
+  "tokens": 29109,
+  "time_seconds": 56.25,
+  "errors": [
+    "axiom_operator_map: Reply was not valid JSON after one repair attempt",
+    "KeyError: 'lenses'"
+  ],
+  "warnings": [
+    "API reply was not an object",
+    "openpyxl is not installed, so no .xlsx was written (pip install openpyxl)"
+  ],
+  "depends": {},
+  "calls": [
+    {
+      "task": "axiom_operator_map",
+      "goal_id": "API-69.1",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "prompt_tokens": 18835,
+      "completion_tokens": 10274,
+      "attempts": 1,
+      "elapsed_seconds": 20.14915009998367,
+      "started_at": "2026-11-03T01:33:53.103668+00:00",
+      "error": "Reply was not valid JSON after one repair attempt",
+      "extra": {
+        "finish_reason": "stop"
+      },
+      "tokens": 29109,
+      "finished_at": "2026-11-03T01:34:13.254655+00:00"
+    }
+  ],
+  "finished_at": "2026-11-03T01:34:13.257165+00:00"
+}

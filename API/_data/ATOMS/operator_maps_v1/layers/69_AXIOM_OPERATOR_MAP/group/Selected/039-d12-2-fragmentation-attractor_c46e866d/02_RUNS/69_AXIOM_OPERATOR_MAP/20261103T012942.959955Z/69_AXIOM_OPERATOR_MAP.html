@@ -1,0 +1,189 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: D12.2 — Fragmentation Attractor</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: D12.2</h1>
+<p>&gt; Source <code>039_D12_2_Fragmentation_Attractor.md</code> · SHA-256 <code>c46e866dd18a3c2cac66657fa17e4992e975b9bdc6f12dafd4b83a6f852d275d</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>Defines a low-coherence fixed point (A^-) of a proposed &#x27;coherence&#x27; dynamical system, with a logistic decay equation for sigma = -1, Lyapunov proof of global asymptotic stability, contractible basin topology, and interpretive analogies to entropy, quantum decoherence, and IIT integrated information; explicitly eschatological (&#x27;hell&#x27;) and labeled AX_SCAFFOLD / definition with no canon admission.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The logistic decay equation and Lyapunov stability argument are valid mathematics and are physically *patterned* on dissipative relaxation, but the node supplies no physical state space, units, coupling to any physical field, or observable. Φ is a coherence variable of a proposed soul/eschatology model, not a physical order parameter.</li>
+</ul>
+<h4>Logistic decay of a scalar coherence field</h4>
+<ul>
+<li>Symbol/equation: <code>dΦ/dt = -γ(Φ_max − Φ)Φ under σ = -1</code></li>
+<li>Input: Scalar Φ ∈ (0, Φ_max), parameters γ &gt; 0, Φ_max</li>
+<li>Transformation: Monotone nonlinear decay toward Φ = 0; fixed points at 0 and Φ_max</li>
+<li>Output: Trajectory Φ(t) → 0 as t → ∞</li>
+<li>Invariant/constraint: Sign of σ; Lyapunov function V(Φ) = Φ monotone decreasing on (0, Φ_max)</li>
+<li>Domain/scale: Abstract scalar field on a metric phase space (M, d); no physical units, no identified state space, no measurable observable</li>
+<li>Source quote: “\frac{d\Phi}{dt} = -\gamma \cdot (\Phi_{\max} - \Phi) \cdot \Phi”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> That the entropy, heat-death, and quantum-decoherence sections constitute physics support; they are analogies, and the ρ(t) → diagonal claim is a generic decoherence statement, not an entailment of the Φ equation.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The ODE, bifurcation, Lyapunov proof, and exact solution are standard, correctly stated mathematics. Note: the homology claim is about the attractor point; the basin contractibility theorem is asserted but not proved in the shown text.</li>
+</ul>
+<h4>Transcritical bifurcation at σ = 0</h4>
+<ul>
+<li>Symbol/equation: <code>dΦ/dt = σγ(Φ_max − Φ)Φ; fixed points Φ=0, Φ=Φ_max exchange stability at σ=0</code></li>
+<li>Input: One-parameter family of ODEs indexed by σ</li>
+<li>Transformation: Stability exchange of the two equilibria as σ crosses zero</li>
+<li>Output: Bifurcation diagram: σ&lt;0 stable at 0, σ&gt;0 stable at Φ_max</li>
+<li>Invariant/constraint: Equilibria {0, Φ_max} preserved for all σ; σ = 0 gives zero vector field</li>
+<li>Domain/scale: One-dimensional autonomous ODE; no scale claim</li>
+<li>Source quote: “The destiny equation exhibits a <strong>transcritical bifurcation</strong> at $\sigma = 0$”</li>
+</ul>
+<h4>Lyapunov global asymptotic stability proof</h4>
+<ul>
+<li>Symbol/equation: <code>V(Φ) = Φ; dV/dt = -γ(Φ_max − Φ)Φ &lt; 0 on (0, Φ_max); LaSalle invariance</code></li>
+<li>Input: ODE with σ = -1 and initial conditions in (0, Φ_max)</li>
+<li>Transformation: Construct Lyapunov function; show strict decrease; invoke LaSalle</li>
+<li>Output: All trajectories converge to Φ = 0</li>
+<li>Invariant/constraint: V positive definite, V̇ negative definite on the punctured interval</li>
+<li>Domain/scale: 1D phase space</li>
+<li>Source quote: “By LaSalle&#x27;s Invariance Principle, all trajectories converge to $\Phi = 0$.”</li>
+</ul>
+<h4>Exact solution of the logistic decay ODE</h4>
+<ul>
+<li>Symbol/equation: <code>Φ(t) = Φ_max Φ_0 e^{−γΦ_max t} / (Φ_max − Φ_0 + Φ_0 e^{−γΦ_max t})</code></li>
+<li>Input: Φ_0, γ, Φ_max</li>
+<li>Transformation: Closed-form integration (Bernoulli equation)</li>
+<li>Output: Φ(t) with correct limits</li>
+<li>Invariant/constraint: Monotonicity and limits Φ(0)=Φ_0, Φ(∞)=0</li>
+<li>Domain/scale: 1D ODE</li>
+<li>Source quote: “$$\Phi(t) = \frac{\Phi_{\max} \cdot \Phi_0 \cdot e^{-\gamma \Phi_{\max} t}}{\Phi_{\max} - \Phi_0 + \Phi_0 \cdot e^{-\gamma \Phi_{\max} t}}$$”</li>
+</ul>
+<h4>Homological triviality of the attractor point</h4>
+<ul>
+<li>Symbol/equation: <code>H_0(A^-) = ℤ; H_k(A^-) = 0 for k&gt;0</code></li>
+<li>Input: Point attractor subset of phase space</li>
+<li>Transformation: Singular homology of a point</li>
+<li>Output: Contractible, zero-dimensional attractor</li>
+<li>Invariant/constraint: A^- must be a single point for these Betti numbers</li>
+<li>Domain/scale: Topology of phase space; assumes point-set rather than basin topology</li>
+<li>Source quote: “The Fragmentation Attractor is a <strong>point attractor</strong> — zero-dimensional in the coherence phase space”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Calling the basin contractibility a &#x27;Theorem&#x27; when only the attractor&#x27;s homology is shown; and possibly reusing IIT&#x27;s Φ symbol for a distinct quantity (see cross_lens).</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>structural_correspondence</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The node&#x27;s work in the language lens is definitional/nominal: it fixes a term and maps it by parenthetical to a theological word. That is a term-binding operation (structural, explicit), not a linguistic theory operation.</li>
+</ul>
+<h4>Definitional naming of a negative eschatological state</h4>
+<ul>
+<li>Symbol/equation: <code>&#x27;Fragmentation attractor defined — the low-coherence fixed point (hell).&#x27;</code></li>
+<li>Input: Term &#x27;Fragmentation Attractor&#x27;</li>
+<li>Transformation: Binds a formal object (A^-) to a theological term (&#x27;hell&#x27;) via parenthetical gloss</li>
+<li>Output: A label linking math and eschatology</li>
+<li>Invariant/constraint: The gloss is a claim of correspondence, not identity</li>
+<li>Domain/scale: Natural-language definition layer</li>
+<li>Source quote: “Fragmentation attractor defined — the low-coherence fixed point (hell).”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading the parenthetical as a theological claim rather than a nickname; conversely treating it as purely decorative and missing the term-binding.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> IIT&#x27;s Φ is a formal (contested) measure of consciousness, but this node does not investigate whether the same Φ as the scalar in its logistic decay equation (which lacks any dimensional or partition structure) is the same object. The identity between the ODE&#x27;s Φ and IIT&#x27;s Φ is asserted by reusing the symbol, not established.</li>
+</ul>
+<h4>Claimed loss of integrated information</h4>
+<ul>
+<li>Symbol/equation: <code>Φ = min_partitions I(X : X^c); Φ(A^-) = 0</code></li>
+<li>Input: A partitioned system X vs X^c</li>
+<li>Transformation: Take minimum mutual information across partitions</li>
+<li>Output: Integrated-information scalar</li>
+<li>Invariant/constraint: Minimum over partitions</li>
+<li>Domain/scale: IIT is a theory of consciousness; its application to &#x27;soul&#x27; or &#x27;hell&#x27; is asserted, not derived</li>
+<li>Source quote: “The IIT measure $\Phi$ is defined as: $$\Phi = \min_{\text{partitions}} I(X : X^c)$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Using IIT&#x27;s Φ symbol for a logistic scalar and thereby implying the decay equation constrains consciousness; the note does not close that gap.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The note mentions &#x27;agonizing asymptotic dissolution&#x27; and &#x27;chosen trajectory&#x27; but provides no operation on an affective state; emotional language is rhetorical. Reducing a person to a scalar Φ would violate Rule 9.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> &#x27;Agonizing&#x27; as if the equation described pain; it names a flavor, not a mechanism.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The node reasons conditionally and consistently against its own premises; it does not establish premise truth. The Z3/LEAN route only tests the conditional, as the note itself says.</li>
+</ul>
+<h4>Conditional implication and stability classification</h4>
+<ul>
+<li>Symbol/equation: <code>σ = -1 ⇒ Φ=0 globally asymptotically stable (and σ = +1 ⇒ Φ_max stable)</code></li>
+<li>Input: Parameter value σ and initial condition Φ_0 ∈ (0, Φ_max)</li>
+<li>Transformation: Case split on sign of σ; apply fixed-point analysis</li>
+<li>Output: Truth value of the stability claim per case</li>
+<li>Invariant/constraint: Equilibria preserved; sign of V̇ fixed</li>
+<li>Domain/scale: Formal dynamical-systems logic</li>
+<li>Source quote: “For $\sigma = -1$ and initial condition $\Phi_0 \in (0, \Phi_{\max})$, the Fragmentation Attractor $\Phi = 0$ is globally asymptotically stable.”</li>
+</ul>
+<h4>Consistency of bimodal outcome argument</h4>
+<ul>
+<li>Symbol/equation: <code>D12.1 (positive) + D12.2 (negative) ⇒ A12.2 bimodal; negation ⇒ universalism or incoherence</code></li>
+<li>Input: A12.2, D12.1, D12.2 as premises</li>
+<li>Transformation: Modus tollens/contrapositive: remove D12.2 and A12.2 collapses to universalism or contradiction</li>
+<li>Output: Dilemma supporting load-bearing status of D12.2</li>
+<li>Invariant/constraint: Must be exactly two attractors</li>
+<li>Domain/scale: Formal argument about the axiom system</li>
+<li>Source quote: “[[094_A12.2_Bimodal-Outcome|A12.2]] asserts two outcomes, but if [[096_D12.2_Fragmentation-Attractor|D12.2]] fails, only the integration attractor ([[095_D12.1_Integration-Attractor|D12.1]]) remains defined.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating &#x27;D12.2 must be true or free will collapses&#x27; as evidence rather than as a structural pressure argument.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>Φ ↔ IIT integrated-information measure (same symbol; identity NOT established)</li>
+<li>A^- ↔ eschatological &#x27;hell&#x27; (parenthetical gloss, not identity)</li>
+<li>σ = 0 &#x27;point of no return&#x27; ↔ moral decision (interpretive bridge)</li>
+<li>S(Φ) ↔ thermodynamic entropy (analogical, no derivation shown)</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>Coherence Φ in the ODE ↔ IIT Φ — needs a proof the scalar is the same functional; currently symbol reuse</li>
+<li>Logistic decay ↔ quantum decoherence ρ→diagonal — needs an explicit Lindbladian whose pointer-basis populations follow the logistic form</li>
+<li>Maximum entropy state ↔ Φ = 0 — needs a derivation from an entropy functional, not an assertion</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>Φ in the ODE is a 1-D scalar in [0, Φ_max] with no partition structure; IIT Φ requires partitions — same symbol, two objects</li>
+<li>Basin contractibility is asserted as a Theorem without proof; homology of the attractor point is not the topology of the basin</li>
+<li>&#x27;Morse function on M&#x27; claim conflicts with the fact that Φ is presented as a scalar field on (M,d) with no manifold structure specified</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>State space M (what is a &#x27;coherence state&#x27;?)</li>
+<li>Dimensionality and units of Φ and γ</li>
+<li>σ(x) = -1 as a function of state x, defined only implicitly</li>
+<li>Definition of &#x27;coherence&#x27; independent of the operator used to define it</li>
+<li>Who/what the observer is for the IIT partition</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>Formal (Lean): verify Lyapunov condition strictly on (0, Φ_max) and exact solution limits</li>
+<li>Formal (Z3): check the σ-case split exhausts parameter space and equilibria are preserved</li>
+<li>Conceptual: publish a dictionary entry distinguishing ODE-Φ from IIT-Φ or prove identity</li>
+<li>Conceptual: provide a concrete physical system whose order parameter decays logistically, to elevate physics from formal_analogue</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Define a low-coherence fixed point A^- = {x : Φ(x) = 0} and classify its stability under a logistic decay equation for σ = -1.</li>
+<li>Operation badges: definition, ode_stability_proof, bifurcation_analysis, interpretive_bridge_to_eschatology</li>
+<li>Warning badges: phi_symbol_reuse_iit_vs_ode, basin_contractibility_unproved, physics_is_formal_analogue_only, entropy_and_decoherence_are_analogies, z3_lean_checks_conditional_only</li>
+<li>Boundary: D12.2 is a mathematically valid scalar logistic-decay model with a bifurcation at σ = 0; its mapping to persons, hell, IIT-Φ, entropy, and decoherence is interpretive or analogical and remains a bridge, not an established physics or consciousness claim.</li>
+</ul></body></html>

@@ -215,6 +215,9 @@ class Gateway:
         model = str(data.get("model", ""))
         streaming = bool(data.get("stream"))
         focus = "" if engine_focus else self.focus.get(station, "")
+        if isinstance(data.get("messages"), list):
+            data["messages"] = llm.apply_working_posture(data["messages"])
+            body = json.dumps(data).encode("utf-8")
         if focus and isinstance(data.get("messages"), list):
             for message in reversed(data["messages"]):
                 if message.get("role") == "user" and isinstance(message.get("content"), str):

@@ -1,0 +1,195 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: A1.2 — Distinction</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: A1.2</h1>
+<p>&gt; Source <code>002_A1_2_Distinction.md</code> · SHA-256 <code>9e9236e49b5931d371c670a42f04301f88d62503a471d0f5ff6a317ed3507519</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>Primitive claim that non-identity entails distinguishability: anything describable, knowable, measurable, or communicable must be tellable apart from something else. The note carries a contrapositive identity-of-indiscernibles statement, a set-partition form, a self-refutation argument, and four formal representations (Shannon, Kolmogorov, quantum trace distance/orthogonality, Helstrom/Holevo bounds), with an explicit canon boundary that it does not derive consciousness, observer-collapse, the Trinity, or God from a neutral secular domain.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The quantum formulas are valid textbook results about state discrimination, but the node offers them as illustrations of a foundational claim; no state space, Hamiltonian, dynamics, or possible physical test is given that would make the axiom itself a physical operation. Serves as formal analogue only.</li>
+</ul>
+<h4>Quantum state distinguishability by trace distance</h4>
+<ul>
+<li>Symbol/equation: <code>Tr((rho_1 - rho_2)^2) &gt; 0 iff rho_1 != rho_2</code></li>
+<li>Input: Two density matrices rho_1, rho_2 on a Hilbert space</li>
+<li>Transformation: Compute trace of squared difference (or trace norm for full distinguishability)</li>
+<li>Output: Zero or positive distinguishability measure; equality test of states</li>
+<li>Invariant/constraint: States identical iff trace distance zero; distinguishability is basis-independent</li>
+<li>Domain/scale: Quantum state space; single-system to bipartite scale</li>
+<li>Source quote: “$$\operatorname{Tr}((\rho_1 - \rho_2)^2) &gt; 0 \iff \rho_1 \neq \rho_2$$”</li>
+</ul>
+<h4>Orthogonal outcome / projective measurement distinguishability</h4>
+<ul>
+<li>Symbol/equation: <code>&lt;psi_i | psi_j&gt; = delta_ij</code></li>
+<li>Input: Set of eigenstates of observable A</li>
+<li>Transformation: Inner-product test for orthogonality</li>
+<li>Output: Distinguishable (orthogonal) vs indistinguishable measurement outcomes</li>
+<li>Invariant/constraint: Hermitian observable yields orthogonal eigenbasis; outcomes perfectly discriminable</li>
+<li>Domain/scale: Quantum measurement theory; single observable</li>
+<li>Source quote: “Observable $A$ has distinguishable outcomes iff eigenstates are orthogonal: $$\langle \psi_i | \psi_j \rangle = \delta_{ij}$$”</li>
+</ul>
+<h4>Helstrom / Holevo discrimination bounds</h4>
+<ul>
+<li>Symbol/equation: <code>P_success = 1/2 (1 + 1/2 ||rho_0 - rho_1||_1); chi = S(sum p_i rho_i) - sum p_i S(rho_i)</code></li>
+<li>Input: Prior probabilities and density operators of a state ensemble</li>
+<li>Transformation: Trace-norm distance; von Neumann entropy difference</li>
+<li>Output: Maximum success probability (Helstrom); accessible classical information (Holevo)</li>
+<li>Invariant/constraint: Holevo bound caps classical information extractable from quantum ensemble</li>
+<li>Domain/scale: Quantum information; ensemble scale</li>
+<li>Source quote: “Helstrom bound: $P_{\text{success}} = \frac{1}{2}\left(1 + \frac{1}{2}\|\rho_0 - \rho_1\|_1\right)$ ... Holevo bound: $\chi(\{p_i, \rho_i\}) = S\left(\sum_i p_i \rho_i\right) - \sum_i p_i S(\rho_i)$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Implying quantum distinguishability is empirical evidence for the axiom rather than a domain where the axiom&#x27;s formal shadow appears.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The mathematical content is native: first-order formula, partition definition, and a meta-level self-refutation argument are standard logical/mathematical operations with stated domains and constraints.</li>
+</ul>
+<h4>Identity-of-indiscernibles contrapositive</h4>
+<ul>
+<li>Symbol/equation: <code>forall x forall y (x != y -&gt; Distinguishable(x, y))</code></li>
+<li>Input: Two elements x, y of a domain of discourse</li>
+<li>Transformation: Conditional assertion on non-identity</li>
+<li>Output: Distinguishability predicate holds</li>
+<li>Invariant/constraint: Identity of indiscernibles (Leibniz); non-identical terms admit an observable differentiator</li>
+<li>Domain/scale: First-order logic; universal domain</li>
+<li>Source quote: “$$\forall x \, \forall y \, (x \neq y \rightarrow \operatorname{Distinguishable}(x, y))$$”</li>
+</ul>
+<h4>Set partition / complement distinction</h4>
+<ul>
+<li>Symbol/equation: <code>U = A ∪ A^c, A != empty, A^c != empty</code></li>
+<li>Input: Universal domain U</li>
+<li>Transformation: Bipartition into subset and complement</li>
+<li>Output: Two non-empty cells; minimal distinction at |A|=1</li>
+<li>Invariant/constraint: Excluded middle; no element in both A and A^c</li>
+<li>Domain/scale: Set theory / Boolean algebra</li>
+<li>Source quote: “Let $U$ be a universal domain. A distinction is a partition of $U$ into non-empty subsets: $$U = A \cup A^c, \quad A \neq \emptyset, \quad A^c \neq \emptyset$$”</li>
+</ul>
+<h4>Self-refutation of the denial of distinction</h4>
+<ul>
+<li>Symbol/equation: <code>neg D =&gt; D</code></li>
+<li>Input: Assertion that no distinctions exist</li>
+<li>Transformation: Performative analysis: the assertion itself distinguishes itself from its negation</li>
+<li>Output: The denial entails the thing denied</li>
+<li>Invariant/constraint: Non-contradiction; performative consistency</li>
+<li>Domain/scale: Meta-logic / informal proof</li>
+<li>Source quote: “Therefore: $$\neg D \Rightarrow D$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating the self-refutation argument as a proof of ontological realism rather than of coherent assertability.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>structural_correspondence</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The node asserts an explicit correspondence: meaning requires contrast between words. This is a structural claim with a named invariant (distinctness), but the node does not develop a formal linguistics operation.</li>
+</ul>
+<h4>Word-meaning by contrast</h4>
+<ul>
+<li>Symbol/equation: <code>(none in node)</code></li>
+<li>Input: A word or sign</li>
+<li>Transformation: Differentiation from other words in a system</li>
+<li>Output: Determinate meaning</li>
+<li>Invariant/constraint: Saussurean difference / distinctness prerequisite</li>
+<li>Domain/scale: Linguistic sign system</li>
+<li>Source quote: “A word works because it is not every other word.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Claiming that all meaning is purely differential and therefore nothing positive is ever communicated.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The node explicitly cautions that it does not derive consciousness or a conscious observer. The perceptual mapping is present only as an illustration, and the bridge to consciousness requires the additional premise that a subject must exist to register contrast.</li>
+</ul>
+<h4>Perceptual contrast detection (bridged)</h4>
+<ul>
+<li>Symbol/equation: <code>(none in node)</code></li>
+<li>Input: Stimulus ensemble / qualia</li>
+<li>Transformation: Contrast extraction (Weber-Fechner)</li>
+<li>Output: Reported perceptual difference</li>
+<li>Invariant/constraint: Logarithmic scaling with stimulus ratio</li>
+<li>Domain/scale: Perception</li>
+<li>Source quote: “Weber-Fechner law shows perception scales logarithmically with stimulus ratio—contrast is fundamental.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Inferring that distinction requires a conscious observer.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The node mentions love and relational theology, but nowhere gives an operation on affect, valence, arousal, or emotion. Any emotion mapping would have to be manufactured.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating &#x27;love requires distinction between lover and beloved&#x27; as an emotion operation rather than a theological/relational claim.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The operations are recognizably logical: self-refutation and contrapositive inference, with stated premises and constraints. Logic checks implication and consistency only.</li>
+</ul>
+<h4>Self-refutation / performative contradiction</h4>
+<ul>
+<li>Symbol/equation: <code>neg D =&gt; D</code></li>
+<li>Input: Propositional denial of D</li>
+<li>Transformation: Show denial presupposes D</li>
+<li>Output: Denial is incoherent</li>
+<li>Invariant/constraint: Non-contradiction; presupposition consistency</li>
+<li>Domain/scale: Meta-logic</li>
+<li>Source quote: “The denial of distinction cannot be coherently asserted without performing a distinction.”</li>
+</ul>
+<h4>Contrapositive / identity of indiscernibles</h4>
+<ul>
+<li>Symbol/equation: <code>forall x forall y (x != y -&gt; Distinguishable(x, y))</code></li>
+<li>Input: Predicates over a domain</li>
+<li>Transformation: Conditional inference</li>
+<li>Output: Distinguishability claim</li>
+<li>Invariant/constraint: Classical logic equivalence</li>
+<li>Domain/scale: First-order logic</li>
+<li>Source quote: “In Lean 4, A1.2 operates as a primitive typeclass or axiom asserting that identity of indiscernibles holds contrapositively”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating a consistent formalization as evidence that the premise is physically or theologically true.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>None identified</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>Distinction -&gt; Shannon entropy H(X)&gt;0 as an information-theoretic instantiation requiring a probability measure</li>
+<li>Distinction -&gt; quantum orthogonality as a formal analogue of measurement outcome separation</li>
+<li>Distinction -&gt; Leibniz identity of indiscernibles contrapositive as a logical identity</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>Physics: the axiom assumes every non-identical pair is distinguishable, but non-orthogonal quantum states show non-identity without perfect distinguishability; the node&#x27;s own Helstrom bound contradicts a naive universal statement</li>
+<li>Theology: Trinitarian hypostatic distinction is offered as grounding, yet the note itself forbids inferring the Trinity from distinction alone (circularity risk)</li>
+<li>Logic: &#x27;Distinguishable&#x27; is left undefined as a primitive predicate; if defined only by non-identity the axiom becomes a tautology</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>Formal definition of predicate Distinguishable(x,y)</li>
+<li>Whether distinction is binary or admits degrees (the note says &#x27;not that all distinctions are binary&#x27; but the minimal bit form is binary)</li>
+<li>Criterion for what counts as an &#x27;observable differentiator&#x27;</li>
+<li>Whether distinction is real in unobserved domains (observer-independence claim is stated but not argued)</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>Construct a satisfiability/Lean test that defines Distinguishable independently of non-identity</li>
+<li>Check whether the quantum non-orthogonal case falsifies the universal axiom or only shows distinguishability is fallible/approximate</li>
+<li>Test whether non-dual assertions are genuinely self-refuting or only pragmatically awkward</li>
+<li>Assess whether H(X)=0 iff |X|=1 is the correct boundary (H=0 also holds for deterministic distributions over multiple states)</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Assert the identity-of-indiscernibles contrapositive: non-identical referents are distinguishable</li>
+<li>Operation badges: native_logic, native_mathematics, formal_analogue_physics, structural_correspondence_language, interpretive_bridge_consciousness, no_mapping_emotion</li>
+<li>Warning badges: equations_not_empirical_evidence, non_orthogonal_states_counterexample, consciousness_and_trinity_explicitly_not_derived, tautology_risk_if_Distinguishable_undefined</li>
+<li>Boundary: A1.2 guarantees only the formal floor that non-identity permits distinguishable predication; it does not prove an observer, physical collapse, consciousness, or the Trinity, and it must not be cited as empirical physics.</li>
+</ul></body></html>

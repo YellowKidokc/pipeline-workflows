@@ -47,5 +47,85 @@
       "_system",
       "System"
     ]
-  ]
+  ],
+  "report_groups": {
+    "01_CKG": {
+      "section": "ckg",
+      "title": "CKG / source understanding",
+      "purpose": "Faithful synopsis, questions, definitions and argument context; readable review currently Markdown."
+    },
+    "02_C_P_E_L": {
+      "section": "cpel",
+      "title": "Claims, proofs, evidence and Lean",
+      "purpose": "Source-bound objects, proof candidates and atom pages. HTML Assembly is station 23B."
+    },
+    "04_ACADEMIA": {
+      "section": "academia",
+      "title": "Academia / statistics",
+      "purpose": "Paper metrics, grading, information matrix and report combination."
+    },
+    "06_ATOMS": {
+      "section": "atoms",
+      "title": "Atoms / node records",
+      "purpose": "Individual claim and axiom node records; feed the paper analytics and atom views."
+    },
+    "07_ARGUMENTS": {
+      "section": "arguments",
+      "title": "Arguments",
+      "purpose": "Argument construction, assessment and ledger views."
+    },
+    "08_API_DEEP": {
+      "section": "api_deep",
+      "title": "API Deep / integrated analytics",
+      "purpose": "Main per-paper analytic report: overview, ledger, Fruits, Master Equation, Lean and axioms."
+    }
+  },
+  "report_stations": {
+    "49_GAP_MAP": {
+      "section": "gaps",
+      "title": "Gaps / coverage",
+      "purpose": "Covered, partial and missing arguments; prior-art references. HTML view planned."
+    },
+    "23B_HTML_ASSEMBLY": {
+      "role": "html_assembler",
+      "html_status": "existing",
+      "artifacts": [
+        "<atom>.html",
+        "<atom>.receipt.json",
+        "index.html"
+      ],
+      "boundary": "Builds individual atom pages; direct CPEL Markdown-to-atom-JSON bridge remains unfinished."
+    },
+    "46_REPORT_COMBINE": {
+      "role": "html_assembler",
+      "html_status": "existing",
+      "artifacts": [
+        "aggregate.json",
+        "report.html",
+        "report.xlsx"
+      ]
+    },
+    "57_API_DEEP": {
+      "role": "html_assembler",
+      "html_status": "existing",
+      "artifacts": [
+        "API_DEEP.html",
+        "REPORT.html",
+        "REPORT_ledger.html",
+        "REPORT_fruits.html",
+        "REPORT_me.html",
+        "REPORT_lean.html",
+        "REPORT_axioms.html"
+      ],
+      "boundary": "Existing combined report should be extended; section classification alone does not connect other stations."
+    },
+    "25_CKG_V4": {
+      "role": "report_contributor",
+      "html_status": "planned",
+      "artifacts": [
+        "<note> ? CKG.md",
+        "<note> ? CKG.run.json"
+      ]
+    }
+  }
 }

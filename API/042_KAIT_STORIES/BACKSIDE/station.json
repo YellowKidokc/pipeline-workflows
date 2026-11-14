@@ -3,7 +3,7 @@
   "name": "KAIT_STORIES",
   "label": "042_KAIT_STORIES",
   "kind": "native",
-  "description": "Map a paper to Kait Willett moves: three alternative spines with loop IDs for OpenWriter.",
+  "description": "Compare distinct story engines on the same paper, beginning with Kait spines and Joe Scott-derived mechanics.",
   "items": "papers",
   "options": [
     "limit",
@@ -21,9 +21,18 @@
       "title": "KAIT_SPINE",
       "task": "kait_spine",
       "asks": "three alternative spines for the paper, each beat mapped to a Kait move ID, with canonical-point carry and why"
+    },
+    {
+      "id": "API-69.2",
+      "title": "JOE_STORY_ENGINE",
+      "task": "joe_story_engine",
+      "asks": "a source-faithful story spine using general explanatory-storytelling mechanics, without imitating Joe Scott's voice or persona"
     }
   ],
   "prompt_files": [
-    "PROMPT.md"
+    "PROMPT.md",
+    "JOE_PROMPT.md",
+    "JOE_STORY_MOVES.md",
+    "STORY_SYNTHESIS_BLUEPRINT.md"
   ]
 }

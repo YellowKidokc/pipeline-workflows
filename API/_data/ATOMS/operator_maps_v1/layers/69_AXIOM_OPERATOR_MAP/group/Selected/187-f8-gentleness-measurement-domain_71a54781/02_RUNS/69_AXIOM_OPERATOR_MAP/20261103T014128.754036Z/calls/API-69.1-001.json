@@ -1,0 +1,345 @@
+{
+  "goal_id": "API-69.1",
+  "task": "axiom_operator_map",
+  "ok": true,
+  "error": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "tokens": 13244,
+  "reply": {
+    "node_id": "F8",
+    "node_title": "Gentleness Measurement Domain",
+    "node_kind": "definition",
+    "summary": "F8 defines a candidate scalar 'Gentleness metric' F_Gentleness = F_req/F_app gated by sufficiency, plus variants: a ratio with an indicator, an operator product with a projection, and a diffusion-reaction field PDE. It also offers category-theoretic, information-theoretic, and control-theoretic framings, all classified DEFINITION_OR_MEASURE / LEAN_SPECIFICATION, with no admitted physical or theological bridge.",
+    "lenses": {
+      "physics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Force-ratio metric on a parametric plane (candidate)",
+            "symbol_or_equation": "F_Gentleness(A,s) = F_req(s)/F_app(s) for F_app >= F_req, else 0",
+            "input": "Agent A with F_app: S -> R_+, and situation s with F_req(s): S -> R_+",
+            "transformation": "Ratio of required to applied force, with a step gate to zero on insufficiency",
+            "output": "Scalar in [0,1] per situation; expectation over s for global score",
+            "invariant_or_constraint": "0 <= F_Gentleness <= 1; =1 iff F_app = F_req; =0 if insufficient; monotone decreasing in F_app above F_req",
+            "boundary_conditions": [
+              "F_app(s) >= F_req(s) required for nonzero score",
+              "Origin (F_req=0, F_app=0) declared 'undefined/trivial'"
+            ],
+            "domain_and_scale": "Declared domain > CANDIDATE DRAFT — NOT ADMITTED; no units, state space, or scale specified for F_req/F_app",
+            "source_quote": "$$F_{\\text{Gentleness}}(\\mathcal{A}, s) = \\begin{cases} \\frac{F_{\\text{req}}(s)}{F_{\\text{app}}(s)} & \\text{if } F_{\\text{app}}(s) \\geq F_{\\text{req}}(s) \\\\ 0 & \\text{if } F_{\\text{app}}(s) < F_{\\text{req}}(s) \\end{cases}$$"
+          },
+          {
+            "name": "Gentleness field PDE (candidate)",
+            "symbol_or_equation": "∂F_G/∂t = D_G ∇²F_G + α ∂/∂t(F_req/F_app) − β(F_app − F_req)²",
+            "input": "A scalar field F_Gentleness over (unspecified) space, plus time-varying F_req, F_app",
+            "transformation": "Diffusion + source from calibration rate − penalty quadratic in mismatch",
+            "output": "Evolving field F_Gentleness(t) over (unspecified) space",
+            "invariant_or_constraint": "No stated conservation law; declared penalty term is ≥0 given β>0; no dimensional analysis provided",
+            "boundary_conditions": [
+              "Spatial domain and boundary conditions not specified",
+              "Units of D_G, α, β not specified"
+            ],
+            "domain_and_scale": "Absent — no lattice, continuum, or physical medium named",
+            "source_quote": "$$\\frac{\\partial F_{\\text{Gentleness}}}{\\partial t} = D_G \\nabla^2 F_{\\text{Gentleness}} + \\alpha \\frac{\\partial}{\\partial t}\\left(\\frac{F_{\\text{req}}}{F_{\\text{app}}}\\right) - \\beta (F_{\\text{app}} - F_{\\text{req}})^2$$"
+          }
+        ],
+        "why_this_status": "The node borrows physics conventions (force symbol, Laplacian, diffusion constant) and lists 'gentleness field dynamics' and physical analogies (thermostat, damping, impedance). But it supplies no state space, observable, units, or candidate physical system whose F_app/F_req can be measured. It reads as a mathematical template with a physics costume; 'Physics' is listed as a native domain in Bridges, but no bridge is admitted.",
+        "what_would_verify_it": [
+          "Operational definition of F_app and F_req with SI units for at least one physical system",
+          "Specification of the spatial domain of F_Gentleness and boundary/initial conditions for the PDE",
+          "Dimensionless-consistency check showing D_G, α, β have consistent dimensions with F_G",
+          "A falsifiable physical prediction distinguishing this PDE from ordinary diffusion-reaction"
+        ],
+        "nearest_overclaim": "Treating '∂F/∂t = D∇²F + …' as a physical law when the field, its medium, and its units are all undefined; and treating 'least action principle' in the cross-domain table as equivalence rather than analogy."
+      },
+      "mathematics": {
+        "mapping_status": "native_operation",
+        "confidence": "high",
+        "operations": [
+          {
+            "name": "Bounded ratio metric with sufficiency gate",
+            "symbol_or_equation": "F_Gentleness = (F_req/F_app)·1[F_app ≥ F_req]; the audited ledger form F_G = F_req/F_app·1_{F_app≥F_req}",
+            "input": "Positive reals F_req, F_app",
+            "transformation": "Ratio then gating by indicator",
+            "output": "Scalar in [0,1]",
+            "invariant_or_constraint": "Boundedness, max at F_app=F_req, zero at insufficiency, monotone decay in excess",
+            "boundary_conditions": [
+              "Undefined at F_app=0",
+              "F_req=0 trivial case acknowledged as undefined"
+            ],
+            "domain_and_scale": "R_+ × R_+ → [0,1]",
+            "source_quote": "$$F_{\\text{Gentleness}} = \\frac{F_{\\text{required}}}{F_{\\text{applied}}} \\cdot \\mathbb{1}_{F_{\\text{applied}} \\geq F_{\\text{required}}}$$"
+          },
+          {
+            "name": "Optimal Gentleness Theorem (trivial maximization)",
+            "symbol_or_equation": "argmax_{F_app ≥ F_req} F_req/F_app = F_req, value 1",
+            "input": "Constrained ratio F_req/F_app",
+            "transformation": "Boundary maximum of a decreasing function",
+            "output": "F_app* = F_req; F_G = 1",
+            "invariant_or_constraint": "F_app ≥ F_req",
+            "boundary_conditions": [
+              "Requires F_req > 0 for a non-degenerate maximum"
+            ],
+            "domain_and_scale": "Elementary calculus",
+            "source_quote": "**Theorem:** An agent maximizing $F_{\\text{Gentleness}}$ will apply exactly $F_{\\text{required}}$."
+          },
+          {
+            "name": "Category-theoretic functor G: Force → [0,1]",
+            "symbol_or_equation": "𝒢: Force → [0,1], scale-invariant ratio",
+            "input": "Category of situation-force pairs and force-application morphisms",
+            "transformation": "Functor mapping morphisms to gentleness scores",
+            "output": "Score in [0,1]",
+            "invariant_or_constraint": "Invariance under scaling (ratio is scale-free)",
+            "boundary_conditions": [
+              "Functoriality (composition/identity preservation) not proven in the note"
+            ],
+            "domain_and_scale": "Abstract category",
+            "source_quote": "**Gentleness Functor:** $\\mathcal{G}: \\textbf{Force} \\to [0,1]$ mapping applications to gentleness scores"
+          },
+          {
+            "name": "Composite score (weighted linear)",
+            "symbol_or_equation": "G_measured = w₁(F_req/F_app) + w₂ σ(F)^{-1} + w₃ P_proportional + w₄ D_de-escalate",
+            "input": "Four component measurements",
+            "transformation": "Weighted sum",
+            "output": "Composite scalar",
+            "invariant_or_constraint": "Weights and normalization NOT specified",
+            "boundary_conditions": [
+              "Weights unspecified",
+              "Components mixed-dimension (ratio, inverse standard deviation, probability-like terms)"
+            ],
+            "domain_and_scale": "Applied scoring; not formalized",
+            "source_quote": "$$G_{\\text{measured}} = w_1 \\left(\\frac{F_{\\text{req}}}{F_{\\text{app}}}\\right) + w_2 \\sigma(F)^{-1} + w_3 P_{\\text{proportional}} + w_4 D_{\\text{de-escalate}}$$"
+          }
+        ],
+        "why_this_status": "The elementary ratio, its boundedness, the maximum-at-calibration proof, and the indicator form are all valid mathematics under the stated hypotheses. The 'Optimal Gentleness Theorem' is a one-line derivative of a monotone decreasing function — true but trivial. The category and information-theory framings are assertions without functoriality or measure-theoretic proofs. The mathematical core 'min(force) s.t. outcome = coherent' does not type-match the ratio formula, which maximizes gentleness, not minimizes force directly.",
+        "what_would_verify_it": [
+          "Functoriality proof: identity and composition preservation for 𝒢",
+          "Measure-theoretic proof that E_s[F_G] is well-defined on the stated domain",
+          "Normalization and dimension-consistency for the composite score",
+          "Reconciliation of 'min(force) s.t. coherent' with the ratio formula (are they the same optimization?)"
+        ],
+        "nearest_overclaim": "Calling the trivial boundary-max a 'Theorem' in a way that may imply empirical content; treating the Kolmogorov-complexity and Φ-ratio identities as equalities rather than proportionalities with unspecified constants."
+      },
+      "language": {
+        "mapping_status": "interpretive_bridge",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Lexical anchoring of prautēs to a measurement domain",
+            "symbol_or_equation": "prautēs ↔ F_Gentleness",
+            "input": "Greek lemma prautēs (usually 'gentleness/meekness')",
+            "transformation": "Identification with a scalar coherence metric",
+            "output": "Branded term 'Gentleness' inside the framework",
+            "invariant_or_constraint": "None stated; no lexical or semantic argument given",
+            "boundary_conditions": [
+              "Translation equivalence claimed but not defended"
+            ],
+            "domain_and_scale": "Lexicography / theology of language",
+            "source_quote": "Gentleness (prautÄ“s) = coherence-based measurement domain."
+          }
+        ],
+        "why_this_status": "The node asserts 'Gentleness (prautēs) = coherence-based measurement domain' without any lexical, semantic, or translational argument. The Greek term ordinarily denotes meekness/mildness; mapping it to a ratio metric requires an interpretive premise (that gentleness is essentially calibration of force) that the note does not defend. This is a bridge, not a native linguistic operation.",
+        "what_would_verify_it": [
+          "Lexical survey of prautēs in LXX/NT usage",
+          "Semantic-field analysis showing 'calibrated force' is within the term's ordinary range",
+          "Cross-linguistic comparison (Latin mansuetudo, Hebrew ʿănāwāh)"
+        ],
+        "nearest_overclaim": "Treating the Greek gloss 'prautēs' as if the mathematical definition is what the word already means, rather than a proposed specification."
+      },
+      "consciousness": {
+        "mapping_status": "interpretive_bridge",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Φ-ratio interpretation of gentleness",
+            "symbol_or_equation": "F_Gentleness = ΔΦ_intended / ΔΦ_actual",
+            "input": "Intended vs actual change in integrated information Φ",
+            "transformation": "Ratio of target Φ change to total Φ disturbance",
+            "output": "Scalar",
+            "invariant_or_constraint": "None — depends on Φ being defined and measurable",
+            "boundary_conditions": [
+              "Requires an actual Φ measurement procedure for an agent",
+              "Requires specifying 'intended' Φ change independently of the agent's own report"
+            ],
+            "domain_and_scale": "IIT; scale of agent's information geometry — not established here",
+            "source_quote": "$$F_{\\text{Gentleness}} = \\frac{\\Delta\\Phi_{\\text{intended}}}{\\Delta\\Phi_{\\text{actual}}}$$"
+          }
+        ],
+        "why_this_status": "The node asserts a relationship to Integrated Information (Φ) via a ratio. It also lists neural correlates (motor cortex, cerebellum, prefrontal inhibition, amygdala). But Φ itself is contested and computationally hard for real systems, and 'intended Φ change' is not a standard IIT quantity — this requires an interpretive premise that agents have target Φ signatures. Therefore interpretive_bridge, not native_operation.",
+        "what_would_verify_it": [
+          "Operational definition of ΔΦ_intended (does IIT provide it?)",
+          "Measured Φ for a recruited cohort with behavioral gentleness scores",
+          "Predictive comparison against a simpler baseline (e.g., effort control)",
+          "Neural-correlate replication (motor precision, cerebellar calibration)"
+        ],
+        "nearest_overclaim": "Presenting 'F_Gentleness = ΔΦ_intended/ΔΦ_actual' as if it were an established identity, when it requires an unstated theory of agent intention in Φ-space."
+      },
+      "emotion": {
+        "mapping_status": "interpretive_bridge",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Behavioral-marker operationalization",
+            "symbol_or_equation": "w₃ P_proportional + w₄ D_de-escalate terms",
+            "input": "Observed response proportionality and de-escalation behavior",
+            "transformation": "Weighted combination into composite score",
+            "output": "Component scores in a composite gentleness index",
+            "invariant_or_constraint": "None; components not operationally defined in the note",
+            "boundary_conditions": [
+              "No coding scheme for P_proportional or D_de-escalate provided",
+              "Self/observer-report bias controls absent"
+            ],
+            "domain_and_scale": "Behavioral/affective psychology — not established",
+            "source_quote": "**Behavioral Markers:** - Proportional responses to stimuli - Measured discipline (correction without excess) - Careful handling of fragile things (physical and emotional) - Diplomatic communication - De-escalation skills - Precise physical movements - Calibrated emotional expression"
+          }
+        ],
+        "why_this_status": "The note lists behavioral and neural 'markers' of gentleness, and includes de-escalation and emotional expression in a composite score. But it does not reduce a person to a scalar as a claim — it offers a scoring rubric. Mapping 'gentleness' as an affective/emotional category to this score requires an interpretive premise (that the construct space is one-dimensional and additive). No emotion measurement apparatus is specified.",
+        "what_would_verify_it": [
+          "Validated scale development (factor analysis of the four components)",
+          "Test-retest reliability and inter-rater reliability",
+          "Discriminant validity against agreeableness, conscientiousness, and emotion regulation scales",
+          "Avoiding person-level reduction: reporting domain scores, not just a single scalar"
+        ],
+        "nearest_overclaim": "The name 'Gentleness' plus a composite score risks treating a person's character as a scalar metric; the note's own scope note says emotion mappings must not reduce persons to scalars."
+      },
+      "logic": {
+        "mapping_status": "native_operation",
+        "confidence": "high",
+        "operations": [
+          {
+            "name": "Conditional consistency check (Lean spec)",
+            "symbol_or_equation": "LEAN_SPECIFICATION of the displayed conditional",
+            "input": "Definition of F_G as conditional piecewise function with hypotheses F_req,F_app > 0",
+            "transformation": "Type-check / consistency check",
+            "output": "Consistency verdict under specified premises",
+            "invariant_or_constraint": "Well-definedness under stated premises",
+            "boundary_conditions": [
+              "Does NOT certify physical instantiation or theological identification"
+            ],
+            "domain_and_scale": "Formal verification scaffold",
+            "source_quote": "Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges."
+          },
+          {
+            "name": "Logical implication of stated consequences",
+            "symbol_or_equation": "Definition ⟹ 1–4 properties; sufficiency premise ⟹ zero boundary",
+            "input": "Definition and hypothesis F_app ≥ F_req",
+            "transformation": "Implication",
+            "output": "Boundedness, max at calibration, zero at insufficiency, decay in excess",
+            "invariant_or_constraint": "Hypotheses must hold",
+            "boundary_conditions": [
+              "F_req = 0 excluded explicitly"
+            ],
+            "domain_and_scale": "Propositional/analytic",
+            "source_quote": "**Theorem (Gentleness Metric Properties):** 1. **Boundedness:** $0 \\leq F_{\\text{Gentleness}} \\leq 1$ 2. **Maximum at calibration:** $F_{\\text{Gentleness}} = 1$ iff $F_{\\text{app}} = F_{\\text{req}}$ 3. **Zero at insufficiency:** $F_{\\text{Gentleness}} = 0$ if force insufficient 4. **Monotonic decay in excess:** $\\frac{\\partial F_{\\text{Gentleness}}}{\\partial F_{\\text{app}}} < 0$ for $F_{\\text{app}} > F_{\\text{req}}$"
+          }
+        ],
+        "why_this_status": "The implication from the definition to the four properties is valid within the stated hypotheses (positivity of F_req, F_app). The Lean specification route (as quoted) formally checks consistency of the conditional but, as the note explicitly states, does not certify physical or theological bridges. This is genuine logical work — hence native_operation for logic only.",
+        "what_would_verify_it": [
+          "Independent re-derivation of properties 1–4 from the piecewise definition",
+          "Check of the derivative sign in 'monotonic decay' for the gated piecewise form (derivative at the gate is one-sided)",
+          "Formal proof of the Optimal Gentleness Theorem in Lean/Coq with stated hypotheses"
+        ],
+        "nearest_overclaim": "Using Lean type-checking as if it validated the identification of 'gentleness' with the formula; the note itself warns against this, which is a strength."
+      }
+    },
+    "cross_lens": {
+      "direct_mappings": [
+        "Definition (piecewise ratio, gated) ↔ Lean-spec conditional (logic)",
+        "Ratio formula and properties ↔ elementary optimization result (mathematics)",
+        "Ratio formula labeled 'moral efficiency η_moral = F_req/F_app' ↔ borrowed efficiency vocabulary from physics/engineering (interpretive)",
+        "Φ-ratio ↔ IIT (interpretive, requires unstated intention theory)"
+      ],
+      "proposed_bridges": [
+        "Physics: ratio as 'impedance matching' or 'least action' — analogy, no admitted bridge",
+        "Information theory: SNR / Kolmogorov-complexity proportions — proportionality with unspecified constants, not equality",
+        "Theology: prautēs as fruit of the Spirit mapped to a coherence metric — bridge candidate, none admitted",
+        "Affective psychology: behavioral markers as operationalization — candidate rubric, not established construct validity"
+      ],
+      "conflicts": [
+        "Mathematical core 'min(force) s.t. outcome = coherent' vs the ratio formula: the former is a minimization of force subject to coherence; the latter maximizes gentleness at F_app = F_req. These can align if 'coherent' means 'F_app = F_req', but the note does not establish that identification.",
+        "Gated piecewise form (zero below threshold) vs. 'Monotonic decay in excess' derivative statement: the derivative is not defined at the gate; the note treats it as if it were smooth.",
+        "Claim 'native domains: Physics, Mathematics, Theology, Information Theory' vs. admitted bridges: 'None admitted by this companion page' — internal tension between labeling and admission.",
+        "Field PDE with penalty −β(F_app−F_req)² can drive F_G negative in an ill-posed region; not reconciled with boundedness 0 ≤ F_G ≤ 1."
+      ],
+      "missing_definitions": [
+        "F_req: no measurement procedure, units, or theory of 'required force' across physical, verbal, and social domains",
+        "F_app: no common scale across the multi-domain examples (surgical, verbal, emotional)",
+        "'Coherent outcome' — undefined in the mathematical core",
+        "Field PDE operators: D_G, α, β, spatial domain, boundary conditions",
+        "σ(F)^{-1} in the composite score: which F, which dispersion",
+        "P_proportional, D_de-escalate: coding schemes",
+        "Φ_intended vs ΔΦ_actual: how to specify an 'intended' Φ change",
+        "'prautēs' semantic range: not argued"
+      ],
+      "priority_tests": [
+        "Dimensional & scale-free claim: prove the ratio stays invariant under unit rescaling of F_req, F_app in a concrete operational setting",
+        "Lean proof of the Optimal Gentleness Theorem as stated, or disproof if boundary derivative is ill-defined",
+        "Construct validity: four-component composite vs. a simpler 'response magnitude' baseline on the same data",
+        "PDE well-posedness: check existence/uniqueness and non-negativity of F_G under the penalty term",
+        "Cross-domain test: does the same F_G formula with the same weights predict outcomes across physical, verbal, and social domains — or does each domain need its own scale?",
+        "Theological-language audit: show prautēs's lexical range includes calibrated-force semantics, not just mildness"
+      ]
+    },
+    "axiom_black": {
+      "primary_operation": "Definition / measure construction: a bounded, gated ratio F_G = F_req/F_app in [0,1] with a sufficiency indicator, plus optional operator and field-PDE variants.",
+      "operation_badges": [
+        "DEFINITION_OR_MEASURE",
+        "LEAN_SPECIFICATION",
+        "HY_EVIDENCE",
+        "CANDIDATE_DRAFT",
+        "FORMAL_ANALOGUE_PHYSICS",
+        "INTERPRETIVE_BRIDGE_LANGUAGE",
+        "INTERPRETIVE_BRIDGE_CONSCIOUSNESS",
+        "INTERPRETIVE_BRIDGE_EMOTION",
+        "NATIVE_OPERATION_MATHEMATICS",
+        "NATIVE_OPERATION_LOGIC"
+      ],
+      "warning_badges": [
+        "NO_ADMITTED_BRIDGE",
+        "MULTI_DOMAIN_SCALE_MISMATCH",
+        "TRIVIAL_THEOREM",
+        "UNDEFINED_FIELD_PDE",
+        "PROPORTIONALITY_NOT_EQUALITY",
+        "DO_NOT_REDUCE_PERSON_TO_SCALAR",
+        "SELF_SCOPE_WARNING: not admitted to canon",
+        "GATED_PIECEWISE_NOT_SMOOTH"
+      ],
+      "one_sentence_boundary": "F8 defines a candidate bounded, gated ratio measure of 'calibrated force' and a family of arithmetic/operator/PDE variants; it is formally consistent as a definition, but supplies no admitted physical, psychological, or theological bridge — every application beyond the arithmetic itself is a labeled analogy awaiting verification."
+    },
+    "focus_findings": {
+      "distinction_preserved": "Native: mathematics (ratio, boundedness, calculus maximum), logic (conditional consistency, Lean-tested). Formal analogue: the field PDE and operator Ô product (valid mathematics; no physical instantiation). Structural correspondence: the category-theoretic framing claims a functor but no functoriality proof. Interpretive bridge: prautēs = gentleness metric (language), Φ-ratio (consciousness), composite behavioral score (emotion), 'moral efficiency' (theology/ethics). Theology: the prautēs bridge and the theological door paragraph remain bridge candidates only, per the note's own admission ('None admitted by this companion page').",
+      "no_manufactured_operations": "Emotion and consciousness are labeled interpretive_bridge with partial operations only because the note explicitly claims a Φ relationship and lists behavioral/neural markers; language is one bridging claim and one term. Physics is labeled formal_analogue, not native, because no state space, units, observable, or test are provided. No lens was given a native_operation that is only a renamed theological claim.",
+      "equations_audited": [
+        "F_G = F_req/F_app · 1[F_app≥F_req] — valid; bounded [0,1] under positivity.",
+        "F_G = ΔΦ_intended/ΔΦ_actual — not an established identity; Φ_intended not defined.",
+        "F_G ∝ SNR = F_req/F_excess — proportionality claim, not equation.",
+        "F_G ∝ K_min/K — proportionality, not identity.",
+        "PDE with diffusion+source−penalty — could go negative; well-posedness unproven; units unspecified.",
+        "Composite G_measured — weights and dimension-consistency unspecified.",
+        "Lean note explicitly says it does not certify bridges — correctly used as logic-only evidence."
+      ],
+      "top_five_unasked": [
+        "U1 — The 'Gentleness-Force Trade-off' conservation claim is asserted without a conservation derivation; at Section 2.4 'Conservation Rules' it appears as if it were a physical law, and this matters because conservative-vs-dissipative framing changes what kind of object F_G is.",
+        "U2 — The 'Gentleness functor' is claimed to be 'invariant under scaling', which is a nontrivial requirement on morphisms (Section 'Category Theory Formulation'); this matters because functoriality plus scale-invariance is a strong structural claim that could actually be tested mathematically.",
+        "U3 — The 'Physical Analogies' table (Section 2.4) is presented as if the analogies were independent support for the formalism; this matters because analogy in the table is doing rhetorical work that reads as if it were evidence.",
+        "U4 — The 'Neural Signatures' list (Section 2.4) names motor cortex, cerebellar calibration, prefrontal inhibition, amygdala hyperreactivity, and proprioceptive feedback — a plausible and falsifiable set, but no citation or test protocol is given; treating it as a candidate empirical profile rather than a claim matters for downstream testing.",
+        "U5 — The Dependency Spine names D11.1 as the sole upstream and asserts that F9 (Self-Control) depends on F8, and that 'proportionality and justice metrics become arbitrary' if F8 fails (Section 'What breaks if this atom is false'); this makes F8 load-bearing for the moral-justice branch of the framework — a specific blast-radius claim worth verifying."
+      ],
+      "notes_for_corpus": [
+        "NOTE: The 'min force s.t. coherent outcome' core versus the 'max ratio F_req/F_app' formula are different optimization problems; other measurement-domain atoms (F7 Faithfulness, F9 Self-Control, and their siblings) may repeat this tension — worth cross-checking whether the formal core and the audited ledger formula diverge across F-series nodes.",
+        "NOTE: 'prautēs' is being used as a technical term with a framework-specific meaning, not ordinary Greek lexical sense; other fruit-of-the-Spirit nodes likely do the same (agape, charis, pistis) and the same lexical-bridge audit will be needed.",
+        "NOTE: Φ (Integrated Information) is being borrowed here as a per-agent target quantity; in IIT proper, Φ is a system-level scalar and has no 'intended' value — this is a specific term-use shift worth flagging to any other paper citing D5.2.",
+        "NOTE: The Lean-spec disclaimer ('does not certify unstated physical or theological bridges') is a good practice that other nodes may not include — a pattern worth propagating across the 191-node corpus.",
+        "NOTE: The warning about not reducing persons to a scalar in emotion/consciousness lenses aligns with the F8 composite score itself; this checklist item should be checked against other F-series nodes that compute per-person scores (F9 Self-Control in particular)."
+      ],
+      "processes": [
+        "PROCESS: Calibration gradient descent — an agent's force application moves toward F_req over repeated trials; closest mathematical process: gradient descent tracking a moving target (stochastic approximation / Robbins–Monro), matching the 'calibration dynamics' term in the PDE; closest theological process: sanctification as learning to act with the right weight of word and deed; rung: PARALLEL (same direction of adjustment with error signal), not isomorphism — the note does not specify the update rule or measure convergence.",
+        "PROCESS: Diffusion of gentleness across a community via observation and learning — local excess/insufficiency propagates and is smoothed; closest mathematical process: linear diffusion (heat equation) with a source term, as in the displayed PDE; closest theological process: formation by imitation and teaching (discipleship transmission); rung: ANALOGY — the PDE is written in the note (so the mathematical step is native), but no physical or social medium is specified for the theological side, so isomorphism is not established.",
+        "PROCESS: Signal vs noise extraction in action — the agent emits force with intended component (signal) and waste (noise); low gentleness = low SNR; closest mathematical process: SNR in information theory / K_complexity compression under the action representation; closest theological process: 'spirit of power, love, and a sound mind' vs. noisy reaction (2 Tim 1:7 allusion) — note does not cite this but the framing aligns; rung: ANALOGY (sounds alike, no checkable mapping on both sides)."
+      ]
+    },
+    "review_status": "AI_ANALYSIS_FOR_REVIEW"
+  }
+}

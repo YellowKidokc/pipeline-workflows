@@ -1,0 +1,239 @@
+{
+  "goal_id": "API-69.1",
+  "task": "axiom_operator_map",
+  "ok": true,
+  "error": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "tokens": 8804,
+  "reply": {
+    "node_id": "E6.2",
+    "node_title": "Phi-Dependent Collapse",
+    "node_kind": "prediction",
+    "summary": "A scaffold equation claiming that a collapse rate Γ scales as a power law of an integrated-information measure Φ: Γ(Φ) = Γ₀·(Φ/Φ_ref)^α. The node labels this 'Ontological', tags it AX_SCAFFOLD / equation, and audited it under NO_EXPLICIT_MATH with test route NONE. It is the upstream formal support for the downstream node 'Collapse-Rate-Proportional-To-Phi' (P6.1). No state space, no empirical Φ measurement, and no physical collapse model are specified in the note.",
+    "lenses": {
+      "physics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Phi-scaled collapse rate",
+            "symbol_or_equation": "Γ(Φ) = Γ₀ · (Φ/Φ_ref)^α",
+            "input": "An integrated-information quantity Φ for a candidate system (undefined in the note).",
+            "transformation": "Power-law scaling of a rate constant by (Φ/Φ_ref)^α.",
+            "output": "A rate Γ(Φ) described as a 'collapse rate'.",
+            "invariant_or_constraint": "Γ₀, Φ_ref, and α are treated as fixed parameters; units and dimension of Γ, Φ_ref, α are unspecified in the note.",
+            "boundary_conditions": [
+              "Only valid inside whichever physical collapse model is assumed, which the note does not name.",
+              "Requires an operational definition of Φ and of 'collapse', neither of which is provided."
+            ],
+            "domain_and_scale": "Unspecified — no state space, mass scale, or time scale given.",
+            "source_quote": "Γ(Φ) = Γ₀ · (Φ/Φ_ref)^α — collapse rate scales with Φ"
+          }
+        ],
+        "why_this_status": "The equation is dimensionally undetermined and no Hilbert space, Lindblad/GRW/CSL structure, observable, or empirical target is named. The node itself is screened NO_EXPLICIT_MATH with test route NONE. It reads as a proposed physical scaling law, not an established one, so it is at best a formal analogue of a physical process.",
+        "what_would_verify_it": [
+          "Specification of the physical state space and a measurement protocol for Φ.",
+          "A concrete collapse model (e.g. CSL, GRW, Diosi–Penrose) into which Γ(Φ) slots with consistent units.",
+          "A quantitative prediction for a measurable quantity (decoherence rate, heating rate, interferometry visibility) at two or more Φ values that differs from standard quantum mechanics.",
+          "An actual experimental or numerical test — the note lists route NONE."
+        ],
+        "nearest_overclaim": "Treating the display of Γ(Φ) as evidence that integrated information physically causes wavefunction collapse."
+      },
+      "mathematics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Power-law rate function",
+            "symbol_or_equation": "Γ(Φ) = Γ₀ · (Φ/Φ_ref)^α",
+            "input": "Φ ∈ (0, ∞) (assumed), reference Φ_ref, parameters Γ₀, α.",
+            "transformation": "Monotone power-law map from Φ to Γ.",
+            "output": "Γ(Φ).",
+            "invariant_or_constraint": "Γ(Φ_ref) = Γ₀ by construction; log Γ is affine in log Φ with slope α.",
+            "boundary_conditions": [
+              "Φ_ref ≠ 0.",
+              "Reality conditions on Φ, Γ₀, α not stated.",
+              "Degenerate case α = 0 implies Γ constant, defeating 'Phi-dependence'."
+            ],
+            "domain_and_scale": "Real-valued positive domain; scale-free up to Φ_ref.",
+            "source_quote": "Γ(Φ) = Γ₀ · (Φ/Φ_ref)^α — collapse rate scales with Φ"
+          }
+        ],
+        "why_this_status": "The displayed expression is a well-formed parametric family (functional form is valid math). Its structural content is that Γ is a homogeneous function of degree α in Φ normalized at Φ_ref. That alone is math; that it describes a real rate is not established. The node's own ledger classed it NO_EXPLICIT_MATH, so the math here is thin — the displayed form is closest to a declared ansatz, not a derived identity.",
+        "what_would_verify_it": [
+          "Derive the form Γ(Φ) from a stated model rather than declaring it.",
+          "Explicit parameter identification (what fixes α and Φ_ref) so the family is not free.",
+          "Statement of the intended perturbation theory / approximation under which the power law holds."
+        ],
+        "nearest_overclaim": "Presenting the ansatz as if it were a derived law because it is written as an equation."
+      },
+      "language": {
+        "mapping_status": "structural_correspondence",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Definition-by-assertion of 'Phi-Dependent Collapse'",
+            "symbol_or_equation": "Phi-dependent collapse equation — collapse rate scales with integrated information.",
+            "input": "The term 'Phi-Dependent Collapse'.",
+            "transformation": "A single sentence fixes the term by an equation and a word-image ('scales with').",
+            "output": "A usable shorthand that downstream text can re-use.",
+            "invariant_or_constraint": "The sentence is the sole definition; if Φ, 'collapse', or 'rate' shift meaning downstream, the definition silently widens.",
+            "boundary_conditions": [
+              "Depends on Φ being read as integrated information (IIT term) rather than an arbitrary scalar."
+            ],
+            "domain_and_scale": "Textual / definitional.",
+            "source_quote": "Phi-dependent collapse equation — collapse rate scales with integrated information."
+          }
+        ],
+        "why_this_status": "There is an explicit term-to-definition mapping (term → equation sentence), and the invariant is terminological stability. This is a definition, not a native linguistic operation on sentences (no entailment relation is stated here; that belongs to logic).",
+        "what_would_verify_it": [
+          "Consistent use of 'Φ' across upstream A5.1, D5.2, A6.2 and downstream P6.1.",
+          "Confirmation that 'integrated information' is IIT Φ and not a local stylistic choice."
+        ],
+        "nearest_overclaim": "Treating the verbal gloss 'integrated information' as a technical identification with Tononi's Φ when the note never cites it."
+      },
+      "consciousness": {
+        "mapping_status": "interpretive_bridge",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Integrated information as a consciousness measure",
+            "symbol_or_equation": "Φ (integrated information)",
+            "input": "A system's informational architecture (not specified).",
+            "transformation": "Assumed to yield a scalar Φ that gates a collapse rate.",
+            "output": "A measured level of consciousness-relevant integration.",
+            "invariant_or_constraint": "Requires accepting IIT's claim that Φ measures consciousness; the note does not state this premise.",
+            "boundary_conditions": [
+              "IIT's own boundary: Φ is protocol-defined only for specified causal models.",
+              "No cognitive, neural, or behavioral observables appear in the node."
+            ],
+            "domain_and_scale": "Not specified — no system class, no size, no architecture.",
+            "source_quote": "collapse rate scales with integrated information"
+          }
+        ],
+        "why_this_status": "The phrase 'integrated information' imports an IIT-adjacent consciousness term, but the node never identifies Φ with phenomenal consciousness, never cites IIT, and never addresses the hard problem. The bridge is philosophical: it requires the additional premise that Φ is the right measure of consciousness and that conscious degree physically modulates collapse.",
+        "what_would_verify_it": [
+          "Explicit adoption (or rejection) of IIT's identity claim.",
+          "Empirical test: systems with different Φ (per protocol) showing different collapse-consistent observables.",
+          "Refutation of the reduction of persons to a scalar — the node currently does not exempt agents."
+        ],
+        "nearest_overclaim": "Reading E6.2 as 'consciousness causes wavefunction collapse' when the note only licenses a formal scaling of an abstract measure."
+      },
+      "emotion": {
+        "mapping_status": "no_mapping",
+        "confidence": "high",
+        "operations": [],
+        "why_this_status": "The node contains no affect term, no valence, no arousal, and no phenomenology. The human-door gloss ('order, intelligibility, and consistency are maintained in thought and observation') is a rhetorical frame, not an emotional operation. Manufacturing one here would be a category error.",
+        "what_would_verify_it": [
+          "Explicit mapping from Φ to an affective observable with a stated protocol.",
+          "Any cited affective science — none present."
+        ],
+        "nearest_overclaim": "Treating the 'Human Door' rhetorical paragraph as if it were an emotion claim."
+      },
+      "logic": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Conditional grounding of a downstream claim",
+            "symbol_or_equation": "E6.2 (with A5.1 ∧ D5.2 ∧ A6.2) ⇒ P6.1",
+            "input": "Premises: A5.1, D5.2, A6.2, and the ansatz Γ(Φ) = Γ₀(Φ/Φ_ref)^α.",
+            "transformation": "Modus ponens-style derivation of downstream collapse-rate proportionality.",
+            "output": "Downstream node P6.1 (Collapse-Rate-Proportional-To-Phi) as entailed (validity claim only).",
+            "invariant_or_constraint": "Consistency of premises; the entailment is conditional on the ansatz being accepted.",
+            "boundary_conditions": [
+              "Kill condition stated: rigorous countermodels or empirical disproof.",
+              "Validity ≠ soundness; no premise here is proven true."
+            ],
+            "domain_and_scale": "Formal derivational chain.",
+            "source_quote": "Downstream derivations depending on `E6.2` lose their formal warrant and structural grounding."
+          }
+        ],
+        "why_this_status": "The node functions as a conditional premise feeding P6.1. Logic can assess the shape of the implication and consistency of the premises; it cannot certify that Φ physically drives collapse or that God grounds it. So the logical role is real, but confined to derivational bookkeeping.",
+        "what_would_verify_it": [
+          "A written derivation showing P6.1 follows from E6.2 plus upstream premises with no unstated step.",
+          "Detection of circularity — the note itself warns 'Do not use downstream conclusions to prove upstream premises.'"
+        ],
+        "nearest_overclaim": "Treating the derivation as proof that P6.1 is true, rather than that P6.1 follows if the scaffolding premises are granted."
+      }
+    },
+    "cross_lens": {
+      "direct_mappings": [
+        "E6.2 → P6.1 (Collapse-Rate-Proportional-To-Phi): explicit downstream dependency declared in §1 Q3.",
+        "Φ (integrated information) ↔ IIT Φ is the load-bearing identity assumed but not cited."
+      ],
+      "proposed_bridges": [
+        "Mathematics ↔ Physics: promote the ansatz from formal family to physical scaling law only if units and a collapse model (CSL/GRW/DP) are given.",
+        "Consciousness ↔ Physics: requires an interpretive premise that Φ quantifies experience AND causally gates collapse — neither stated in the note.",
+        "Theology: 'divine Logos sustains coherence' is offered as a bridge candidate in §2.3 but explicitly not admitted."
+      ],
+      "conflicts": [
+        "Status label says 'equation' and 'Ontological' while the math ledger says NO_EXPLICIT_MATH with test route NONE — the display is not meaningfully audited.",
+        "The node uses a scalar Φ (treating conscious/ontological degree as one number) while its own bridge discipline warns against reducing analogy to identity.",
+        "§2.4 claims 'scientific theories in the Ontological domain observe … empirical regularities' — but no such theory or observation is cited."
+      ],
+      "missing_definitions": [
+        "Φ: which integrated-information measure, computed over which causal graph?",
+        "Φ_ref: reference system or normalization.",
+        "α: free exponent or fixed by a model?",
+        "Γ: rate of what event, in which units?",
+        "'Collapse': which interpretation — objective collapse (GRW/CSL), or epistemic update?",
+        "Which of A5.1, D5.2, A6.2 actually feed the equation and how."
+      ],
+      "priority_tests": [
+        "Pin down a physical model (e.g., CSL) and show units of Γ(Φ) consistent with known decoherence rates.",
+        "Derive or falsify the power-law form against any existing data on decoherence/heating vs system complexity.",
+        "Formally check (Lean/Z3) that P6.1 follows from E6.2 plus upstream without hidden premises — the note admits route NONE.",
+        "Decide whether 'integrated information' is IIT Φ or a distinct ontological scalar."
+      ]
+    },
+    "axiom_black": {
+      "primary_operation": "Declares a power-law ansatz linking an unspecified scalar Φ to an unspecified collapse rate Γ, functioning as a formal scaffold feeding downstream node P6.1.",
+      "operation_badges": [
+        "AX_SCAFFOLD",
+        "equation",
+        "NO_EXPLICIT_MATH / route NONE",
+        "Ontological domain label",
+        "conditional downstream grounding"
+      ],
+      "warning_badges": [
+        "Φ undefined",
+        "Γ undefined",
+        "units unstated",
+        "no physical model named",
+        "IIT identity assumed, not cited",
+        "no empirical test route",
+        "scalarization of persons risk in consciousness lens",
+        "circularity warning in §8 must hold"
+      ],
+      "one_sentence_boundary": "E6.2 asserts a functional form Γ = Γ₀(Φ/Φ_ref)^α under a self-declared scaffold label; it establishes no physical law, no consciousness identity, no empirical evidence, and no theological admission — its only defensible content is a conditional formal premise for downstream derivations."
+    },
+    "focus_findings": {
+      "distinction_preservation": "Physics lens classified as formal_analogue (low) because of NO_EXPLICIT_MATH/NONE and missing state space; mathematics as formal_analogue (medium) because the form is a valid but declared parametric family; language as structural_correspondence (term→equation); consciousness as interpretive_bridge (IIT premise not stated); emotion as no_mapping; logic as formal_analogue (conditional grounding of P6.1).",
+      "no_manufactured_operations": "Emotion lens left empty. Physics and mathematics restricted to the single displayed operation. Nothing invented to fill lenses.",
+      "equations_as_claims": "Γ(Φ) = Γ₀(Φ/Φ_ref)^α is treated as an ansatz, not a law — units, Φ, Γ, α, Φ_ref all flagged as missing/undefined.",
+      "axiom_black_fields": "Provided in `axiom_black` with operation/warning badges and a one-sentence boundary.",
+      "five_unasked_observations": [
+        "1. The node pairs 'equation' status with 'NO_EXPLICIT_MATH / route NONE' — a status/audit mismatch that matters because 'equation' in Axiom Black will read as formally vetted to downstream users (0A, 0C, §2.5).",
+        "2. 'Domain: Ontological' is asserted while native domains list Physics, Mathematics, Theology, Information Theory (§7) — the home domain is not the source domain, an unusual configuration worth tracking across scaffold nodes (§0A, §7).",
+        "3. The downstream dependency is named concretely (P6.1 Collapse-Rate-Proportional-To-Phi) even though E6.2 is upstream-grounding a much narrower claim, meaning the scaffold carries derivation weight for a whole lineage (§1 Q3).",
+        "4. The 'Human Door' paragraph ('order, intelligibility, and consistency are maintained in thought and observation') is doing quiet work — it is the only place where the abstraction touches cognition, and it is not picked up by any subsequent layer (§2.1).",
+        "5. §8's self-warning 'Do not use downstream conclusions to prove upstream premises' explicitly acknowledges a circularity risk in the scaffold chain — a rare honesty marker worth preserving in Axiom Black metadata (§8)."
+      ],
+      "notes": [
+        "NOTE: 'Collapse' is used without disambiguation — it may mean wavefunction collapse (physics) or the node's own 'collapse rate' as a metaphysical variable; downstream nodes should be checked for the same ambiguity.",
+        "NOTE: The pattern 'AX_SCAFFOLD + equation + NO_EXPLICIT_MATH + route NONE' likely recurs in other early-chain nodes; worth a corpus sweep to see whether any such node crosses into canon.",
+        "NOTE: The phrase 'integrated information' is used as if it were IIT Φ, but no IIT citation appears in the note's source list — cross-check whether upstream A5.1 or A6.2 names Tononi.",
+        "NOTE: The 'Native domains' field (§7) lists Theology alongside Physics and Information Theory — a pattern where theological claims sit inside a domain list without a labeled bridge; check whether other scaffold nodes do the same.",
+        "NOTE: E6.2 → P6.1 is a one-step 'proportional-to' relationship; useful to remember that E6.2 states the power-law general form and P6.1 likely narrows α to 1 (proportionality)."
+      ],
+      "processes": [
+        "PROCESS: A rate constant is scaled by a power of a system-level variable — resembles a phenomenological rate law such as Kramers' escape rate Γ ∝ exp(-ΔE/kT) or any Arrhenius-type scaling; theological parallel: sustaining/concurrence where the creature's capacity governs its response to divine action; rung: ANALOGY (form matches, no shared states).",
+        "PROCESS: Upstream premise (E6.2) feeds a downstream claim (P6.1) which is used to license further derived statements — the process is derivational chaining; closest math process: composition of implications in a proof DAG; theological parallel: credal derivation from a confessed axiom (God as root); rung: PARALLEL (same step order: premise→entailment→further entailment) but not isomorphism because no checkable prediction distinguishes the two chains.",
+        "PROCESS: Term 'Phi-Dependent Collapse' is fixed by a single asserted sentence and then re-used as if fully defined — a definition-by-stipulation then citation process; closest math process: fixing a notation and carrying it forward without re-derivation; theological parallel: coining a doctrinal term (e.g., perichoresis) and then using it operationally; rung: PARALLEL."
+      ]
+    },
+    "review_status": "AI_ANALYSIS_FOR_REVIEW"
+  }
+}

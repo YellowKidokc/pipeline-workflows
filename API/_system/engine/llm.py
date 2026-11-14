@@ -49,6 +49,23 @@ def _load_providers() -> dict[str, dict]:
 PROVIDERS = _load_providers()
 
 
+def working_posture() -> str:
+    """Standing collaboration posture added to every call handled by this engine."""
+    paths = [inside("config", "THEOPHYSICS_WORK_COVENANT.md"),
+             inside("config", "AI_WORKING_POSTURE.md"),
+             inside("config", "MATH_TRANSLATION_LAYER_OUTPUT_CONTRACT.md")]
+    return "\n\n".join(path.read_text(encoding="utf-8-sig").strip() for path in paths if path.is_file())
+
+
+def apply_working_posture(messages: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Return a copy with the global posture as a system message, exactly once."""
+    posture = working_posture()
+    copied = [dict(message) for message in messages]
+    if not posture or any(message.get("content") == posture for message in copied):
+        return copied
+    return [{"role": "system", "content": posture}, *copied]
+
+
 def settings() -> dict[str, Any]:
     return json.loads(inside("config", "settings.json").read_text(encoding="utf-8"))
 
@@ -233,6 +250,7 @@ def call(messages: list[dict[str, str]], *, provider: str = "deepseek", model: s
          task: str = "", station: str = "") -> LLMResult:
     """One chat call, trying the fallback chain in order. The result names the
     provider and model that actually answered; earlier failures are kept in extra."""
+    messages = apply_working_posture(messages)
     failures = []
     result = None
     if not allowed(provider):

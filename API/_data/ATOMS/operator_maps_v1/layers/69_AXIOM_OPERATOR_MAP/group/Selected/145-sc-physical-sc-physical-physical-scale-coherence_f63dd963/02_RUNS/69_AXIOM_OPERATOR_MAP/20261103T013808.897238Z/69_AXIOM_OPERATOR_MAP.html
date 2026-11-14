@@ -1,0 +1,242 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: SC-PHYSICAL — Physical Scale Coherence</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: SC-PHYSICAL</h1>
+<p>&gt; Source <code>145_SC-PHYSICAL_SC_PHYSICAL_Physical_Scale_Coherence.md</code> · SHA-256 <code>f63dd963525d96daeb20e4d8e937e0d3eded8a0d386a9a25d06ad8e3ba9d3ed9</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>A scale_definition atom asserting that at physical scale coherence equals structural order and thermodynamic organization. It gathers order-parameter, information-theoretic, dynamical-systems, category-theoretic and thermodynamic formalisms around a symbol chi_P, adds an asserted &#x27;coherence conservation&#x27; theorem, and proposes a coarse-graining handoff to neural scale. It is an FW_EXTENDED scaffold definition depending on A2.2, not an empirical result; its equations are candidate encodings to be classified and audited.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The equations are recognizable physical formalisms, but the node unifies them by assertion (&#x27;These order parameters ARE χ_P&#x27;), giving no single state space, no measurement protocol for χ_P, no scale range, and no test distinguishing χ_P from the order parameters it renames. The &#x27;coherence conservation&#x27; theorem is asserted, not derived.</li>
+</ul>
+<h4>Thermodynamic coherence ratio</h4>
+<ul>
+<li>Symbol/equation: <code>\chi_P = e^{-\Delta G / k_B T}</code></li>
+<li>Input: Free-energy difference ΔG and temperature T</li>
+<li>Transformation: Exponential Boltzmann weighting of a free-energy difference</li>
+<li>Output: Scalar χ_P in (0,1]</li>
+<li>Invariant/constraint: Equilibrium maximizes χ_P at minimum accessible G</li>
+<li>Domain/scale: condensed matter and molecular, microscopic to mesoscale</li>
+<li>Source quote: “$$\chi_P = e^{-\Delta G / k_B T}$$”</li>
+</ul>
+<h4>Landau free energy</h4>
+<ul>
+<li>Symbol/equation: <code>F[\phi] = \int d^d x \left[ \frac{1}{2}(\nabla \phi)^2 + \frac{r}{2}\phi^2 + \frac{u}{4}\phi^4 \right]</code></li>
+<li>Input: Order-parameter field φ(x)</li>
+<li>Transformation: Functional minimization and gradient dynamics</li>
+<li>Output: Equilibrium field; ordered phase for r&lt;0</li>
+<li>Invariant/constraint: u&gt;0 for stability; φ→−φ symmetry of the potential</li>
+<li>Domain/scale: statistical field theory at correlation-length scale</li>
+<li>Source quote: “F[\phi] = \int d^d x \left[ \frac{1}{2}(\nabla \phi)^2 + \frac{r}{2}\phi^2 + \frac{u}{4}\phi^4 \right]”</li>
+</ul>
+<h4>Critical power-law scaling</h4>
+<ul>
+<li>Symbol/equation: <code>\chi_P \sim |T - T_c|^\beta ; \xi \sim |T - T_c|^{-\nu}</code></li>
+<li>Input: Reduced temperature T−T_c</li>
+<li>Transformation: Power-law scaling near the critical point</li>
+<li>Output: Order-parameter amplitude and correlation length</li>
+<li>Invariant/constraint: Universality class fixed by dimensionality and symmetry</li>
+<li>Domain/scale: critical phenomena, macroscopic</li>
+<li>Source quote: “\chi_P \sim |T - T_c|^\beta (order parameter)”</li>
+</ul>
+<h4>Renormalization-group flow</h4>
+<ul>
+<li>Symbol/equation: <code>\frac{d g_i}{d \ell} = \beta_i(g)</code></li>
+<li>Input: Coupling vector g at scale ℓ</li>
+<li>Transformation: Coarse-graining flow in scale</li>
+<li>Output: Fixed points and scale-invariant configurations</li>
+<li>Invariant/constraint: Zeroes of β; critical surface</li>
+<li>Domain/scale: lattice spacing to macroscopic</li>
+<li>Source quote: “\frac{d g_i}{d \ell} = \beta_i(g)”</li>
+</ul>
+<h4>Entropy-production split</h4>
+<ul>
+<li>Symbol/equation: <code>\frac{d\chi_P}{dt} = -\frac{dS_{system}}{dt} + \frac{dS_{environment}}{dt}</code></li>
+<li>Input: System and environment entropy flows</li>
+<li>Transformation: Difference of entropy-production rates</li>
+<li>Output: Sign of dχ_P/dt</li>
+<li>Invariant/constraint: Second law dS_total/dt ≥ 0</li>
+<li>Domain/scale: non-equilibrium thermodynamics, dissipative structures</li>
+<li>Source quote: “\frac{d\chi_P}{dt} = -\frac{dS_{system}}{dt} + \frac{dS_{environment}}{dt}”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Presenting χ_P = e^{-ΔG/k_B T} and the conservation theorem as established physics, when they are a relabeling plus an assertion.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The entropy, mutual-information, complexity, Lyapunov, basin, and topological-entropy objects are standard mathematics used with their standard definitions. The category-theoretic claim is stated without defining h or Phys, so it is native for the textbook pieces and aspirational for the functor.</li>
+</ul>
+<h4>Shannon entropy</h4>
+<ul>
+<li>Symbol/equation: <code>H = -\sum_i p_i \log p_i</code></li>
+<li>Input: Probability distribution p_i</li>
+<li>Transformation: Entropy functional</li>
+<li>Output: Non-negative scalar H</li>
+<li>Invariant/constraint: H≥0; maximum at uniform p</li>
+<li>Domain/scale: information theory, finite alphabets</li>
+<li>Source quote: “H = -\sum_i p_i \log p_i”</li>
+</ul>
+<h4>Mutual information</h4>
+<ul>
+<li>Symbol/equation: <code>I(X:Y) = H(X) + H(Y) - H(X,Y)</code></li>
+<li>Input: Joint distribution of X and Y</li>
+<li>Transformation: Entropy combination</li>
+<li>Output: I ≥ 0 in bits</li>
+<li>Invariant/constraint: I=0 iff independent</li>
+<li>Domain/scale: information theory</li>
+<li>Source quote: “I(X:Y) = H(X) + H(Y) - H(X,Y)”</li>
+</ul>
+<h4>Kolmogorov complexity</h4>
+<ul>
+<li>Symbol/equation: <code>K(x) = \min\{|p| : U(p) = x\}</code></li>
+<li>Input: String x</li>
+<li>Transformation: Minimal program length on universal machine U</li>
+<li>Output: Integer length K(x)</li>
+<li>Invariant/constraint: Invariance up to additive constant</li>
+<li>Domain/scale: algorithmic information theory</li>
+<li>Source quote: “K(x) = \min\{|p| : U(p) = x\}”</li>
+</ul>
+<h4>Lyapunov stability</h4>
+<ul>
+<li>Symbol/equation: <code>V(x) &gt; 0 \text{ and } \dot{V}(x) &lt; 0</code></li>
+<li>Input: Candidate Lyapunov function V and flow x(t)</li>
+<li>Transformation: Lie derivative along the flow</li>
+<li>Output: Stability certificate for x*</li>
+<li>Invariant/constraint: V definite and V̇ negative definite</li>
+<li>Domain/scale: dynamical systems</li>
+<li>Source quote: “V(x) &gt; 0 \text{ and } \dot{V}(x) &lt; 0 \text{ for } x \neq x^*”</li>
+</ul>
+<h4>Basin of attraction</h4>
+<ul>
+<li>Symbol/equation: <code>\mathcal{B}(x^*) = \{x : \lim_{t \to \infty} \phi_t(x) = x^*\}</code></li>
+<li>Input: Flow φ_t and attractor x*</li>
+<li>Transformation: Preimage of the limit set</li>
+<li>Output: Set of initial conditions converging to x*</li>
+<li>Invariant/constraint: Invariant under the flow</li>
+<li>Domain/scale: dynamical systems</li>
+<li>Source quote: “\mathcal{B}(x^*) = \{x : \lim_{t \to \infty} \phi_t(x) = x^*\}”</li>
+</ul>
+<h4>Topological entropy</h4>
+<ul>
+<li>Symbol/equation: <code>h_{top} = \lim_{n \to \infty} \frac{1}{n} \log N(n, \epsilon)</code></li>
+<li>Input: Map and (n,ε) covering count N</li>
+<li>Transformation: Exponential growth-rate limit</li>
+<li>Output: h_top ≥ 0</li>
+<li>Invariant/constraint: Invariant under topological conjugacy</li>
+<li>Domain/scale: topological dynamics</li>
+<li>Source quote: “h_{top} = \lim_{n \to \infty} \frac{1}{n} \log N(n, \epsilon)”</li>
+</ul>
+<h4>Proposed Phys functor to R≥0</h4>
+<ul>
+<li>Symbol/equation: <code>\chi: \textbf{Phys} \to \textbf{R}_{\geq 0}, \; \chi(f \circ g) = h(\chi(f), \chi(g))</code></li>
+<li>Input: Objects and morphisms of a category Phys</li>
+<li>Transformation: Assignment of coherence values with a composition rule</li>
+<li>Output: Non-negative coherence values</li>
+<li>Invariant/constraint: Composition preserved via an unspecified function h</li>
+<li>Domain/scale: category theory; formally sketched only</li>
+<li>Source quote: “$\chi: \textbf{Phys} \to \textbf{R}_{\geq 0}$ assigns coherence values to configurations. This functor respects composition: $\chi(f \circ g) = h(\chi(f), \chi(g))$ for some function $h$.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Calling χ a functor when the category and the composition function h are undefined.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>structural_correspondence</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The node performs a stipulation: it fixes &#x27;coherence&#x27; at physical scale. That is a term-to-term definition, not a measurement, and its invariant is term stability down the chain.</li>
+</ul>
+<h4>Stipulative definition of coherence</h4>
+<ul>
+<li>Symbol/equation: <code>\chi(physical) = structural_order</code></li>
+<li>Input: The term &#x27;coherence&#x27; in the physical register</li>
+<li>Transformation: Stipulative equation with &#x27;structural order / thermodynamic organization&#x27;</li>
+<li>Output: A fixed framework definition usable downstream</li>
+<li>Invariant/constraint: Stability of the term across downstream nodes</li>
+<li>Domain/scale: technical vocabulary of the framework</li>
+<li>Source quote: “At physical scale, coherence = structural order, thermodynamic organization.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating the stipulated definition as a discovery about nature or about the English word rather than a framework convention.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The only consciousness-adjacent content is a proposed coarse-graining plus an integrated-information emergence term. No subject, phenomenology, or measure of experience is defined, so the bridge from order to experience is not performed here.</li>
+</ul>
+<h4>Coarse-graining to neural scale</h4>
+<ul>
+<li>Symbol/equation: <code>\chi_N = \int \chi_P(x) \cdot W_{neural}(x, \bar{x}) \, dx</code></li>
+<li>Input: Physical χ_P field and a neural kernel W</li>
+<li>Transformation: Weighted averaging over neural-relevant scales</li>
+<li>Output: Neural-scale coherence χ_N</li>
+<li>Invariant/constraint: None stated; W unspecified</li>
+<li>Domain/scale: physical-to-neural handoff, scale unspecified</li>
+<li>Source quote: “$$\chi_N = \int \chi_P(x) \cdot W_{neural}(x, \bar{x}) \, dx$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading any scalar χ as a measure of consciousness would violate rule 9; the node does not claim it and it must not be inferred.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The node contains no valence, arousal, appraisal, or affective process. The rhetorical mention of &#x27;human experience… in thought and observation&#x27; is not an emotional operation.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating &#x27;coherence&#x27; as emotional coherence because the same word is reused.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The argument is formally structured (premises, steps, QED) but step 4 identifies coherence with conserved information in a way that contradicts step 1&#x27;s entropy increase; it is a plausible-looking but unvalid argument, not a proof.</li>
+</ul>
+<h4>Asserted conservation theorem</h4>
+<ul>
+<li>Symbol/equation: <code>\chi_{total} = \chi_{system} + \chi_{environment}</code></li>
+<li>Input: System and environment coherence under closed evolution</li>
+<li>Transformation: Additive combination claimed conserved</li>
+<li>Output: Conservation conclusion (QED)</li>
+<li>Invariant/constraint: Claimed conservation of total coherence</li>
+<li>Domain/scale: framework-level argument, no model space specified</li>
+<li>Source quote: “<strong>Theorem:</strong> Total coherence (system + environment) is conserved under closed-system evolution.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Presenting the conclusion with a QED box as proved when step 4 is unsupported.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>{&#x27;from&#x27;: &#x27;mathematics&#x27;, &#x27;to&#x27;: &#x27;physics&#x27;, &#x27;relation&#x27;: &#x27;Existing order parameters are asserted to be χ_P&#x27;, &#x27;evidence&#x27;: &#x27;These order parameters ARE χ_P for their respective systems.&#x27;}</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>{&#x27;from&#x27;: &#x27;physics&#x27;, &#x27;to&#x27;: &#x27;consciousness&#x27;, &#x27;relation&#x27;: &#x27;Coarse-graining plus integrated-information emergence to χ_N&#x27;, &#x27;status&#x27;: &#x27;interpretive_bridge requiring W, scale, and an I-measure not supplied&#x27;}</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>{&#x27;conflict&#x27;: &#x27;Conservation versus second law&#x27;, &#x27;detail&#x27;: &#x27;Step 1 allows entropy increase; with χ ∝ e^{-S}, increasing S implies decreasing χ, contradicting the claimed conservation of total coherence.&#x27;}</li>
+<li>{&#x27;conflict&#x27;: &#x27;Two incompatible forms for χ_P&#x27;, &#x27;detail&#x27;: &#x27;χ_P = e^{-ΔG/k_BT} and χ_P ∝ 1/K are asserted together with no argument relating K and ΔG.&#x27;}</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>Operational definition and measurement of χ_P (units, protocol)</li>
+<li>The kernel W_neural and the neural-relevant scale range</li>
+<li>The function h in the category claim</li>
+<li>The I(...) integrated-information term in the emergence equation</li>
+<li>What &#x27;closed system&#x27; means for χ_total including correlations</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>Test the conservation theorem against a concrete closed-system counterexample</li>
+<li>Check whether χ_P is observationally distinct from standard order parameters</li>
+<li>Specify W, measure χ_N, and test it against a neural readout</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Stipulate χ_P as a cross-scale &#x27;coherence = structural order&#x27; variable and propose its conservation and handoff to neural scale</li>
+<li>Operation badges: definition, formal_analogue, relabeling_risk, asserted_theorem</li>
+<li>Warning badges: conservation_contradicts_2nd_law, two_incompatible_formulas_for_chi_P, no_measurement_protocol, scalar_coherence_not_persons</li>
+<li>Boundary: Dies if the conservation theorem cannot be repaired, if χ_P is not observable-distinct from existing order parameters, or if the neural handoff kernel W is never specified.</li>
+</ul></body></html>

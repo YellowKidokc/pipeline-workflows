@@ -1,0 +1,454 @@
+{
+  "version": "2026-11-04",
+  "root": "C:\\Users\\David\\Documents\\faiththruphysics.com\\10_VAULTS\\11_WORKBENCH\\12_CANONIZATION",
+  "classes": [
+    {
+      "code": "00",
+      "folder": "00_INBOX",
+      "title": "Inbox",
+      "summary": "**Goes here:** Anything newly arrived and not yet looked at.",
+      "goes_here": "Anything newly arrived and not yet looked at.",
+      "not_here": [
+        "anything already sorted → its real folder",
+        "anything older than a sorting session → route it or send it to `01Z`"
+      ]
+    },
+    {
+      "code": "01A",
+      "folder": "01A_STORIES_AND_ARTICLES",
+      "title": "Stories and Articles",
+      "summary": "**Goes here:** Finished or near-finished reader-facing writing: stories, essays, Substack posts, doorway articles, narrative series.",
+      "goes_here": "Finished or near-finished reader-facing writing: stories, essays, Substack posts, doorway articles, narrative series.",
+      "not_here": [
+        "unfinished drafts → `01K`",
+        "technical deep dives → `01B`",
+        "short social posts and scripts → `01M`",
+        "the claims a story makes → candidates in `02A`"
+      ]
+    },
+    {
+      "code": "01B",
+      "folder": "01B_SUPPORT_PAPERS",
+      "title": "Support Papers",
+      "summary": "**Goes here:** Technical companions, audits, deep dives, and background papers that back up the main writing.",
+      "goes_here": "Technical companions, audits, deep dives, and background papers that back up the main writing.",
+      "not_here": [
+        "reader-facing stories → `01A`",
+        "someone else's paper → `01C`",
+        "a single extracted claim or proof → `02A–02D`"
+      ]
+    },
+    {
+      "code": "01C",
+      "folder": "01C_SOURCES",
+      "title": "Sources",
+      "summary": "**Goes here:** Preserved originals from outside: other people's papers, books, quotations, web pages, URL snapshots, Bible texts.",
+      "goes_here": "Preserved originals from outside: other people's papers, books, quotations, web pages, URL snapshots, Bible texts.",
+      "not_here": [
+        "data files (CSV/XLSX/DB) → `01J`",
+        "your own writing → `01A`/`01B`",
+        "what a source proves → a `02B` Evidence object that cites it",
+        "transcripts and media → `01D`"
+      ]
+    },
+    {
+      "code": "01D",
+      "folder": "01D_MEDIA_AND_TRANSCRIPTS",
+      "title": "Media and Transcripts",
+      "summary": "**Goes here:** Media manifests, links, transcripts, captions, thumbnails; heavy files stay in `40_MEDIA`.",
+      "goes_here": "Media manifests, links, transcripts, captions, thumbnails; heavy files stay in `40_MEDIA`.",
+      "not_here": [
+        "large audio/video/image files → `40_MEDIA`, linked from here",
+        "short-form scripts → `01M`"
+      ]
+    },
+    {
+      "code": "01E",
+      "folder": "01E_INDEXES_AND_MAPS",
+      "title": "Indexes and Maps",
+      "summary": "**Goes here:** Navigation over the corpus: reading orders, series maps, dashboards, doorway pages.",
+      "goes_here": "Navigation over the corpus: reading orders, series maps, dashboards, doorway pages.",
+      "not_here": [
+        "maps of admitted canon only → `03E`",
+        "vault housekeeping maps → `01Y`"
+      ]
+    },
+    {
+      "code": "01F",
+      "folder": "01F_TANGENTS",
+      "title": "Tangents",
+      "summary": "**Goes here:** Finished, valuable side material that was cut from a main argument, with a note on where it came from.",
+      "goes_here": "Finished, valuable side material that was cut from a main argument, with a note on where it came from.",
+      "not_here": [
+        "unfinished ideas and scratch notes → `01K`",
+        "objections to a claim → `02G`"
+      ]
+    },
+    {
+      "code": "01G",
+      "folder": "01G_TEMPLATES_AND_PROCEDURES",
+      "title": "Templates and Procedures",
+      "summary": "**Goes here:** Blank templates, intake forms, naming rules, and step-by-step instructions written for people.",
+      "goes_here": "Blank templates, intake forms, naming rules, and step-by-step instructions written for people.",
+      "not_here": [
+        "prompts and instructions written for AI → `01H`",
+        "scripts that automate a procedure → `01I`",
+        "a record that a procedure was actually run → `02D` with a receipt"
+      ]
+    },
+    {
+      "code": "01H",
+      "folder": "01H_AI_PROMPTS_AND_SESSIONS",
+      "title": "AI Prompts and Sessions",
+      "summary": "**Goes here:** Prompts, master prompts, agent instructions, session handoffs, saved AI conversations.",
+      "goes_here": "Prompts, master prompts, agent instructions, session handoffs, saved AI conversations.",
+      "not_here": [
+        "instructions written for people → `01G`",
+        "anything an AI concluded → a candidate in `02` with the session cited",
+        "code an AI wrote → `01I`"
+      ]
+    },
+    {
+      "code": "01I",
+      "folder": "01I_CODE_AND_TOOLS",
+      "title": "Code and Tools",
+      "summary": "**Goes here:** Scripts, apps, plugins, notebooks, build files, and notes on how to run them.",
+      "goes_here": "Scripts, apps, plugins, notebooks, build files, and notes on how to run them.",
+      "not_here": [
+        "Lean/Z3 proof files as proofs → the file lives here; the proof record goes in `02C`",
+        "build output (.pyc, node_modules, dist) → delete it",
+        "data the code reads → `01J`"
+      ]
+    },
+    {
+      "code": "01J",
+      "folder": "01J_DATA_AND_DATASETS",
+      "title": "Data and Datasets",
+      "summary": "**Goes here:** Raw and processed data files: CSV, XLSX, JSON, SQLite, SQL dumps, with source and hash.",
+      "goes_here": "Raw and processed data files: CSV, XLSX, JSON, SQLite, SQL dumps, with source and hash.",
+      "not_here": [
+        "what the data shows → a `02B` Evidence object",
+        "source documents → `01C`",
+        "vault receipts → `01Y`"
+      ]
+    },
+    {
+      "code": "01K",
+      "folder": "01K_DRAFTS_AND_WORKING_NOTES",
+      "title": "Drafts and Working Notes",
+      "summary": "**Goes here:** Unfinished writing, scratch notes, Untitled files, kanban boards, ideas in progress.",
+      "goes_here": "Unfinished writing, scratch notes, Untitled files, kanban boards, ideas in progress.",
+      "not_here": [
+        "finished writing → `01A`/`01B`",
+        "finished side material → `01F`",
+        "a load-bearing claim pulled from a draft → `02A`"
+      ]
+    },
+    {
+      "code": "01L",
+      "folder": "01L_SUBMISSIONS_AND_OUTREACH",
+      "title": "Submissions and Outreach",
+      "summary": "**Goes here:** Packages sent outside: journal and grant submissions, proposals, letters, and their replies.",
+      "goes_here": "Packages sent outside: journal and grant submissions, proposals, letters, and their replies.",
+      "not_here": [
+        "the paper itself → `01A`/`01B` (keep the sent copy here)",
+        "social posts → `01M`"
+      ]
+    },
+    {
+      "code": "01M",
+      "folder": "01M_SOCIAL_AND_SHORT_FORM",
+      "title": "Social and Short Form",
+      "summary": "**Goes here:** TikTok and Shorts scripts, posts, threads, captions, clip plans, each linked to its source.",
+      "goes_here": "TikTok and Shorts scripts, posts, threads, captions, clip plans, each linked to its source.",
+      "not_here": [
+        "the long-form piece it came from → `01A`",
+        "the video files → `40_MEDIA`"
+      ]
+    },
+    {
+      "code": "01N",
+      "folder": "01N_SERIES_AND_ARGUMENT_CHAINS",
+      "title": "Series and Argument Chains",
+      "summary": "**Does not go here:** Standalone articles (`01A_STORIES_AND_ARTICLES`), unordered topic indexes (`01E_INDEXES_AND_MAPS`), atom-level dependency analysis (`02K_CUMULATIVE_CASES_AND_DEPENDENCY_CHAINS`), or canonical status rulings (`02H_RULINGS_AND_VERSIONS`).",
+      "goes_here": "Multi-paper works, chapter sequences, notebook chains, paired narrative-and-analysis projects, and reader paths whose order performs argumentative work.",
+      "not_here": []
+    },
+    {
+      "code": "01O",
+      "folder": "01O_DOCTRINE_LIBRARIES_AND_NAVIGATION",
+      "title": "Doctrine Libraries and Navigation",
+      "summary": "**Does not go here:** Raw claims (`02A_CLAIMS`), source records (`01C_SOURCES`), ordinary indexes without a doctrine architecture (`01E_INDEXES_AND_MAPS`), or admissions to canon (`03_CANON_LIBRARY`).",
+      "goes_here": "Doctrine landing pages, question-based navigation, doctrine maps, prerequisite maps, cross-link plans, and public library architecture.",
+      "not_here": []
+    },
+    {
+      "code": "01P",
+      "folder": "01P_PEOPLE_TRADITIONS_AND_CONTRIBUTOR_PROFILES",
+      "title": "People, Traditions, and Contributor Profiles",
+      "summary": "**Does not go here:** Whole-worldview evaluations (`02J_WORLDVIEWS_AND_RIVAL_MODELS`), raw source documents (`01C_SOURCES`), argument chains (`02K_CUMULATIVE_CASES_AND_DEPENDENCY_CHAINS`), or appeals to authority presented as evidence.",
+      "goes_here": "Physicist and theologian profiles, critics and defenders, contributor biographies, schools of thought, traditions, and intellectual lineage maps.",
+      "not_here": []
+    },
+    {
+      "code": "01Y",
+      "folder": "01Y_VAULT_OPERATIONS_AND_RECEIPTS",
+      "title": "Vault Operations and Receipts",
+      "summary": "**Goes here:** Records of what was done to files: reorganization plans, migration and dedup receipts, sync notes, vault maps.",
+      "goes_here": "Records of what was done to files: reorganization plans, migration and dedup receipts, sync notes, vault maps.",
+      "not_here": [
+        "receipts for canon decisions → `02Z/90_RECEIPTS`",
+        "the displaced files themselves → `01Z`"
+      ]
+    },
+    {
+      "code": "01Z",
+      "folder": "01Z_ARCHIVE_AND_RECOVERY",
+      "title": "Archive and Recovery",
+      "summary": "**Goes here:** The files themselves when they are superseded, displaced, or recovered and their fate is undecided.",
+      "goes_here": "The files themselves when they are superseded, displaced, or recovered and their fate is undecided.",
+      "not_here": [
+        "byte-identical duplicates with a verified keeper → delete them and log it in `01Y`",
+        "the receipt of the move → `01Y`"
+      ]
+    },
+    {
+      "code": "01",
+      "folder": "01_PRODUCTION_LIBRARY",
+      "title": "Production Library",
+      "summary": "These folders organize reader-facing systems. They do not make the linked prose or its embedded claims canonical.",
+      "goes_here": "Nothing directly; this is the guide to `01A–01Z`.",
+      "not_here": []
+    },
+    {
+      "code": "02A",
+      "folder": "02A_CLAIMS",
+      "title": "Claims",
+      "summary": "**Goes here:** One truth-apt assertion per object, argued for, with exact source wording.",
+      "goes_here": "One truth-apt assertion per object, argued for, with exact source wording.",
+      "not_here": [
+        "axioms, postulates, definitions → `02I`",
+        "support for a claim → `02B`",
+        "a derivation → `02C`",
+        "a whole paper → `01A`/`01B`"
+      ]
+    },
+    {
+      "code": "02B",
+      "folder": "02B_EVIDENCE",
+      "title": "Evidence",
+      "summary": "**Goes here:** One object per piece of support or challenge, naming the exact claim it bears on.",
+      "goes_here": "One object per piece of support or challenge, naming the exact claim it bears on.",
+      "not_here": [
+        "the raw data or source file → `01J`/`01C`, cited from here",
+        "formal derivations → `02C`",
+        "objections → `02G`"
+      ]
+    },
+    {
+      "code": "02C",
+      "folder": "02C_PROOFS",
+      "title": "Proofs",
+      "summary": "**Goes here:** Proof records: premises, conclusion, proof system, file, theorem name, build status, boundary.",
+      "goes_here": "Proof records: premises, conclusion, proof system, file, theorem name, build status, boundary.",
+      "not_here": [
+        "the .lean/.py source file itself → `01I`, cited from here",
+        "the definitions a proof uses → `02I`",
+        "informal arguments → `02A` with reasons"
+      ]
+    },
+    {
+      "code": "02D",
+      "folder": "02D_PROCESSES",
+      "title": "Processes",
+      "summary": "**Goes here:** Reproducible methods and records of actual runs, with inputs, versions, outputs, and receipts.",
+      "goes_here": "Reproducible methods and records of actual runs, with inputs, versions, outputs, and receipts.",
+      "not_here": [
+        "the script → `01I`",
+        "a human how-to → `01G`",
+        "file housekeeping logs → `01Y`"
+      ]
+    },
+    {
+      "code": "02E",
+      "folder": "02E_BRIDGES_AND_RELATIONSHIPS",
+      "title": "Bridges and Relationships",
+      "summary": "**Goes here:** Typed links between objects or domains: analogy, correspondence, equivalence, isomorphism.",
+      "goes_here": "Typed links between objects or domains: analogy, correspondence, equivalence, isomorphism.",
+      "not_here": [
+        "the objects being linked → their own `02` folders",
+        "navigation maps → `01E`"
+      ]
+    },
+    {
+      "code": "02F",
+      "folder": "02F_PREDICTIONS_AND_FALSIFIERS",
+      "title": "Predictions and Falsifiers",
+      "summary": "**Goes here:** Predictions registered before the outcome, with the test and the defeat condition.",
+      "goes_here": "Predictions registered before the outcome, with the test and the defeat condition.",
+      "not_here": [
+        "results after the fact → `02B`, linked to the prediction",
+        "objections → `02G`"
+      ]
+    },
+    {
+      "code": "02G",
+      "folder": "02G_OBJECTIONS_AND_COUNTERMODELS",
+      "title": "Objections and Countermodels",
+      "summary": "**Goes here:** The strongest objections, rival explanations, and countermodels, aimed at exact claim UUIDs.",
+      "goes_here": "The strongest objections, rival explanations, and countermodels, aimed at exact claim UUIDs.",
+      "not_here": [
+        "answers to objections → linked `02A`/`02C` objects",
+        "cut side material → `01F`"
+      ]
+    },
+    {
+      "code": "02H",
+      "folder": "02H_RULINGS_AND_VERSIONS",
+      "title": "Rulings and Versions",
+      "summary": "**Goes here:** David's decisions, reasons, amendments, retractions, and version history.",
+      "goes_here": "David's decisions, reasons, amendments, retractions, and version history.",
+      "not_here": [
+        "AI recommendations → `02Z/20_ADJUDICATION/40_VOTES`",
+        "workflow stage files → `02Z`"
+      ]
+    },
+    {
+      "code": "02I",
+      "folder": "02I_AXIOMS_AND_DEFINITIONS",
+      "title": "Axioms and Definitions",
+      "summary": "**Goes here:** Axioms, postulates, definitions, glossary terms, and notation, each versioned with what depends on it.",
+      "goes_here": "Axioms, postulates, definitions, glossary terms, and notation, each versioned with what depends on it.",
+      "not_here": [
+        "claims argued from axioms → `02A`",
+        "proofs that use a definition → `02C`",
+        "admitted axioms → `03F` once ruled"
+      ]
+    },
+    {
+      "code": "02J",
+      "folder": "02J_WORLDVIEWS_AND_RIVAL_MODELS",
+      "title": "Worldviews and Rival Models",
+      "summary": "**Does not go here:** One isolated objection (`02G_OBJECTIONS_AND_COUNTERMODELS`), raw encyclopedia imports (`01C_SOURCES`), debate slogans (`01M_SOCIAL_AND_SHORT_FORM`), or canonical declarations unsupported by a recorded ruling.",
+      "goes_here": "Whole-worldview packets, rival explanatory models, comparative matrices, premise maps, fairness audits, and narrow verdicts.",
+      "not_here": []
+    },
+    {
+      "code": "02K",
+      "folder": "02K_CUMULATIVE_CASES_AND_DEPENDENCY_CHAINS",
+      "title": "Cumulative Cases and Dependency Chains",
+      "summary": "**Does not go here:** Reader-facing series order (`01N_SERIES_AND_ARGUMENT_CHAINS`), standalone claims (`02A_CLAIMS`), simple indexes (`01E_INDEXES_AND_MAPS`), or admitted canon maps (`03E_CANON_MAPS`).",
+      "goes_here": "Dependency graphs, cumulative cases, convergence packets, ordered proof-support chains, and ablation results showing what disappears when a link fails.",
+      "not_here": []
+    },
+    {
+      "code": "02L",
+      "folder": "02L_MODELS_THOUGHT_EXPERIMENTS_AND_TEST_CASES",
+      "title": "Models, Thought Experiments, and Test Cases",
+      "summary": "**Does not go here:** Finished reader-facing stories (`01A_STORIES_AND_ARTICLES`), empirical evidence (`02B_EVIDENCE`), formal proofs (`02C_PROOFS`), or objections without a constructed model (`02G_OBJECTIONS_AND_COUNTERMODELS`).",
+      "goes_here": "Thought experiments, model cards, scenario assumptions, formal test worlds, mapping tables, sensitivity analyses, and worked adversarial cases.",
+      "not_here": []
+    },
+    {
+      "code": "02M",
+      "folder": "02M_OPEN_QUESTIONS_HOLDS_AND_DEFERRED_BRIDGES",
+      "title": "Open Questions, Holds, and Deferred Bridges",
+      "summary": "**Does not go here:** Answered objections (`02G_OBJECTIONS_AND_COUNTERMODELS`), completed human rulings (`02H_RULINGS_AND_VERSIONS`), ordinary drafts (`01K_DRAFTS_AND_WORKING_NOTES`), or archive material with no active question (`01Z_ARCHIVE_AND_RECOVERY`).",
+      "goes_here": "Explicit HOLD and DEFER records, unresolved bridge packets, open research questions, insufficient-source notices, dependency blocks, and surviving narrowed claims awaiting review.",
+      "not_here": []
+    },
+    {
+      "code": "02N",
+      "folder": "02N_TEXTUAL_HISTORICAL_AND_INTERPRETIVE_CASES",
+      "title": "Textual, Historical, and Interpretive Cases",
+      "summary": "**Does not go here:** Uninterpreted source files (`01C_SOURCES`), isolated empirical evidence (`02B_EVIDENCE`), complete worldviews (`02J_WORLDVIEWS_AND_RIVAL_MODELS`), or doctrine navigation pages (`01O_DOCTRINE_LIBRARIES_AND_NAVIGATION`).",
+      "goes_here": "Historical-Jesus cases, resurrection arguments, manuscript and canon studies, prophecy interpretation, biblical archaeology cases, testimony analysis, and competing exegetical readings.",
+      "not_here": []
+    },
+    {
+      "code": "02O",
+      "folder": "02O_LIVED_FRUITS_FORMATION_AND_OUTCOMES",
+      "title": "Lived Fruits, Formation, and Outcomes",
+      "summary": "**Does not go here:** Reader-facing personal stories without an evaluation layer (`01A_STORIES_AND_ARTICLES`), raw datasets (`01J_DATA_AND_DATASETS`), isolated evidence objects (`02B_EVIDENCE`), or pastoral judgments masquerading as empirical conclusions.",
+      "goes_here": "Formation studies, recovery outcomes, reconciliation cases, testimony evaluations, flourishing research, community fruit audits, ethical outcome studies, and doctrine-to-life testing.",
+      "not_here": []
+    },
+    {
+      "code": "02Z",
+      "folder": "02Z_GOVERNANCE_LIFECYCLE",
+      "title": "Governance Lifecycle",
+      "summary": "**Goes here:** Workflow-stage files for canon decisions; see `00_LIFECYCLE_MAP`.",
+      "goes_here": "Workflow-stage files for canon decisions; see `00_LIFECYCLE_MAP`.",
+      "not_here": [
+        "the intellectual objects themselves → `02A–02I`",
+        "file housekeeping → `01Y`"
+      ]
+    },
+    {
+      "code": "02",
+      "folder": "02_CANONIZATION_LIBRARY",
+      "title": "Canonization Library",
+      "summary": "These are collection and relationship routes, not additional ATOM types. Extract their load-bearing content into `CLAIM`, `EVIDENCE`, `PROOF`, or `PROCESS` objects and route bridges, falsifiers, objections, and rulings through their existing folders.",
+      "goes_here": "Nothing directly; this is the guide to `02A–02Z`.",
+      "not_here": []
+    },
+    {
+      "code": "03A",
+      "folder": "03A_CLAIMS_CANON",
+      "title": "Claims Canon",
+      "summary": "**Goes here:** Admitted claims only, each linked to its ruling.",
+      "goes_here": "Admitted claims only, each linked to its ruling.",
+      "not_here": [
+        "anything without a recorded ruling → `02A`"
+      ]
+    },
+    {
+      "code": "03B",
+      "folder": "03B_EVIDENCE_CANON",
+      "title": "Evidence Canon",
+      "summary": "**Goes here:** Admitted evidence only, for stated uses.",
+      "goes_here": "Admitted evidence only, for stated uses.",
+      "not_here": [
+        "anything without a recorded ruling → `02B`"
+      ]
+    },
+    {
+      "code": "03C",
+      "folder": "03C_PROOF_CANON",
+      "title": "Proof Canon",
+      "summary": "**Goes here:** Admitted proofs only, with build receipts.",
+      "goes_here": "Admitted proofs only, with build receipts.",
+      "not_here": [
+        "anything without a recorded ruling → `02C`"
+      ]
+    },
+    {
+      "code": "03D",
+      "folder": "03D_PROCESS_CANON",
+      "title": "Process Canon",
+      "summary": "**Goes here:** Admitted methods only.",
+      "goes_here": "Admitted methods only.",
+      "not_here": [
+        "anything without a recorded ruling → `02D`"
+      ]
+    },
+    {
+      "code": "03E",
+      "folder": "03E_CANON_MAPS",
+      "title": "Canon Maps",
+      "summary": "**Goes here:** Maps built only from admitted records.",
+      "goes_here": "Maps built only from admitted records.",
+      "not_here": [
+        "maps that include candidates → `01E`"
+      ]
+    },
+    {
+      "code": "03",
+      "folder": "03_CANON_LIBRARY",
+      "title": "Canon Library",
+      "summary": "Only admitted objects belong in `03A–03E`. Every entry must link to its human ruling, admission event, governed source record, active version, and relevant proof/evidence boundaries. Candidate history remains in the Canonization Library. Return to [[00_START_HERE_CANONIZATION|AI Start Here]].",
+      "goes_here": "Nothing directly; this is the guide to `03A–03E`.",
+      "not_here": []
+    }
+  ]
+}

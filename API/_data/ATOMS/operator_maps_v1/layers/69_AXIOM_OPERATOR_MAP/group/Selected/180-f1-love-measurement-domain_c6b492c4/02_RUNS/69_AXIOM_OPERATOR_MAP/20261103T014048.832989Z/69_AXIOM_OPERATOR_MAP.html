@@ -1,0 +1,219 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: F1 — Love Measurement Domain</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: F1</h1>
+<p>&gt; Source <code>180_F1_Love_Measurement_Domain.md</code> · SHA-256 <code>c6b492c4bcf031258b898c8955c207dff32913911d470da0bc63a8deeb4e3009</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>Defines agape-love as a coherence-based measurement domain built on mutual information minus an epsilon-weighted KL divergence between agent states, plus a Fisher-KPP field equation, a category-theoretic &#x27;love functor&#x27; on Rel, and a Love tensor for communities. Status is HY_EVIDENCE / fruit; explicitly a candidate definition, not admitted canon, with formal validity isolated from any physical or theological instantiation.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The density-matrix and Fisher-KPP expressions are mathematically well-formed and could model a physical system, but the node supplies no state space beyond metaphor, no observable protocol, no units, and no falsifiable physical prediction specific to &#x27;love&#x27;. Physical-correlate lists (oxytocin, insula) are cited without datasets or citation keys, so instantiation is not established.</li>
+</ul>
+<h4>Love field diffusion-saturation dynamics</h4>
+<ul>
+<li>Symbol/equation: <code>∂F_Love/∂t = ∇²F_Love + α(F_Love^max − F_Love) − βF_Love²</code></li>
+<li>Input: a spatial field F_Love(x,t) over connected relational networks</li>
+<li>Transformation: diffusive spread plus logistic growth toward a capacity ceiling minus quadratic saturation</li>
+<li>Output: field evolution and equilibrium profile of F_Love</li>
+<li>Invariant/constraint: Fisher-KPP-type form; bounded above by F_Love^max</li>
+<li>Domain/scale: unnamed; no units, no length or time scale given</li>
+<li>Source quote: “$$\frac{\partial F_{\text{Love}}}{\partial t} = \nabla^2 F_{\text{Love}} + \alpha(F_{\text{Love}}^{\text{max}} - F_{\text{Love}}) - \beta F_{\text{Love}}^2$$”</li>
+</ul>
+<h4>Love-operator proxy (operator on states)</h4>
+<ul>
+<li>Symbol/equation: <code>F̂_Love = Î_AB − ε D̂_AB</code></li>
+<li>Input: joint state of two agents A, B</li>
+<li>Transformation: mutual-information estimate minus epsilon-weighted distinguishability</li>
+<li>Output: scalar F̂_Love</li>
+<li>Invariant/constraint: claimed boundedness 0 ≤ F_Love ≤ min(S(ρ_A), S(ρ_B))</li>
+<li>Domain/scale: stated in density-matrix language; scale unspecified</li>
+<li>Source quote: “$$\hat{F}_{\text{Love}} = \hat{I}_{AB} - \epsilon \hat{D}_{AB}$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating the Fisher-KPP equation, the &#x27;Love operator&#x27;, or entanglement analogy as physical instantiation of agape rather than as a formal analogy awaiting a state space and measurement model.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The operations are standard, named mathematical objects (mutual information, KL divergence, data-processing inequality, functor, PSD matrix, eigenvalue spectrum) with explicit inputs, transformations, outputs, and constraints. Formal content is native to mathematics even where the interpretation of &#x27;love&#x27; is not.</li>
+</ul>
+<h4>Love metric from mutual information minus KL divergence</h4>
+<ul>
+<li>Symbol/equation: <code>F_Love(ρ_AB) = S(ρ_A) + S(ρ_B) − S(ρ_AB) − ε·Tr(ρ_A log ρ_A − ρ_A log ρ_B)</code></li>
+<li>Input: joint density operator ρ_AB</li>
+<li>Transformation: compute von Neumann mutual information, then subtract ε times a relative-entropy term</li>
+<li>Output: real scalar F_Love</li>
+<li>Invariant/constraint: claimed 0 ≤ F_Love ≤ min(S(ρ_A), S(ρ_B)); zero iff product state</li>
+<li>Domain/scale: finite-dimensional quantum state space, formal</li>
+<li>Source quote: “$$F_{\text{Love}}(\rho_{AB}) = S(\rho_A) + S(\rho_B) - S(\rho_{AB}) - \epsilon \cdot \text{Tr}(\rho_A \log \rho_A - \rho_A \log \rho_B)$$”</li>
+</ul>
+<h4>Boundedness proof via data processing</h4>
+<ul>
+<li>Symbol/equation: <code>I(A;B) ≤ min(H(A), H(B))</code></li>
+<li>Input: mutual information and a nonnegative KL term</li>
+<li>Transformation: apply data-processing inequality then subtract a nonnegative quantity</li>
+<li>Output: upper and lower bounds on F_Love</li>
+<li>Invariant/constraint: KL divergence ≥ 0</li>
+<li>Domain/scale: information theory, formal</li>
+<li>Source quote: “<strong>Proof of Boundedness:</strong> By data processing inequality, $I(A;B) \leq \min(H(A), H(B))$. The KL term is non-negative, so subtraction maintains bound. $\square$”</li>
+</ul>
+<h4>Love functor on Rel</h4>
+<ul>
+<li>Symbol/equation: <code>𝓛: Rel × Rel → ℝ₊</code></li>
+<li>Input: pairs of agent state spaces with information channels</li>
+<li>Transformation: symmetric monoidal functor assigning a coherence score</li>
+<li>Output: real-valued score per connected pair</li>
+<li>Invariant/constraint: claimed functoriality, symmetry, subadditivity under composition</li>
+<li>Domain/scale: category theory, abstract</li>
+<li>Source quote: “<strong>Love Functor:</strong> $\mathcal{L}: \textbf{Rel} \times \textbf{Rel} \to \mathbb{R}_+$”</li>
+</ul>
+<h4>Love tensor / spectral decomposition</h4>
+<ul>
+<li>Symbol/equation: <code>𝓛_ij = F_Love(i, j), symmetric PSD matrix</code></li>
+<li>Input: pairwise love scores across n agents</li>
+<li>Transformation: eigendecomposition</li>
+<li>Output: eigenvalues, spectral gap</li>
+<li>Invariant/constraint: claims symmetric positive semi-definite</li>
+<li>Domain/scale: graph/community scale, formal</li>
+<li>Source quote: “This is a symmetric positive semi-definite matrix. Its eigenvalues characterize the love structure of a community”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Presenting consistency of the definitions as if it demonstrated that the love metric correctly measures love; Lean/Z3 consistency certifies no empirical or theological bridge.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The node&#x27;s core linguistic act is a definitional recasting of a theological word into a technical term; that is a bridge performed by a premise (coherence = love), not a lexical fact. The labeling discipline is itself a linguistic operation.</li>
+</ul>
+<h4>Term redefinition of agape as measurable quantity</h4>
+<ul>
+<li>Symbol/equation: <code>Love (agapē) = coherence-based measurement domain</code></li>
+<li>Input: the Greek theological term agapē</li>
+<li>Transformation: recast as a coherence/mutual-information measurement domain</li>
+<li>Output: a technical definition usable in downstream formulas</li>
+<li>Invariant/constraint: requires the framework&#x27;s prior identification of coherence with divine love</li>
+<li>Domain/scale: lexical/theological to formal</li>
+<li>Source quote: “Love (agapÄ“) = coherence-based measurement domain.”</li>
+</ul>
+<h4>Labeled-analogy discipline</h4>
+<ul>
+<li>Symbol/equation: ``</li>
+<li>Input: cross-domain mapping table (entanglement, bonding, resonance, binding)</li>
+<li>Transformation: each row labeled as physical analogy rather than identity</li>
+<li>Output: guarded analogical transfer</li>
+<li>Invariant/constraint: bridge must stay labeled as bridge</li>
+<li>Domain/scale: meta-linguistic</li>
+<li>Source quote: “Bridges are allowed, but they must stay labeled. A bridge does not become identity just because it is useful.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Assuming that because &#x27;agape&#x27; is redefined as coherence, the vast theological literature on agape is thereby captured or superseded.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The identification of love with &#x27;extra integrated information&#x27; is a bridge between a contested consciousness metric (IIT Φ) and a relational value. The node does not supply computed Φ values, a state space, or a subject-experience measure; the bridge is performed by an unstated premise that coherence of integrated information is what love is.</li>
+</ul>
+<h4>Love as extra integrated information</h4>
+<ul>
+<li>Symbol/equation: <code>F_Love(A,B) = Φ(ρ_AB) − Φ(ρ_A) − Φ(ρ_B) + Δ_synergy</code></li>
+<li>Input: integrated-information values for joint and individual agents</li>
+<li>Transformation: subtract individual Φ from joint Φ, add synergy term</li>
+<li>Output: relational Φ premium</li>
+<li>Invariant/constraint: requires a defensible Φ measure for a relationship</li>
+<li>Domain/scale: agent/relationship scale, unspecified</li>
+<li>Source quote: “$$F_{\text{Love}}(A,B) = \Phi(\rho_{AB}) - \Phi(\rho_A) - \Phi(\rho_B) + \Delta_{\text{synergy}}$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating IIT Φ differences as a consciousness-love measure, thereby implicitly assuming (and not defending) that love is a Φ-pattern and that Φ is a valid consciousness meter.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The node carries a measurement protocol with observable inputs (oxytocin, synchrony, shared time, sacrifices) that are plausibly measurable, but the reduction to a scalar L_measured performs an unstated assumption that love is a sum of these components. It is a bridge, not an established emotion-science operation; no instrument, weights, or validation data are given.</li>
+</ul>
+<h4>Composite love coherence score</h4>
+<ul>
+<li>Symbol/equation: <code>L_measured = w₁ I_est + w₂ (1 − D_KL) + w₃ B_sync + w₄ N_activation</code></li>
+<li>Input: estimates of mutual information, KL divergence, behavioral synchrony, neural activation</li>
+<li>Transformation: weighted linear combination</li>
+<li>Output: a scalar L_measured</li>
+<li>Invariant/constraint: weights w_i unspecified; scale and calibration unknown</li>
+<li>Domain/scale: person and relationship scale, unspecified</li>
+<li>Source quote: “$$L_{\text{measured}} = w_1 I_{\text{est}} + w_2 (1 - D_{\text{KL}}) + w_3 B_{\text{sync}} + w_4 N_{\text{activation}}$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reducing love to a scalar composite (L_measured) and treating that scalar as the emotional reality rather than a proxy — violating the framing&#x27;s caution against reducing persons to a scalar because the node uses one.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> Logic correctly checks implication and consistency, and the node keeps a symbolic check. But several claimed properties (approximate symmetry, triangle inequality, subadditivity of the functor, zero-iff-product) are asserted, not proven; the zero-iff-product claim is in tension with the subtraction of a KL term in the definition. The logical operation is native only in form.</li>
+</ul>
+<h4>Conditional consistency check (LEAN_SPECIFICATION)</h4>
+<ul>
+<li>Symbol/equation: <code>screening lane DEFN → LEAN_SPECIFICATION</code></li>
+<li>Input: the displayed formal definitions and claimed properties (boundedness, zero-iff-product, triangle inequality)</li>
+<li>Transformation: encode in Lean / Z3, check satisfaction under stated premises</li>
+<li>Output: consistency verdict</li>
+<li>Invariant/constraint: only checks what is encoded; does not certify unstated bridges</li>
+<li>Domain/scale: formal proof, abstract</li>
+<li>Source quote: “Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges.”</li>
+</ul>
+<h4>Conditional-claim (holistic) definitional constraint</h4>
+<ul>
+<li>Symbol/equation: <code>F_Love = 0 ⟺ ρ_AB = ρ_A ⊗ ρ_B (no love)</code></li>
+<li>Input: states ρ_AB and ρ_A ⊗ ρ_B</li>
+<li>Transformation: equivalence test on the zero set of F_Love</li>
+<li>Output: boolean &#x27;no love&#x27; verdict</li>
+<li>Invariant/constraint: requires exact equivalence, not just one direction</li>
+<li>Domain/scale: formal</li>
+<li>Source quote: “<strong>Separability detection:</strong> $F_{\text{Love}} = 0 \iff \rho_{AB} = \rho_A \otimes \rho_B$ (product state = no love)”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading the Lean/Z3 pass as evidence that love really equals a mutual-information-minus-KL quantity, or that the displayed properties hold unconditionally rather than relative to assumptions.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>{&#x27;what&#x27;: &#x27;Mutual information minus KL divergence as a bounded coherence quantity&#x27;, &#x27;lens_a&#x27;: &#x27;mathematics&#x27;, &#x27;lens_b&#x27;: &#x27;emotion&#x27;, &#x27;note&#x27;: &#x27;Mathematically rigorous as a functional; identification with emotion called love is unproven.&#x27;, &#x27;source_quote&#x27;: &#x27;$$F_{\\text{Love}} = I(A;B) - \\epsilon D_{\\text{KL}}(\\rho_A || \\rho_B)$$&#x27;}</li>
+<li>{&#x27;what&#x27;: &#x27;Fisher-KPP form as love propagation&#x27;, &#x27;lens_a&#x27;: &#x27;physics&#x27;, &#x27;lens_b&#x27;: &#x27;mathematics&#x27;, &#x27;note&#x27;: &quot;Equation form is valid; the &#x27;spatial love field&#x27; is an analogy with no physical state space.&quot;, &#x27;source_quote&#x27;: &#x27;$$\\frac{\\partial F_{\\text{Love}}}{\\partial t} = \\nabla^2 F_{\\text{Love}} + \\alpha(F_{\\text{Love}}^{\\text{max}} - F_{\\text{Love}}) - \\beta F_{\\text{Love}}^2$$&#x27;}</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>{&#x27;what&#x27;: &#x27;IIT Φ relational premium = love&#x27;, &#x27;lens_a&#x27;: &#x27;consciousness&#x27;, &#x27;lens_b&#x27;: &#x27;emotion&#x27;, &#x27;requires&#x27;: &#x27;a defended claim that Φ-structure is love and a relational Φ measurement protocol&#x27;, &#x27;source_quote&#x27;: &#x27;Love is the additional integrated information that emerges from the relationship beyond what each agent has individually.&#x27;}</li>
+<li>{&#x27;what&#x27;: &#x27;Agape ≡ coherence&#x27;, &#x27;lens_a&#x27;: &#x27;language&#x27;, &#x27;lens_b&#x27;: &#x27;theology&#x27;, &#x27;requires&#x27;: &#x27;the philosophical/theological premise that divine love is essentially coherence-maintenance (not sacrifice, covenant, or command)&#x27;, &#x27;source_quote&#x27;: &#x27;Love (agapÄ“) = coherence-based measurement domain.&#x27;}</li>
+<li>{&#x27;what&#x27;: &#x27;Entanglement / resonance / bonding as love&#x27;, &#x27;lens_a&#x27;: &#x27;physics&#x27;, &#x27;lens_b&#x27;: &#x27;emotion&#x27;, &#x27;requires&#x27;: &#x27;a state-space mapping reducing the beloved pair to a physical system with measurable correlation&#x27;, &#x27;source_quote&#x27;: &#x27;| Quantum entanglement | Non-local correlation | Maximized mutual information across distance |&#x27;}</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>{&#x27;what&#x27;: &#x27;Zero-iff-product-state claim vs. definition including a KL subtraction&#x27;, &#x27;problem&#x27;: &#x27;If D_KL(ρ_A‖ρ_B) = 0 but I(A;B) &gt; 0, F_Love is nonzero but ρ_AB need not be a product state; and if I(A;B)=0 but D_KL&gt;0, F_Love is negative, contradicting the stated 0 ≤ F_Love bound.&#x27;, &#x27;severity&#x27;: &#x27;structural&#x27;}</li>
+<li>{&#x27;what&#x27;: &#x27;Symmetry claimed approximate but KL divergence is asymmetric&#x27;, &#x27;problem&#x27;: &quot;KL(A‖B) ≠ KL(B‖A) generally, so F_Love is asymmetric by construction; &#x27;approximate symmetry when ε small&#x27; hides this in a parameter rather than a stated theorem.&quot;, &#x27;severity&#x27;: &#x27;medium&#x27;}</li>
+<li>{&#x27;what&#x27;: &#x27;Reduction to scalar L_measured vs. stated anti-reduction warning&#x27;, &#x27;problem&#x27;: &#x27;The framework elsewhere warns against reducing persons to scalars; L_measured does exactly that.&#x27;, &#x27;severity&#x27;: &#x27;medium&#x27;}</li>
+<li>{&#x27;what&#x27;: &quot;Functor &#x27;composition → bounded sum&#x27;&quot;, &#x27;problem&#x27;: &#x27;The stated composition law is not standard functorial composition; this needs an explicit definition or the functor claim is verbal.&#x27;, &#x27;severity&#x27;: &#x27;medium&#x27;}</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>{&#x27;what&#x27;: &#x27;ε and its scale&#x27;, &#x27;why&#x27;: &quot;The metric&#x27;s behavior, symmetry, and bound all hinge on ε; no domain, range, or calibration given.&quot;}</li>
+<li>{&#x27;what&#x27;: &#x27;Agent state space 𝒜 (for the love field) / Hilbert space (for the operator form)&#x27;, &#x27;why&#x27;: &#x27;Needed before any physical-instantiation claim is possible.&#x27;}</li>
+<li>{&#x27;what&#x27;: &#x27;Φ for a relationship&#x27;, &#x27;why&#x27;: &#x27;Required for F_Love = Φ(ρ_AB) − Φ(ρ_A) − Φ(ρ_B) + Δ_synergy to be more than notation.&#x27;}</li>
+<li>{&#x27;what&#x27;: &#x27;Weights w_i in L_measured and N_activation map&#x27;, &#x27;why&#x27;: &#x27;Without them the composite score is not measurable or reproducible.&#x27;}</li>
+<li>{&#x27;what&#x27;: &#x27;Boundary conditions and units for the Fisher-KPP field&#x27;, &#x27;why&#x27;: &#x27;No domain, units, or initial conditions means no empirical test.&#x27;}</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>{&#x27;test&#x27;: &#x27;Lean: prove boundedness including the ε term and prove zero-iff-product or refute it&#x27;, &#x27;why&#x27;: &#x27;Resolves the structural conflict between definition and claimed property.&#x27;}</li>
+<li>{&#x27;test&#x27;: &quot;Formally derive triangle inequality for F_Love or drop the &#x27;transitivity bound&#x27; claim&quot;, &#x27;why&#x27;: &#x27;It is asserted, not proven; downstream community claims depend on it.&#x27;}</li>
+<li>{&#x27;test&#x27;: &#x27;Pre-registered psychometric validation of L_measured against established relational measures&#x27;, &#x27;why&#x27;: &#x27;Only this can move emotion from interpretive bridge to native_operation.&#x27;}</li>
+<li>{&#x27;test&#x27;: &quot;Compute IIT Φ for a real pair under a declared version and test the &#x27;elevated joint Φ&#x27; prediction&quot;, &#x27;why&#x27;: &#x27;Tests the consciousness bridge directly.&#x27;}</li>
+<li>{&#x27;test&#x27;: &#x27;Define a concrete state space and boundary values for the Fisher-KPP equation, then fit α, β to longitudinal relationship data&#x27;, &#x27;why&#x27;: &quot;Moves physics from formal_analogue toward native_operation, or refutes the form&#x27;s usefulness.&quot;}</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: definitional_recasting + formal_analogue</li>
+<li>Operation badges: definition, formal_analogue, interpretive_bridge, informal_functor, unproven_triangle_inequality, scalar_reduction_flag</li>
+<li>Warning badges: candidate_draft_not_admitted, bridge_unadmitted, approximately_symmetric_by_epsilon, conflicting_zero_claim, scalar_reduction_of_persons, scaffold_component</li>
+<li>Boundary: F1 offers a mathematically well-formed mutual-information definition and Fisher-KPP analogy of love, but supplies no state space, units, or validation, so it may function as a formal analogy and candidate definition only — never as empirical physics, consciousness measurement, or theological identification.</li>
+</ul></body></html>

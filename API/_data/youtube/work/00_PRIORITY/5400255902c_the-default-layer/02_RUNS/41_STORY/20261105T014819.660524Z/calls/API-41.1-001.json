@@ -1,0 +1,176 @@
+{
+  "goal_id": "API-41.1",
+  "task": "story_paper",
+  "ok": true,
+  "error": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "tokens": 5548,
+  "reply": {
+    "hook": {
+      "quote": "> *The future was not one big miracle. It was a million small corrections.*\n> *And still, something thinned.*",
+      "score": 3,
+      "better_hook": {
+        "para": "P06",
+        "quote": "It is a man sitting at a kitchen table, watching a bill turn into a credit, and wondering why victory feels like a question."
+      },
+      "rewrite": "The future did not arrive as a miracle. It arrived as a million small corrections — and by the time anyone noticed, something had already thinned."
+    },
+    "through_line": "A near-future world made frictionless by AI quietly loses something a person can only become through effort, and a man in Oklahoma tries to name what was lost — via a seven-chapter story, seven parallel papers, and a premise that opens the question rather than answers it.",
+    "paragraphs": [
+      {
+        "id": "P01",
+        "role": "hook",
+        "serves": "yes",
+        "reason": "Title as hook; frames 'default layer' as the thing to be discovered.",
+        "out_of_order": false
+      },
+      {
+        "id": "P02",
+        "role": "hook",
+        "serves": "yes",
+        "reason": "Epigraph; carries the tension ('something thinned') the rest must pay off.",
+        "out_of_order": false
+      },
+      {
+        "id": "P03",
+        "role": "setup",
+        "serves": "yes",
+        "reason": "Section header announcing what the document is.",
+        "out_of_order": false
+      },
+      {
+        "id": "P04",
+        "role": "setup",
+        "serves": "yes",
+        "reason": "Names protagonist, place, stakes in one line.",
+        "out_of_order": false
+      },
+      {
+        "id": "P05",
+        "role": "setup",
+        "serves": "yes",
+        "reason": "Concretes the near-future setting.",
+        "out_of_order": false
+      },
+      {
+        "id": "P06",
+        "role": "turn",
+        "serves": "yes",
+        "reason": "The strongest framing — 'victory feels like a question' — restates the hook's tension in human terms.",
+        "out_of_order": false
+      },
+      {
+        "id": "P07",
+        "role": "setup",
+        "serves": "partly",
+        "reason": "Meta-structural ('seven chapters, arrives at a choice') rather than narrative; adds table-of-contents weight before P08 does the same job.",
+        "out_of_order": false
+      },
+      {
+        "id": "P08",
+        "role": "setup",
+        "serves": "yes",
+        "reason": "Section header.",
+        "out_of_order": false
+      },
+      {
+        "id": "P09",
+        "role": "evidence",
+        "serves": "yes",
+        "reason": "Concretizes the story promised in P04-P07; chapters map to the through-line.",
+        "out_of_order": false
+      },
+      {
+        "id": "P10",
+        "role": "setup",
+        "serves": "yes",
+        "reason": "Section header introducing the second track (papers).",
+        "out_of_order": false
+      },
+      {
+        "id": "P11",
+        "role": "setup",
+        "serves": "yes",
+        "reason": "Explains the papers run in parallel — necessary for the document's dual structure.",
+        "out_of_order": false
+      },
+      {
+        "id": "P12",
+        "role": "evidence",
+        "serves": "yes",
+        "reason": "Concretizes the paper track; sustains the argument of P11.",
+        "out_of_order": false
+      },
+      {
+        "id": "P13",
+        "role": "setup",
+        "serves": "yes",
+        "reason": "Section header.",
+        "out_of_order": false
+      },
+      {
+        "id": "P14",
+        "role": "setup",
+        "serves": "yes",
+        "reason": "The premise stated in four words.",
+        "out_of_order": false
+      },
+      {
+        "id": "P15",
+        "role": "payoff",
+        "serves": "partly",
+        "reason": "This is the hinge the whole document leans on ('we do not have to') — but it lands as a bare assertion with no ground under it; the payoff of P02's 'thinned' is stated, not earned.",
+        "out_of_order": false
+      },
+      {
+        "id": "P16",
+        "role": "aside",
+        "serves": "yes",
+        "reason": "Attribution; appropriate close.",
+        "out_of_order": false
+      }
+    ],
+    "proposed_order": [],
+    "drift": [
+      "P07 and P09 both announce the chapter structure; P07 is redundant once P09's table lands. Consider cutting P07 or merging its 'choice no algorithm can make' line into P06.",
+      "P11-P12 shift the document from 'story' to 'paper series'; the reader was promised a story in P04-P06 and P09, then handed a catalog of academic papers. Not contradictory, but the register changes without a bridge sentence."
+    ],
+    "contradictions": [
+      {
+        "a": "P05",
+        "b": "P06",
+        "quote_a": "It is set in the near future. Autonomous trucks. Smart homes … Robots … AI agents …",
+        "quote_b": "It is not science fiction. Not really.",
+        "note": "P05 enumerates exactly the stock SF imagery P06 denies being SF. The denial works only if P06 reframes the enumeration ('these are utilities, not wonders'), which it does only obliquely via 'kitchen table.' Tension is intentional-looking but the seam shows."
+      },
+      {
+        "a": "P14",
+        "b": "P15",
+        "quote_a": "The world became frictionless.",
+        "quote_b": "But we do not have to.",
+        "note": "'Became' is past tense; 'do not have to' implies the frictionless state is optional and still choosable. Either the frictionless world is already here (then what is optional?) or it is coming (then 'became' is wrong). The four-word ending is powerful but grammatically at war with itself."
+      }
+    ],
+    "landing": {
+      "verdict": "partly",
+      "reason": "P15 ('we do not have to') is the promised answer to 'something thinned' in P02 — but it arrives as an assertion the document has catalogued toward but not argued. The reader closes the page knowing what the story will be about, not why the premise is true. For a front-matter/landing page this may be acceptable; for a standalone piece it leaves the hook underpaid."
+    },
+    "verdict": "FIXABLE",
+    "fixes": [
+      "Ground P15: add one sentence before or after 'we do not have to' that names what 'we' still have (the kitchen table, the choice, the covenant) — so the payoff connects to P06's 'victory feels like a question' rather than floating as a slogan.",
+      "Reconcile P14 and P15's tense: either 'The world is becoming frictionless / But we do not have to become frictionless with it' or 'The world became frictionless / We do not have to live as if it did.'",
+      "Cut or merge P07 — it duplicates P09's announcement and dilutes the turn at P06.",
+      "Add a bridge sentence between P09 and P11 that explains why a story needs parallel papers ('the story shows it; the papers argue it') — otherwise the paper catalog reads as a different document.",
+      "Optional strengthening: move P06 up to sit immediately after P02 as a second epigraph-style frame, so the human-scale image ('a bill turn into a credit') anchors the reader before the SF enumeration in P05."
+    ],
+    "focus_findings": [
+      "P09 chapter titles carry the corpus's argument architecture: each chapter stages a distinct failure mode (Default Layer / Energy / Infrastructure / Frictionless / Water Event / Dependency / Choice) — the seven-chapter spine is a typology, not just a plot, and any future paper should test its claim against these seven named phases.",
+      "P12 lists three 'Companion' essays plus one 'Appendix' (the Work Covenant), which means the covenant is being publicly framed as part of the argument — that elevates the covenant from process document to substantive claim and should be kept consistent across the corpus.",
+      "P11 claims the papers 'arrive at the shore of Galilee' — a geographic/theological telos. This is the same shore invoked in the Epilogue ('Peter on the shore'), so the corpus is using one image as both argumentative destination and autobiographical endpoint; worth policing the double use.",
+      "P14's four-word premise ('The world became frictionless.') is the corpus's most portable line; it is the sentence most likely to be quoted out of context, so its tense should be decided once and locked across all front matter.",
+      "P05's line 'so helpful it might never force you to become necessary to anyone — unless someone teaches you how' quietly contains the whole thesis (necessity is taught, not given) and is the single most load-bearing sentence on the page; it deserves promotion from list-item prose to its own paragraph."
+    ],
+    "notes_and_processes_placeholder": null
+  }
+}

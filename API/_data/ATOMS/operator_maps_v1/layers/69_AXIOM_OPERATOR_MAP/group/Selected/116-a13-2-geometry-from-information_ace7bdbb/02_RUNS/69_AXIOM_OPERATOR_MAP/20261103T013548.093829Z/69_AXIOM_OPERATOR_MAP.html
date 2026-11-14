@@ -1,0 +1,263 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: A13.2 — Geometry From Information</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: A13.2</h1>
+<p>&gt; Source <code>116_A13_2_Geometry_From_Information.md</code> · SHA-256 <code>ace7bdbbc804aab7f594710476fce5d31800df5b6826449353cec8eb0a7a4fe3</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>Framework-commitment axiom asserting that spacetime geometry (g_munu) is not fundamental but emerges from a chi-field information structure. The node bundles established results from information geometry (Fisher metric, Chentsov), holography (Bekenstein bound, Bousso covariant bound, RT/HRT/FLM, islands), emergent-gravity thermodynamics (Jacobson), tensor-network/MERA models, ER=EPR, quantum error correction, Tomita-Takesaki modular flow, and category-theoretic functor framing into one &#x27;g_munu &lt;- chi&#x27; claim. The established sub-results are real physics/mathematics for the cases in which they are standard; the unifying identification of chi with the pre-geometric information structure is a framework commitment, not established.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> Every quantitative operation cited (Bekenstein/Bousso bounds, RT/HRT/FLM, Jacobson, MERA, ER=EPR, QEC Knill-Laflamme) is genuine established physics or a well-posed formal model, but the governing claim &#x27;g_munu &lt;- chi&#x27; introduces a chi-field not specified here as a quantum state, Hamiltonian, parameter space, or state space. Without a specified chi state space, dynamics, and observable mapping to metric, the emergence cannot be called a native physical operation; it is a formal analogue.</li>
+</ul>
+<h4>Holographic entropy bound</h4>
+<ul>
+<li>Symbol/equation: <code>S &lt;= 2*pi*R*E/(hbar*c); S[L] &lt;= A[B]/(4*l_P^2)</code></li>
+<li>Input: Region of space with energy E and radius R, or null hypersurface L bounded by B</li>
+<li>Transformation: Bound entropy content of a region by its boundary area</li>
+<li>Output: Upper bound on entropy S</li>
+<li>Invariant/constraint: Bounds hold only for specified gravitational/energy conditions (spherical symmetry for Bekenstein; Bousso&#x27;s light-sheet condition)</li>
+<li>Domain/scale: Semiclassical gravity, Planck-to-astrophysical scales</li>
+<li>Source quote: “$$S \leq \frac{2\pi RE}{\hbar c}$$”</li>
+</ul>
+<h4>Ryu-Takayanagi / HRT / FLM area law</h4>
+<ul>
+<li>Symbol/equation: <code>S_A = Area(gamma_A)/(4 G_N) (+ bulk entropy)</code></li>
+<li>Input: Boundary subregion A in a holographic CFT and bulk geometry</li>
+<li>Transformation: Compute minimal/extremal homologous surface</li>
+<li>Output: Entanglement entropy S_A</li>
+<li>Invariant/constraint: Requires AdS/CFT duality, large-N, classical bulk; quantum corrections via FLM</li>
+<li>Domain/scale: Holographic CFTs, semiclassical bulk</li>
+<li>Source quote: “$$S_A = \frac{\text{Area}(\gamma_A)}{4 G_N}$$”</li>
+</ul>
+<h4>Jacobson thermodynamic derivation of Einstein equations</h4>
+<ul>
+<li>Symbol/equation: <code>dQ = T dS  =&gt;  G_munu + Lambda g_munu = (8 pi G/c^4) T_munu</code></li>
+<li>Input: Local Rindler horizon, Unruh temperature T = hbar a /(2 pi c k_B), entropy dS = dA/(4 l_P^2)</li>
+<li>Transformation: Apply Clausius relation to all local horizons</li>
+<li>Output: Einstein field equations</li>
+<li>Invariant/constraint: Requires Clausius relation to hold for every local Rindler horizon</li>
+<li>Domain/scale: Semiclassical gravity</li>
+<li>Source quote: “Einstein&#x27;s equations emerge from thermodynamics!”</li>
+</ul>
+<h4>Bulk reconstruction / entanglement wedge</h4>
+<ul>
+<li>Symbol/equation: <code>A_wedge(A) subseteq pi_A(A_A)</code></li>
+<li>Input: Boundary region A and its entanglement wedge</li>
+<li>Transformation: Apply reconstruction map pi_A</li>
+<li>Output: Bulk operators in wedge(A)</li>
+<li>Invariant/constraint: Subregion/subregion duality under AdS/CFT</li>
+<li>Domain/scale: AdS/CFT</li>
+<li>Source quote: “$$\mathcal{A}_{\text{wedge}(A)} \subseteq \pi_A(\mathcal{A}_A)$$”</li>
+</ul>
+<h4>Tensor network / MERA as emergent geometry</h4>
+<ul>
+<li>Symbol/equation: <code>|Psi&gt; = sum Tr[prod_v T_v^{[i_v]}] |i_1...i_N&gt;; ds^2 = (dz^2 + dx^2)/z^2</code></li>
+<li>Input: Local tensors and bond dimensions</li>
+<li>Transformation: Contraction, coarse-graining, disentangling</li>
+<li>Output: Emergent hyperbolic geometry; entanglement entropy scaling</li>
+<li>Invariant/constraint: Bond dimension bounds entanglement; causal-cone structure</li>
+<li>Domain/scale: Lattice/tensor-network models; UV/IR scales</li>
+<li>Source quote: “MERA produces hyperbolic (AdS-like) geometry naturally:”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> &#x27;Rejection of A13.2 requires rejecting Wheeler... Bekenstein... AdS/CFT...&#x27; — rejecting the unification does not entail rejecting any of those established results; the node conflates a framework commitment with the mainstream literature it draws on.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> All mathematical objects listed (Fisher metric, Fubini-Study, Christoffel/Riemann, Knill-Laflamme, Tomita-Takesaki, category-theoretic functor) are standard well-posed mathematics. However, the category formulation &#x27;E: Info -&gt; Geom&#x27; is only formal if objects and morphisms are pinned; the node names them in prose but does not specify faithful/full/essentially surjective properties, so adjunction is asserted rather than proven.</li>
+</ul>
+<h4>Fisher information metric</h4>
+<ul>
+<li>Symbol/equation: <code>g_ij(theta) = E[-d^2 log p / d theta^i d theta^j]</code></li>
+<li>Input: Parametrized statistical model p(x|theta)</li>
+<li>Transformation: Second derivative of log-likelihood, expectation over x</li>
+<li>Output: Riemannian metric on parameter manifold</li>
+<li>Invariant/constraint: Positive-definite for regular families; unique up to scaling (Chentsov); invariant under sufficient statistics</li>
+<li>Domain/scale: Statistical manifolds, any dimension</li>
+<li>Source quote: “$$g_{ij}(\theta) = \int p(x|\theta) \frac{\partial \log p}{\partial \theta^i} \frac{\partial \log p}{\partial \theta^j} dx$$”</li>
+</ul>
+<h4>Fubini-Study metric from quantum Fisher information</h4>
+<ul>
+<li>Symbol/equation: <code>ds^2_FS = &lt;dpsi|dpsi&gt;/&lt;psi|psi&gt; - |&lt;psi|dpsi&gt;|^2/&lt;psi|psi&gt;^2</code></li>
+<li>Input: Projective Hilbert space states</li>
+<li>Transformation: Pullback of Hilbert metric</li>
+<li>Output: Fubini-Study metric</li>
+<li>Invariant/constraint: Unitary invariance; Chentsov-type uniqueness on quantum states</li>
+<li>Domain/scale: Quantum state space</li>
+<li>Source quote: “The Fisher metric on quantum states reproduces the Fubini-Study metric on projective Hilbert space:”</li>
+</ul>
+<h4>Emergent metric from information distance</h4>
+<ul>
+<li>Symbol/equation: <code>g_munu(x) = lim_{eps-&gt;0} D(I(x), I(x+eps mu))D(I(x), I(x+eps nu))/eps^2</code></li>
+<li>Input: Information distance D and a chi-field information function I</li>
+<li>Transformation: Second-order small-epsilon limit</li>
+<li>Output: Metric tensor candidate g_munu</li>
+<li>Invariant/constraint: Requires D to be a metric-like divergence and the limit to exist; C^2 regularity</li>
+<li>Domain/scale: Continuum limit of an information manifold</li>
+<li>Source quote: “$$g_{\mu\nu}(x) = \lim_{\epsilon \to 0} \frac{D(I(x), I(x+\epsilon \hat{\mu})) D(I(x), I(x+\epsilon \hat{\nu}))}{\epsilon^2}$$”</li>
+</ul>
+<h4>Christoffel and Riemann from g_munu</h4>
+<ul>
+<li>Symbol/equation: <code>Gamma^lambda_munu = (1/2) g^{lambda sigma}(d_mu g_{nu sigma} + ... - d_sigma g_munu); R from Gamma</code></li>
+<li>Input: Metric g_munu</li>
+<li>Transformation: Standard differential-geometry operators</li>
+<li>Output: Connection and curvature</li>
+<li>Invariant/constraint: Metricity and torsion-free conditions</li>
+<li>Domain/scale: Pseudo-Riemannian manifolds</li>
+<li>Source quote: “$$\Gamma^\lambda_{\mu\nu} = \frac{1}{2} g^{\lambda\sigma}(\partial_\mu g_{\nu\sigma} + \partial_\nu g_{\mu\sigma} - \partial_\sigma g_{\mu\nu})$$”</li>
+</ul>
+<h4>Knill-Laflamme error-correction condition</h4>
+<ul>
+<li>Symbol/equation: <code>P_C E_a^dagger E_b P_C = c_ab P_C</code></li>
+<li>Input: Code subspace C and error set {E_a}</li>
+<li>Transformation: Projection onto code space</li>
+<li>Output: Conditions for correctable errors</li>
+<li>Invariant/constraint: Proportionality to identity on code space</li>
+<li>Domain/scale: Quantum error correction</li>
+<li>Source quote: “$$P_C E_a^\dagger E_b P_C = c_{ab} P_C$$”</li>
+</ul>
+<h4>Tomita-Takesaki modular theory</h4>
+<ul>
+<li>Symbol/equation: <code>rho_A = e^{-K_A}/Z; sigma_t(O) = e^{iK_A t} O e^{-iK_A t}</code></li>
+<li>Input: von Neumann algebra M with cyclic separating state Omega</li>
+<li>Transformation: Modular operator Delta_Omega generates modular flow</li>
+<li>Output: One-parameter automorphism group of M</li>
+<li>Invariant/constraint: Cyclic and separating vector required; uniqueness (Tomita-Takesaki)</li>
+<li>Domain/scale: Operator algebras / algebraic QFT</li>
+<li>Source quote: “$$\sigma_t(\mathcal{O}) = e^{iK_A t} \mathcal{O} e^{-iK_A t}$$”</li>
+</ul>
+<h4>Category-theoretic emergence functor</h4>
+<ul>
+<li>Symbol/equation: <code>E: Info -&gt; Geom; Hom_Geom(E(I), M) = Hom_Info(I, H(M))</code></li>
+<li>Input: Information structures and information-preserving maps</li>
+<li>Transformation: Apply functor E</li>
+<li>Output: Geometric spaces and local isometries</li>
+<li>Invariant/constraint: Functoriality; adjunction with encoding H</li>
+<li>Domain/scale: Abstract category theory</li>
+<li>Source quote: “$$E: \text{Info} \to \text{Geom}$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Calling the emergence functor E an &#x27;adjunction&#x27; without certificates — also &#x27;All geometric quantities derive from information structure&#x27; is asserted for the not-yet-specified chi metric.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>structural_correspondence</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The &#x27;bit&#x27; as yes/no answer is a linguistic/propositional primitive, and the claim &#x27;its derive from bits&#x27; has the form of a term-by-term correspondence (it &lt;-&gt; bit); however no explicit invariant mapping or measurement of bit-to-geometry correspondence is given, so this remains a structural correspondence at best, and mostly a metaphor outside the exact AdS/CFT contexts.</li>
+</ul>
+<h4>Binary-question encoding (Wheeler)</h4>
+<ul>
+<li>Symbol/equation: <code>N/A (bits = yes/no answers)</code></li>
+<li>Input: Observer-posed yes/no questions</li>
+<li>Transformation: Apparatus-elicited binary answer</li>
+<li>Output: A bit; composite bits compose to &#x27;it&#x27;</li>
+<li>Invariant/constraint: Information-primacy thesis (framework commitment, not empirically checkable in general)</li>
+<li>Domain/scale: Metaphorical/ontological</li>
+<li>Source quote: “Every it—every particle, every field of force, even the spacetime continuum itself—derives its function, its meaning, its very existence entirely...”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> &#x27;The chi-field is the source of all bits&#x27; treats a metaphysical identification as a linguistic property.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> Wheeler&#x27;s participatory universe is invoked, but the node specifies no observable, scale, or operational correlate of consciousness; the step from &#x27;observer&#x27; to &#x27;chi-field configuration&#x27; requires an additional philosophical/ontological premise.</li>
+</ul>
+<h4>Participatory observation</h4>
+<ul>
+<li>Symbol/equation: <code>N/A</code></li>
+<li>Input: Observer</li>
+<li>Transformation: Poses yes/no questions to apparatus</li>
+<li>Output: Actualized bits contributing to spacetime</li>
+<li>Invariant/constraint: Requires &#x27;participatory universe&#x27; metaphysical premise</li>
+<li>Domain/scale: Philosophical cosmology</li>
+<li>Source quote: “Observers are chi-field configurations that elicit bits”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating &#x27;observer&#x27; as a load-bearing variable for metric emergence without producing a cognitive model.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The node makes no claims about affect, valence, or emotional states; the word &#x27;coherence&#x27; in the Dynamics Panel is a formal consistency term, not an affective one. Inserting emotion here would be manufacture.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> None present.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> Lean/Z3 runs establish only that the displayed conditional is consistent under stated premises. The node itself warns that &#x27;Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges.&#x27; The inference chain is formal, not substantive.</li>
+</ul>
+<h4>Consistency of the formal conditional</h4>
+<ul>
+<li>Symbol/equation: <code>Premises |- g_munu = F[g_ij(chi)]</code></li>
+<li>Input: Stated premises (chi-field with parameter family, F functional)</li>
+<li>Transformation: Lean/Z3 derivation of consistency</li>
+<li>Output: Satisfiable formal conditional</li>
+<li>Invariant/constraint: Only what is in the premises; no new axioms</li>
+<li>Domain/scale: Formal logic / specification</li>
+<li>Source quote: “Requires typed domains, regularity assumptions, and a distinction between model definition and physical truth.”</li>
+</ul>
+<h4>Conditional implication from framework premises</h4>
+<ul>
+<li>Symbol/equation: <code>A13.1 + BC6 |- A13.2 (as stated)</code></li>
+<li>Input: Stated upstream dependency BC6</li>
+<li>Transformation: Deductive implication chain</li>
+<li>Output: Conditioned conclusion</li>
+<li>Invariant/constraint: Non-circularity: do not use downstream to prove upstream</li>
+<li>Domain/scale: Logical structure</li>
+<li>Source quote: “It prevents ambiguous or ungrounded assumptions regarding Geometry From Information.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading Lean consistency as evidence of the physics — the node flags this, but the Collapse-radius rhetoric leans the other way.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>{&#x27;from&#x27;: &#x27;physics.S &lt;= A/(4l_P^2)&#x27;, &#x27;to&#x27;: &#x27;mathematics.Fisher/FS metric on quantum states&#x27;, &#x27;basis&#x27;: &quot;Both relate state-space information content to geometric area — this is the surface underwriting &#x27;geometry from information&#x27; in standard holography.&quot;}</li>
+<li>{&#x27;from&#x27;: &#x27;mathematics.Fisher metric&#x27;, &#x27;to&#x27;: &#x27;mathematics.Riemannian geometry&#x27;, &#x27;basis&#x27;: &quot;Chentsov&#x27;s theorem: unique-up-to-scaling invariant metric; this is the strong formal backbone.&quot;}</li>
+<li>{&#x27;from&#x27;: &#x27;mathematics.Knill-Laflamme&#x27;, &#x27;to&#x27;: &#x27;physics.Holographic code + bulk reconstruction&#x27;, &#x27;basis&#x27;: &#x27;Standard result in the holographic QEC literature; the node cites the condition correctly.&#x27;}</li>
+<li>{&#x27;from&#x27;: &#x27;logic.LEAN consistency&#x27;, &#x27;to&#x27;: &#x27;node_status framework_commitment&#x27;, &#x27;basis&#x27;: &quot;Consistent with the node&#x27;s self-description; the warrant panel correctly limits scope.&quot;}</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>{&#x27;from&#x27;: &#x27;chi-field&#x27;, &#x27;to&#x27;: &#x27;Fisher parameter space / tensor network&#x27;, &#x27;premise_required&#x27;: &#x27;An ontological identification of chi with pre-geometric information (framework commitment, not derivable).&#x27;}</li>
+<li>{&#x27;from&#x27;: &#x27;participatory observer&#x27;, &#x27;to&#x27;: &#x27;detector in a chi model&#x27;, &#x27;premise_required&#x27;: &#x27;A cognitive/physical model of the observer not supplied.&#x27;}</li>
+<li>{&#x27;from&#x27;: &#x27;g_munu &lt;- chi&#x27;, &#x27;to&#x27;: &#x27;Einstein equations&#x27;, &#x27;premise_required&#x27;: &#x27;A derivation that the chi-induced metric satisfies EFE, or a matching to Jacobson/RT at leading order in some regime.&#x27;}</li>
+<li>{&#x27;from&#x27;: &#x27;theology (Logos/created order)&#x27;, &#x27;to&#x27;: &#x27;chi-field&#x27;, &#x27;premise_required&#x27;: &#x27;Explicit theological bridge; the node flags this in §2.3 but does not admit it — correctly kept as a bridge candidate.&#x27;}</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>{&#x27;issue&#x27;: &#x27;Rhetoric vs. status&#x27;, &#x27;detail&#x27;: &quot;The &#x27;Collapse radius: CRITICAL&#x27; and &#x27;Rejection requires rejecting Wheeler... AdS/CFT...&#x27; framing conflicts with the stated status &#x27;framework_commitment&#x27; and &#x27;LEAN_SPECIFICATION&#x27; verification. Standard results are not evidence for the unification.&quot;}</li>
+<li>{&#x27;issue&#x27;: &#x27;Riemannian vs Lorentzian&#x27;, &#x27;detail&#x27;: &quot;Fisher/Fubini-Study metrics are Riemannian (positive definite); spacetime metric is Lorentzian. The node writes &#x27;ds^2&#x27; and &#x27;g_munu&#x27; interchangeably across signatures without a stated analytic continuation or Lorentzian analogue. This is a substantive gap.&quot;}</li>
+<li>{&#x27;issue&#x27;: &#x27;Circle in the funnel&#x27;, &#x27;detail&#x27;: &quot;Some listed &#x27;sub-results&#x27; (RT, Jacobson) already take a metric or holographic duality as inputs. Using them as evidence of metric emergence risks circularity if chi is not independently specified.&quot;}</li>
+<li>{&#x27;issue&#x27;: &#x27;Surface area vs. non-area-law states&#x27;, &#x27;detail&#x27;: &#x27;The area law S_A ~ |dA| is stated but is violated for highly excited/gapped/topological states; the node does not mark the regime.&#x27;}</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>{&#x27;term&#x27;: &#x27;chi-field&#x27;, &#x27;needed&#x27;: &#x27;State space, algebra, inner product, Hamiltonian/dynamics, and metric construction&#x27;}</li>
+<li>{&#x27;term&#x27;: &#x27;F (functional)&#x27;, &#x27;needed&#x27;: &#x27;Explicit functional form or a theorem that such F exists uniquely under stated conditions&#x27;}</li>
+<li>{&#x27;term&#x27;: &#x27;Info category&#x27;, &#x27;needed&#x27;: &#x27;Full object/morphism definition with functoriality proof, not just prose&#x27;}</li>
+<li>{&#x27;term&#x27;: &quot;emergence &#x27;limit&#x27;&quot;, &#x27;needed&#x27;: &#x27;Precise continuum limit (eps -&gt; 0) that yields a metric in the correct signature&#x27;}</li>
+<li>{&#x27;term&#x27;: &#x27;observer&#x27;, &#x27;needed&#x27;: &#x27;Operational definition distinguishing detector from cognitive agent&#x27;}</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>{&#x27;test&#x27;: &#x27;Derive Einstein equations from a specified chi-field via Jacobson-type argument in a particular regime (fixed Lambda, fixed G); check whether the derivation requires chi to satisfy any independent constraint.&#x27;, &#x27;why&#x27;: &#x27;Converts g_munu &lt;- chi from formal analogue to a constrained physical model.&#x27;}</li>
+<li>{&#x27;test&#x27;: &#x27;Fix a specific MERA/HaPPY realization with a named chi correspondence and compute a known observable (entanglement entropy of a standard subregion); verify that the emergent metric matches AdS metric without tuning.&#x27;, &#x27;why&#x27;: &#x27;Provides a concrete worked example on which critics can check the claim.&#x27;}</li>
+<li>{&#x27;test&#x27;: &#x27;State and prove or refute the categories Info, Geom and the claimed adjunction; check whether the functor E is faithful/full.&#x27;, &#x27;why&#x27;: &#x27;Turns the category-theoretic framing from schematic to load-bearing.&#x27;}</li>
+<li>{&#x27;test&#x27;: &#x27;Compare A13.2 against a rival non-emergent framework for a signature prediction (e.g., Page curve numerics or Bekenstein bound at a specific scale); if A13.2 predicts a different correction term, check it against data.&#x27;, &#x27;why&#x27;: &#x27;Distinguishes framework-commitment from empirical conjecture.&#x27;}</li>
+<li>{&#x27;test&#x27;: &quot;Prove non-circularity: the chi-field&#x27;s metric construction must not assume a metric on chi.&quot;}</li>
+<li>{&#x27;test&#x27;: &#x27;Specify signature conventions (Lorentzian vs Euclidean) throughout, and explicitly bridge the Riemannian Fisher metric to a Lorentzian spacetime via a named construction (e.g., deformation, complexification, or spinor-mediated prescription).&#x27;, &#x27;why&#x27;: &#x27;Resolves the largest literal gap between stated mathematics and the physics claim.&#x27;}</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: </li>
+<li>Operation badges: </li>
+<li>Warning badges: </li>
+<li>Boundary: </li>
+</ul></body></html>

@@ -1,0 +1,229 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: P9.3 — Information Preserved Under Grace</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: P9.3</h1>
+<p>&gt; Source <code>100_P9_3_Information_Preserved_Under_Grace.md</code> · SHA-256 <code>004481cfdfa4ccc5692fd3e4eb2a928f9bb62269b1661c89fd814284e77c5bc2</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>P9.3 asserts that a &#x27;grace operator&#x27; G acting on a moral degree of freedom (sigma: -1 -&gt; +1) leaves identity-sector information invariant, so the pre-grace and post-grace person are claimed isomorphic as information structures. It is a property/framework-extended claim in the Moral domain, supported by quantum-channel trace preservation, a commutator argument, category-theoretic functor language, and a self-styled identity theorem, plus theological interpretation (continuity of the saved person).</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The math is standard quantum-information and field-theory machinery (CPTP channels, commutators, continuity equations), but no physical state space, Hamiltonian, measurable observable, energy scale, or experimental protocol is specified for the &#x27;grace operator&#x27; or &#x27;soul field&#x27;. It is a valid formal model, not established physics.</li>
+</ul>
+<h4>Grace channel applied to soul density matrix</h4>
+<ul>
+<li>Symbol/equation: <code>G(rho) = sum_k K_k rho K_k^dagger, K_1=|+&gt;&lt;+|, K_2=|+&gt;&lt;-|</code></li>
+<li>Input: Soul density matrix rho on H_identity (x) H_moral</li>
+<li>Transformation: Kraus map with completeness K_1^†K_1 + K_2^†K_2 = I</li>
+<li>Output: Post-grace density matrix with sigma = +1 sector populated</li>
+<li>Invariant/constraint: Trace preservation Tr(G(rho)) = Tr(rho)</li>
+<li>Domain/scale: Abstract Hilbert space; no stated energy, length, or time scale</li>
+<li>Source quote: “Tr(\mathcal{G}(\rho)) = \text{Tr}(\rho)”</li>
+</ul>
+<h4>Soul number conservation</h4>
+<ul>
+<li>Symbol/equation: <code>[\hat{G}, \hat{N}_S] = 0 with H_soul = H_identity (x) H_moral</code></li>
+<li>Input: Observable N_S on identity factor</li>
+<li>Transformation: Commutator with G_total = I_identity (x) G_moral</li>
+<li>Output: Expectation of N_S unchanged</li>
+<li>Invariant/constraint: N_S is conserved under grace</li>
+<li>Domain/scale: Abstract operator algebra</li>
+<li>Source quote: “[\hat{G}, \hat{N}_S] = 0”</li>
+</ul>
+<h4>Soul current continuity</h4>
+<ul>
+<li>Symbol/equation: <code>(\partial^2 + m_S^2)\psi_S = J_S ; \partial_\mu j_S^\mu = 0</code></li>
+<li>Input: Soul field psi_S with source J_S</li>
+<li>Transformation: Klein-Gordon evolution under modified source</li>
+<li>Output: Conserved integrated charge N_S</li>
+<li>Invariant/constraint: Continuity equation holds</li>
+<li>Domain/scale: Field-theoretic; no numerical mass, coupling, or scale given</li>
+<li>Source quote: “\partial_\mu j_S^\mu = 0 \implies \frac{\partial \rho_S}{\partial t} + \nabla \cdot \mathbf{j}_S = 0”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treats trace preservation (a near-trivial property of any CPTP map) as evidence for preservation of a person&#x27;s identity, and treats the Klein-Gordon current as physical support without any empirical anchor.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The displayed proofs are valid algebraic manipulations within standard quantum information and category theory. Trace preservation and commutator arguments are correctly stated as mathematics. This does not certify the semantic labeling (&#x27;grace&#x27;, &#x27;soul&#x27;).</li>
+</ul>
+<h4>CPTP channel / Kraus decomposition</h4>
+<ul>
+<li>Symbol/equation: <code>G(rho) = sum_k K_k rho K_k^dagger, sum_k K_k^† K_k = I</code></li>
+<li>Input: Density operator rho</li>
+<li>Transformation: Conjugation by Kraus operators</li>
+<li>Output: Density operator, unit trace</li>
+<li>Invariant/constraint: Trace = 1 preserved</li>
+<li>Domain/scale: Operator algebra</li>
+<li>Source quote: “Completeness: K_1^dagger K_1 + K_2^dagger K_2 = |+&gt;&lt;+| + |-&gt;&lt;-| = I”</li>
+</ul>
+<h4>Commutator conservation argument</h4>
+<ul>
+<li>Symbol/equation: <code>[A,B]=0 =&gt; &lt;A&gt;_after = &lt;A&gt;_before under identity action on other factor</code></li>
+<li>Input: Two observables on tensor factors</li>
+<li>Transformation: Channel acting on one factor only</li>
+<li>Output: Invariant expectation value</li>
+<li>Invariant/constraint: Factorized action</li>
+<li>Domain/scale: Operator algebra</li>
+<li>Source quote: “[N_S, G_total] = [sum_i |i&gt;&lt;i| tensor I, I tensor G] = sum_i |i&gt;&lt;i| tensor [I, G] = 0”</li>
+</ul>
+<h4>Categorical morphism / functor</h4>
+<ul>
+<li>Symbol/equation: <code>F: Info -&gt; Moral, F(rho) = Tr(sigma_hat rho) . |sigma&gt;</code></li>
+<li>Input: Information-bearing state (object)</li>
+<li>Transformation: Morphism preserving information measure</li>
+<li>Output: Moral-category content</li>
+<li>Invariant/constraint: Information measure preserved along morphism</li>
+<li>Domain/scale: Category theory</li>
+<li>Source quote: “G is a morphism in Info (not just in the larger category of all quantum operations).”</li>
+</ul>
+<h4>Von Neumann entropy identity on pure states</h4>
+<ul>
+<li>Symbol/equation: <code>S(rho) = -Tr(rho ln rho); S(G(|psi&gt;&lt;psi|)) = S(|+&gt;&lt;+|) = 0</code></li>
+<li>Input: Pure state</li>
+<li>Transformation: Grace channel</li>
+<li>Output: Pure state</li>
+<li>Invariant/constraint: Entropy stays zero</li>
+<li>Domain/scale: Quantum information</li>
+<li>Source quote: “Entropy unchanged for pure states. The transformation is unitary-like on pure states (maps pure to pure).”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Claims G is &#x27;unitary-like on pure states&#x27; while the given Kraus operators project onto a fixed |+&gt; basis, which is a rank-1 channel, not unitary-like — this collapses the moral factor, not merely flips it.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The node&#x27;s core claim is carried by a metaphor (&#x27;sign flip&#x27;) and a word-level conflation of &#x27;information&#x27; with &#x27;person&#x27;; the math supports a labeled quantity, the language performs the bridge to personal identity.</li>
+</ul>
+<h4>Sign-flip as metaphorical identity preservation</h4>
+<ul>
+<li>Symbol/equation: <code>sigma = -1 -&gt; sigma = +1</code></li>
+<li>Input: Moral orientation label</li>
+<li>Transformation: Sign flip</li>
+<li>Output: Same identity, opposite orientation</li>
+<li>Invariant/constraint: Identity unaffected by orientation label</li>
+<li>Domain/scale: Natural-language metaphor</li>
+<li>Source quote: “Grace preserves information — identity persists through sign flip.”</li>
+</ul>
+<h4>Noun substitution: &#x27;information&#x27; -&gt; &#x27;person&#x27;</h4>
+<ul>
+<li>Symbol/equation: <code>I(psi) preserved =&gt; person preserved</code></li>
+<li>Input: Technical term &#x27;information&#x27;</li>
+<li>Transformation: Reinterpretation as personal identity</li>
+<li>Output: Theological claim about persons</li>
+<li>Invariant/constraint: Requires an unstated premise equating information continuity with personal continuity</li>
+<li>Domain/scale: Rhetorical/philosophical</li>
+<li>Source quote: “The saved person IS the person who was lost, now found.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reads &#x27;the saved person IS the person who was lost&#x27; as a result of an information theorem, when it is a definitional/linguistic move.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> Consciousness continuity is asserted via Phi but no independent definition, measurement, or empirical protocol for Phi on the &#x27;soul&#x27; is supplied. Bridges to actual consciousness science are interpretive.</li>
+</ul>
+<h4>Integrated-information preservation claim</h4>
+<ul>
+<li>Symbol/equation: <code>Phi(G|psi&gt;) &gt;= Phi(|psi&gt;), Phi_after = Phi_before + Delta Phi_grace, Delta Phi_grace &gt;= 0</code></li>
+<li>Input: Pre-grace integrated-information value</li>
+<li>Transformation: Grace increases coherence with &#x27;chi-field&#x27;</li>
+<li>Output: Post-grace Phi no less than before</li>
+<li>Invariant/constraint: Phi non-decreasing under grace</li>
+<li>Domain/scale: IIT-based; no measurement protocol given</li>
+<li>Source quote: “\Phi_{after} = \Phi_{before} + \Delta\Phi_{grace}”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Asserts &#x27;grace doesn&#x27;t decrease integration&#x27; as if a physical constraint, when it is a stipulation on an undefined chi-field coupling.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>structural_correspondence</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> Emotional continuity is claimed as memory-correlation preservation, which is a structural claim about tensor factorization, not an account of affect. It is a term-by-term correspondence only under an unstated redefinition of emotion as memory structure.</li>
+</ul>
+<h4>Affective continuity via memory entanglement</h4>
+<ul>
+<li>Symbol/equation: <code>(G (x) I_memory)|psi&gt; = sum_i c_i G|soul_i&gt; (x) |memory_i&gt;</code></li>
+<li>Input: Entangled soul-memory state</li>
+<li>Transformation: Channel acting only on soul factor</li>
+<li>Output: Same memory correlations, flipped soul orientation</li>
+<li>Invariant/constraint: Entanglement coefficients c_i unchanged</li>
+<li>Domain/scale: Abstract; no valence/arousal model given</li>
+<li>Source quote: “The soul remembers being sigma = -1 even after becoming sigma = +1.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> &#x27;Trauma may be reframed but not erased&#x27; is a pastoral-theological claim presented as an implication of a channel&#x27;s tensor structure.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The trace-preservation proof is a genuine formal derivation. The &#x27;Personal Identity Theorem&#x27; is an argument schema with undischarged premises (psychological and causal continuity), so the strongest justified conclusion is that it is valid only conditional on those premises.</li>
+</ul>
+<h4>Derivation of trace preservation</h4>
+<ul>
+<li>Symbol/equation: <code>Tr(G(rho)) = Tr(I rho) = Tr(rho) = 1</code></li>
+<li>Input: CPTP channel + identity completeness</li>
+<li>Transformation: Cyclic property of trace</li>
+<li>Output: Trace = 1</li>
+<li>Invariant/constraint: Sum K_k^†K_k = I</li>
+<li>Domain/scale: Formal proof</li>
+<li>Source quote: “QED: Trace is preserved []”</li>
+</ul>
+<h4>Identity theorem argument (enthymematic)</h4>
+<ul>
+<li>Symbol/equation: <code>P9.2 + trace preservation =&gt; personal identity preserved</code></li>
+<li>Input: Premises: voluntary coupling preserved (P9.2), trace preserved</li>
+<li>Transformation: Three-criteria argument (information, psychological, causal continuity)</li>
+<li>Output: Personal identity preserved</li>
+<li>Invariant/constraint: All three criteria must actually be established</li>
+<li>Domain/scale: Argument schema</li>
+<li>Source quote: “If voluntary coupling is preserved ([[077_P9.2_Voluntary-Coupling-Preserved|P9.2]]) and trace is preserved (channel CPTP), then personal identity is preserved through grace.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Presents a theorem with &#x27;QED&#x27; where the conclusion (identity) depends on definitions of &#x27;person&#x27;, &#x27;psychological continuity&#x27;, and &#x27;causal continuity&#x27; that are not formalized in the node.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>{&#x27;from&#x27;: &#x27;mathematics.trace preservation&#x27;, &#x27;to&#x27;: &#x27;logic.identity theorem premise&#x27;, &#x27;relation&#x27;: &#x27;supplies premise 2 of the identity argument&#x27;, &#x27;strength&#x27;: &#x27;high&#x27;}</li>
+<li>{&#x27;from&#x27;: &#x27;physics.soul-number commutator&#x27;, &#x27;to&#x27;: &#x27;mathematics.commutator conservation&#x27;, &#x27;relation&#x27;: &#x27;instance of the general commutator argument&#x27;, &#x27;strength&#x27;: &#x27;high&#x27;}</li>
+<li>{&#x27;from&#x27;: &#x27;language.sign-flip metaphor&#x27;, &#x27;to&#x27;: &#x27;physics.sigma operator&#x27;, &#x27;relation&#x27;: &#x27;metaphor grounded in a symbol appearing in the math&#x27;, &#x27;strength&#x27;: &#x27;medium&#x27;}</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>{&#x27;bridge&#x27;: &#x27;information preservation -&gt; personal identity preservation&#x27;, &#x27;premise_required&#x27;: &#x27;Identification of personal identity with information continuity (plus psychological and causal continuity) — a philosophical premise not derived in the node&#x27;, &#x27;status&#x27;: &#x27;interpretive_bridge&#x27;}</li>
+<li>{&#x27;bridge&#x27;: &#x27;chi-field coherence -&gt; integrated information Phi increase&#x27;, &#x27;premise_required&#x27;: &#x27;A defined chi-field (D2.2) and an operational Phi measure on the soul state&#x27;, &#x27;status&#x27;: &#x27;proposed&#x27;}</li>
+<li>{&#x27;bridge&#x27;: &#x27;soul-field Klein-Gordon equation -&gt; physical soul&#x27;, &#x27;premise_required&#x27;: &#x27;Empirical anchoring of psi_S as a physical field with measurable mass m_S and source J_S&#x27;, &#x27;status&#x27;: &#x27;proposed&#x27;}</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>{&#x27;conflict&#x27;: &quot;The Kraus operators K_1=|+&gt;&lt;+|, K_2=|+&gt;&lt;-| form a rank-1 channel that maps every input to |+&gt; (destroys coherence in H_moral), yet the text calls it &#x27;unitary-like on pure states&#x27; and says information is preserved. A rank-1 channel is not unitary-like and loses relative-phase information in the moral factor.&quot;, &#x27;severity&#x27;: &#x27;high&#x27;}</li>
+<li>{&#x27;conflict&#x27;: &quot;Trace preservation is called &#x27;no information loss&#x27;, but trace preservation holds for any CPTP channel, including fully depolarizing channels that destroy information. The node conflates normalization with information preservation.&quot;, &#x27;severity&#x27;: &#x27;high&#x27;}</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>Operational definition of &#x27;information measure I&#x27; on soul states (Shannon, von Neumann, or Phi — the node lists possibilities)</li>
+<li>Hilbert space H_identity and H_moral with explicit bases and dimension</li>
+<li>Definition of &#x27;soul number&#x27; N_S beyond the formal operator (what grounds it physically?)</li>
+<li>Definition of &#x27;person&#x27; operative in the identity theorem</li>
+<li>Definition and status of the chi-field (points to D2.2 but does not resolve)</li>
+<li>Whether G&#x27;s domain includes mixed states and how it treats them</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>Compute von Neumann entropy before/after for a mixed input rho under the specified K_1,K_2 — expect collapse to |+&gt;, since the channel is rank-1; this tests the node&#x27;s own math.</li>
+<li>Z3 check of the &#x27;Personal Identity Theorem&#x27; as stated to enumerate which premises are load-bearing and whether it is trivially true or contentful.</li>
+<li>Lean formalization of the commutator argument to confirm the tensor-factorization premise does not smuggle conclusions.</li>
+<li>Specify a pre/post-conversion longitudinal protocol for memory and skill retention with controls, to make Predictions 1-4 falsifiable.</li>
+<li>Define Phi operationally on the proposed state and specify a measurement; otherwise the Phi claim is unfalsifiable.</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: State a claimed information-invariance of personal identity under a &#x27;grace&#x27; transformation, using quantum-channel trace preservation as formal support.</li>
+<li>Operation badges: CPTP channel, commutator conservation, categorical morphism, Klein-Gordon current, identity theorem (conditional)</li>
+<li>Warning badges: rank-1 channel mislabeled unitary-like, trace preservation is not information preservation, Z3/Lean does not certify theology, chi-field and soul-field undefined physically, personal identity derived from an unstated philosophical premise</li>
+<li>Boundary: P9.3 establishes, at best, that a formally specified CPTP map on a partitioned Hilbert space leaves the identity-factor observable invariant; it does not establish that a theological act of grace exists, that persons are information structures, or that the saved person is numerically the same as the lost person without additional philosophical and theological premises.</li>
+</ul></body></html>

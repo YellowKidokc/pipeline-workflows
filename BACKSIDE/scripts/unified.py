@@ -173,6 +173,9 @@ def main(argv=None):
             value = json.loads(path.read_text(encoding='utf-8'))
             if 'stages' in value:
                 result['workflows'].append({'name': value['name'], 'description': value.get('description', ''), 'stages': len(value['stages'])})
+            elif value.get('execution') == 'local-service':
+                result['workflows'].append({'name': value['name'], 'description': value.get('description', ''),
+                                            'execution': 'local-service', 'launcher': value['launcher']})
     elif args.command == 'run':
         result = run_workflow(args.workflow, args.packet, args.execute, not args.no_resume, profile=args.profile, model=args.model)
     elif args.command == 'watch':

@@ -1,0 +1,348 @@
+{
+  "goal_id": "API-69.1",
+  "task": "axiom_operator_map",
+  "ok": true,
+  "error": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "tokens": 31655,
+  "reply": {
+    "node_id": "T12.2",
+    "node_title": "Hell As Low-Phi Attractor",
+    "node_kind": "theorem",
+    "summary": "Defines 'Hell' as the low-Φ attractor of a proposed soul-dynamics system, using a scalar evolution equation for integrated information Φ with moral sign σ = −1, Lyapunov stability, basin/separatrix, mutual-information decay, Fisher geometry, and category-theoretic terminality. Mathematical attractor theory is internally coherent; the identification of Φ with 'soul coherence', σ with 'vice', and the attractor with Hell are interpretive bridges, not physics.",
+    "lenses": {
+      "physics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Damped monotone decay of an order parameter",
+            "symbol_or_equation": "dΦ/dt = σ·Γ(Φ) − λ·D(Φ); for σ=−1: dΦ/dt = −Γ(Φ) − λD(Φ) < 0 ∀Φ>0",
+            "input": "State (Φ, σ, t) with Φ ∈ [0, Φ_max], σ ∈ {−1,+1}",
+            "transformation": "Deterministic ODE integration in time; σ=−1 makes the RHS strictly negative",
+            "output": "Monotonically decreasing Φ(t) → ε (minimal non-zero coherence)",
+            "invariant_or_constraint": "Sign convention σ=−1; Γ>0 increasing, D>0 decreasing; λ>0",
+            "boundary_conditions": [
+              "Φ ∈ [0, Φ_max]",
+              "Φ = ε fixed point",
+              "σ = −1 region"
+            ],
+            "domain_and_scale": "Abstract phase space 'soul space'; no physical units, no measured Φ, no calibration of Γ, D, λ",
+            "source_quote": "$$\\frac{d\\Phi}{dt} = -\\Gamma(\\Phi) - \\lambda D(\\Phi) < 0 \\quad \\forall \\Phi > 0$$"
+          },
+          {
+            "name": "Lyapunov asymptotic stability of fixed point",
+            "symbol_or_equation": "V(Φ) = Φ − ε; dV/dt = dΦ/dt < 0 for Φ > ε",
+            "input": "Scalar candidate Lyapunov function on Φ ≥ ε",
+            "transformation": "Check V ≥ 0, V=0 iff Φ=ε, V̇<0 off the fixed point",
+            "output": "Φ = ε is asymptotically stable",
+            "invariant_or_constraint": "Requires σ=−1 for the derivative sign",
+            "boundary_conditions": [
+              "Domain Φ ≥ ε",
+              "σ = −1"
+            ],
+            "domain_and_scale": "Abstract dynamical system only",
+            "source_quote": "By Lyapunov's theorem, Phi = epsilon is asymptotically stable."
+          },
+          {
+            "name": "Basin of attraction with separatrix",
+            "symbol_or_equation": "B(A_low) = {(Φ,−1,t) : Φ ∈ (0, Φ_max]}; Σ = {(Φ,0,t)}",
+            "input": "Initial condition in phase space",
+            "transformation": "Forward flow map φ_t",
+            "output": "All σ=−1 states converge to A_low; σ=0 hypersurface divides basins",
+            "invariant_or_constraint": "Attractor A must be compact, invariant, minimal",
+            "boundary_conditions": [
+              "σ = 0 separatrix",
+              "σ = +1 not covered here (belongs to T12.1)"
+            ],
+            "domain_and_scale": "Abstract phase space",
+            "source_quote": "The entire positive-Phi space with sigma = -1 flows to the low-Phi attractor."
+          }
+        ],
+        "why_this_status": "The ODE, fixed-point, Lyapunov, and basin constructions are legitimate dynamical-systems mathematics, but there is no physical state space, units, measurable observable, or proposed empirical test tying Φ to any physical quantity. It is a valid formal model, not native physics.",
+        "what_would_verify_it": [
+          "Operational definition of Φ with units and a measurement protocol",
+          "Calibration of Γ(Φ), D(Φ), λ from data",
+          "An empirical prediction distinguishing σ=−1 dynamics from a null model",
+          "Independent replication of any claimed correlation with moral/psychological outcomes"
+        ],
+        "nearest_overclaim": "Calling the attractor theorem 'physical grounding' for Hell or 'eschatological physics' (the node itself says 'physical grounding' and 'physics' in the impact section)."
+      },
+      "mathematics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "high",
+        "operations": [
+          {
+            "name": "Attractor definition and existence theorem",
+            "symbol_or_equation": "A compact, invariant, minimal set with d(φ_t(x),A)→0",
+            "input": "Flow φ_t on phase space P",
+            "transformation": "Set-theoretic + topological convergence conditions",
+            "output": "Theorem: A = {(Φ,σ,t) : Φ=ε, σ=−1} is an attractor",
+            "invariant_or_constraint": "Compactness, invariance, minimality",
+            "boundary_conditions": [
+              "σ = −1",
+              "ε minimal non-zero coherence"
+            ],
+            "domain_and_scale": "Abstract ODE model",
+            "source_quote": "Given the evolution equation with sigma = -1, the set A = {(Phi, sigma, t) : Phi = epsilon, sigma = -1} is an attractor."
+          },
+          {
+            "name": "Linearization / stability coefficient",
+            "symbol_or_equation": "d(δΦ)/dt = [−Γ'(ε) − λD'(ε)]·δΦ",
+            "input": "Perturbation δΦ about Φ*=ε",
+            "transformation": "First-order Taylor expansion of RHS",
+            "output": "Negative coefficient → local stability",
+            "invariant_or_constraint": "Γ'(ε) > 0 and D'(ε) < 0",
+            "boundary_conditions": [
+              "Neighborhood of ε"
+            ],
+            "domain_and_scale": "Local linear analysis",
+            "source_quote": "Since Gamma'(epsilon) > 0 and D'(epsilon) < 0, the coefficient is negative, confirming Phi* = epsilon is a stable attractor."
+          },
+          {
+            "name": "Mutual-information decay inequality",
+            "symbol_or_equation": "I(A:B) = H(A)+H(B)−H(A,B); dI(A:B)/dt < 0 under σ=−1",
+            "input": "Bipartite distribution over the two 'soul subsystems'",
+            "transformation": "Entropy bookkeeping under the assumed dynamics",
+            "output": "Decreasing mutual information; channel capacity C → 0",
+            "invariant_or_constraint": "Requires joint dynamics to contract correlations (asserted, not derived)",
+            "boundary_conditions": [
+              "σ = −1 regime"
+            ],
+            "domain_and_scale": "Abstract information-theoretic model",
+            "source_quote": "Under sigma = -1 dynamics: $$\\frac{dI(A:B)}{dt} < 0$$"
+          },
+          {
+            "name": "Category-theoretic terminal object",
+            "symbol_or_equation": "∀S ∈ Ob(Soul_{σ=−1}), ∃! f: S → A_low",
+            "input": "Category Soul with objects (Φ,σ) and morphisms φ_{t1,t2}",
+            "transformation": "Uniqueness of trajectory-morphism to attractor",
+            "output": "A_low as terminal object in the σ=−1 subcategory",
+            "invariant_or_constraint": "Uniqueness presupposes deterministic flow and full forward-completeness of morphisms",
+            "boundary_conditions": [
+              "Subcategory restricted to σ = −1"
+            ],
+            "domain_and_scale": "Abstract categorical restatement",
+            "source_quote": "The low-Phi attractor is a terminal object in the subcategory Soul_{sigma=-1}"
+          }
+        ],
+        "why_this_status": "The constructions (attractor, Lyapunov, basin, terminal object) are recognized mathematics and internally coherent for the stated ODE. They are formal analogues because the 'soul' interpretation of P, Φ, and σ is an interpretation layer, not part of the proof. The curvature-divergence claim (R→∞ as Φ→ε) is asserted without a specified metric beyond a pointer to A13.2, so it is flagged as needing audit.",
+        "what_would_verify_it": [
+          "Explicit metric g_ij and computation of scalar curvature near Φ=ε",
+          "Proof, not assertion, that dI(A:B)/dt < 0 follows from the Φ-ODE (not assumed)",
+          "Check that the category Soul's morphism set is closed under composition so 'terminal' is well-defined",
+          "Z3/Lean fragment consistency check (as the ledger route claims) — this validates consistency of the conditional, not its premises"
+        ],
+        "nearest_overclaim": "Presenting the Z3_FRAGMENT_OR_COUNTERMODEL result as establishing truth of the eschatological claim rather than consistency of a displayed conditional."
+      },
+      "language": {
+        "mapping_status": "interpretive_bridge",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Definitional equation of a theological term with a mathematical limit",
+            "symbol_or_equation": "Hell ≠¡ A_- = lim C → 0",
+            "input": "The English term 'Hell'",
+            "transformation": "Stipulated by identity-statement to a low-Φ attractor, then further glossed as 'lim C → 0'",
+            "output": "Replacement semantics for 'Hell': fragmentation/isolation terminus",
+            "invariant_or_constraint": "The ≠¡ marker flags non-trivial, non-obvious identity rather than ordinary equality",
+            "boundary_conditions": [
+              "Internal framework usage only (God as admitted root)"
+            ],
+            "domain_and_scale": "Framework terminology",
+            "source_quote": "Hell ≠¡ A_- = lim C → 0"
+          },
+          {
+            "name": "Plain-language gloss of an operator",
+            "symbol_or_equation": "—",
+            "input": "Abstract Φ-attractor theorem",
+            "transformation": "Paraphrasis into experiential terms",
+            "output": "'minimal coherence, fragmentation, isolation'",
+            "invariant_or_constraint": "Gloss must remain consistent with the formal claim",
+            "boundary_conditions": [
+              "Human-facing register only (§2.1)"
+            ],
+            "domain_and_scale": "Rhetorical layer",
+            "source_quote": "Hell = the low-Φ attractor — minimal coherence, fragmentation, isolation."
+          }
+        ],
+        "why_this_status": "The node's central act is a redefinition: it takes an inherited theological word ('Hell') and binds it by an identity-symbol to a formal object. That is a semantic/terminological operation, not a native linguistics operation; it functions as an interpretive bridge whose added premise is the metaphysical claim that eschatological ruin tracks informational fragmentation.",
+        "what_would_verify_it": [
+          "Internal consistency: no other node in the chain defines 'Hell' differently",
+          "Explicit statement that the ≠¡ symbol means theoretical-identification, not analytic equivalence",
+          "Cross-check against Scriptural-language mappings (Matthew 25, Revelation 20) cited in the impact section"
+        ],
+        "nearest_overclaim": "Treating 'Hell = low-Φ attractor' as a definitional truth rather than a framework-internal stipulation (the node itself admits 'Within this framework')."
+      },
+      "consciousness": {
+        "mapping_status": "formal_analogue",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Integrated-information (Φ) computation over bipartitions",
+            "symbol_or_equation": "Φ = min_P [D_KL(p(X^{t+1}|X^t) ‖ ∏_i p(X_i^{t+1}|X_i^t))]",
+            "input": "Joint transition distribution over the system",
+            "transformation": "Minimum-information-partition minimization",
+            "output": "Scalar Φ for the system",
+            "invariant_or_constraint": "Requires well-defined system boundary; P ranges over all bipartitions",
+            "boundary_conditions": [
+              "System boundary unspecified for 'soul'"
+            ],
+            "domain_and_scale": "'Soul' as substrate; no empirical Φ measurement given",
+            "source_quote": "$$\\Phi = \\min_{P} \\left[ D_{KL}(p(X^{t+1}|X^t) \\| \\prod_i p(X_i^{t+1}|X_i^t)) \\right]$$"
+          },
+          {
+            "name": "Vice-induced MIP fragmentation",
+            "symbol_or_equation": "Φ_fragmented < Φ_integrated",
+            "input": "Sustained σ=−1 behavior described in four qualitative steps (self-deception, broken integration, barriers, reduced cross-partition MI)",
+            "transformation": "Claimed lowering of the least-costly-partition information",
+            "output": "Reduced Φ",
+            "invariant_or_constraint": "Assumes virtue/vice map monotonically to integration",
+            "boundary_conditions": [
+              "Requires operational definition of 'vice' per subsystem"
+            ],
+            "domain_and_scale": "Psychological-to-IIT bridge, unmeasured",
+            "source_quote": "$$\\Phi_{\\text{fragmented}} < \\Phi_{\\text{integrated}}$$"
+          }
+        ],
+        "why_this_status": "IIT is a serious theory of consciousness, but this node uses its formalism as a model for a hypothesized 'soul' without specifying the substrate, measurement, or a system boundary. Calling it a native consciousness operation would require empirical Φ values; none exist here. Low confidence because the equation is genuine IIT-shaped, but the object it applies to is theologically stipulated.",
+        "what_would_verify_it": [
+          "A specified substrate (neural or other) whose transition probabilities instantiate the MIP minimization",
+          "Measured Φ changes correlated with independently classified 'vice' behaviors",
+          "Falsifiable prediction: vices should reduce Φ in a measurable subsystem — test against any standard Φ proxy"
+        ],
+        "nearest_overclaim": "Presenting Φ from IIT as if it were already the soul's integrated information rather than a model bridging a theological concept to a specific contested theory."
+      },
+      "emotion": {
+        "mapping_status": "no_mapping",
+        "confidence": "medium",
+        "operations": [],
+        "why_this_status": "The node uses 'Hell' — an emotionally charged theological term — but its operations are attractor dynamics, information decay, and stability analysis. No affect variable, valence/arousal axis, appraisal structure, or emotion-regulation process is defined or measured. Treating Φ or σ as an emotion scalar would commit rule 9's error: reducing persons/affect to a scalar. Hence no_mapping.",
+        "what_would_verify_it": [
+          "An explicit affect variable with independent measurement",
+          "A claim linking σ=−1 trajectories to specific affective states with directional predictions",
+          "Avoid treating low Φ as an emotion; distinguish affect from informational integration"
+        ],
+        "nearest_overclaim": "Reading 'isolation' as an emotion in the plain-language gloss, when the formal content is informational decoherence."
+      },
+      "logic": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Conditional satisfiability fragment (Z3 route)",
+            "symbol_or_equation": "Z3_FRAGMENT_OR_COUNTERMODEL over LOGICAL_OR_MODAL_CLAIM",
+            "input": "Displayed formal conditionals with predicates and modal scope",
+            "transformation": "Satisfiability search for countermodels",
+            "output": "Consistency verdict for the conditional fragment",
+            "invariant_or_constraint": "Must have predicates and modal scopes explicit",
+            "boundary_conditions": [
+              "Only consistency, not truth; the ledger itself flags 'Formalizable only after predicates and modal scope are made explicit'"
+            ],
+            "domain_and_scale": "Formal predicate/modal fragment",
+            "source_quote": "**Screening Note:** Formalizable only after predicates and modal scope are made explicit."
+          },
+          {
+            "name": "Trilemma rejection structure",
+            "symbol_or_equation": "¬(a) ∧ ¬(b) → accept(c); (c) contradicts A12.2 ∎",
+            "input": "Three stated ways to reject the axiom (a, b, c)",
+            "transformation": "Modus tollens from the framework's prior acceptance of A12.2",
+            "output": "Internal logical forced choice: reject A12.2 or accept T12.2",
+            "invariant_or_constraint": "Depends on A12.2 being held as fixed",
+            "boundary_conditions": [
+              "Whole argument lives inside the framework, not as a truth-preserving external deduction"
+            ],
+            "domain_and_scale": "Framework-internal consistency argument",
+            "source_quote": "Option (c) directly contradicts [[094_A12.2_Bimodal-Outcome|A12.2]] (bimodal outcome) and requires upstream collapse."
+          }
+        ],
+        "why_this_status": "The argument is valid conditionally (an internal-dependency consistency claim) but logic checks implication, not the truth of premises. The trilemma is a coherent exclusion structure, not a proof that Hell is a low-Φ attractor. The Z3 run (if genuine) establishes only that the displayed conditional fragment is consistent.",
+        "what_would_verify_it": [
+          "Proof that predicates (vice, coherence, soul) are well-formed and mutually consistent across the chain",
+          "Empirical warrant for the upstream premises (BC6, D12.2, A12.2)",
+          "Explicit scope for modal 'requires' and 'infinite' in the theorem"
+        ],
+        "nearest_overclaim": "Reading the trilemma as a proof that rejecting T12.2 forces universalism (it only forces it given A12.2 is fixed as a premise)."
+      }
+    },
+    "cross_lens": {
+      "direct_mappings": [
+        "Φ variable used across consciousness (IIT), thermodynamics (U ~ Φ), and physics (order parameter) with one symbol but three different statuses — flag as terminology conflation.",
+        "σ (moral sign) is set-valued {−1,+1} in the ODE but continuous [−1,+1] is described as 'simplified from continuous' — internal inconsistency.",
+        "Basin+separatrix structure (physics lens) mirrors the bimodal outcome structure of A12.2 (logic lens) via one-to-one correspondence with named invariant 'σ=0 hypersurface'."
+      ],
+      "proposed_bridges": [
+        "Information-geometry bridge: Fisher metric on (Φ,σ) — requires explicit g_ij from A13.2 to be checkable.",
+        "Category-theoretic terminal object ↔ attractor — mathematically inter-derivable given deterministic flow, so this is a legit internal bridge.",
+        "Hell↔attractor identity — requires the theological premise that eschatological ruin = maximal incoherence; label as interpretive bridge, not equivalence."
+      ],
+      "conflicts": [
+        "Curvature divergence R→∞ as Φ→ε is asserted but the metric is not given in this node — conflict with the claim that this is a completed formal result.",
+        "'Hell ≠¡ A_- = lim C → 0' as an expression is not well-typed: it equates a set (attractor) with a limit of a channel capacity scalar, which are different mathematical objects.",
+        "Node is labeled 'theorem' but is presented as 'FW_EXTENDED / scaffold component' — theorem-level warrant vs. scaffold-level status are not reconciled.",
+        "dI(A:B)/dt<0 is asserted as following from the σ=−1 ODE but is not derived; this is a logical gap."
+      ],
+      "missing_definitions": [
+        "Φ: no units, no measurement procedure, no substrate.",
+        "σ: no operational criterion for 'vice-dominated'; set vs. continuous ambiguity.",
+        "Γ(Φ), D(Φ), λ: no functional forms or estimates.",
+        "'Soul': no boundary definition, no identity criterion across time.",
+        "ε (minimal non-zero coherence): no lower bound justification; why non-zero?",
+        "'Attractor' claim requires a topology on P — not specified.",
+        "'Fisher metric' referenced from A13.2 but not defined here."
+      ],
+      "priority_tests": [
+        "Z3/Lean consistency check of the displayed conditional — treat result as 'consistent', not 'true'.",
+        "Verify the dI(A:B)/dt<0 derivation from the Φ-ODE rather than accepting the assertion.",
+        "Audit the R→∞ claim: extract g_ij from A13.2 and compute scalar curvature near Φ=ε.",
+        "Check that A12.2 (bimodal outcome) and T12.1 (high-Φ attractor) are consistent with the σ=0 separatrix metaphor.",
+        "Test whether Φ here matches the Φ in T12.1 and A13.2 by symbol identity (same symbol, same referent?)."
+      ]
+    },
+    "axiom_black": {
+      "primary_operation": "Define 'Hell' as the attractor of a scalar Φ-ODE under σ = −1, and argue framework-internal necessity via trilemma exclusion against universalism.",
+      "operation_badges": [
+        "ODE_attractor",
+        "Lyapunov_stability",
+        "basin_separatrix",
+        "info_decay_claim",
+        "category_terminal_object",
+        "internal_trilemma",
+        "definitional_equivalence"
+      ],
+      "warning_badges": [
+        "no_units_on_Φ",
+        "σ_domain_ambiguous",
+        "curvature_claim_unproven_here",
+        "Z3_consistency_not_truth",
+        "soul_substrate_undefined",
+        "scaffold_vs_theorem_status_gap"
+      ],
+      "one_sentence_boundary": "Establishes a mathematically coherent low-Φ attractor model and a framework-internal necessity argument, but does not establish that physical or psychological 'Hell' is this attractor; the identification is an interpretive bridge requiring the additional premise that eschatological ruin tracks informational decoherence."
+    },
+    "focus_findings": {
+      "discipline_distinctions_preserved": "Physics: formal_analogue (no units, no test). Mathematics: formal_analogue (coherent constructions; two claims unproven here: R→∞ and dI/dt<0). Language: interpretive_bridge (Hell redefinition via ≠¡). Consciousness: formal_analogue (IIT machinery applied to undefined 'soul'). Emotion: no_mapping. Logic: formal_analogue (consistency only; Z3 ≠ truth).",
+      "equations_audited_not_accepted": "The core ODE, Lyapunov V, basin, MIP formula, and mutual-information inequality are classified as claims, not accepted physics. Equations flagged for missing derivation: dI(A:B)/dt<0; R→∞; 'Hell ≠¡ A_- = lim C → 0' is ill-typed as written (set = scalar limit).",
+      "no_manufactured_operations": "Emotion lens is returned as no_mapping with empty operations array; physics remains formal_analogue despite rich ODE content because no state space with units, calibration, or test exists.",
+      "top_five_unasked_things": [
+        "The trilemma exclusion (§1 'Governing Questions' 3, Note a/b/c) is a subtle logical move: the node converts 'if T12.2 fails, A12.2 must fall' into an apparent forced choice between A12.2 and universalism — it is a framework-internal consistency argument, not a proof.",
+        "The 'Hawking radiation parallel' admits, in the node's own words, 'a speculative purgatorial escape mechanism' — this is a primary theological claim smuggled in as an aside and warranted as 'not part of the core axiom'.",
+        "The 'curvature singularity' language (§2.4) borrows GR vocabulary for a purely information-theoretic divergence; there is no metric on 'soul space' given in this node (only a pointer to A13.2).",
+        "The node asserts Φ ∈ [0, Φ_max] but the MIP definition of Φ in IIT is unbounded-above in general; the bounded interval is imposed without justification.",
+        "The category-theory section requires that the Soul category have well-defined objects and morphisms; the text states objects are 'soul states' and morphisms are 'time evolution maps' without specifying whether morphism composition/identity exists — 'terminal object' technically requires this."
+      ],
+      "notes": [
+        "NOTE: T12.2 pairs with T12.1 (Heaven as high-Φ attractor); the σ=0 separatrix is the technical hinge and should be cross-checked against T12.1's treatment of σ=+1. If the two nodes use σ differently (T12.1 likely allows continuous σ or σ=+1 with growth), the symmetry claimed in the impact section may not be strict.",
+        "NOTE: 'Φ' is used with at least three meanings in this corpus — IIT integrated information (this node); order-parameter-like scalar (physics lens); coherence measure trending to entropy (thermodynamics lens). Any cross-paper citation should specify which.",
+        "NOTE: The 'Hell ≠¡ A_- = lim C → 0' line is not a well-formed equation and should be rewritten; the ≠¡ glyph needs an explicit definition in the corpus glossary if it is going to be reused."
+      ],
+      "processes": [
+        "PROCESS: Monotone decay to a fixed point. Plain words: a value Φ strictly decreases until it settles at a minimal floor ε. Physics/math: damped ODE/convergent flow, dΦ/dt = −Γ(Φ) − λD(Φ), Lyapunov-stable. Theology: habituation-in-vice reaching a hardened terminus. Rung: ANALOGY for the theological side; PARALLEL for the math side (same steps: monotone + bounded ⇒ limit; Lyapunov proves it).",
+        "PROCESS: Bipartite information loss. Plain words: two subsystems stop sharing information until statistically independent. Math/physics: decoherence of off-diagonal density-matrix elements e^{−γ_{ij}t} → 0. Theology: relational estrangement/isolation. Rung: PARALLEL between quantum decoherence and asserted mutual-information decay (same steps: correlations → 0); ANALOGY for the 'isolation' gloss. Not ISOMORPHISM: no checkable prediction on both sides.",
+        "PROCESS: Basin convergence with separatrix crossing. Plain words: an initial state flows to one of two terminal attractors depending on which side of a dividing surface it starts. Math: basin of attraction + separatrix Σ = {σ=0}. Theology: bimodal eschatological outcome/judgment. Rung: PARALLEL to A12.2 bimodal outcome — same steps (bistable system); would become ISOMORPHISM if σ=0 boundary could be measured against an independent moral-trajectory variable."
+      ]
+    },
+    "review_status": "AI_ANALYSIS_FOR_REVIEW"
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "node_id": "A6.1",
+  "node_title": "Superposition",
+  "node_kind": "axiom",
+  "summary": "Framework-commitment axiom stating that unobserved systems exist in superpositions of possible states. Encodes the quantum superposition principle (|ψ⟩ = Σ c_n|n⟩ before measurement) and bundles interpretive material: density-matrix vs mixture distinction, no-cloning, Gleason, modal logic, category-theoretic reading, double-slit, Bell, delayed-choice, quantum eraser, and a theological bridge casting superposition as divine imagination / womb of possibility. The source is a companion page, not the mathematical or physical source; it mixes native QM formalism with framework-commitment theological bridges under a single label.",
+  "lenses": {
+    "physics": {
+      "mapping_status": "native_operation",
+      "confidence": "high",
+      "operations": [
+        {
+          "name": "Quantum state preparation by linear combination",
+          "symbol_or_equation": "|ψ⟩ = Σ c_n|n⟩ ; |ψ⟩ = α|a⟩ + β|b⟩, |α|²+|β|² = 1",
+          "input": "An orthonormal basis {|n⟩} of a complex Hilbert space H and complex amplitudes c_n",
+          "transformation": "Superposition principle: linear combination of basis states yields a valid state; unitary evolution preserves it",
+          "output": "A unit-norm state vector |ψ⟩ (ray in H) describing an unobserved system",
+          "invariant_or_constraint": "Norm conservation (Σ|c_n|² = 1); positivity and unit trace of ρ; unitarity of allowed evolution",
+          "boundary_conditions": [
+            "Statement is a postulate, not derived: 'This is an axiom of quantum mechanics—not derived, but postulated and confirmed by experiment.'",
+            "Applies to unobserved systems; 'before measurement' is explicit in the equation label",
+            "Requires a definite measurement basis / observable to interpret amplitudes"
+          ],
+          "domain_and_scale": "Quantum systems from single particles to molecules (double-slit with molecules cited); no explicit energy or length scale given in the node",
+          "source_quote": "|ψ⟩ = Σ c_n|n⟩ (before measurement)"
+        },
+        {
+          "name": "Interference (off-diagonal) versus classical mixture",
+          "symbol_or_equation": "P(x) = |α⟨x|a⟩ + β⟨x|b⟩|² = ... + 2Re(α*β⟨a|x⟩⟨x|b⟩) ; ρ = |ψ⟩⟨ψ| with Tr(ρ²)=1 versus ρ = Σ pᵢ|ψᵢ⟩⟨ψᵢ| with Tr(ρ²)<1",
+          "input": "Pure superposition state or probability-weighted classical ensemble",
+          "transformation": "Compute measurement distribution including cross terms; distinguish Tr(ρ²)=1 from Tr(ρ²)<1",
+          "output": "Interference pattern (pure) versus featureless bands (mixture)",
+          "invariant_or_constraint": "Cross terms (off-diagonal ρ) exist only for pure superposition; Tr(ρ²) is a discriminator",
+          "boundary_conditions": [
+            "Requires coherent phase relation between amplitudes",
+            "Decoherence by environment destroys off-diagonal terms: 'this IS observation (by the environment)'"
+          ],
+          "domain_and_scale": "Any interferometric experiment; double-slit; matter-wave interferometry",
+          "source_quote": "This has cross-term 2Re(α*β⟨a|x⟩⟨x|b⟩)—the interference."
+        },
+        {
+          "name": "Wavefunction collapse on measurement / decoherence",
+          "symbol_or_equation": "Pure → effective mixture under environment interaction (no equation in node)",
+          "input": "Superposed system interacting with a measuring apparatus or environment",
+          "transformation": "Loss of off-diagonal coherence; emergence of a definite observed outcome",
+          "output": "Definite outcome record / decohered reduced state",
+          "invariant_or_constraint": "Global unitarity preserved (on standard readings); information is delocalized into environment",
+          "boundary_conditions": [
+            "Node asserts this is 'observation (by the environment)' — an interpretive claim, not a derived theorem",
+            "Mechanism of single-outcome selection is not given in the node"
+          ],
+          "domain_and_scale": "Macroscopic/mesoscopic measurement settings; not quantitatively specified",
+          "source_quote": "Decoherence: Environment interaction turns pure states into effective mixtures—but this IS observation (by the environment)."
+        },
+        {
+          "name": "Bell-inequality test (empirical discrimination)",
+          "symbol_or_equation": "|S| ≤ 2 (local hidden variables) versus |S| up to 2√2 ≈ 2.83 (QM); measured |S| ≈ 2.7",
+          "input": "Entangled pair, chosen measurement settings on two wings",
+          "transformation": "Correlation statistics over many trials",
+          "output": "Violation of Bell inequality",
+          "invariant_or_constraint": "Locality + realism ⇒ |S| ≤ 2",
+          "boundary_conditions": [
+            "Requires loophole-free implementation (Aspect 1982 cited; Hensen 2015 'loophole-free' cited)",
+            "Rules out local hidden variables, not all hidden-variable models"
+          ],
+          "domain_and_scale": "Entanglement experiments; not scalable in node",
+          "source_quote": "Experiments (Aspect 1982, Hensen 2015 loophole-free): |S| ≈ 2.7 measured. Quantum prediction confirmed."
+        }
+      ],
+      "why_this_status": "The node's core content is standard textbook quantum mechanics: state space, superposition postulate, interference, density matrices, no-cloning, Gleason, Bell tests. These are recognized physics operations with named observables and possible tests. The decoherence-as-observation and collapse-as-measurement readings are interpretive and are flagged.",
+      "what_would_verify_it": [
+        "Reproduction of interference fringes in single-particle and matter-wave double-slit experiments",
+        "Loophole-free Bell violation at |S| > 2 (already cited; would need primary sources)",
+        "Tomographic reconstruction showing Tr(ρ²)=1 for a prepared pure state vs <1 for a prepared mixture",
+        "No-cloning test: demonstrate that an unknown non-orthogonal state cannot be perfectly copied"
+      ],
+      "nearest_overclaim": "Treating 'superposition of possible states' as an ontological claim about a χ-field or divine imagination — the node itself flags this as an interpretive/theological bridge, not physics."
+    },
+    "mathematics": {
+      "mapping_status": "native_operation",
+      "confidence": "high",
+      "operations": [
+        {
+          "name": "Hilbert-space linear combination / coproduct structure",
+          "symbol_or_equation": "H complex Hilbert space; |ψ⟩ = α|a⟩ + β|b⟩",
+          "input": "Two or more vectors in H",
+          "transformation": "Vector-space addition and scalar multiplication over ℂ",
+          "output": "Another vector in H (state ray)",
+          "invariant_or_constraint": "Closure of H under linear combination; norm = 1 on the projective ray",
+          "boundary_conditions": [
+            "Node's claim 'Superposition as coproduct' is stated without proof; coproduct in the category of Hilbert spaces is not naively the vector sum without completing to ⊕",
+            "Category of 'objects=states, morphisms=unitary transformations' is stated informally; not a fully specified category in the node"
+          ],
+          "domain_and_scale": "Any dimension; Gleason requires dim ≥ 3",
+          "source_quote": "Superposition as coproduct: |ψ⟩ = α|a⟩ + β|b⟩ is a weighted sum—a coproduct structure."
+        },
+        {
+          "name": "Density-operator purity test",
+          "symbol_or_equation": "Tr(ρ²) = 1 (pure) versus Tr(ρ²) < 1 (mixed)",
+          "input": "Density operator ρ on H",
+          "transformation": "Trace of ρ²",
+          "output": "Purity value",
+          "invariant_or_constraint": "0 < Tr(ρ²) ≤ 1; equals 1 iff ρ is a rank-1 projector",
+          "boundary_conditions": [
+            "Requires ρ to be positive semidefinite with unit trace"
+          ],
+          "domain_and_scale": "Any finite or infinite-dimensional H where trace is defined",
+          "source_quote": "Pure state (superposition): ρ = |ψ⟩⟨ψ|, with Tr(ρ²) = 1."
+        },
+        {
+          "name": "Gleason's theorem (probability measure classification)",
+          "symbol_or_equation": "In dim ≥ 3, the only probability measure on projection operators is the Born rule",
+          "input": "A probability measure on the lattice of projections of H",
+          "transformation": "Classification theorem",
+          "output": "Born rule as unique such measure",
+          "invariant_or_constraint": "Dimension ≥ 3 hypothesis is essential; dim=2 admits other measures",
+          "boundary_conditions": [
+            "Node's 'FORCES the Born rule' language is stronger than the theorem statement — the theorem classifies measures on projections, not amplitudes themselves"
+          ],
+          "domain_and_scale": "dim H ≥ 3",
+          "source_quote": "Theorem (Gleason 1957): In dim ≥ 3, the only probability measure on projection operators is the Born rule."
+        },
+        {
+          "name": "No-cloning obstruction (injectivity argument)",
+          "symbol_or_equation": "No quantum operation can copy an arbitrary unknown state",
+          "input": "Arbitrary unknown state |ψ⟩",
+          "transformation": "Hypothetical cloning map",
+          "output": "Two copies |ψ⟩|ψ⟩",
+          "invariant_or_constraint": "Unitarity + linearity forbid copying non-orthogonal states",
+          "boundary_conditions": [
+            "Applies to arbitrary unknown states; orthogonal states are clonable"
+          ],
+          "domain_and_scale": "Any finite-dimensional Hilbert space",
+          "source_quote": "No-cloning Theorem: Theorem: No quantum operation can copy an arbitrary unknown state."
+        }
+      ],
+      "why_this_status": "The formal content — Hilbert spaces, linear combinations, density matrices, trace purity, Gleason, no-cloning — is legitimate mathematical structure tied to physical quantum theory. The category-theoretic and modal-logic readings are present but informal in the node.",
+      "what_would_verify_it": [
+        "Independent derivation of Gleason's theorem with the dim ≥ 3 hypothesis made explicit",
+        "Formal category-theoretic treatment of coproduct in a dagger-compact category of Hilbert spaces (per Abramsky–Coecke style)",
+        "Rigorous statement of the no-cloning proof with unitarity assumptions listed"
+      ],
+      "nearest_overclaim": "Describing the linear combination as a 'coproduct' in the node's informal category — the categorical coproduct is not the plain vector sum; a completion to ⊕ is required."
+    },
+    "language": {
+      "mapping_status": "structural_correspondence",
+      "confidence": "low",
+      "operations": [],
+      "why_this_status": "The node's verbal formula 'Unobserved systems exist in superposition of possible states' has a syntactic structure (subject / state-of-affairs / temporal qualifier) that could be mapped to the modal-logic gloss (◇ before, □ after), but the node does not itself develop a language-theoretic operation. Naming this 'structural correspondence' at low confidence would require a term-by-term mapping of grammatical modality to modal operators; the node does not supply that mapping.",
+      "what_would_verify_it": [
+        "A named correspondence between modal auxiliaries ('possibly', 'necessarily') and modal operators ◇/□ in the node's own text",
+        "An interpretation of 'superposition' as a composite/mass noun with distributive and collective readings"
+      ],
+      "nearest_overclaim": "Reading 'multiple possibilities genuinely open' as linguistic indeterminacy rather than as a physical modal claim."
+    },
+    "consciousness": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Observation as actualization (interpretive)",
+          "symbol_or_equation": "Observation projects χ ; 'The observer collapses χ to a definite configuration'",
+          "input": "Superposed χ-field plus an observer (God or finite Φ>0 observer)",
+          "transformation": "Actualization of one possibility",
+          "output": "Definite configuration / history",
+          "invariant_or_constraint": "Not specified; relies on the framework's observer ontology",
+          "boundary_conditions": [
+            "The bridge premise is 'the admitted root is God' — an explicitly theological assumption, not a consciousness-science result",
+            "No measurement model for conscious observers is given in standard QM; the node does not supply one",
+            "Node does not distinguish access consciousness, phenomenal consciousness, or report"
+          ],
+          "domain_and_scale": "Not specified; the node speaks of 'finite observers (Φ>0)' without quantifying Φ"
+        }
+      ],
+      "why_this_status": "The node's consciousness-adjacent claims ('observation projects χ', 'observer collapses') are interpretively bridged by an additional premise: the framework's identification of observation with a theological act and of the observer with a Φ-scored agent. No reduction of persons to a scalar is claimed in this node, but Φ is used without a definition here.",
+      "what_would_verify_it": [
+        "A precise definition of Φ (levels, units, measurement protocol) in this node or an admitted upstream node",
+        "An explicit statement distinguishing conscious observation from environmental decoherence",
+        "A test protocol specifying which observation events collapse χ"
+      ],
+      "nearest_overclaim": "Equating environmental decoherence with observation and then attributing collapse to conscious observation is a conflation the node performs in two adjacent sentences."
+    },
+    "emotion": {
+      "mapping_status": "no_mapping",
+      "confidence": "high",
+      "operations": [],
+      "why_this_status": "The node contains no emotional state, affect variable, valence/arousal scale, or affective process. Words like 'freedom' and 'choice' refer to modal possibility, not affect. No emotional operation is warranted.",
+      "what_would_verify_it": [],
+      "nearest_overclaim": "Reading 'Free will operates in the space of superposition' as an emotional claim rather than a modal/agency claim."
+    },
+    "logic": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Modal distinction before/after measurement",
+          "symbol_or_equation": "Before: ◇a ∧ ◇b ; After: □a ∨ □b",
+          "input": "Propositional outcomes a, b for a system",
+          "transformation": "Modal operator applied per temporal stage",
+          "output": "Modal formula indexing possibility-before and necessity-after",
+          "invariant_or_constraint": "The 'before' formula is a conjunction of possibilities (not an exclusive disjunction)",
+          "boundary_conditions": [
+            "Node does not specify the accessibility relation; without that the modal formulas are syntactically valid but semantically underdetermined",
+            "Node does not prove that QM requires exactly one of □a or □b rather than some weaker 'exactly one outcome' formulation"
+          ],
+          "domain_and_scale": "Not specified in the node",
+          "source_quote": "Before measurement: ◇a ∧ ◇b (both outcomes possible). After measurement: □a ∨ □b (exactly one outcome necessary)."
+        }
+      ],
+      "why_this_status": "The modal formulas are well-formed and provide a plausible formal analogue of the 'possibility before / necessity after' narrative, but the node does not define an accessibility frame or prove that the QM setting realizes these formulas. Logic here can check the implication structure but cannot establish the physical truth of the premises.",
+      "what_would_verify_it": [
+        "Specify the Kripke frame (or equivalent) and prove which modal logic (K, S4, S5) is realized",
+        "Show whether □a ∨ □b follows from ◇a ∧ ◇b plus additional premises; on their own they are not linked by any modal implication",
+        "Distinguish logical possibility from physical (nomological) possibility"
+      ],
+      "nearest_overclaim": "Presenting ◇a ∧ ◇b → (later) □a ∨ □b as a logical consequence; it is not — a transition rule or additional premise is required."
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      "Physics ↔ Mathematics: |ψ⟩ = Σ c_n|n⟩ and Tr(ρ²) purity are the same structure expressed in vector and operator form.",
+      "Physics ↔ Logic: the before/after measurement asymmetry is expressed as ◇ (before) → □ (after) in the node's modal gloss.",
+      "Physics ↔ Consciousness: the collapse-on-observation claim connects them only via the theological observer premise; not a direct mapping."
+    ],
+    "proposed_bridges": [
+      "Observation-as-actualization: from 'measurement collapses' (physics language) to 'observer (God or Φ>0 agent) actualizes χ' (framework language). Bridge premise: the admitted root is God and χ is a real field.",
+      "Womb-of-possibility: from mathematical 'superposition of states' to theological 'divine imagination / F-field'. Bridge premise: 'F-Field = Generator' is the framework's own naming.",
+      "Economic argument against Many-Worlds: ontological parsimony + intentionality used as a bridge between the physics interpretation question and a theological 'participatory relationship' claim."
+    ],
+    "conflicts": [
+      "Decoherence 'IS observation (by the environment)' versus the later claim that the observer collapses χ — environmental and conscious/divine observation are conflated within the same node.",
+      "Gleason's theorem is stated as 'FORCES the Born rule' but the theorem classifies measures on projections in dim ≥ 3; the node drops the dimension hypothesis and overstates the entailment.",
+      "Superposition labeled 'coproduct' in a category of states and unitary morphisms — the categorical coproduct of Hilbert spaces is ⊕ with injections, not the plain vector sum, and unitary morphisms ('states' as objects) is non-standard.",
+      "Front identity says screening lane NO_EXPLICIT_MATH / test route NONE while the recovered formal section contains substantial mathematics; the metadata and content disagree."
+    ],
+    "missing_definitions": [
+      "χ-field (χ(x,t)): no definition or equation of motion in this node.",
+      "Φ (observer score) and 'Φ>0': no definition, units, or measurement protocol.",
+      "'Witness' and 'Terminal Observer (BC1)': cited but not defined here.",
+      "'F-Field / Generator': named but not defined.",
+      "'Constructive potentiality' / 'ontologically indeterminate' — the node switches between epistemic and ontic readings of possibility without a criterion.",
+      "The observer/measurement apparatus distinction in standard QM — the node does not address the measurement problem beyond decoherence."
+    ],
+    "priority_tests": [
+      "Confirm primary sources for Aspect 1982 and Hensen 2015 claims, and verify the exact |S| value and loophole-free status.",
+      "Verify Gleason's 1957 statement including the dim ≥ 3 hypothesis and remove 'FORCES' overstatement if warranted.",
+      "Locate a formal no-cloning proof in the source chain and check that unitarity/linearity assumptions are stated.",
+      "Determine whether the 'coproduct' language is formalized anywhere (e.g., a dagger-compact category) or is informal; if informal, downgrade.",
+      "Define Φ and χ in an admitted upstream node before using them in collapse claims.",
+      "Specify the Kripke frame for the modal gloss and check which modal logic is realized."
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "Encode the quantum superposition principle (|ψ⟩ = Σ c_n|n⟩ before measurement) as an ontological framework axiom, and attach an interpretive bridge from 'superposition of states' to 'divine imagination / womb of possibility' actualized by an observer.",
+    "operation_badges": [
+      "native_QM_formalism",
+      "framework_commitment",
+      "FW_EXTENDED",
+      "interpretive_bridge_theology",
+      "modal_analogue",
+      "category_theory_informal",
+      "NO_EXPLICIT_MATH_metadata_conflict"
+    ],
+    "warning_badges": [
+      "decoherence_conflated_with_observation",
+      "gleason_dimension_hypothesis_dropped",
+      "coproduct_claim_informal",
+      "chi_field_and_Phi_undefined",
+      "lean_z3_does_not_verify_physics_or_theology",
+      "companion_page_cannot_admit_to_canon",
+      "front_identity_NO_EXPLICIT_MATH_contradicts_recovered_math"
+    ],
+    "one_sentence_boundary": "A6.1 is a framework commitment that borrows the physics of quantum superposition as its formal carrier and asserts a theological bridge from possible states to divine possibility actualized by observation; the companion page establishes neither the physical truth of the collapse thesis nor any theological identification, and its metadata understates the mathematics it contains."
+  },
+  "focus_findings": {
+    "distinctions_preserved": [
+      "Physics/math: the superposition principle, density matrix, no-cloning, Gleason, and Bell are classified as native_operation with possible tests named — but the node's interpretive claims (decoherence = observation, collapse = actualization) are flagged separately.",
+      "Interpretive bridge: the χ-field / F-Field / Observer bridge is labeled interpretive_bridge, with the bridge premise (the admitted root is God) named explicitly.",
+      "No manufactured operations: emotion was set to no_mapping; language to structural_correspondence at low confidence with empty operations; consciousness kept interpretive_bridge with operations restricted to what the node states."
+    ],
+    "equation_audit": [
+      "|ψ⟩ = Σ c_n|n⟩: valid QM postulate, test-route NONE per the node's own ledger — not empirical evidence in this page.",
+      "Tr(ρ²)=1 vs <1: correct purity discriminator; node's 'observable' claim is supported by tomography, not proven here.",
+      "|S| ≤ 2 vs 2√2: correct Bell bound; node's 'confirmed' relies on cited experiments not audited in this page.",
+      "◇a ∧ ◇b → □a ∨ □b: not a modal theorem as stated; requires a frame/transition premise.",
+      "Coproduct = weighted sum: not literally true in the category stated; the plain vector sum is not the categorical coproduct without completion."
+    ],
+    "additional_matters": [
+      "1) The node front identity records 'NO_EXPLICIT_MATH' and 'test route NONE' while the recovered formal section contains substantive mathematics — metadata and content disagree (Section 0C and Section 1 'Lean / Z3 / C3 testing note').",
+      "2) The Many-Worlds / Pilot Wave / Field-of-Imagination comparative assessment is an explicit interpretive taxonomy, not a derivation, and the Theophysics 'assessment' uses ontological parsimony and intentionality as bridge premises (Section 2.2).",
+      "3) The delayed-choice and quantum-eraser paragraphs explicitly assert retroactive effects ('erase the information, restore superposition retroactively'), which is a strong interpretive claim beyond standard no-signaling QM (Section 1).",
+      "4) The dependency spine shows upstream A5.1 and downstream A6.2 Collapse, but the text does not state what A5.1 actually is; the reader must cross-reference (Section 3).",
+      "5) The 'What breaks if this atom is false' claim ('Free Will is logically impossible', 'Grace has no physical room') is a strong logical claim about the consequences of falsity that is not proven in this node (Section 1, Governing Questions 3)."
+    ],
+    "notes": [
+      "NOTE: The node uses 'observation' in two senses — environmental decoherence and conscious/theological actualization — and this double usage should be resolved before downstream nodes (A6.2 Collapse) inherit it.",
+      "NOTE: The metadata field 'screening lane: NO_EXPLICIT_MATH' conflicts with the recovered math block; check whether the recovery ledger classification was applied to the generated record rather than this companion, and reconcile across the corpus.",
+      "NOTE: Gleason's theorem is commonly invoked in theophysics literature without the dim ≥ 3 hypothesis; a corpus-wide check for this overstatement may be warranted.",
+      "NOTE: The 'F-Field / Generator' and 'χ-field' terminology overlaps with other framework papers; a term-usage glossary would prevent drift.",
+      "NOTE: The node cites Hebrews 11:3 ('things unseen') as a bridge; whether this citation is used as analogy or as a theological premise should be made explicit in the theological layer."
+    ],
+    "processes": [
+      "PROCESS: Superposition → measurement → definite outcome. Closest physics: quantum measurement / decoherence (pure ρ → effective mixed ρ, Tr(ρ²) drops from 1). Closest theology: divine Logos speaking possibility into a specific history (creation-by-word). Rung: ANALOGY (sounds alike; no step-by-step correspondence given).",
+      "PROCESS: Which-path marking → interference loss → erasure → interference recovery. Closest physics: quantum erasure (off-diagonal coherence set to zero by path information, restored by post-selection). Closest theology: kenosis/erasure of information restoring participation. Rung: ANALOGY (the node's own word 'retroactively' flags it as interpretive, not literal isomorphism).",
+      "PROCESS: Modal transition ◇a ∧ ◇b → □a ∨ □b. Closest logic: dynamic epistemic / temporal modal transition (required frame not given). Closest theology: predestination-vs-freedom transition in the act of decision. Rung: ANALOGY (formula not derived from a frame in the node)."
+    ]
+  },
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "075_A6_1_Superposition.md",
+  "source_hash": "74e66ed1a69061a9a51701e43c1b4c8d651846f2d992cb2f16368a3304dbb713",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}

@@ -1,0 +1,55 @@
+{
+  "station": "41_STORY",
+  "item": "ea18f48b7a3",
+  "kind": "video",
+  "source_hash": "ea18f48b7a30c20622acc013aab6cd2c5437a54f23f0ab92385aa644e73be28a",
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "prompt_version": "878d36f6de31387c",
+  "focus_text": "## EXTRA FOCUS FROM DAVID:\n\nFocus adds attention; it never replaces or narrows the normal job. Return the full normal output, then add a `## Focus findings` section (or a \"focus_findings\" field when the reply is JSON) that answers each point below, citing sentence ids, paragraph ids or timestamps.\n\n- 2; 3; 4; 5",
+  "focus_hash": "8d60d502de7e1e03e68bc822a3f95473bf04b097abe8092a98937ad4a7b0344f",
+  "tokens": 56283,
+  "time_seconds": 0.02,
+  "errors": [
+    "story_paper: truncated: finish_reason=length after 8000 output tokens"
+  ],
+  "warnings": [],
+  "depends": {},
+  "calls": [
+    {
+      "task": "story_paper",
+      "goal_id": "API-41.1",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "prompt_tokens": 15534,
+      "completion_tokens": 8000,
+      "attempts": 1,
+      "elapsed_seconds": 24.21900000000096,
+      "started_at": "2026-10-12T03:13:11.826261+00:00",
+      "error": "truncated: finish_reason=length after 8000 output tokens",
+      "extra": {
+        "finish_reason": "length"
+      },
+      "tokens": 23534,
+      "finished_at": "2026-10-12T03:13:36.042244+00:00"
+    },
+    {
+      "task": "story_series",
+      "goal_id": "API-41.2",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "prompt_tokens": 26270,
+      "completion_tokens": 6479,
+      "attempts": 1,
+      "elapsed_seconds": 38.34399999999914,
+      "started_at": "2026-10-12T03:14:35.588241+00:00",
+      "error": null,
+      "extra": {
+        "finish_reason": "stop"
+      },
+      "tokens": 32749,
+      "finished_at": "2026-10-12T03:15:13.931272+00:00"
+    }
+  ],
+  "finished_at": "2026-10-12T03:15:15.281845+00:00"
+}

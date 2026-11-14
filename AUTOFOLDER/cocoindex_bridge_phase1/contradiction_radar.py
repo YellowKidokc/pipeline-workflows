@@ -8,11 +8,12 @@ import re
 from collections import defaultdict
 from itertools import combinations
 from typing import Any
+import bridge_runtime as bridge
 
 # Force UTF-8 mode for all file I/O and stdout on Windows.
 os.environ.setdefault("PYTHONUTF8", "1")
 
-DEFAULT_OUTPUT_DIR = "D:/GitHub/Canonizationv1/bridge/cocoindex-pipeline/output"
+DEFAULT_OUTPUT_DIR = str(bridge.home()/"output")
 
 
 def _is_negative_modality(modality: str) -> bool:
@@ -33,7 +34,9 @@ def _polarity(modality: str) -> str:
 def main() -> None:
     output_dir = pathlib.Path(
         os.environ.get("OUTPUT_DIR", DEFAULT_OUTPUT_DIR)
-    )
+    ).resolve()
+    if not output_dir.is_relative_to(bridge.owned_home()):
+        raise ValueError('Radar output must remain inside Coco-owned state')
     nodes_path = output_dir / "nodes.json"
     edges_path = output_dir / "edges.json"
 
@@ -94,6 +97,8 @@ def main() -> None:
 
             contradictions.append(
                 {
+                    "status": "candidate",
+                    "basis": "shared entity mention and opposing modality; not a demonstrated logical contradiction",
                     "entity": entity_id,
                     "entity_display": entity_display,
                     "predicate_ids": [a, b],

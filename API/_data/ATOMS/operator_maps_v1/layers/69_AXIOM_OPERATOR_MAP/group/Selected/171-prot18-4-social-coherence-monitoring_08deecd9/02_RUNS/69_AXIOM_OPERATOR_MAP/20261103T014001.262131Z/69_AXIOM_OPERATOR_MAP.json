@@ -1,0 +1,424 @@
+{
+  "node_id": "PROT18.4",
+  "node_title": "Social Coherence Monitoring",
+  "node_kind": "protocol",
+  "summary": "A measurement protocol for detecting discontinuities (jumps) in a scalar 'coherence' signal C(t) around a conversion event t_c, using limit-non-equality, segmented regression, Bayesian change point models, information-theoretic mutual information, category-theoretic morphisms, and dynamical-systems bifurcation framing. It is a scaffolding protocol whose empirical anchor is a coherence time series and whose theological layer is explicitly labeled as a bridge candidate.",
+  "lenses": {
+    "physics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "First-order / second-order phase-transition order-parameter discontinuity",
+          "symbol_or_equation": "ψ(T) = 0 for T>Tc; ψ0 for T<Tc (first order); ψ(T) ~ (Tc−T)^β (second order)",
+          "input": "Control parameter (temperature analogue T, here mapped to t or 'spiritual readiness' λ)",
+          "transformation": "Order parameter switches between branches at critical value",
+          "output": "Discontinuous or non-analytic branch of order parameter",
+          "invariant_or_constraint": "Latent heat (first order) or critical exponent β (second order)",
+          "boundary_conditions": [
+            "Requires physical state space and control parameter with measured dependence",
+            "Critical slowing/fluctuations near Tc"
+          ],
+          "domain_and_scale": "Equilibrium statistical mechanics; macroscopic condensed matter",
+          "source_quote": "Coherence Analogy: $$C(t) = \\begin{cases} C_{pre} & t < t_c \\\\ C_{post} & t \\geq t_c \\end{cases}$$"
+        },
+        {
+          "name": "Attractor dynamics with potential tilt (grace as barrier lowering)",
+          "symbol_or_equation": "dC/dt = −∂V/∂C; V(C;G) = ¼C⁴ − ½αC² − (β+G)C",
+          "input": "Coherence coordinate C, control field G",
+          "transformation": "Gradient flow down a quartic double-well potential whose tilt depends on G",
+          "output": "Trajectory converging to one of two attractors",
+          "invariant_or_constraint": "Energy functional V decreases monotonically along flow",
+          "boundary_conditions": [
+            "Double-well regime requires α>0 and |β+G| below barrier",
+            "Requires identification of C with a measurable physical order parameter"
+          ],
+          "domain_and_scale": "Nonlinear dynamics / dissipative systems",
+          "source_quote": "Grace (G) tilts potential toward higher-coherence attractor."
+        },
+        {
+          "name": "EEG global field coherence (inter-electrode spectral coherence)",
+          "symbol_or_equation": "C_global(t) = (2/(N(N−1))) Σ_{i<j} C_ij(t); C_ij(ω)=|S_ij|²/(S_ii S_jj)",
+          "input": "Multichannel EEG time series S_ij(ω)",
+          "transformation": "Magnitude-squared coherence across electrode pairs, averaged",
+          "output": "Scalar global coherence index per time window",
+          "invariant_or_constraint": "0 ≤ C ≤ 1 per pair; requires stationary window",
+          "boundary_conditions": [
+            "Volume conduction and reference choice must be controlled",
+            "Gamma band (30–100 Hz) specified but not justified"
+          ],
+          "domain_and_scale": "Electrophysiology, seconds-to-minutes",
+          "source_quote": "Gamma (30-100 Hz) coherence associated with conscious integration."
+        }
+      ],
+      "why_this_status": "The node repurposes textbook phase-transition, potential-flow, and EEG coherence formulas. The mathematics is legitimate, but nothing in the node establishes that C(t) labels a measurable physical order parameter of conversion, nor fixes units, state space, instrument, or a falsifying prediction. Phase-transition formulas are presented as analogy.",
+      "what_would_verify_it": [
+        "Pre-registered operationalization of C(t) with named instrument and sampling rate",
+        "Measured τ_return, latent heat analogue, and critical exponent β from real conversion cohorts",
+        "Replication of the stated SNR-based sample size bound (n ≥ (z_α σ/ΔC)²) on real data",
+        "Evidence that 'grace as barrier lowering' predicts a measurable shift in t_c distribution"
+      ],
+      "nearest_overclaim": "Reading 'latent heat analogy' and 'critical opalescence analogy' as physical results for spiritual conversion rather than thermodynamic labels applied to a chosen scalar."
+    },
+    "mathematics": {
+      "mapping_status": "native_operation",
+      "confidence": "high",
+      "operations": [
+        {
+          "name": "Discontinuity test via one-sided limits",
+          "symbol_or_equation": "lim_{t→t_c⁻} C(t) ≠ lim_{t→t_c⁺} C(t)",
+          "input": "Function C(t) defined on an interval around t_c",
+          "transformation": "Compute one-sided limits",
+          "output": "Boolean: discontinuous at t_c",
+          "invariant_or_constraint": "C bounded on the interval (implied by dC/dt < ∞ in the ledger)",
+          "boundary_conditions": [
+            "Requires C defined on both sides of t_c",
+            "t_c must be an interior point"
+          ],
+          "domain_and_scale": "Real analysis; any t_c in the domain",
+          "source_quote": "Function C(t) has discontinuity at t_c if: $$\\lim_{t \\to t_c^-} C(t) \\neq \\lim_{t \\to t_c^+} C(t)$$"
+        },
+        {
+          "name": "Segmented regression with jump parameter",
+          "symbol_or_equation": "C_i = β₀ + β₁ t_i + β₂(t_i − t_c)_+ + β₃ I(t_i > t_c) + ε_i; H₀: β₃ = 0",
+          "input": "Time series C_i at times t_i with assumed break at t_c",
+          "transformation": "Least-squares/ML fit of piecewise linear trend plus indicator jump",
+          "output": "Estimate and test of β₃ (jump magnitude)",
+          "invariant_or_constraint": "ε_i i.i.d.; t_c known or estimated",
+          "boundary_conditions": [
+            "Requires enough points on both sides of t_c",
+            "Model misspecification (nonlinear baseline) inflates false positives"
+          ],
+          "domain_and_scale": "Applied statistics; n and t_c dependent",
+          "source_quote": "**Test:** $H_0: \\beta_3 = 0$ (no discontinuity) vs $H_1: \\beta_3 \\neq 0$"
+        },
+        {
+          "name": "Bayesian change-point posterior and Bayes factor",
+          "symbol_or_equation": "P(t_c|data) ∝ P(data|t_c)P(t_c); BF = P(data|change)/P(data|no change)",
+          "input": "Data, uniform prior on t_c, piecewise likelihoods with (μ₁,σ₁),(μ₂,σ₂)",
+          "transformation": "Posterior over t_c; BF comparison between models",
+          "output": "Posterior distribution and BF",
+          "invariant_or_constraint": "Prior normalization over [t_start, t_end]",
+          "boundary_conditions": [
+            "Requires specified noise model (normal) and stationarity within each segment",
+            "Multiple change points not addressed"
+          ],
+          "domain_and_scale": "Bayesian inference; window dependent",
+          "source_quote": "BF > 10 indicates strong evidence for discontinuity."
+        },
+        {
+          "name": "Information-theoretic mutual information across transition",
+          "symbol_or_equation": "I(C_pre;C_post) = H(C_post) − H(C_post|C_pre)",
+          "input": "Distributions of pre- and post-transition coherence",
+          "transformation": "Compute joint vs marginal entropy",
+          "output": "Bits of shared information",
+          "invariant_or_constraint": "I ≥ 0",
+          "boundary_conditions": [
+            "Requires estimation of joint distribution from finite samples",
+            "Binary framing (I>0 vs I≈0) is a heuristic threshold"
+          ],
+          "domain_and_scale": "Information theory",
+          "source_quote": "High I suggests continuous change; low I suggests phase transition."
+        },
+        {
+          "name": "Category-theoretic conversion morphism",
+          "symbol_or_equation": "κ: C_pre → C_post",
+          "input": "Objects: coherence states",
+          "transformation": "Morphism between states",
+          "output": "Named morphism κ with stated properties (discontinuous, irreversible, rare inverse)",
+          "invariant_or_constraint": "Declared properties of κ",
+          "boundary_conditions": [
+            "Not verified against categorical axioms (composition, identity) in the node"
+          ],
+          "domain_and_scale": "Category theory",
+          "source_quote": "**Conversion Morphism:** $$\\kappa: C_{pre} \\to C_{post}$$"
+        },
+        {
+          "name": "SNR-based detectability bound",
+          "symbol_or_equation": "n ≥ (z_α σ / ΔC)²",
+          "input": "ΔC, noise σ, significance α",
+          "transformation": "Algebraic inversion of SNR ≥ z_α/√n",
+          "output": "Required sample size n",
+          "invariant_or_constraint": "Gaussian noise assumption; single-sided vs two-sided not fixed",
+          "boundary_conditions": [
+            "ΔC fixed and known",
+            "Independence of samples assumed"
+          ],
+          "domain_and_scale": "Sampling theory",
+          "source_quote": "4. Therefore: $n \\geq (z_\\alpha \\sigma / \\Delta C)^2$"
+        }
+      ],
+      "why_this_status": "All operations are standard, correctly stated, and internally checkable mathematical objects (analysis limits, segmented regression, Bayesian change-point, mutual information, morphism naming, SNR bound). Their validity as mathematics is native; their status as claims about conversion is not.",
+      "what_would_verify_it": [
+        "Lean/Z3 discharge of the SNR bound and the discontinuity test wording for stated premises",
+        "Simulation study of segmented regression power under realistic misspecification",
+        "Careful independence checks for the Bayesian change-point posterior"
+      ],
+      "nearest_overclaim": "Reading 'BF > 10 indicates strong evidence' as a universal threshold rather than Jeffreys' conventional rule of thumb for this specific model."
+    },
+    "language": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Rhetorical register shift via 'doors'",
+          "symbol_or_equation": "Human / Metaphysical / Theological / Scientific / Mathematical / External-Reference doors",
+          "input": "Single protocol statement",
+          "transformation": "Re-describe the same statement in each register",
+          "output": "Six layer descriptions of one atom",
+          "invariant_or_constraint": "Same underlying 'Protocol: Measure discontinuity' claim",
+          "boundary_conditions": [
+            "Each door is explicitly a translation, not an identity claim"
+          ],
+          "domain_and_scale": "Framework reading protocol",
+          "source_quote": "This is the main reader-orientation layer. It lets a person choose the doorway they need."
+        }
+      ],
+      "why_this_status": "The node explicitly frames itself as a translator between registers (human, metaphysical, theological, scientific, mathematical, external-reference) rather than asserting a linguistic transformation. The bridge is the framework's own reading convention, not a linguistic theory.",
+      "what_would_verify_it": [
+        "Inter-coder check that each 'door' preserves the atom's core claim",
+        "Test that translations do not silently strengthen modal status"
+      ],
+      "nearest_overclaim": "Treating a 'door' description as an independent derivation rather than a restatement."
+    },
+    "consciousness": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Global field coherence as conscious integration index",
+          "symbol_or_equation": "C_global(t) = (2/(N(N−1))) Σ_{i<j} C_ij(t)",
+          "input": "Multichannel EEG",
+          "transformation": "Pairwise coherence averaged",
+          "output": "Scalar integration index",
+          "invariant_or_constraint": "0 ≤ C ≤ 1",
+          "boundary_conditions": [
+            "Requires that global coherence tracks 'conscious integration' — asserted, not shown",
+            "Gamma band choice is a stipulated focus"
+          ],
+          "domain_and_scale": "EEG, seconds",
+          "source_quote": "Gamma (30-100 Hz) coherence associated with conscious integration."
+        }
+      ],
+      "why_this_status": "The node gestures toward consciousness via EEG global-field coherence, but provides no theory of consciousness, no operational definition of 'integration' beyond the coherence metric itself, and no mapping from coherence values to conscious states. The step from coherence to consciousness is an additional premise the framework does not supply.",
+      "what_would_verify_it": [
+        "Pre-registered correlation of C_global with validated consciousness measures",
+        "Dissociation from global coherence in non-conscious states"
+      ],
+      "nearest_overclaim": "Equating C_global with 'conscious integration' rather than with 'spectral coherence across electrodes', which is what the equation computes."
+    },
+    "emotion": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Emotional-release-as-latent-heat analog",
+          "symbol_or_equation": "ΔQ = TΔS",
+          "input": "Thermodynamic T, ΔS labels",
+          "transformation": "Re-label 'emotional release at conversion' as latent heat",
+          "output": "Analogy statement",
+          "invariant_or_constraint": "None specified",
+          "boundary_conditions": [
+            "Requires no quantitative emotion model; explicitly an analogy"
+          ],
+          "domain_and_scale": "Thermodynamics (source) mapped to affect (target)",
+          "source_quote": "\"Emotional release\" at conversion may be analogous to latent heat."
+        }
+      ],
+      "why_this_status": "The only emotion-adjacent content is a verbally hedged analogy ('may be analogous'). No scalar is defined for emotion, no affect taxonomy, no measurement proposal. Calling this anything stronger than an interpretive bridge would manufacture an operation.",
+      "what_would_verify_it": [
+        "A quantitative affect measure whose change tracks ΔC at t_c",
+        "Tests that emotional-release events correlate with the estimated β₃ jump magnitude"
+      ],
+      "nearest_overclaim": "Turning 'emotional release may be analogous to latent heat' into a claim that conversion releases measurable latent emotional energy."
+    },
+    "logic": {
+      "mapping_status": "native_operation",
+      "confidence": "high",
+      "operations": [
+        {
+          "name": "Hypothesis test as exclusive disjunction with rejection rules",
+          "symbol_or_equation": "H₀: Δ=0 vs H₁: Δ≠0; H₀: β₃=0 vs H₁: β₃≠0",
+          "input": "Fitted model / data",
+          "transformation": "Standard null vs alternative decision rule",
+          "output": "Reject / fail to reject",
+          "invariant_or_constraint": "Prespecified α",
+          "boundary_conditions": [
+            "Rejecting H₀ is not proof of H₁'s substantive interpretation (e.g., 'phase transition' or 'grace')"
+          ],
+          "domain_and_scale": "Statistics; sample-size dependent",
+          "source_quote": "Test: $H_0: \\Delta = 0$ vs $H_1: \\Delta \\neq 0$"
+        },
+        {
+          "name": "Detectability theorem with contrapositive implicit",
+          "symbol_or_equation": "If ΔC>0 then ∃n with detection at α. (Equivalently: no detection ⇒ ΔC ≤ given bound.)",
+          "input": "ΔC, σ, α",
+          "transformation": "Algebraic inversion",
+          "output": "Existential sample-size guarantee",
+          "invariant_or_constraint": "Theorem-grade conditional, not empirical evidence",
+          "boundary_conditions": [
+            "Theorem guarantees detectability *if* the stated noise model holds; it does not establish that a discontinuity of the required size exists in conversion data"
+          ],
+          "domain_and_scale": "Sampling theory",
+          "source_quote": "**Theorem:** Discontinuities of magnitude $\\Delta C$ are detectable with finite samples."
+        },
+        {
+          "name": "Consistency/conditional verification note",
+          "symbol_or_equation": "Screening node: 'A theorem prover cannot establish the empirical premise from prose.'",
+          "input": "Displayed formal conditional",
+          "transformation": "Formal verification of consistency only",
+          "output": "Consistency certificate, not truth claim",
+          "invariant_or_constraint": "Lean/Z3 check scope is limited to stated premises",
+          "boundary_conditions": [
+            "Explicitly does not certify physical or theological bridges"
+          ],
+          "domain_and_scale": "Formal verification",
+          "source_quote": "Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges."
+        }
+      ],
+      "why_this_status": "Implication, contraposition, null/alternative disjunction, and consistency checks are genuine logical operations and are stated correctly. The framework further states the right meta-constraint (verification ≠ truth of premises), so the logic layer is clean.",
+      "what_would_verify_it": [
+        "Lean/Z3 proof of the detectability theorem conditional",
+        "Model-checking the stated one-sided and two-sided versions of the discontinuity test as distinct"
+      ],
+      "nearest_overclaim": "Treating a passing consistency check or a rejected H₀ as warrant for the theological interpretation of 'conversion'."
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      {
+        "from": "mathematics",
+        "to": "physics",
+        "operation": "Discontinuity test maps onto phase-transition order-parameter jump",
+        "basis": "Same limit-non-equality formula applied to an order parameter",
+        "status": "formal_analogue",
+        "source_quote": "Coherence Analogy: $$C(t) = \\begin{cases} C_{pre} & t < t_c \\\\ C_{post} & t \\geq t_c \\end{cases}$$"
+      },
+      {
+        "from": "physics",
+        "to": "consciousness",
+        "operation": "EEG global coherence used as integration index",
+        "basis": "Same C_global formula",
+        "status": "interpretive_bridge",
+        "source_quote": "Gamma (30-100 Hz) coherence associated with conscious integration."
+      }
+    ],
+    "proposed_bridges": [
+      "Conversion event ⇄ 't_c with a measurable jump in a defined coherence observable' — needs an operational C(t).",
+      "'Grace as barrier lowering' ⇄ a G term in the potential well — needs a measurable G.",
+      "Predicted reversal time τ_return ⇄ irreversibility of κ — needs panel data on deconversion."
+    ],
+    "conflicts": [
+      "The node's own screening note warns that theorem provers cannot establish empirical premises, but the surrounding prose repeatedly speaks as if the discontinuity test can adjudicate 'phase transition' vs 'gradual learning'. This is a modal-scope inconsistency between the audit note and the implications section.",
+      "Category-theoretic claim 'κ is discontinuous' does not correspond to the standard categorical notion of a discontinuity; it is a naming of a morphism with properties, not a categorical construction."
+    ],
+    "missing_definitions": [
+      "A formal definition of 'coherence' C(t): is it EEG C_global, an interview-derived scale, or a latent factor?",
+      "The time scale of t: minutes, months, years? Equation form and threshold depend on it.",
+      "An operational definition of 'conversion event' independent of the coherence jump itself.",
+      "What 'spiritual readiness' λ is, and how it enters the potential or bifurcation, beyond a parenthetical question.",
+      "Whether the pre/post windows are fixed, and how they are chosen without circularity with respect to t_c."
+    ],
+    "priority_tests": [
+      "Pre-register C(t), t_c detection rule, window sizes, and a falsifiable minimum detectable ΔC with sample-size calculation from the SNR formula.",
+      "Run the segmented regression and Bayesian change-point models on real conversion time series and check false-positive rate under a smooth no-jump simulation.",
+      "Check whether the 'conversion' jump survives controlling for baseline trend change (β₂) — i.e., is it a jump (β₃) or just a slope change?",
+      "Test τ_return against the declared irreversibility of κ; if many reversals occur, the 'discontinuous morphism' claim is empirically weakened.",
+      "Test whether C_global measured on a non-conversion control cohort also shows comparable jump rates (negative control)."
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "Detect a discontinuous jump in a scalar coherence time series around a proposed conversion event t_c and test whether β₃ ≠ 0.",
+    "operation_badges": [
+      "math.native",
+      "logic.native",
+      "physics.formal_analogue",
+      "consciousness.interpretive_bridge",
+      "emotion.interpretive_bridge",
+      "language.interpretive_bridge",
+      "evidence.DATA_REQUIRED",
+      "status.protocol"
+    ],
+    "warning_badges": [
+      "no-operational-coherence-definition",
+      "verification-not-proof",
+      "phase-transition-is-analogy",
+      "theology-bridge-unadmitted",
+      "single-scalar-reduction-risk"
+    ],
+    "one_sentence_boundary": "PROT18.4 is a measurement protocol, not evidence: it specifies how a discontinuity in a chosen coherence signal could be tested, while its phase-transition, EEG-consciousness, grace-as-barrier-lowering, and latent-heat analogies remain labeled bridges requiring an operationalized C(t), a specified t_c rule, and empirical data."
+  },
+  "focus_findings": [
+    {
+      "kind": "process",
+      "process": "PROCESS: Conversion modeled as a two-branch jump in a coherence order parameter — pre-state holds, then switches irreversibly to a higher post-state. Physics/math twin: first-order phase transition ψ(T)=0→ψ0 with latent heat and a bifurcation at critical λ_c. Theological twin: regeneration / new-birth as a discrete transition from old to new creation. Rung: PARALLEL — same steps (state, switch, irreversibility), but the mapping predicts a checkable τ_return and a jump statistic β₃.",
+      "sentence_ref": "Formal Definition; Attractor Model; Persistence Analysis"
+    },
+    {
+      "kind": "process",
+      "process": "PROCESS: Grace reduces the barrier keeping the low-coherence attractor stable — a tilt of the potential well toward the higher attractor. Physics/math twin: parameter shift V(C;G)=¼C⁴−½αC²−(β+G)C. Theological twin: prevenient grace enabling a transition that would otherwise be unstable. Rung: ANALOGY — the tilt math is fine, but no independent measure of G is given, so no differential prediction can be checked on both sides.",
+      "sentence_ref": "'Grace as Barrier Lowering' subsection"
+    },
+    {
+      "kind": "process",
+      "process": "PROCESS: Statistical detection of a change point in a noisy stream — model the piecewise trend, test the jump, decide reject/retain. Physics/math twin: segmented regression with indicator jump + Bayesian change-point posterior. Theological twin: discernment of a genuine conversion vs gradual growth. Rung: ANALOGY — the statistical machinery is native mathematics, but the theological step is a judgment layered on top of the test, not a function of the test.",
+      "sentence_ref": "Statistical Framework section"
+    },
+    {
+      "kind": "named_five",
+      "rank": 1,
+      "item": "The node's own screening note explicitly says a theorem prover cannot establish the empirical premise from prose — the framework polices its own modal scope.",
+      "location": "Audited Math Ledger, Screening Note",
+      "why": "This is the strongest self-check in the atom and should be preserved verbatim in any downstream citation."
+    },
+    {
+      "kind": "named_five",
+      "rank": 2,
+      "item": "The 'If PROT18.4 finds only continuous change' section enumerates consequences (conversion as gradual skill-learning; grace as gradual) — a built-in falsification branch.",
+      "location": "Governing Questions §3 'What breaks if this atom is false'",
+      "why": "This is the only place the node commits to what a null result would mean for theology; it is a real falsifier for the theological model."
+    },
+    {
+      "kind": "named_five",
+      "rank": 3,
+      "item": "The persistence test via τ_return = E[time to return to C_pre] with 'stable: τ_return→∞' vs 'unstable: τ_return<∞' is the clearest empirical differentiator of the atom from mere analogy.",
+      "location": "Persistence Analysis",
+      "why": "It converts 'irreversibility of κ' from a categorical assertion into a measurable quantity."
+    },
+    {
+      "kind": "named_five",
+      "rank": 4,
+      "item": "PROT18.5 (Phi–Virtue Correlation) proceeds regardless of the discontinuity result; results inform interpretation but don't determine downstream protocols.",
+      "location": "Protocol Chain, §3 Governing Questions 3",
+      "why": "Important for chain integration: PROT18.4 is a diagnostic, not a load-bearing premise for the rest of the sequence."
+    },
+    {
+      "kind": "named_five",
+      "rank": 5,
+      "item": "Canon boundary statement: 'Within this framework, God is the admitted root… It does not discover God from a neutral secular domain, nor does it smuggle unstated premises across disciplinary thresholds.'",
+      "location": "Canon Boundary callout",
+      "why": "This is the meta-epistemic premise for the whole atom and the reason its bridges can be admitted as labeled bridges without overclaiming."
+    },
+    {
+      "kind": "notes",
+      "text": "NOTE: The atom uses 'coherence' with at least three referents — (i) mutual consistency of framework claims, (ii) an EEG spectral coherence metric C_global, (iii) a latent spiritual state C(t). These must be disambiguated before any downstream citation; the term is currently overloaded across the corpus."
+    },
+    {
+      "kind": "notes",
+      "text": "NOTE: The category-theoretic section names a morphism κ and lists properties, but does not verify categorical axioms (identity, composition). Other papers in the series that use categorical language should be cross-checked for the same pattern."
+    },
+    {
+      "kind": "notes",
+      "text": "NOTE: 'BF > 10 indicates strong evidence' invokes Jeffreys/Kass–Raftery thresholds; a downstream paper comparing Bayes-factor reliability across this series should check whether the same threshold is used consistently or drifted."
+    },
+    {
+      "kind": "notes",
+      "text": "NOTE: The 'δQ = TΔS' latent-heat analogy for emotional release is the only emotion content and is a one-sentence hedge. Cross-paper check: does any node elsewhere in the corpus supply an affect schema that would let PROT18.4 be tightened, or is this a dangling analogy?"
+    }
+  ],
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "171_PROT18_4_Social_Coherence_Monitoring.md",
+  "source_hash": "08deecd965bc6e1dc2aaf217a5fda965a9389d97b9e9c85c59ca4d6ef584f0be",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}

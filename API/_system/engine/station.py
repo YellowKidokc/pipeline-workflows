@@ -32,6 +32,7 @@ from . import llm
 from .focus import append, compose, findings_md
 from .goals import goal_id
 from .items import Item, discover
+from .math_translation import split_json as split_mtl_json, split_text as split_mtl_text
 from .output import dated_run_dir, write_bundle
 from .paths import API_HOME, PathConfigurationError, configured, external, station_dir
 from .progress import Progress
@@ -111,6 +112,10 @@ class Context:
         data, result = llm.call_json(messages, provider=self.args.provider, model=self.args.model, task=task,
                                      station=self.station.label, temperature=temperature,
                                      max_tokens=max_tokens or self.station.settings.get("output_token_cap"))
+        if result.ok:
+            data, mtl, warnings = split_mtl_json(data)
+            result.extra["math_translation_layer"] = mtl
+            result.extra["mtl_warnings"] = warnings
         self._record(task, result, data)
         return data
 
@@ -122,6 +127,11 @@ class Context:
         result = llm.call(messages, provider=self.args.provider, model=self.args.model, task=task,
                           station=self.station.label, temperature=temperature,
                           max_tokens=max_tokens or self.station.settings.get("output_token_cap"))
+        if result.ok:
+            primary, mtl, warnings = split_mtl_text(result.text)
+            result.text = primary
+            result.extra["math_translation_layer"] = mtl
+            result.extra["mtl_warnings"] = warnings
         self._record(task, result, {"text": result.text} if result.ok else None)
         return result.text if result.ok else None
 
@@ -139,7 +149,9 @@ class Context:
             self.receipts.append(receipt)
             self.calls.append({"goal_id": gid, "task": task, "ok": result.ok, "error": result.error,
                                "provider": result.provider, "model": result.model, "tokens": result.tokens,
-                               "reply": reply})
+                               "reply": reply,
+                               "math_translation_layer": result.extra.get("math_translation_layer"),
+                               "mtl_warnings": result.extra.get("mtl_warnings", [])})
             if not result.ok:
                 self.errors.append(f"{task}: {result.error}")
         self.station.progress.add_tokens(result.tokens)

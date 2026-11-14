@@ -1,0 +1,232 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: P4 — Agency Stage</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: P4</h1>
+<p>&gt; Source <code>137_P4_Agency_Stage.md</code> · SHA-256 <code>1bbe4cc91be46540e44a1b741bc5e2db30056281ec6594ebf3582a9a2073c8f1</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>Asserts that coherence implies collapse of potential into actual, which requires agency; frames agency as a selection operator on state spaces, illustrated by quantum projection, choice functions, branching-time modal operators, and game-theoretic equilibrium. The note is an extended-framework stage node, not a derived theorem, and its quantum physics content is presented as illustrative formal analogue rather than demonstrated physical mechanism.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The node cites genuine QM formalism (projectors, POVM, Born rule, CHSH, Heisenberg) and correctly notes non-unitarity of collapse, but supplies no state space at physical scale, no apparatus, no observable protocol, and no possible empirical test that distinguishes agential selection from decoherence or spontaneous-collapse models. The &#x27;proof&#x27; of Selection Necessity is an inference from non-unitarity to agency—valid only if &#x27;agency&#x27; is defined as &#x27;whatever non-unitary selection occurred,&#x27; which makes it tautological rather than physical.</li>
+</ul>
+<h4>State projection / selective outcome</h4>
+<ul>
+<li>Symbol/equation: <code>\hat{S} = |k\rangle\langle k|, \; \hat{S}|\psi\rangle = c_k|k\rangle \propto |k\rangle</code></li>
+<li>Input: Superposition state |ψ⟩ = Σ c_i|i⟩</li>
+<li>Transformation: Apply rank-one projection onto |k⟩</li>
+<li>Output: Ray containing |k⟩ (with amplitude c_k)</li>
+<li>Invariant/constraint: Idempotence P²=P; unitarity is violated (explicitly noted in the node&#x27;s proof step 3)</li>
+<li>Domain/scale: Abstract Hilbert-space; no scale, no specified physical system or apparatus</li>
+<li>Source quote: “The transition $|\psi\rangle \to |k\rangle$ is not unitary (unitary preserves superposition)”</li>
+</ul>
+<h4>POVM / quantum instrument (referenced, not deployed)</h4>
+<ul>
+<li>Symbol/equation: <code>\rho \to \frac{E_k^{1/2}\rho E_k^{1/2}}{\mathrm{Tr}(E_k\rho)}; \; \mathcal{E}_k(\rho)=M_k\rho M_k^\dagger</code></li>
+<li>Input: Density matrix ρ; measurement operators {E_k}</li>
+<li>Transformation: Conditional post-selection update</li>
+<li>Output: Post-measurement density matrix</li>
+<li>Invariant/constraint: Σ_k E_k = I; E_k ≥ 0</li>
+<li>Domain/scale: Standard QM formalism; not specialized to any experiment</li>
+<li>Source quote: “The choice of instrument is agential choice of what to measure.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading the Selection Necessity proof as establishing that physical collapse requires an agent—rather than that a formal non-unitary map can be written down.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The note deploys several *real* mathematical formalisms (projector lattices, choice functions, Scott fixed points, CDT) but never marshals a proof that the mathematical structures force agency. The proofs are local: projection retrieves |k⟩; Scott yields some fixed point. The step to &#x27;agency&#x27; is a semantic overlay. The Z3/Lean route tests internal consistency of the displayed conditionals, not their semantic adequacy.</li>
+</ul>
+<h4>Projection lattice / selection algebra</h4>
+<ul>
+<li>Symbol/equation: <code>\hat{P}_k = |a_k\rangle\langle a_k|</code></li>
+<li>Input: Hilbert space with an orthonormal basis {|a_k⟩}</li>
+<li>Transformation: Form orthomodular lattice of projections under ∨, ∧, ¬</li>
+<li>Output: Lattice of possible selections</li>
+<li>Invariant/constraint: Orthomodularity; P² = P = P†</li>
+<li>Domain/scale: Abstract; standard quantum-logic structure</li>
+<li>Source quote: “Projections form a lattice (orthomodular lattice in QM). This lattice is the structure of possible selections.”</li>
+</ul>
+<h4>Choice-function / free vs. determined selection</h4>
+<ul>
+<li>Symbol/equation: <code>c: P(X) \to X; \; \exists c: c \text{ is free}</code></li>
+<li>Input: Option set X; power set P(X)</li>
+<li>Transformation: A choice function selects an element from each subset</li>
+<li>Output: An element c(A) ∈ A</li>
+<li>Invariant/constraint: Freidity is defined negatively: no external constraint, no fixing by structure of A or prior information</li>
+<li>Domain/scale: Abstract set theory; no domain restriction</li>
+<li>Source quote: “$\exists c: c$ is free (at least some choices are genuinely undetermined).”</li>
+</ul>
+<h4>Fixed-point of self-selection</h4>
+<ul>
+<li>Symbol/equation: <code>A = F(A), \; F = \lambda x.\,\mathrm{Select}(x,\mathrm{options})</code></li>
+<li>Input: Domain (CPO) of agents; selection functional F</li>
+<li>Transformation: Apply F to its own output</li>
+<li>Output: Fixed point A</li>
+<li>Invariant/constraint: Scott&#x27;s fixed-point theorem: continuous F on a CPO with bottom has a least fixed point</li>
+<li>Domain/scale: Domain theory; abstract</li>
+<li>Source quote: “In suitable domains (CPOs), $F$ has fixed points. Self-aware agency exists as fixed point of selection function.”</li>
+</ul>
+<h4>Expected utility maximization</h4>
+<ul>
+<li>Symbol/equation: <code>EU(A) = \sum_i P(O_i | A)\cdot U(O_i)</code></li>
+<li>Input: Action A; outcome distribution P(O_i|A); utility U</li>
+<li>Transformation: Compute expectation over outcomes for each action</li>
+<li>Output: A* = argmax_A EU(A)</li>
+<li>Invariant/constraint: Requires a well-defined probability P(O_i|A) and a utility function</li>
+<li>Domain/scale: Decision theory; classical</li>
+<li>Source quote: “Agent maximizes expected utility by selecting action A.”</li>
+</ul>
+<h4>Branching-time modal operators</h4>
+<ul>
+<li>Symbol/equation: <code>\Diamond\phi, \; \Box\phi, \; [\alpha]\phi, \; [a]\phi</code></li>
+<li>Input: Tree of histories with action-labeled branches</li>
+<li>Transformation: Evaluate formula at a history–moment pair</li>
+<li>Output: Truth value at (⟨T,&lt;⟩, m) for each operator</li>
+<li>Invariant/constraint: Standard BT semantics; the note&#x27;s added claim is that [a] is not reducible to prior causes</li>
+<li>Domain/scale: Temporal-modal logic</li>
+<li>Source quote: “[[165_P4_Agency-Stage|P4]] asserts $[a]$ is not reducible to prior causes.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating the &#x27;proof&#x27; of Selection Necessity as a mathematical result establishing agency, rather than a definitions-based inference in which &#x27;agency&#x27; is the name given to whatever non-unitary map did the selection.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>structural_correspondence</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The note has an explicit multi-register architecture (six-layer lens, &#x27;Door&#x27; metaphor per layer). This is a genuine structural feature of the text&#x27;s rhetoric—one claim, six presentations—but it is not a linguistic mechanism like coreference, quantifier scope, or presupposition. &#x27;Structural correspondence&#x27; is granted because the six-register partition is explicitly named and invariant (one claim, one warrant). Formal linguist operations (syntax, semantics, pragmatics) are not deployed.</li>
+</ul>
+<h4>Register shift across six-layer doors</h4>
+<ul>
+<li>Symbol/equation: <code>Human | Metaphysical | Theological | Scientific | Mathematical | Encyclopedia</code></li>
+<li>Input: A single claim (&quot;Coherence implies collapse … requiring agency&quot;)</li>
+<li>Transformation: Reframe the same assertion in six registers</li>
+<li>Output: Six door-descriptions with different vocabularies</li>
+<li>Invariant/constraint: Same source sentence is cited in each register</li>
+<li>Domain/scale: Document architecture</li>
+<li>Source quote: “This is the main reader-orientation layer. It lets a person choose the doorway they need: human, metaphysical, theological, scientific, mathematical, or external-reference.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading the six doors as establishing that all six domains are formally equivalent—the note itself denies this.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The note explicitly frames the fixed-point self as an interpretive construct (&#x27;Self-aware agency exists as fixed point&#x27;), and the neuroscience claims are hedged with &#x27;may be.&#x27; No reduction is offered; the bridge premise is that formal self-reference = awareness, which is a philosophical commitment, not a demonstration.</li>
+</ul>
+<h4>Self-selection fixed point as self-aware agency</h4>
+<ul>
+<li>Symbol/equation: <code>A = \mathrm{Select}(A, \mathrm{options})</code></li>
+<li>Input: An agent capable of selecting among options including itself</li>
+<li>Transformation: Regard the agent as a fixed point of a selection functional</li>
+<li>Output: Self-aware agent (per the note)</li>
+<li>Invariant/constraint: Requires a CPO structure and continuity of F; requires interpreting &#x27;self&#x27; as an element of that CPO</li>
+<li>Domain/scale: Abstract domain theory, applied by analogy to consciousness</li>
+<li>Source quote: “Agent aware of own selection: $A = \text{Select}(A, \text{options})$”</li>
+</ul>
+<h4>Agency attribution about readiness potential</h4>
+<ul>
+<li>Symbol/equation: <code>RP ~550ms before reported decision; 60% prediction accuracy</code></li>
+<li>Input: Libet-type data and brain imaging</li>
+<li>Transformation: Reinterpret as veto/uncertainty/aperture for agency</li>
+<li>Output: Claim that residual unpredictability may be agency</li>
+<li>Invariant/constraint: None established; &#x27;may be&#x27; is the operative hedge</li>
+<li>Domain/scale: Readiness-potential neuroscience; single study reference</li>
+<li>Source quote: “The 40% unpredictable component may be agency.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Taking the fixed-point identification of &#x27;self-aware agency&#x27; as showing that a fixed point in a CPO just is a consciousness.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The note mentions &#x27;love becomes mechanical reaction, not free gift&#x27; only as a downstream consequence of P4 failing, not as an operation P4 performs. No emotion construct—valence, arousal, appraisal, affect—is defined or transformed. Any mapping would require manufacturing content.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading &#x27;love becomes mechanical reaction&#x27; as an emotion operation of the node—it is a stated consequence of P4&#x27;s negation, not an operation.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> This node does contain load-bearing logical operations: the Selection Necessity argument is a genuine proof skeleton (modus tollens from non-unitarity). As a logical inference, the step &#x27;non-unitary → selection&#x27; is valid only if &#x27;selection&#x27; is defined broadly (projection, collapse, decoherence), which the note in fact does at step 6. The &#x27;selection = agency&#x27; step is definitional and exposes the load-bearing philosophical premise.</li>
+</ul>
+<h4>Selection Necessity proof structure</h4>
+<ul>
+<li>Symbol/equation: <code>If potential {|i⟩} exist and |k⟩ actual, then ∃ Ŝ with Ŝ|ψ⟩ = |k⟩</code></li>
+<li>Input: Premises: (1) superposition, (2) actual outcome |k⟩, (3) unitarity preserves superposition</li>
+<li>Transformation: Modus tollens on unitarity; then existential introduction for Ŝ</li>
+<li>Output: ∃ Ŝ such that Ŝ|ψ⟩ ∝ |k⟩</li>
+<li>Invariant/constraint: Non-unitarity is the effective premise driving the argument</li>
+<li>Domain/scale: Propositional + existential logic</li>
+<li>Source quote: “Actuality requires selection. Selection is agency. Therefore actuality requires agency.”</li>
+</ul>
+<h4>Branching-time modal semantics</h4>
+<ul>
+<li>Symbol/equation: <code>\Diamond\phi, \Box\phi, [\alpha]\phi</code></li>
+<li>Input: Tree of possible histories with action labels</li>
+<li>Transformation: Evaluate formula at histories</li>
+<li>Output: Truth conditions per operator</li>
+<li>Invariant/constraint: Standard CTL/BT semantics</li>
+<li>Domain/scale: Temporal-modal logic</li>
+<li>Source quote: “$\Diamond \phi$: Possibly phi (exists future branch where phi)”</li>
+</ul>
+<h4>Free vs. determined classification</h4>
+<ul>
+<li>Symbol/equation: <code>c is free iff no external constraint fixes c(A)</code></li>
+<li>Input: Choice function c and constraint set</li>
+<li>Transformation: Apply predicate &#x27;free&#x27;</li>
+<li>Output: Classification: free / determined</li>
+<li>Invariant/constraint: Bivalent for a given c</li>
+<li>Domain/scale: Set-theoretic decision theory</li>
+<li>Source quote: “$\exists c: c$ is free (at least some choices are genuinely undetermined).”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Presenting the Selection Necessity proof as establishing agency&#x27;s reality when the conclusion&#x27;s &#x27;agency&#x27; is a stipulated synonym for &#x27;non-unitary selection&#x27;.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>Logic → Mathematics: the Selection Necessity proof skeleton (modus tollens on unitarity) is mirrored exactly by the projector Ŝ = |k⟩⟨k| operation.</li>
+<li>Language → Logic: six rhetorical &#x27;doors&#x27; restate one logical form (Coherence → Collapse → Agency), preserving the antecedent-consequent skeleton.</li>
+<li>Mathematics → Physics: projection lattice and POVM formalism are actual quantum-logic mathematics, but physical instantiation is not established.</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>Fixed-point (Scott) → Self-aware agency: requires adopting &#x27;self = fixed point of selection&#x27; as an interpretive premise.</li>
+<li>Conway–Kochen → pervasive agency: requires adopting the free-will-of-experimenters premise and generalizing &#x27;free will&#x27; to &#x27;agency&#x27; with the same definition.</li>
+<li>Maxwell&#x27;s demon → thermodynamic agency: requires interpreting &#x27;selection&#x27; as entropically costly information creation; Landauer gives the cost, but agent identity remains unspecified.</li>
+<li>Nash Equilibrium → product of strategic agency: an equilibrium is a stability point, not a demonstration of agency; the bridge is metaphor.</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>The Many-Worlds interpretation (all outcomes occur; selection is perspectival) is cited as an interpretation &#x27;with selection at some level,&#x27; but Many-Worlds explicitly denies collapse and hence denies the non-unitary premise the Selection Necessity proof relies on.</li>
+<li>The proof says the transition |ψ⟩ → |k⟩ is non-unitary, yet in Many-Worlds this transition is unitary on the global state. The note lists Many-Worlds among acceptable interpretations without flagging that it contradicts the proof&#x27;s step 3.</li>
+<li>Fixed points in Scott domains are *least* fixed points; the note claims the Logos is the *maximal* fixed point. Scott&#x27;s theorem does not establish the existence of a maximal fixed point.</li>
+<li>Note claims &#x27;Agency is thermodynamically real&#x27; from entropy-of-choice arguments, while simultaneously admitting the Maxwell&#x27;s demon resolution (Landauer cost); the two are not contradictory but the first claim is stronger than what Landauer supports (real cost, not real agent).</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>&#x27;Agency&#x27; is used for (a) selection operator, (b) free choice function, (c) self-aware fixed point, (d) quantum-instrument choice, (e) thermodynamic information creator, (f) Christian &#x27;free gift&#x27; love. No single definition is given.</li>
+<li>&#x27;Selection&#x27; is defined four ways (projection, POVM outcome choice, branching history, CDT action) with no unified semantics.</li>
+<li>&#x27;Free&#x27; choice: negative definition (&#x27;no external constraint&#x27;) is underdetermined; the note does not say what counts as external.</li>
+<li>&#x27;Coherence&#x27; in the note is not the quantum decoherence sense and not the logical-coherence sense; it is used loosely for &#x27;consistent mutual maintenance,&#x27; never formalized.</li>
+<li>&#x27;Consciousness&#x27; in the neuroscience section appears only as &#x27;awareness timing&#x27; or &#x27;agency&#x27;; no definition of consciousness as a state is given.</li>
+<li>&#x27;Logos&#x27; is asserted as &#x27;maximal fixed point&#x27; with no definition of what a Logos element of the CPO would be.</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>Z3 consistency check: does {∃c free} contradict any of the stated classical-choice presuppositions (axiom of choice, determinism)?</li>
+<li>Lean check on the Selection Necessity proof: verify whether the &#x27;∝&#x27; step hides a normalization gap (Ŝ|ψ⟩ = c_k|k⟩, not |k⟩).</li>
+<li>Cross-check whether the Conway–Kochen theorem, as stated, requires &#x27;free will&#x27; in a specific sense and whether the note&#x27;s broader &#x27;agency&#x27; matches that sense.</li>
+<li>Test whether the &#x27;attention freezes decision&#x27; (quantum Zeno in decision) claim has a published replication; the note cites no specific study.</li>
+<li>Reconcile: does the note&#x27;s own invocation of Many-Worlds undermine its proof&#x27;s step 3 (non-unitarity)?</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Assert the existence of at least one genuinely free choice function c (i.e., ∃c: c is free) as the ontological ground for coherence-into-actuality.</li>
+<li>Operation badges: FW_EXTENDED, stage, Z3_AND_LEAN, ALGEBRAIC_OR_FINITE_MODEL, v2.3 scaffold</li>
+<li>Warning badges: Proof equivocates on &#x27;selection&#x27; vs &#x27;agency&#x27;, Many-Worlds contradicts the non-unitarity premise, Scott fixed point ≠ maximal fixed point, No physical state space or empirical test supplied, Coherence/agency terminally underdefined, Lean/Z3 consistency ≠ physical or theological truth</li>
+<li>Boundary: P4 establishes only that within this framework&#x27;s definitions, actuality is modeled as non-unitary selection from potential, and &#x27;agency&#x27; names that selection; it does not demonstrate that any physical process, person, or God exercises agency, nor that the formal apparatus (projectors, choice functions, fixed points) instantiates in nature.</li>
+</ul></body></html>

@@ -10,6 +10,17 @@ def make_packet(tmp_path):
     return packet
 
 
+def test_persistent_service_returns_hold_without_packet_writes(tmp_path):
+    workflow = tmp_path / 'fis.json'
+    workflow.write_text(json.dumps({'name':'fis-folder','execution':'local-service',
+                                    'launcher':'FIS_FOLDER/START.bat'}),encoding='utf-8')
+    packet = tmp_path / 'not-created'
+    result = Orchestrator(dry_run=True).run(workflow,packet)
+    assert result['status'] == 'hold'
+    assert result['launcher'] == 'FIS_FOLDER/START.bat'
+    assert not packet.exists()
+
+
 def test_orchestrator_resolves_dag_and_writes_state(tmp_path):
     workflow = tmp_path / "workflow.json"
     workflow.write_text(json.dumps({

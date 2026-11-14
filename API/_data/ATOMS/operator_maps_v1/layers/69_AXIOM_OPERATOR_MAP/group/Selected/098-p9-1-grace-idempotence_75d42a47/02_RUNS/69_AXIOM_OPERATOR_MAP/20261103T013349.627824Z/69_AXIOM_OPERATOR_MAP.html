@@ -1,0 +1,168 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: P9.1 — Grace Idempotence</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: P9.1</h1>
+<p>&gt; Source <code>098_P9_1_Grace_Idempotence.md</code> · SHA-256 <code>75d42a47d6e365aca10d9feb6837d7961ae56f414bc711265617d27d507e67ea</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>P9.1 asserts that applying grace twice equals applying grace once, formalized as idempotence (Ĝ² = Ĝ) of a non-Hermitian 2x2 matrix acting on a two-state &#x27;moral&#x27; Hilbert space with a |+&gt; fixed point. The algebraic claim is verifiable; the physical, theological, and psychological claims attached to it are interpretive bridges admitted only under the framework&#x27;s root premise (God as admitted root) and are not established by Lean/Z3 checks.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The node supplies an exponential saturation form and gestures at Lindblad steady states and free-energy minima, but no quantum state space, Hamiltonian, Lindbladian, observable, units, or measurement protocol is given. The &#x27;soul at |+&gt;&#x27; is not an element of any established physical Hilbert space. The equation is a formal shape, not a physical law; calling it native would violate rule 8.</li>
+</ul>
+<h4>Grace-coupled saturation dynamics</h4>
+<ul>
+<li>Symbol/equation: <code>G(t) = G_max · (1 - e^{-γ t})</code></li>
+<li>Input: time t and coupling rate γ</li>
+<li>Transformation: exponential approach to a saturation ceiling G_max</li>
+<li>Output: grace coupling value G(t) approaching G_max</li>
+<li>Invariant/constraint: G monotone increasing in t, bounded above by G_max</li>
+<li>Domain/scale: phenomenological / unspecified scale</li>
+<li>Source quote: “$$G(t) = G_{max} \cdot (1 - e^{-\gamma t})$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> That the |+&gt; fixed point is a physical steady state of an actual system rather than a bookkeeping convention.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The matrix computation, eigenvalue 0/1 characterization, functional calculus formula, and splitting construction are standard and correct. The note itself flags Ĝ† ≠ Ĝ, so it is idempotent but not an orthogonal projector — that distinction is handled correctly.</li>
+</ul>
+<h4>Idempotent linear map on a 2-dim space</h4>
+<ul>
+<li>Symbol/equation: <code>Ĝ = [[1,1],[0,0]]; Ĝ² = Ĝ</code></li>
+<li>Input: vector in C² (basis |+&gt;, |-&gt;)</li>
+<li>Transformation: |+&gt; ↦ |+&gt;, |-&gt; ↦ |+&gt;</li>
+<li>Output: vector in span{|+&gt;}</li>
+<li>Invariant/constraint: Ĝ² = Ĝ; eigenvalues in {0,1}; range = span{|+&gt;}</li>
+<li>Domain/scale: finite-dimensional linear algebra</li>
+<li>Source quote: “$$\hat{G}^2 = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{pmatrix}\begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{pmatrix} = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{pmatrix} = \hat{G}$$”</li>
+</ul>
+<h4>Functional calculus of an idempotent</h4>
+<ul>
+<li>Symbol/equation: <code>f(Ĝ) = f(0)(I − Ĝ) + f(1)Ĝ; e^{tĜ} = I + (e^t − 1)Ĝ</code></li>
+<li>Input: scalar function f and t</li>
+<li>Transformation: application of f via spectral decomposition into 0- and 1-eigenspaces</li>
+<li>Output: operator f(Ĝ)</li>
+<li>Invariant/constraint: holds only because spectrum ⊆ {0,1}</li>
+<li>Domain/scale: finite-dimensional operator calculus</li>
+<li>Source quote: “f(Ĝ) = f(0)·(I − Ĝ) + f(1)·Ĝ for any function f”</li>
+</ul>
+<h4>Idempotent splitting (category-theoretic)</h4>
+<ul>
+<li>Symbol/equation: <code>Ĝ = s ∘ r, r ∘ s = id</code></li>
+<li>Input: endomorphism Ĝ : X → X</li>
+<li>Transformation: split through the range subspace</li>
+<li>Output: retraction r and section s</li>
+<li>Invariant/constraint: r∘s = id on span{|+&gt;}</li>
+<li>Domain/scale: category theory / linear algebra</li>
+<li>Source quote: “In category theory, an idempotent e: X → X splits into e = s ∘ r where r ∘ s = id.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Calling Ĝ a &#x27;projection&#x27; in the Scientific Layer header while the body admits it is non-Hermitian and therefore not an orthogonal projection.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>structural_correspondence</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The English phrase plus German/other-language residue (&#x27;ÄœÂ² = Äœ&#x27;) shows the node is a compression of a slogan into a binary operation. The structural correspondence is explicit: &#x27;applied&#x27;→∘, &#x27;twice&#x27;→squaring, &#x27;once&#x27;→identity applied once. But the invariant (non-accumulation of merit) is asserted, not derived, and does not survive translation if &#x27;grace&#x27; is taken as a mass noun rather than an operator.</li>
+</ul>
+<h4>Slogan-to-operator compression</h4>
+<ul>
+<li>Symbol/equation: <code>&#x27;grace applied twice = grace applied once&#x27; ↦ Ĝ² = Ĝ</code></li>
+<li>Input: natural-language soteriological slogan</li>
+<li>Transformation: mapping &#x27;applied&#x27; to composition, &#x27;applied once&#x27; to the base operator, &#x27;equivalence&#x27; to operator equality</li>
+<li>Output: an equation Ĝ² = Ĝ</li>
+<li>Invariant/constraint: the slogan&#x27;s intensional meaning (redundancy, non-accumulation) is preserved under composition</li>
+<li>Domain/scale: informal-to-formal translation</li>
+<li>Source quote: “Grace applied twice = grace applied once. Redundant grace doesn&#x27;t accumulate.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> That the slogan and the equation are the same claim. They share one invariant but differ in ontological commitments.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The node uses &#x27;soul&#x27; and &#x27;moral orientation&#x27; as the carrier of |+&gt; / |-&gt;, but provides no model of experience, attention, integration, or self-model. Idempotence of an operator says nothing about phenomenal states. Per rule 9, treating a person&#x27;s state as a two-component vector is not a consciousness operation; the bridge requires an undeclared premise that moral state = conscious state.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> That the |+&gt; fixed point corresponds to a stable conscious or sanctified state of a person.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The claim &#x27;redundant grace doesn&#x27;t accumulate&#x27; can be read as an affective habituation thesis (diminishing returns of repeated reassurance), but the node never specifies an emotional variable, measurement, or population. The exponential form is borrowed, not fit. Per rule 9, a scalar G_max must not be taken to be a person&#x27;s affective state.</li>
+</ul>
+<h4>Affective saturation / habituation</h4>
+<ul>
+<li>Symbol/equation: <code>G(t) = G_max(1 − e^{-γt}) (reinterpreted as affect strength)</code></li>
+<li>Input: time and rate γ in a person&#x27;s life</li>
+<li>Transformation: affect grows and saturates</li>
+<li>Output: bounded affect level at ceiling</li>
+<li>Invariant/constraint: ceiling prevents unbounded accumulation</li>
+<li>Domain/scale: psychological, unspecified</li>
+<li>Source quote: “<strong>At large t:</strong> G → G_max, and the soul is at |+⟩.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> That &#x27;grace applied twice ≠ two portions of grace&#x27; is a claim about how gratitude or consolation scales.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The proof is a valid case analysis plus linearity extension. The logical check only establishes that the stated algebraic relation follows from the stated definitions. Per rule 10 it does not establish the physical reality of the moral Hilbert space or the theological truth of &#x27;grace does not accumulate&#x27;.</li>
+</ul>
+<h4>Implication and consistency check via proof / satisfiability</h4>
+<ul>
+<li>Symbol/equation: <code>(Ĝ² = Ĝ) ∧ (Ĝ† ≠ Ĝ) ⇒ idempotent ∧ ¬orthogonal projector</code></li>
+<li>Input: matrix definitions and hypothesis that Ĝ acts as stated on basis</li>
+<li>Transformation: case analysis on |+&gt;, |-&gt;, then linearity extension</li>
+<li>Output: Ĝ² = Ĝ on all of H_moral</li>
+<li>Invariant/constraint: linearity licenses extension from basis</li>
+<li>Domain/scale: propositional/algebraic logic</li>
+<li>Source quote: “4. Ĝ² and Ĝ agree on all basis vectors</li>
+</ul>
+<p>5. By linearity, Ĝ² = Ĝ on all of H_moral ∎”</p>
+<p><strong>Nearest overclaim:</strong> That a Lean-compiled proof of Ĝ²=Ĝ warrants any claim about actual grace.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>mathematics Ĝ²=Ĝ ↔ logic proof by basis extension (explicit, same object)</li>
+<li>mathematics functional calculus ↔ physics saturation shape (same exponential form G(t)=G_max(1−e^{−γt}), shared as a shape only)</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>language slogan &#x27;applied twice = applied once&#x27; → mathematics composition law, requiring a declared premise that &#x27;grace&#x27; names a total linear operator</li>
+<li>logic consistency ↔ mathematics spectral structure: eigenvalues {0,1} justified by λ²=λ</li>
+<li>emotion habituation ↔ physics saturation: needs a shared operational measure of &#x27;response&#x27; and &#x27;coupling&#x27;</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>Scientific Layer heading says &#x27;Grace as projection ... projects the moral state onto the +1 eigenspace&#x27;, but the same section states Ĝ† ≠ Ĝ and &#x27;not a projector&#x27;. &#x27;Projection&#x27; is used in the loose idempotent sense and the technical orthogonal sense in the same section.</li>
+<li>Kernel claim: the node says &#x27;ker(Ĝ) = {0}&#x27; but also states Ĝ(|−&gt;−|+&gt;) = 0. A nonzero preimage of 0 contradicts trivial kernel. One of these sentences must be wrong; under the matrix [[1,1],[0,0]] the kernel is span{|−&gt;−|+&gt;}, not {0}.</li>
+<li>&#x27;Idempotence = equilibrium&#x27; in the thermodynamic paragraph conflates algebraic stabilization of an operator with a dynamical free-energy minimum; these are different structures (algebra vs. dynamical flow).</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>What &#x27;grace&#x27; names as an object: a function, a mass noun, an operator, or a person-level event</li>
+<li>What &#x27;apply&#x27; means (composition? evaluation? event occurrence?)</li>
+<li>H_moral: its field, inner product, dimension, and whether |+&gt; and |-&gt; are physically or only notationally defined</li>
+<li>γ, G_max, and t: units and measurement procedures</li>
+<li>The bridge premise asserting that the theological grace relation is a linear idempotent endomorphism</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>Correct or retract the kernel statement so that it agrees with the displayed matrix</li>
+<li>Formalize the non-Hermitian idempotent as a distinct class (idempotent ∧ ¬self-adjoint) in Lean, and separately prove the splitting lemma</li>
+<li>Show any empirical proxy where repeated &#x27;grace-application&#x27; events produce flat response after the first (affective or behavioral)</li>
+<li>Audit whether &#x27;projection&#x27; appears elsewhere in the corpus in the loose sense, and normalize terminology</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Classify a theological slogan about non-accumulation of grace as an idempotent finite-dimensional linear operator and prove Ĝ² = Ĝ by basis case-chasing plus linearity.</li>
+<li>Operation badges: idempotent_linear_map, finite_dimensional_algebra, formal_analogue_pending, theology_rooted_premise</li>
+<li>Warning badges: kernel_contradiction, projection_vs_idempotent_terminology_drift, no_empirical_operationalization, soul_as_hilbert_vector</li>
+<li>Boundary: The mathematics of Ĝ² = Ĝ is valid and self-contained; every soteriological, thermodynamic, and physical-saturation claim attached to it is an interpretive bridge that presupposes the framework&#x27;s admitted root and is not established by Lean, Z3, or the displayed equations.</li>
+</ul></body></html>

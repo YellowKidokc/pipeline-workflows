@@ -1,0 +1,309 @@
+{
+  "node_id": "T13.1",
+  "node_title": "Dark Energy As Chi Potential",
+  "node_kind": "theorem",
+  "summary": "Defines dark energy as the vacuum potential energy V(chi_0) of a chi-field, deriving an effective cosmological constant Lambda_eff = (8 pi G kappa / c^4) V(chi_0) from an upstream 'GR-QM Bridge' equation, plus corollary stability, coincidence-tracking, category-theoretic, and information-theoretic forms. It is a framework-internal scalar-field dark-energy model with an explicit but unadmitted identification of the same field with consciousness.",
+  "lenses": {
+    "physics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Vacuum-to-effective-cosmological-constant map",
+          "symbol_or_equation": "Lambda_eff = Lambda_bare + (8 pi G kappa / c^4) V(chi_0), with Lambda_bare = 0",
+          "input": "Scalar potential V(chi) with a stationary minimum at chi_0 (variable: field value chi; parameter: kappa, G, c)",
+          "transformation": "Evaluate V at chi_0; multiply by kappa; convert energy density to curvature via 8 pi G / c^4; add to bare Lambda",
+          "output": "An effective cosmological constant Lambda_eff, hence rho_Lambda = c^4 Lambda_eff / (8 pi G)",
+          "invariant_or_constraint": "Stationarity and stability at chi_0: dV/dchi = 0 and d^2V/dchi^2 > 0; spatially homogeneous, constant field (partial_mu chi = 0)",
+          "boundary_conditions": [
+            "Lambda_bare assumed zero or negligible",
+            "Sign convention of chi_mu_nu fixed by hand inside the proof ('the sign of the chi-potential contribution depends on conventions')",
+            "Slow-roll regime for w ~ -1",
+            "Classical homogeneous field, no backreaction of fluctuations"
+          ],
+          "domain_and_scale": "Cosmological (Hubble) scales; late universe; V ~ 10^44 J/m^3 by the node's own corrected estimate, vs observed rho_Lambda ~ 6e-10 J/m^3",
+          "source_quote": "Î›_eff = V(χ_vacuum) = dark energy"
+        },
+        {
+          "name": "Quintessence equation of state",
+          "symbol_or_equation": "w = (-V(chi_0) + 0.5 chi_dot^2) / (V(chi_0) + 0.5 chi_dot^2)",
+          "input": "Potential energy and kinetic energy of the homogeneous chi-field",
+          "transformation": "Ratio of pressure to energy density; slow-roll limit gives w -> -1",
+          "output": "Equation-of-state parameter w; negative pressure drives acceleration",
+          "invariant_or_constraint": "Canonical scalar kinetic term; w >= -1 for this kinetic structure",
+          "boundary_conditions": [
+            "Observational calibration w = -1.03 +/- 0.03 cited as consistency",
+            "Predicted |Lambda_dot/Lambda| < 1e-10 yr^-1 vs constraint < 1e-9 yr^-1"
+          ],
+          "domain_and_scale": "Cosmological background; redshift z <~ 1",
+          "source_quote": "$$w = \\frac{P_\\chi}{\\rho_\\chi} = \\frac{-V(\\chi_0) + \\frac{1}{2}\\dot{\\chi}^2}{V(\\chi_0) + \\frac{1}{2}\\dot{\\chi}^2}$$"
+        },
+        {
+          "name": "Tracking attractor for exponential potential",
+          "symbol_or_equation": "Omega_chi = 3(1 + w_B) / lambda^2 for V ~ e^{-lambda chi / M_P}",
+          "input": "Exponential potential slope lambda; background equation of state w_B",
+          "transformation": "Field follows a scaling attractor so its density tracks the dominant background",
+          "output": "Omega_chi of order unity for lambda ~ O(1), addressing the coincidence problem",
+          "invariant_or_constraint": "Requires a specific exponential potential family; not generic",
+          "boundary_conditions": [
+            "Matter domination w_B = 0 gives Omega_chi = 3/lambda^2",
+            "Attractor only after the field reaches the scaling regime"
+          ],
+          "domain_and_scale": "Radiation- to matter- to Lambda domination; the node's own 'Proof Sketch' labels this non-rigorous",
+          "source_quote": "For tracking potential $V(\\chi) \\propto e^{-\\lambda\\chi/M_P}$:"
+        }
+      ],
+      "why_this_status": "The scalar-field dark-energy construction is standard quintessence mathematics and is a legitimate physical model class, so the mathematics is valid as a model. But the node itself concedes convention dependence, sign confusion, a dimensional-analysis detour, and its own screening note says 'correctness of the interpretation is a separate bridge claim.' No independent observable beyond w and Lambda_dot is specified, and no state-space/test protocol is given. So: valid formal analogue, not established physics of the chi-field, and not native evidence.",
+      "what_would_verify_it": [
+        "A parameter-free prediction of w(z) or of the slope lambda and a fit to DESI/Planck/SNe data that beats LambdaCDM",
+        "A derivation of kappa from an independent sector rather than a fitted 1e-69 J^-1 m^-2",
+        "A computed V(chi_0) matching 6e-10 J/m^3 without the 10^44 J/m^3 discrepancy the node itself reports",
+        "Demonstration that the shift symmetry suppresses radiative corrections quantitatively (a radiative-stability calculation)"
+      ],
+      "nearest_overclaim": "That a type-checking Lagrangian and a cited w = -1.03 +/- 0.03 constitute observational support for the chi-field rather than consistency of any near-Lambda cosmology."
+    },
+    "mathematics": {
+      "mapping_status": "native_operation",
+      "confidence": "high",
+      "operations": [
+        {
+          "name": "Second-variation stability test (Klein-Gordon mass)",
+          "symbol_or_equation": "Box(delta chi) + V''(chi_0) delta chi = 0; m_chi^2 = V''(chi_0) > 0",
+          "input": "Perturbation delta chi about chi_0; second derivative V''(chi_0)",
+          "transformation": "Linearize the field equation about the minimum",
+          "output": "Real frequencies omega^2 = k^2 + m_chi^2 > 0; no tachyonic growth",
+          "invariant_or_constraint": "Positivity of the second variation at a stationary point",
+          "boundary_conditions": [
+            "Small perturbations",
+            "Classical linearization"
+          ],
+          "domain_and_scale": "Any bosonic field theory with a potential",
+          "source_quote": "This is the Klein-Gordon equation with mass:\n$$m_\\chi^2 = V''(\\chi_0) > 0$$"
+        },
+        {
+          "name": "Dimensional / unit-consistency audit",
+          "symbol_or_equation": "[Lambda_eff] = m^-2; [8 pi G / c^4] = J^-1 m^3; [kappa] = J^-1 m^-2; [V] = J m^-3",
+          "input": "Displayed equations with stated units",
+          "transformation": "Multiply dimensions through the bridge equation",
+          "output": "An internally inconsistent chain that the node corrects in-line three times",
+          "invariant_or_constraint": "Dimensional homogeneity of the Einstein field equation",
+          "boundary_conditions": [
+            "Corrected twice mid-document, so any single quoted equation may be from a superseded step"
+          ],
+          "domain_and_scale": "Notational bookkeeping",
+          "source_quote": "**Careful Dimensional Analysis:**"
+        },
+        {
+          "name": "Category-theoretic functor restriction",
+          "symbol_or_equation": "V: Pot^stable ~ Cosmo^{Lambda>0}",
+          "input": "Category of scalar potentials with stable minima",
+          "transformation": "Map each potential to the FLRW cosmology with Lambda_eff = kappa V(chi_0)",
+          "output": "Claim of an equivalence onto de Sitter-like cosmologies",
+          "invariant_or_constraint": "Stable minima (V'' > 0) as the subcategory selector",
+          "boundary_conditions": [
+            "'Theorem 4' is stated with no proof in the node"
+          ],
+          "domain_and_scale": "Abstract; no scale",
+          "source_quote": "$$\\mathcal{V}: \\mathbf{Pot}^{\\text{stable}} \\simeq \\mathbf{Cosmo}^{\\Lambda > 0}$$"
+        }
+      ],
+      "why_this_status": "The stability computation, the dimensional audit, and the definition structure are ordinary mathematical operations performed on stated symbols. They are internal to the formalism. Lean/Z3 consistency checking (as the node notes) certifies only the conditional, not instantiation.",
+      "what_would_verify_it": [
+        "A machine-checked Lean proof of Theorem 4 (category equivalence) as stated, since no proof is given",
+        "An explicit statement of the functor's action on morphisms (potentials are not obviously a category without specified maps)",
+        "Re-derivation of the sign of chi_mu_nu from a single fixed action, so one convention governs the whole chain"
+      ],
+      "nearest_overclaim": "Treating 'Theorem 4' as established because it is labeled a theorem, when the node supplies a definition and a claim with no proof."
+    },
+    "language": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Term import and re-anchoring (chi -> vacuum potential; 'consciousness field')",
+          "symbol_or_equation": "n/a",
+          "input": "The Chinese/philosophical term 'chi' and the physical term 'vacuum potential energy'",
+          "transformation": "Binds 'chi' to a canonical scalar field with a potential, then extends the same noun to mental phenomena",
+          "output": "A single lexical item carrying cosmological and psychological senses",
+          "invariant_or_constraint": "The framework's own bridge discipline: 'A bridge does not become identity just because it is useful'",
+          "boundary_conditions": [
+            "Only the physical half is typed; the consciousness half is asserted, not defined"
+          ],
+          "domain_and_scale": "Cross-domain terminology",
+          "source_quote": "The chi-field carries both:\n1. **Vacuum energy** (cosmological scale) - produces dark energy\n2. **Fluctuations** (microscopic scale) - produces consciousness"
+        },
+        {
+          "name": "Definition-by-identification sentence",
+          "symbol_or_equation": "Dark energy := V(chi_vacuum)",
+          "input": "Observational term 'dark energy'; theoretical term 'chi vacuum potential'",
+          "transformation": "Copular identification in a single sentence",
+          "output": "A nominal definition usable in the framework",
+          "invariant_or_constraint": "The node's own caution: 'Definition may type-check, but correctness of the interpretation is a separate bridge claim.'",
+          "boundary_conditions": [
+            "Does not by itself assert that chi exists"
+          ],
+          "domain_and_scale": "Domain: | Physics |",
+          "source_quote": "Dark energy is the vacuum potential energy of the chi-field."
+        }
+      ],
+      "why_this_status": "The named operation is real (a definitional sentence plus a cross-domain term import), but the freighted move - chi = consciousness field - requires an extra premise the node never states, so it only works as a bridge. This is a bridge, not a translation, because the physical sense is typed and the mental sense is not.",
+      "what_would_verify_it": [
+        "An operational definition of 'chi-fluctuation' with units that could be compared to a neural observable",
+        "A glossary entry fixing whether 'chi' denotes one field or two coupled ones"
+      ],
+      "nearest_overclaim": "'The scalar field IS the consciousness field' - an identity claim launched by copula, not by argument."
+    },
+    "consciousness": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Field-to-perspective identification (asserted, not constructed)",
+          "symbol_or_equation": "n/a (no equation given for the fluctuation-to-consciousness step)",
+          "input": "Chi-field vacuum fluctuations at microscopic scale",
+          "transformation": "Stated to 'produce consciousness'",
+          "output": "Mental phenomena",
+          "invariant_or_constraint": "None stated",
+          "boundary_conditions": [
+            "No state space, no access-consciousness observable, no neural correlate, no scale bridging Planck to brain"
+          ],
+          "domain_and_scale": "Claimed microscopic; unquantified",
+          "source_quote": "The same field that accelerates the universe also underlies mental phenomena."
+        }
+      ],
+      "why_this_status": "There is no operation recognized in consciousness science here. The step from a scalar vacuum to experience lacks any mechanism, measure, or invariant. Per the rules, calling this native or even a structural correspondence would be manufacture. The bridge premise that would be needed - that a physical scalar field is (or grounds) subjectivity - is never stated.",
+      "what_would_verify_it": [
+        "A stated bridge premise making the identification explicit and falsifiable",
+        "A quantitative relation between fluctuation amplitude and a reportable/behavioral measure",
+        "An account of why micro-scale vacuum fluctuations would not superpose incoherently across brains"
+      ],
+      "nearest_overclaim": "'In high-consciousness regions, there might be measurable dark energy variations' - a spatial claim about consciousness and Lambda with no suggested measurement or predicted magnitude."
+    },
+    "emotion": {
+      "mapping_status": "no_mapping",
+      "confidence": "high",
+      "operations": [],
+      "why_this_status": "The node contains no affective terms, no valenced state, no appraisal structure, and no scalar-to-feeling reduction. It mentions 'consciousness' but never emotion. An empty array is the honest result and is stronger than an invented mapping.",
+      "what_would_verify_it": [],
+      "nearest_overclaim": "None present in this node; the risk lives downstream where any scalar field might be read as a mood."
+    },
+    "logic": {
+      "mapping_status": "native_operation",
+      "confidence": "high",
+      "operations": [
+        {
+          "name": "Conditional derivation with stated premises",
+          "symbol_or_equation": "E13.1 + chi = chi_0 constant => Lambda_eff = (8 pi G kappa / c^4) V(chi_0)",
+          "input": "Bridge field equation; vacuum ansatz; Lambda_bare = 0",
+          "transformation": "Substitution and rearrangement of terms across the equals sign",
+          "output": "Effective cosmological constant",
+          "invariant_or_constraint": "Algebraic equivalence at each step",
+          "boundary_conditions": [
+            "Premises are not derived here; they are imported from BC6 and E13.1"
+          ],
+          "domain_and_scale": "Formal implication",
+          "source_quote": "**Statement:** Given the GR-QM Bridge Equation ([[103_E13.1_GR-QM-Bridge-Equation|E13.1]]) with chi-field in vacuum state, the effective cosmological constant is:"
+        },
+        {
+          "name": "Contradiction detection and repair",
+          "symbol_or_equation": "Lambda_eff = Lambda_bare - kappa V(chi_0) vs Lambda_eff = Lambda_bare + kappa V(chi_0)",
+          "input": "Two sign outcomes from the same substitution",
+          "transformation": "The node notices the sign flips, declares 'this is wrong sign,' then re-fixes the convention of chi_mu_nu",
+          "output": "A repaired positive-sign result",
+          "invariant_or_constraint": "Dark energy requires positive effective Lambda",
+          "boundary_conditions": [
+            "Resolution is by convention choice, not by derivation from the action"
+          ],
+          "domain_and_scale": "Formal consistency",
+          "source_quote": "**Resolution:** The chi-tensor has a conventional sign."
+        }
+      ],
+      "why_this_status": "Implication, algebraic equivalence, and mid-proof contradiction repair are genuine logic operations. But the node's own audit note is decisive: 'Automated formal verification tests consistency of the displayed formal conditional... It does not certify unstated physical or theological bridges.' Logic here establishes conditional validity only.",
+      "what_would_verify_it": [
+        "A single convention fixed at the level of the action so the sign does not need post hoc repair",
+        "A Lean proof of the conditional that also records which premises are assumptions rather than theorems"
+      ],
+      "nearest_overclaim": "Reading the successful type-check as warrant for the cosmological claim, which the node itself warns against."
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      "V(chi_0) appears in the physics secular role (energy density), the mathematics stationary-value role (dV/dchi = 0), and the information-theoretic role (Definition 6), with the explicit identity in Theorem 5 linking I_vac to rho_Lambda.",
+      "The equation-of-state w = P/rho is the point where the physics lens (acceleration), the mathematics lens (ratio), and the logic lens (slow-roll limit w -> -1) touch."
+    ],
+    "proposed_bridges": [
+      "Physics <-> consciousness: 'chi-field carries vacuum energy AND fluctuations' is a proposed unification; it needs a stated bridge premise that a physical field's fluctuations can ground experience.",
+      "Cosmology <-> information: Definition 6 / Theorem 5 (I_vac = 2 pi k_B V(chi_0) R^4 / (hbar c)) is a proposed Bekenstein-hawking-shaped bridge; it needs the horizon area and V both defined on the same R.",
+      "Theology: the node's Theological Layer explicitly declines to identify God with the chi-field ('without reducing the Creator to a creaturely physical field'), which keeps this a labeled bridge candidate, not an admitted bridge."
+    ],
+    "conflicts": [
+      "Sign conflict inside Theorem 1 (derived negative, repaired to positive by convention).",
+      "Unit conflict acknowledged repeatedly, with three different estimates of V(chi_0) (1e59, then 1e17, then 1e44 J/m^3) left standing side by side.",
+      "Lambda_eff is defined with kappa in Theorem 1 but the math core block omits kappa: 'Lambda_eff = V(chi_vacuum)' vs 'Lambda_eff = (8 pi G kappa / c^4) V(chi_0)'.",
+      "Two different chi_mu_nu definitions are given (g_mu_nu V(chi_0) in the early proof vs -g_mu_nu V(chi_0) in the resolution vs a full c^4/(8 pi G)-normalized version)."
+    ],
+    "missing_definitions": [
+      "kappa: its value (~1e-69 J^-1 m^-2) and origin are never derived; it becomes a fitting constant.",
+      "'chi-field' itself: no Lagrangian, no kinetic normalization, no statement of whether it is fundamental or effective.",
+      "'Consciousness' has no operational definition anywhere in the node.",
+      "The shift symmetry 'chi -> chi + c, softly broken at low energies' is named but never written as a Lagrangian term.",
+      "'High-consciousness regions' is undefined as a spatial or quantitative object."
+    ],
+    "priority_tests": [
+      "Fix a single action and derive the sign of chi_mu_nu without post hoc repair; then test whether a single kappa and a single V(chi_0) reproduce both rho_Lambda ~ 6e-10 J/m^3 and the standard cosmological expansion history.",
+      "Refit the tracking-potential slope lambda to DESI/Planck and check whether it is O(1) as Theorem 3 requires, rather than merely consistent with LambdaCDM.",
+      "Test whether Definition 6's S_Bekenstein expression is dimensionally and physically a horizon entropy (units of I_vac must be information, i.e. bits, not energy density); as stated it is a candidate for a units error.",
+      "Spell out (at least algebraically) the radiative-stability claim under the shift symmetry, since without it the chi-field has the same vacuum-energy fine-tuning as QFT.",
+      "Downstream: check whether A14.1 (Dynamic Dark Energy) inherits the faulty kappa estimate that the math ledger flags."
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "Identify dark energy with the vacuum potential energy of a chi scalar field and convert it to an effective cosmological constant.",
+    "operation_badges": [
+      "definitional identity",
+      "scalar-field model",
+      "sign repair",
+      "conditional derivation",
+      "cosmological-scale",
+      "unstated bridge to consciousness"
+    ],
+    "warning_badges": [
+      "THE ONE POINT OF SHAME: a conclusion derived with the wrong sign, repaired only by a convention, not by a derivation from the action.",
+      "Dimensional inconsistency, acknowledged and re-corrected three times in-document, leaving three incompatible estimates of V(chi_0).",
+      "kappa is a fitted constant (~1e-69) presented alongside derivations.",
+      "Consciousness identification asserted with no measure, mechanism, or scale.",
+      "Lean/Z3 consistency explicitly does not certify the physical or theological bridge - the node says so itself."
+    ],
+    "one_sentence_boundary": "This node is a self-consistent formal definition of dark energy as a scalar-field vacuum potential; it is not a derivation of Lambda's observed value, not an identification of the chi-field with any consciousness, and not a proof that the chi-field exists."
+  },
+  "focus_findings": {
+    "distinction_preservation": "Native mathematics: the stability second-variation and the algebraic substitution. Formal analogue: the quintessence-derived Lambda_eff and w equation, valid as a model class. Structural correspondence: none strongly established other than late-time tracking to an exponential attractor. Interpretive bridge: chi = consciousness field, and the Bekenstein-information reading. Theology: explicit bridge candidate only, with the node's own disclaimer that the Creator is not reduced to a creaturely field.",
+    "no_manufacturing": "The emotion lens is no_mapping (empty array). The consciousness lens is interpretive_bridge with a single operation and low confidence, because there is literally no structure in the node to map beyond an assertion.",
+    "equations_as_claims": "The node itself acknowledges that 'Definition may type-check, but correctness of the interpretation is a separate bridge claim' and that Lean verification 'does not certify unstated physical or theological bridges.' I have treated the displayed equations as auditable claims, including flagging the in-document sign flip, the triple V(chi_0) estimate, and the kappa-vs-no-kappa inconsistency between the math core block and Theorem 1.",
+    "five_things_not_asked_about": [
+      "The node's own honest self-audit language ('this gives Lambda_eff = Lambda_bare - kappa V(chi_0), which is wrong sign') is structurally important and usually absent from framework documents - it signals a working review process rather than concealment (see Theorem 1, 'Resolution' step).",
+      "The downstream blast radius is claimed 'Very High' with a named chain (A14.1 Dynamic Dark Energy, A14.2 Grace Cosmology) - so a sign error here ramifies (see Governing Questions, 'If T13.1 fails').",
+      "The theological layer explicitly refuses the Creator-to-field reduction - 'without reducing the Creator to a creaturely physical field' - which is a deliberate guardrail (section 2.3).",
+      "The definition of chi_mu_nu is not stable across the document (three forms used); this is worth tracking because downstream nodes will import whichever one they read (Theorem 1 vs section 'Chi-tensor for constant field').",
+      "The claim that the chi-field is 'protected by symmetry: shift symmetry chi -> chi + c, softly broken at low energies' is the most physically substantive claim in the node and would, if worked out, be the only defense against the vacuum-energy problem - yet no Lagrangian for it is written (Scientific Layer, 'The Key Insight')."
+    ],
+    "notes_for_corpus": [
+      "NOTE: kappa (~1e-69 J^-1 m^-2) recurs as a bridge coupling in this node; check whether E13.1 defines it or leaves it free, because a free kappa here is a free kappa everywhere downstream.",
+      "NOTE: 'chi' is used in at least three senses in this single document: a scalar field with a potential (physics), the source of consciousness (interpretive), and a physical intermediary in the bridge equation (formal). Cross-paper term disambiguation is needed.",
+      "NOTE: The corrected estimate V(chi_0) ~ 10^44 J/m^3 is five orders short of the intermediate range one might expect if kappa is meant to be the reduced Planck scale; a threshold check may reveal this is itself a unit slip.",
+      "NOTE: The Bekenstein-style Definition 6 seems to have information and energy density interchanged in units (S_Bekenstein should be dimensionless or nats, not V * R^4 / (hbar c)); flag for math ledger re-audit.",
+      "NOTE: The 'tracking -> coincidence resolution' argument uses the standard quintessence attractor, so any empirical disproof of quintessence more broadly propagates directly to this node and its 'Very High' collapse radius.",
+      "NOTE: The pattern of mid-document self-correction ('Wait - the sign convention matters', 'Hmm, this gives... which is wrong sign', 'Wait - this seems too large') is worth preserving in other nodes: it distinguishes disclosed uncertainty from hidden uncertainty."
+    ],
+    "processes": [
+      "PROCESS: A field rolls toward and settles at the minimum of its potential, converting potential energy into a persistent vacuum energy. Physics parallel: scalar-field slow-roll / quintessence attractor, second-identical to a ball settling at the bottom of V(chi). Theological parallel: creation settling into created order at a sustaining minimum. Rung: PARALLEL (same steps of relaxation to a stationary state; checkable shared prediction is w -> -1 during slow roll).",
+      "PROCESS: A background energy density tracks the dominant component and then overtakes it at late times. Physics parallel: tracker solution Omega_chi = 3(1 + w_B)/lambda^2, exact same step order (attractor during matter domination, crossover at Omega_chi ~ Omega_m). Theological parallel: a sustaining presence that sustains alongside and then exceeds the created order. Rung: ANALOGY (the math is checkable, the theological side is not specified enough to test).",
+      "PROCESS: Information content of a horizon scales with its area and is claimed to source the vacuum energy. Physics parallel: Bekenstein-Hawking S = A/(4 ell_P^2) followed by rho_Lambda proportional to I_vac H_0^4. Theological parallel: sustaining coherence proportional to intelligibility of the horizon. Rung: ANALOGY (as stated, the node's Definition 6 appears to have a units mismatch, so this is not yet even a formal parallel)."
+    ]
+  },
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "117_T13_1_Dark_Energy_As_Chi_Potential.md",
+  "source_hash": "31121183beb32fe17d6d7e2dca41fd16b76a4abeeb53932661bb6cd2393ed76b",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}

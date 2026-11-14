@@ -35,6 +35,7 @@ import love_truth as LT                                  # noqa: E402  (Truth En
 import report_html                                       # noqa: E402  (API_DEEP.html, matrix house style)
 import reports                                           # noqa: E402  (REPORT.html: ledger, fruits, master equation, lean, axioms)
 import runs_index                                        # noqa: E402  (OUTBOX/INDEX.html)
+from analytics_completion import finish_analytics         # noqa: E402  (offline, versioned analytics checkpoint)
 
 LABEL = "57_API_DEEP"
 OUTBOX = FRONT / "OUTBOX"
@@ -512,12 +513,19 @@ def process(src: Path, paper: Path | None, a) -> bool:
     (out / "API_DEEP.md").write_text(render_page(ctx, R), encoding="utf-8")
     (out / "API_DEEP.html").write_text(report_html.build(ctx, R, rows), encoding="utf-8")
     report = reports.build_all(out, ctx["title"])        # one report per station + REPORT.html, all of them in one file
+    analytics = finish_analytics(out)
+    if analytics["status"] == "complete":
+        print(f"  analytics: {out / analytics['landing']}", flush=True)
+        if analytics.get("handoff"):
+            print(f"  DONE package: {analytics['handoff']['package']}", flush=True)
+    else:
+        print(f"  ANALYTICS/HANDOFF FAILED (API results retained): {analytics['error']}", flush=True)
     if paper:
         meta = json.loads((paper / "paper.json").read_text(encoding="utf-8"))
         meta.setdefault("stations_run", []).append({"station": LABEL, "run": str(out.relative_to(paper))})
         (paper / "paper.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(f"  page: {out / 'API_DEEP.html'}\n  report: {report}\n  tokens: {receipt['tokens_new']}  errors: {len(errors)}" + "".join(f"\n    FAIL {k}: {v}" for k, v in errors.items()))
-    return not errors
+    return not errors and analytics["status"] == "complete"
 
 def write_xlsx(path: Path, rows, R: dict, ctx: dict) -> None:
     """Sentences (colour-coded, one row each) · Profile (Love and Truth) · Paragraphs. Fills follow the report's palette."""

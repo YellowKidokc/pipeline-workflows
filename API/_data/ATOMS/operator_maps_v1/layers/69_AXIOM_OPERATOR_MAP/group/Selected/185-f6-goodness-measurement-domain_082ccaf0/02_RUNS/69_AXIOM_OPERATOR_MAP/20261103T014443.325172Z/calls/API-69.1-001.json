@@ -1,0 +1,282 @@
+{
+  "goal_id": "API-69.1",
+  "task": "axiom_operator_map",
+  "ok": true,
+  "error": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "tokens": 10660,
+  "reply": {
+    "node_id": "F6",
+    "node_title": "Goodness Measurement Domain",
+    "node_kind": "definition",
+    "summary": "Defines a scalar 'Goodness' metric as weighted net positive coherence change minus a penalized harm term across affected domains, with a claimed harm-aversion property (λ>1), an additive signed measure, a category-theoretic functor framing, an information/negentropy analogy, and a diffusion-reaction field equation. The note itself flags the interpretation as a bridge claim, not physical instantiation.",
+    "lenses": {
+      "physics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Goodness diffusion-reaction field",
+            "symbol_or_equation": "∂F/∂t = D_G ∇²F + α Σ ∂C_d⁺/∂t − λβ Σ |∂C_d⁻/∂t|",
+            "input": "Spatial field F_Goodness(x,t) and per-domain coherence source/sink rates",
+            "transformation": "Linear diffusion plus alpha-weighted positive source minus lambda-beta-weighted negative sink",
+            "output": "Evolved field F_Goodness(x,t)",
+            "invariant_or_constraint": "Diffusion coefficient D_G ≥ 0; not conservative because source/sink terms present",
+            "boundary_conditions": [
+              "Unspecified in note; only G = Σ_agents δ(x−x_a) F over space is sketched"
+            ],
+            "domain_and_scale": "Continuum over space and time; scale not defined (agent-level δ sources only)",
+            "source_quote": "$$\\frac{\\partial F_{\\text{Goodness}}}{\\partial t} = D_G \\nabla^2 F_{\\text{Goodness}} + \\alpha \\sum_d \\frac{\\partial C_d^+}{\\partial t} - \\lambda\\beta \\sum_d \\left|\\frac{\\partial C_d^-}{\\partial t}\\right|$$"
+          },
+          {
+            "name": "Goodness–entropy analogy",
+            "symbol_or_equation": "F_Goodness ∝ −ΔS_total",
+            "input": "Total entropy change ΔS_total",
+            "transformation": "Proportional sign-flipped mapping",
+            "output": "Goodness score proxy",
+            "invariant_or_constraint": "Proportionality constant unspecified",
+            "boundary_conditions": [
+              "Unspecified"
+            ],
+            "domain_and_scale": "Not specified; thermodynamic analogy only",
+            "source_quote": "Good actions reduce total entropy; bad actions increase it: $$F_{\\text{Goodness}} \\propto -\\Delta S_{\\text{total}}$$"
+          }
+        ],
+        "why_this_status": "The note presents a PDE and thermodynamic correspondence, but supplies no state space, units, empirical observable, or testable prediction; it explicitly calls itself a structural analogy. 'Physical Analogies' table is labeled analogy.",
+        "what_would_verify_it": [
+          "Operational definition of C_d with units and measurement procedure",
+          "Specification of D_G, α, β with empirical anchors",
+          "A falsifiable prediction relating ∂F/∂t to an observable in a specified system"
+        ],
+        "nearest_overclaim": "Treating the diffusion-reaction PDE as an established physical law of moral fields rather than a structural analogy."
+      },
+      "mathematics": {
+        "mapping_status": "native_operation",
+        "confidence": "high",
+        "operations": [
+          {
+            "name": "Goodness metric (signed, harm-averse)",
+            "symbol_or_equation": "F_Goodness(A) = Σ_d w_d · max(0, ΔC_d) − λ Σ_d |min(0, ΔC_d)|, σ_d w_d = 1, λ > 1",
+            "input": "Vector of per-domain coherence changes ΔC_d and weights w_d",
+            "transformation": "Weighted positive-part sum minus λ-weighted absolute negative-part sum",
+            "output": "Scalar in ℝ (signed)",
+            "invariant_or_constraint": "Normalized weights; λ > 1 enforces harm aversion",
+            "boundary_conditions": [
+              "Finite D",
+              "ΔC_d real-valued",
+              "Independent actions add"
+            ],
+            "domain_and_scale": "Agent-level scalar metric over finite domain set D",
+            "source_quote": "$$F_{\\text{Goodness}}(\\mathcal{A}) = \\sum_{d \\in \\mathcal{D}} w_d \\cdot \\max(0, \\Delta C_d) - \\lambda \\sum_{d \\in \\mathcal{D}} |\\min(0, \\Delta C_d)|$$"
+          },
+          {
+            "name": "Harm-aversion inequality",
+            "symbol_or_equation": "F = wΔC(1−λ) < 0 for λ > 1",
+            "input": "Equal-magnitude +ΔC in one domain and −ΔC in another, equal weights",
+            "transformation": "Algebraic evaluation of the metric",
+            "output": "Sign of F",
+            "invariant_or_constraint": "λ > 1",
+            "boundary_conditions": [
+              "Equal weights",
+              "Equal magnitudes",
+              "Independent actions"
+            ],
+            "domain_and_scale": "Two-domain toy case",
+            "source_quote": "The action is net-negative despite equal positive and negative effects."
+          },
+          {
+            "name": "Goodness functor (category-theoretic framing)",
+            "symbol_or_equation": "G: Contrib → ℝ as signed measure preserving additivity over independent actions",
+            "input": "Objects: domain states; morphisms: actions on domains",
+            "transformation": "Signed functor applying harm penalty asymmetry",
+            "output": "Real-valued goodness score per action pattern",
+            "invariant_or_constraint": "Additivity over independent actions; sign asymmetry",
+            "boundary_conditions": [
+              "Independence of actions required for additivity"
+            ],
+            "domain_and_scale": "Abstract; no instantiation given",
+            "source_quote": "Goodness Functor: $\\mathcal{G}: \\textbf{Contrib} \\to \\mathbb{R}$ mapping action patterns to goodness scores"
+          }
+        ],
+        "why_this_status": "Weights, signed measure, normalization, and the harm-aversion inequality are standard defined mathematical objects; the proof given is algebraically valid. Category-theoretic 'functor' framing is asserted without full functoriality proof, so it is best treated as a naming of a signed measure.",
+        "what_would_verify_it": [
+          "Explicit proof that G preserves composition (functor laws) or downgrade the label to 'signed measure'",
+          "Confirmation that additivity claim excludes interacting actions",
+          "Stated codomain/normalization when weights are reweighted across domains"
+        ],
+        "nearest_overclaim": "Calling the metric a 'functor' without showing composition preservation; the note's own theorem only proves additivity and harm aversion."
+      },
+      "language": {
+        "mapping_status": "interpretive_bridge",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Term import: agathōsynē as coherence measurement",
+            "symbol_or_equation": "Goodness (agathōsynē) = coherence-based measurement domain",
+            "input": "Greek term agathōsynē and English 'goodness'",
+            "transformation": "Equating a moral/theological term with a formal measurement domain",
+            "output": "Reinterpreted target term",
+            "invariant_or_constraint": "Constrained by framework's 'coherence' primitive",
+            "boundary_conditions": [
+              "Bridge premise that 'coherence' captures goodness morally"
+            ],
+            "domain_and_scale": "Lexical/theological → formal",
+            "source_quote": "Goodness (agathÅsynÄ“) = coherence-based measurement domain."
+          }
+        ],
+        "why_this_status": "The '=' is a stipulated redefinition, not a linguistic or philological analysis of agathōsynē; the bridge from moral term to coherence metric is a philosophical premise supplied by the framework.",
+        "what_would_verify_it": [
+          "Show that ordinary uses of agathōsynē in NT/classical sources overlap with coherence-change in a principled way",
+          "Separate the stipulative definition from lexical claims"
+        ],
+        "nearest_overclaim": "Reading the '=' as a semantic equivalence rather than a framework-internal stipulation."
+      },
+      "consciousness": {
+        "mapping_status": "interpretive_bridge",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Neural correlate proxy (moral cognition)",
+            "symbol_or_equation": "F_Goodness ≈ Σ w_d ΔΦ_d⁺ − λ Σ |ΔΦ_d⁻|",
+            "input": "Per-domain changes in integrated information ΔΦ_d",
+            "transformation": "Harm-averse weighting of ΔΦ",
+            "output": "Predicted Φ-sign impact of agent actions",
+            "invariant_or_constraint": "Requires Φ to be measurable per domain",
+            "boundary_conditions": [
+              "Φ measurement method unspecified; vmPFC signature listed as correlate only"
+            ],
+            "domain_and_scale": "Agent-level and system-level; scale unspecified",
+            "source_quote": "**Prediction:** Good agents will leave systems with higher $\\Phi$ than they found them; bad agents will leave lower $\\Phi$."
+          }
+        ],
+        "why_this_status": "Φ substitution is an interpretive bridge: it inherits all the empirical difficulties of IIT measurement and is not tested here; neural signatures listed are correlations the note itself does not operationalize.",
+        "what_would_verify_it": [
+          "Operational Φ measurement in at least one domain with pre/post agent action",
+          "Independent replication of vmPFC 'moral cognition' mapping to F_Goodness score"
+        ],
+        "nearest_overclaim": "Treating vmPFC activation and ΔΦ substitution as evidence that F_Goodness measures consciousness-relevant moral quality."
+      },
+      "emotion": {
+        "mapping_status": "no_mapping",
+        "confidence": "medium",
+        "operations": [],
+        "why_this_status": "Emotion appears only as a correlate ('low activation of harm/disgust centers') and as intent weight P_intent — neither is given an emotion-specific transformation, scale, or invariant. Reducing affect to a scalar score is exactly what the rules warn against.",
+        "what_would_verify_it": [
+          "An explicit affect model (valence/arousal, appraisal) whose outputs feed F_Goodness with stated constraints"
+        ],
+        "nearest_overclaim": "Treating 'dopaminergic reward' or 'low disgust activation' as the emotion-lens operation of F_Goodness."
+      },
+      "logic": {
+        "mapping_status": "native_operation",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Conditional harm-aversion implication",
+            "symbol_or_equation": "λ > 1 ⟹ (equal ±ΔC, equal w) yields F < 0",
+            "input": "Premise λ > 1 and symmetric gain/loss configuration",
+            "transformation": "Direct algebraic implication",
+            "output": "Stated sign conclusion",
+            "invariant_or_constraint": "Symmetry premise required",
+            "boundary_conditions": [
+              "Only covers equal-magnitude symmetric case"
+            ],
+            "domain_and_scale": "Formal; no physical premise",
+            "source_quote": "**Theorem:** An agent maximizing $F_{\\text{Goodness}}$ will preferentially avoid harm over creating benefit when $\\lambda > 1$."
+          },
+          {
+            "name": "Additivity consistency check",
+            "symbol_or_equation": "F(a1 + a2) = F(a1) + F(a2) for independent actions",
+            "input": "Two independent actions",
+            "transformation": "Linearity of the metric",
+            "output": "Sum equality",
+            "invariant_or_constraint": "'Independent actions' is the load-bearing qualifier",
+            "boundary_conditions": [
+              "Fails for interacting actions; interaction term absent"
+            ],
+            "domain_and_scale": "Formal",
+            "source_quote": "**Additivity over actions:** $F_{\\text{Goodness}}(a_1 + a_2) = F_{\\text{Goodness}}(a_1) + F_{\\text{Goodness}}(a_2)$ for independent actions"
+          }
+        ],
+        "why_this_status": "The proof is a valid algebraic implication under stated premises; the note correctly scopes Lean/Z3 to 'consistency of the displayed formal conditional', not to physical or theological truth.",
+        "what_would_verify_it": [
+          "Mechanized Lean/Z3 proof of the harm-aversion statement under exactly the stated premises",
+          "Check whether 'independence' is formally defined or presupposed"
+        ],
+        "nearest_overclaim": "Treating the harm-aversion theorem as establishing moral truth rather than a consequence of a stipulated utility function."
+      }
+    },
+    "cross_lens": {
+      "direct_mappings": [
+        "Signed measure ↔ category 'functor' framing (Informal) — same object under two vocabularies",
+        "F_Goodness metric ↔ goodness field G(x,t) via δ-source superposition",
+        "λ > 1 harm aversion ↔ 'First, do no harm' maxim (quoted)"
+      ],
+      "proposed_bridges": [
+        "Coherence change ΔC_d ↔ integrated information ΔΦ_d (IIT) — requires Φ operationalization",
+        "F_Goodness ↔ negentropy generation −ΔS_total — requires a thermodynamic accounting of actions",
+        "F_Goodness ↔ theological good (divine Logos coherence) — requires the framework's God-as-root premise; the note itself concedes this is a bridge candidate"
+      ],
+      "conflicts": [
+        "Diffusion-reaction PDE implies non-conservation with sinks; conservation language ('Goodness-Harm Balance') elsewhere is ambiguous",
+        "Additivity claim for independent actions vs. Π̂⁺, Π̂⁻ projectors and field coupling — additivity does not obviously survive interactions",
+        "Goodness as measurement of action outcomes vs. Goodness as 'net positive change in Φ' — outcome metric vs. information-theoretic metric can diverge",
+        "Goodness Entropy Cost 'ΔG ≤ −ΔF/T' uses F here for free energy, while F_Goodness uses F for the metric — symbol collision"
+      ],
+      "missing_definitions": [
+        "Operational definition and units of ΔC_d (coherence change)",
+        "Measurement procedure for weights w_d (normalization asserted, not derived)",
+        "Definition of 'independent actions' in the additivity theorem",
+        "Value and justification of λ and its empirical anchoring",
+        "What 'coherence' means in D11.1 upstream",
+        "Functor composition law for G: Contrib → ℝ",
+        "Scale and units for D_G, α, β in the PDE"
+      ],
+      "priority_tests": [
+        "Lean/Z3: verify the harm-aversion theorem under exactly λ>1 and symmetry premises",
+        "Define ΔC_d operationally in at least one domain and test whether F_Goodness tracks independent moral judgment",
+        "Test whether F_Goodness(·) is order-invariant and additive in non-interacting-action scenario",
+        "Check sign/unit consistency of the goodness field PDE (F as metric vs F as free energy in entropy cost)"
+      ]
+    },
+    "axiom_black": {
+      "primary_operation": "Signed weighted coherence-change metric with harm-averse penalty λ > 1",
+      "operation_badges": [
+        "definition",
+        "signed_measure",
+        "harm_averse",
+        "lean_spec_target"
+      ],
+      "warning_badges": [
+        "candidate_draft",
+        "no_admitted_bridges",
+        "pde_uninstantiated",
+        "phi_bridge_unspecified",
+        "lambda_unanchored"
+      ],
+      "one_sentence_boundary": "F6 defines a bookkeeping metric for net coherence contribution; it does not establish that this metric is physical, neural, or theologically identical to divine goodness."
+    },
+    "focus_findings": {
+      "five_unasked": [
+        "The note's own screening line ('Definition may type-check, but correctness of the interpretation is a separate bridge claim') is the most epistemically honest sentence in the atom — §1 Audited Math Ledger Equations. Matters because it pre-labels the interpretive move as a bridge.",
+        "The mathematical formalism is presented twice with different structures — the compact original 'F_Goodness = Σ(ΔC)' and the 'Audited Math Ledger Equations' with projectors and PDE — which is a version drift worth flagging. §1 Mathematical Core vs Audited Math Ledger.",
+        "The atom is labelled 'fruit' and 'HY_EVIDENCE' but its own Warrant Panel cites 'Formal mathematical models, philosophical analysis, and empirical correlations' as evidence without naming any; the evidence clause is generic. §4 Warrant Panel — matters as a source-independence weakness.",
+        "There is a symbol collision between F (Goodness metric) and F (free energy in 'ΔG ≤ −ΔF/T'), which can corrupt downstream formal use if the PDE and entropy-cost rules are combined. §2.4 Conservation Rules.",
+        "The legacy math ledger file is named '157_F6' while the production position is 185 of 191 — a numbering mismatch that risks misjoining recovery files with production records. §0C Recovery-Supplied Crosswalk Fields."
+      ],
+      "note_lines": [
+        "NOTE: The 'Goodness Functor' is asserted as a functor but only additivity is proved — other papers in this series should not inherit the categorical vocabulary without the composition law.",
+        "NOTE: The F-symbol reuse (metric vs free energy) is a corpus-level hazard; check D5.2, Φ, and entropy nodes for the same collision.",
+        "NOTE: 'λ > 1 First, do no harm' is a stipulated axiom, not derived; any downstream node that cites F6 as ground for harm aversion should mark it stipulative.",
+        "NOTE: The PDE source/sink structure parallels a reaction-diffusion law (Fisher–KPP / cable equation) without naming it — worth cross-checking against any physics node in the series that uses diffusion as more than analogy.",
+        "NOTE: 'Candidate draft — NOT ADMITTED' appears in the Domain field while the atom simultaneously claims 'fruit' status and canonical ID F6 — inconsistent status signaling."
+      ],
+      "processes": [
+        "PROCESS: Goodness accumulation/degradation over time — positive contributions add, negative subtract with penalty; PARALLEL to a reaction-diffusion/transport equation (∂F/∂t = D∇²F + α·source − λβ·sink); theological parallel: sanctification as growth in coherent good with aversion to harm; rung PARALLEL (same source/sink steps) but not ISOMORPHISM (no checkable shared prediction).",
+        "PROCESS: Harm-aversion selection — an agent evaluating options declines symmetric trade-offs when λ>1; PARALLEL to maximizing a loss-averse utility (λ-weighted asymmetric loss); theological parallel: 'first, do no harm' as a constraint on action; rung PARALLEL (only sign consequence is shared), not ISOMORPHISM since checkable consequences are the same algebraic inequality.",
+        "PROCESS: Field diffusion of goodness from agents — δ-source spreading and attenuating; ANALOGY to heat/Fick diffusion; theological parallel: influence of exemplars spreading and dampening with distance; rung ANALOGY (no named law, no units, no test)."
+      ]
+    },
+    "review_status": "AI_ANALYSIS_FOR_REVIEW"
+  }
+}

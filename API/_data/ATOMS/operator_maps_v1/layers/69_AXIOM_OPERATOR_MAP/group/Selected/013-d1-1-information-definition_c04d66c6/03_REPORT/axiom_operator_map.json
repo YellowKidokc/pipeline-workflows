@@ -1,0 +1,409 @@
+{
+  "node_id": "D1.1",
+  "node_title": "Information Definition",
+  "node_kind": "definition",
+  "summary": "A scaffold definition identifying 'information' with Shannon entropy (resolved uncertainty). It cites Shannon's Khinchin uniqueness axioms, the Renyi family, mutual-information chain rule and data-processing inequality, plus source- and channel-coding theorems. It then proposes but does not admit bridges to thermodynamics, black-hole entropy, quantum information, a chi-field, and integrated information Phi. Its own math ledger records screening lane NO_EXPLICIT_MATH and test route NONE; the node is a definitional boundary, not a physical derivation.",
+  "lenses": {
+    "physics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Thermodynamic entropy-information correspondence",
+          "symbol_or_equation": "S = k_B H",
+          "input": "A Shannon entropy H over microstates (in nats)",
+          "transformation": "Multiply by Boltzmann constant k_B",
+          "output": "Thermodynamic entropy S in J/K",
+          "invariant_or_constraint": "k_B fixed; H must be in nats for unit consistency",
+          "boundary_conditions": [
+            "Equilibrium/near-equilibrium statistical mechanics",
+            "Requires identifying Gibbs entropy with Shannon form"
+          ],
+          "domain_and_scale": "Statistical-mechanical systems, macroscopic N",
+          "source_quote": "Entropy-information correspondence: S = k_B H Boltzmann entropy S relates to Shannon entropy H by Boltzmann's constant. Thermodynamic entropy IS information (measured in different units)."
+        },
+        {
+          "name": "Landauer erasure cost",
+          "symbol_or_equation": "E >= k_B T ln 2 per bit",
+          "input": "One stored bit to erase",
+          "transformation": "Irreversible logical erasure to heat",
+          "output": "Dissipated energy k_B T ln 2",
+          "invariant_or_constraint": "Second law; total entropy system+environment non-decreasing",
+          "boundary_conditions": [
+            "Thermal bath at temperature T",
+            "Logically irreversible operation"
+          ],
+          "domain_and_scale": "Mesoscopic/nanoscale devices to macroscopic",
+          "source_quote": "Landauer's principle: erasing this information costs k_B T ln 2 per bit, exactly compensating the work extracted."
+        },
+        {
+          "name": "Channel capacity bound",
+          "symbol_or_equation": "C = max_{p(x)} I(X;Y) = max_{p(x)} [H(Y) - H(Y|X)]",
+          "input": "Joint distribution over input/output alphabets",
+          "transformation": "Maximize mutual information over inputs",
+          "output": "Capacity in bits per channel use",
+          "invariant_or_constraint": "Error probability to 0 iff rate < capacity",
+          "boundary_conditions": [
+            "Memoryless channel",
+            "Asymptotic block length"
+          ],
+          "domain_and_scale": "Communication systems, bit to signal level",
+          "source_quote": "Capacity = maximum uncertainty reduction per channel use. Experimentally confirmed across all communication systems."
+        },
+        {
+          "name": "Bekenstein-Hawking entropy (cited, not derived)",
+          "symbol_or_equation": "S = k_B A/(4 l_P^2)",
+          "input": "Horizon area A of a black hole",
+          "transformation": "Area divided by Planck area times k_B/4",
+          "output": "Entropy in units of k_B",
+          "invariant_or_constraint": "Area law; A/(4 l_P^2) is the bit count",
+          "boundary_conditions": [
+            "Semiclassical gravity",
+            "Event horizon must exist"
+          ],
+          "domain_and_scale": "Black-hole/gravitational, Planck-scale units",
+          "source_quote": "Bekenstein entropy: S = k_B A/(4ℓ_P²)"
+        }
+      ],
+      "why_this_status": "The node imports canonical physics results (Landauer, channel capacity, Bekenstein) that are genuine physics, but the node itself only defines information. No state space, observable, or novel prediction is generated in this atom. The chi-field claim lacks a defined state space, observable, and test, so no native chi-physics operation can be credited from this node.",
+      "what_would_verify_it": [
+        "A defined chi-field state space with a measured entropy observable",
+        "An experiment distinguishing chi-coherence from ordinary mutual information",
+        "An independent derivation of S = k_B H from A1.1/A1.2 rather than citation"
+      ],
+      "nearest_overclaim": "Thermodynamic entropy IS information",
+      "nearest_overclaim_note": "True as a unit-converted correspondence in statistical mechanics; overclaimed if read as ontological identity."
+    },
+    "mathematics": {
+      "mapping_status": "native_operation",
+      "confidence": "high",
+      "operations": [
+        {
+          "name": "Self-information",
+          "symbol_or_equation": "I(x) = log2(1/p(x))",
+          "input": "Probability p(x) of event x",
+          "transformation": "Negative base-2 logarithm",
+          "output": "Surprisal in bits",
+          "invariant_or_constraint": "p in (0,1]; I monotone decreasing in p",
+          "boundary_conditions": [
+            "p = 0 gives infinite surprisal as limit case"
+          ],
+          "domain_and_scale": "Any discrete probability space",
+          "source_quote": "I(x) = log₂(1/p(x)); H(X) = -Σp·log p"
+        },
+        {
+          "name": "Shannon entropy",
+          "symbol_or_equation": "H(X) = -sum p log p",
+          "input": "Probability vector",
+          "transformation": "Weighted sum of surprisals",
+          "output": "Expected surprisal in bits",
+          "invariant_or_constraint": "Unique under Khinchin axioms",
+          "boundary_conditions": [
+            "Discrete finite alphabet",
+            "Base sets units"
+          ],
+          "domain_and_scale": "Finite discrete distributions",
+          "source_quote": "Shannon entropy is the ONLY consistent measure of uncertainty."
+        },
+        {
+          "name": "Renyi entropy family",
+          "symbol_or_equation": "H_alpha(X) = (1/(1-alpha)) log sum p(x)^alpha",
+          "input": "Probability vector and order alpha",
+          "transformation": "Power-sum then log",
+          "output": "One-parameter entropy family",
+          "invariant_or_constraint": "alpha to 1 recovers Shannon; 0 Hartley; 2 collision; infinity min-entropy",
+          "boundary_conditions": [
+            "Formula valid for alpha != 1 (limit at 1)"
+          ],
+          "domain_and_scale": "Finite distributions, alpha in [0,infinity]",
+          "source_quote": "H_α(X) = \\frac{1}{1-α} \\log \\sum_x p(x)^α"
+        },
+        {
+          "name": "Chain rule for mutual information",
+          "symbol_or_equation": "I(X;Y,Z) = I(X;Y) + I(X;Z|Y)",
+          "input": "Joint distribution over three variables",
+          "transformation": "Decompose into conditional sum",
+          "output": "Additive decomposition",
+          "invariant_or_constraint": "Exact equality for any joint distribution",
+          "boundary_conditions": [
+            "Nonnegativity of conditional MI needed for DPI"
+          ],
+          "domain_and_scale": "Discrete joint distributions",
+          "source_quote": "I(X;Y,Z) = I(X;Y) + I(X;Z|Y)"
+        },
+        {
+          "name": "Data processing inequality",
+          "symbol_or_equation": "X -> Y -> Z implies I(X;Z) <= I(X;Y)",
+          "input": "Markov chain X->Y->Z",
+          "transformation": "Post-process via channel",
+          "output": "Bounded mutual information",
+          "invariant_or_constraint": "Information cannot be created by processing",
+          "boundary_conditions": [
+            "Markov condition holds"
+          ],
+          "domain_and_scale": "Stochastic channels",
+          "source_quote": "Processing cannot create information—can only destroy it."
+        }
+      ],
+      "why_this_status": "Every operation listed is a genuine, textbook result in information theory, stated correctly; the uniqueness theorem is accurately attributed to Khinchin. These formulas are the mathematical content of the node and are native mathematical operations, not analogues.",
+      "what_would_verify_it": [
+        "Formal Lean/Z3 check of Khinchin uniqueness",
+        "Verify base-2 vs natural-log unit consistency",
+        "Cross-check Renyi limit at alpha to 1"
+      ],
+      "nearest_overclaim": "Shannon entropy is the ONLY consistent measure of uncertainty",
+      "nearest_overclaim_note": "True only under the stated Khinchin axioms, not across arbitrary uncertainty notions."
+    },
+    "language": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Terminological identification",
+          "symbol_or_equation": "",
+          "input": "Ordinary-language term 'information'",
+          "transformation": "Narrowing to 'resolved uncertainty - Shannon entropy'",
+          "output": "A technical sense of 'information'",
+          "invariant_or_constraint": "Only the Shannon sense is licensed",
+          "boundary_conditions": [
+            "Ambiguity with semantic/algorithmic information unresolved"
+          ],
+          "domain_and_scale": "Technical English, information-theory discourse",
+          "source_quote": "Information is defined as resolved uncertainty — Shannon entropy."
+        },
+        {
+          "name": "Codeword length to uncertainty mapping",
+          "symbol_or_equation": "L >= H(X)",
+          "input": "Source probability distribution",
+          "transformation": "Encode into codewords",
+          "output": "Average codeword length in bits",
+          "invariant_or_constraint": "No code can beat entropy",
+          "boundary_conditions": [
+            "Prefix-free codes assumed",
+            "Asymptotic for arithmetic coding"
+          ],
+          "domain_and_scale": "Discrete alphabet sources",
+          "source_quote": "The average codeword length L ≥ H(X)"
+        }
+      ],
+      "why_this_status": "Mapping an English word to a formal quantity is an interpretive-definitional move, not a native linguistic operation; no syntax, semantics, or pragmatics formalism is presented. The codeword theorem is a real bridge from distribution to symbol length but is invoked to support the definition rather than derived here.",
+      "what_would_verify_it": [
+        "Explicit treatment of semantic vs Shannon information",
+        "Delimiting Kolmogorov/algorithmic information from this definition"
+      ],
+      "nearest_overclaim": "Information IS Shannon entropy"
+    },
+    "consciousness": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Integrated-information bridge",
+          "symbol_or_equation": "Phi (integrated information)",
+          "input": "",
+          "transformation": "",
+          "output": "Proposed measure of integrated information",
+          "invariant_or_constraint": "",
+          "boundary_conditions": [
+            "Requires Phi to be defined via this entropy formalism"
+          ],
+          "domain_and_scale": "Proposed; not defined in this node",
+          "source_quote": "Cannot define Φ (integrated information) → consciousness theory fails"
+        }
+      ],
+      "why_this_status": "The node only asserts a downstream dependency ('Cannot define Phi...'), not a conscious-agent operation. No state space, subject, or measurement of Phi is provided here. Any consciousness reading requires the extra premise that Phi-formalisms capture subjective experience, which the node does not supply.",
+      "what_would_verify_it": [
+        "A concrete Phi definition derivable from this node's formulas",
+        "Empirical test correlating measured Phi with reported experience"
+      ],
+      "nearest_overclaim": "Consciousness theory fails without this definition"
+    },
+    "emotion": {
+      "mapping_status": "no_mapping",
+      "confidence": "high",
+      "operations": [],
+      "why_this_status": "There is no emotional, affective, or valence structure in the node; probability distributions and codeword lengths carry no affect. Forcing a mapping would reduce emotional persons to a scalar (entropy), violating rule 9.",
+      "what_would_verify_it": [
+        "Would require an explicit affect-valence formalism and its linkage to entropy, absent here"
+      ],
+      "nearest_overclaim": "None present."
+    },
+    "logic": {
+      "mapping_status": "native_operation",
+      "confidence": "high",
+      "operations": [
+        {
+          "name": "Uniqueness proof (axioms to form)",
+          "symbol_or_equation": "Khinchin axioms implies H = -k sum p log p",
+          "input": "Three stated axioms (continuity, maximum, recursivity)",
+          "transformation": "Deductive derivation",
+          "output": "Unique functional form up to positive constant k",
+          "invariant_or_constraint": "Validity of the axioms",
+          "boundary_conditions": [
+            "Only for the stated axioms"
+          ],
+          "domain_and_scale": "Finite discrete probability simplex",
+          "source_quote": "Uniqueness theorem: Any function satisfying these axioms has the form: H(p_1,...,p_n) = -k \\sum_i p_i \\log p_i"
+        },
+        {
+          "name": "Conditional implication from DPI",
+          "symbol_or_equation": "X->Y->Z implies I(X;Z) <= I(X;Y)",
+          "input": "Markov chain premise",
+          "transformation": "Entailment",
+          "output": "Inequality",
+          "invariant_or_constraint": "Markov property",
+          "boundary_conditions": [
+            "Chain must be Markov"
+          ],
+          "domain_and_scale": "Information-theoretic structure",
+          "source_quote": "X \\to Y \\to Z \\implies I(X;Z) \\leq I(X;Y)"
+        },
+        {
+          "name": "Dependency blast-radius implication",
+          "symbol_or_equation": "",
+          "input": "Failure of D1.1",
+          "transformation": "Chain-dependency reasoning",
+          "output": "Claimed downstream collapse (thermodynamics, decoherence, Phi)",
+          "invariant_or_constraint": "A1.1, A1.2 dependency link",
+          "boundary_conditions": [
+            "Presupposes the dependency spine is the true derivation route"
+          ],
+          "domain_and_scale": "Framework level, not formal proof",
+          "source_quote": "No quantitative measure of information → χ-field becomes unmeasurable"
+        }
+      ],
+      "why_this_status": "The node performs genuine logical work: a conditional uniqueness derivation, a conditional implication for DPI, and a dependency-implication argument. Logic here checks implication and consistency, not the physical or theological truth of premises.",
+      "what_would_verify_it": [
+        "Machine-check that the Khinchin axioms yield the stated form",
+        "Audit the blast-radius claim as a conditional, not a physical result"
+      ],
+      "nearest_overclaim": "Collapse radius: HIGH - Foundational definition for all quantitative claims about information"
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      "Mathematics H(X) to Language codeword length L via source coding theorem, L >= H(X)",
+      "Mathematics H to Physics S via S = k_B H unit conversion",
+      "Mutual information to Communication capacity C = max I(X;Y)"
+    ],
+    "proposed_bridges": [
+      "Information theory to chi-field: S_chi = -integral chi log chi dV; 'coherence = mutual information' - no state space, observable, or test defined",
+      "Information theory to Phi (IIT) - asserted only as downstream need",
+      "Information theory to Theology via Logos/wisdom - requires the premise that created order reflects Logos"
+    ],
+    "conflicts": [
+      "Node treats chi-information as established physics with no state space or observable, conflicting with its own NO_EXPLICIT_MATH / test route NONE status",
+      "'Thermodynamic entropy IS information' conflicts in tone with 'Do not conflate analogy or mathematical isomorphism with ontological identity'",
+      "Scientific-layer claim 'Experimentally confirmed across all communication systems' overstates: capacity is theoretically proven and asymptotically achieved, not measured universally"
+    ],
+    "missing_definitions": [
+      "chi-field chi(x,t): no definition of chi as a physical or mathematical object in this node",
+      "Phi (integrated information): referenced but not defined here",
+      "Operational definition of 'resolved uncertainty' - outcome space and observer unspecified",
+      "Semantic and algorithmic information not distinguished from Shannon information"
+    ],
+    "priority_tests": [
+      "Formal Lean check of the Khinchin uniqueness theorem as stated",
+      "Define chi as a measurable state variable with an entropy observable and test a unique predicted value",
+      "Explicitly separate thermodynamic correspondence (unit conversion) from analytic identity in the Warrant Panel"
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "Definitional identification of 'information' with Shannon entropy H(X) = -sum p log p, with Khinchin uniqueness and operational coding theorems",
+    "operation_badges": [
+      "definition",
+      "native_mathematics",
+      "formal_analogue_physics",
+      "interpretive_bridge_consciousness",
+      "no_mapping_emotion",
+      "conditional_implication"
+    ],
+    "warning_badges": [
+      "NO_EXPLICIT_MATH screening lane",
+      "test_route_NONE",
+      "bridge_not_admitted",
+      "chi_field_undefined",
+      "thermo_IS_information_overclaim",
+      "blast_radius_HIGH_unverified"
+    ],
+    "one_sentence_boundary": "This node formally defines information as Shannon entropy and cites real information-theory theorems; it does not establish the chi-field, thermodynamics-of-everything, integrated-information consciousness, or any theological bridge, which remain labeled bridge candidates awaiting definition and test."
+  },
+  "focus_findings": {
+    "distinctions_preserved": {
+      "native_mathematics": "Shannon entropy, Renyi family, chain rule, DPI are genuine textbook operations, marked native_operation.",
+      "native_physics": "Landauer, channel capacity, Bekenstein are genuine physics results but cited rather than derived here; classed as formal_analogue for this node because no state space or observable is supplied.",
+      "formal_analogue": "chi-field S_chi = -integral chi log chi dV and 'coherence = mutual information' - mathematics valid by form, physical instantiation not established.",
+      "structural_correspondence": "None clean: chi-mapping lacks a term-by-term map and named invariant, so not upgraded.",
+      "interpretive_bridge": "'Information is resolved uncertainty' and the Logos/wisdom theological note require additional premises.",
+      "theology": "God-as-root is stated as admitted premise, not derived; the Logos sentence needs the premise that creation reflects divine wisdom."
+    },
+    "equations_audited": [
+      {
+        "equation": "I(x)=log2(1/p(x)); H(X)=-sum p log p",
+        "status": "native mathematics, correct"
+      },
+      {
+        "equation": "S = k_B H",
+        "status": "true as unit-converted correspondence in statistical mechanics; 'IS information' overclaim",
+        "confidence": "medium"
+      }
+    ],
+    "five_things_not_asked": [
+      {
+        "item": "The node's own audited classification is NO_EXPLICIT_MATH with test route NONE despite a page full of equations.",
+        "where": "Section 0C row 'Screening lane: NO_EXPLICIT_MATH' and Section 2.5",
+        "why": "An audit-status vs displayed-content tension that governs how much formal weight this atom can carry."
+      },
+      {
+        "item": "A chi-field with entropy S_chi = -integral chi log chi dV is introduced as though chi were an established object, but chi is never defined in this atom.",
+        "where": "Section 2.4 'Connection to chi-Field'",
+        "why": "Downstream nodes that build on chi-field information content have no native definition to inherit."
+      },
+      {
+        "item": "The 'blast radius: HIGH - foundational definition for all quantitative claims' claim treats an information-theoretic definition as a load-bearing physical and consciousness premise.",
+        "where": "Section 1, Governing Questions #3",
+        "why": "Conflates definitional reach with causal/derivational load."
+      },
+      {
+        "item": "Explicit negative control 'Do not conflate analogy or mathematical isomorphism with ontological identity' is present alongside the assertion 'Thermodynamic entropy IS information'.",
+        "where": "Section 7 Negative Controls vs Section 2.4",
+        "why": "Internal tension that should be resolved before this atom warrants any ontological bridge."
+      },
+      {
+        "item": "The downstream link to D1.2 (Bit) is asserted as hierarchy but the Bit is not defined here and the relation is not formalized in this atom.",
+        "where": "Section 3 Dependency Spine",
+        "why": "Chain continuity depends on a forward definition this node does not supply."
+      }
+    ],
+    "note_lines": [
+      "NOTE: 'Thermodynamic entropy IS information' vs 'Do not conflate analogy or mathematical isomorphism with ontological identity' (Section 2.4 vs Section 7) - recurring identity-talk adjacent to caution; worth flagging across series papers.",
+      "NOTE: Term 'information' is used in at least three senses in this atom: Shannon entropy (native), semantic/algorithmic (undefined), and chi-field content (undefined). Cross-paper term audit recommended.",
+      "NOTE: Tension between NO_EXPLICIT_MATH audit classification and full page of canonical equations - crosswalk rules may need a third lane (cited vs derived math)."
+    ],
+    "process_findings": [
+      {
+        "process": "Compression as asymptotic coding: source distribution is encoded, code lengths approach H(X), residual error vanishes in the limit.",
+        "closest_physics_or_math": "Source coding theorem L >= H(X), equality asymptotically (Shannon 1948).",
+        "closest_theological": "Kenotic letting-go of redundancy so essential message survives intact (loosely paralleled by Logos preserving intelligibility through creaturely variation).",
+        "rung": "ANALOGY"
+      },
+      {
+        "process": "Erasure/compensation: an observer erases stored bits, entropy is dumped to a bath, the demon's free lunch is repaid.",
+        "closest_physics_or_math": "Landauer's principle E >= k_B T ln 2 (Szilard 1929, Bennett 1982) matching the Second Law.",
+        "closest_theological": "Atonement pattern (debt incurred then repaid by an external agent), though no formal mapping is supplied here.",
+        "rung": "ANALOGY"
+      },
+      {
+        "process": "Post-processing degradation: information flows X->Y->Z and mutual information can only attenuate.",
+        "closest_physics_or_math": "Data processing inequality, I(X;Z) <= I(X;Y).",
+        "closest_theological": "Progressive revelation/tradition as a lossy channel from original event to later reception (informal comparison only).",
+        "rung": "ANALOGY"
+      }
+    ]
+  },
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "013_D1_1_Information_Definition.md",
+  "source_hash": "c04d66c601d0a5a0e6ca587c32029fc25542228976cb0173cd0b48d93f8efab3",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}

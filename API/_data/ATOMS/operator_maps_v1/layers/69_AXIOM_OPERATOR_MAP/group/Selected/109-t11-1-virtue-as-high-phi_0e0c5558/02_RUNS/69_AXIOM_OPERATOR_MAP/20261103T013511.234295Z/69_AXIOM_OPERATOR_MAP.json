@@ -1,0 +1,346 @@
+{
+  "node_id": "T11.1",
+  "node_title": "Virtue As High Phi",
+  "node_kind": "theorem",
+  "summary": "A framework-extended theorem asserting that virtue (V) correlates monotonically and positively with integrated information (Φ) in a soul state ψ, with supporting analogies to phase coherence C, entropy S ∝ -log Φ, a χ-field coherence functional, game theory, category theory, and a 7-component virtue vector. Explicitly labelled a proportionality claim, not identity; Lean/Z3 tests only check formal consistency of the displayed conditional under stipulated premises, not physical or theological truth.",
+  "lenses": {
+    "physics": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "None asserted as native physics; only analogy to thermodynamic/coherence quantities",
+          "symbol_or_equation": "S \\propto -\\log(\\Phi)",
+          "input": "Φ (integrated information, no state space defined)",
+          "transformation": "logarithmic mapping claimed to yield entropy-like quantity",
+          "output": "S (\"entropy\"), uninstantiated",
+          "invariant_or_constraint": "none stated",
+          "boundary_conditions": [
+            "regime where Φ > 0 and logarithm defined"
+          ],
+          "domain_and_scale": "undefined; no physical scale, no units, no state space",
+          "source_quote": "High Φ = low entropy configuration: $$S \\propto -\\log(\\Phi)$$"
+        },
+        {
+          "name": "χ-field coherence functional (candidate native physics if χ-field is defined)",
+          "symbol_or_equation": "C[\\chi] = \\int |\\chi|^2 \\cdot f(\\nabla\\chi) \\, d^4x",
+          "input": "complex scalar field χ over 4D spacetime",
+          "transformation": "weighted gradient functional over field amplitude",
+          "output": "scalar coherence C[χ]",
+          "invariant_or_constraint": "undefined (f unspecified, Lagrangian unspecified)",
+          "boundary_conditions": [
+            "requires definition of f and of χ dynamics"
+          ],
+          "domain_and_scale": "4D spacetime stated, but no normalization, units, or coupling",
+          "source_quote": "$$C[\\chi] = \\int |\\chi|^2 \\cdot f(\\nabla\\chi) \\, d^4x$$"
+        }
+      ],
+      "why_this_status": "Physics operations are named only as analogies or as undefined functional expressions; no state space, test, or scale is supplied for Φ or χ. Calling this native physics would violate the requirement of state space, allowed transformation, observable, constraints, and testable prediction.",
+      "what_would_verify_it": [
+        "Specify a physical state space (e.g. neural population or spin configuration) and an operational definition of Φ with units",
+        "Derive S ∝ -log Φ from a partition function rather than asserting it",
+        "Provide χ-field action or equation of motion and show C[χ] is extremized by stated solutions"
+      ],
+      "nearest_overclaim": "Treating S ∝ -log Φ as established thermodynamics of the soul"
+    },
+    "mathematics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Monotone mapping from Φ to V",
+          "symbol_or_equation": "\\mathcal{V}: \\Phi \\mapsto V, monotonic, bounded, asymptotic to 1",
+          "input": "Φ value",
+          "transformation": "monotonically increasing, bounded [0,1] map",
+          "output": "V in [0,1]",
+          "invariant_or_constraint": "monotone; 0 ≤ V ≤ 1; lim_{Φ→∞} V = 1",
+          "boundary_conditions": [
+            "Φ well-defined; V codomain [0,1]"
+          ],
+          "domain_and_scale": "abstract; no explicit functional form given",
+          "source_quote": "- Monotonic: Φ₁ < Φ₂ → 𝒱(Φ₁) ≤ 𝒱(Φ₂)\n- Bounded: 0 ≤ 𝒱(Φ) ≤ 1"
+        },
+        {
+          "name": "Conditional Virtue(x) → Φ(x) > Φ_mean",
+          "symbol_or_equation": "Virtue(x) \\to \\Phi(x) > \\Phi_{mean}",
+          "input": "x (soul state)",
+          "transformation": "material implication",
+          "output": "inequality constraint",
+          "invariant_or_constraint": "material implication; Z3/Lean only checks consistency under premises",
+          "boundary_conditions": [
+            "premises unspecified in the node"
+          ],
+          "domain_and_scale": "abstract formal",
+          "source_quote": "Virtue(x) → Φ(x) > Φ_mean"
+        },
+        {
+          "name": "Derivative condition dV/dΦ > 0",
+          "symbol_or_equation": "\\frac{dV}{d\\Phi} > 0",
+          "input": "Φ",
+          "transformation": "differentiation",
+          "output": "positive slope",
+          "invariant_or_constraint": "differentiability assumed, not shown",
+          "boundary_conditions": [
+            "relevant regime where V is differentiable"
+          ],
+          "domain_and_scale": "abstract",
+          "source_quote": "$$\\frac{dV}{d\\Phi} > 0$$"
+        },
+        {
+          "name": "Gradient ascent on Φ",
+          "symbol_or_equation": "\\frac{d\\psi}{dt} = \\nabla_\\psi \\Phi",
+          "input": "ψ",
+          "transformation": "continuous-time gradient flow",
+          "output": "trajectory in soul-state space",
+          "invariant_or_constraint": "Φ monotonically non-decreasing along flow (Lyapunov-like structure)",
+          "boundary_conditions": [
+            "Φ differentiable in ψ; soul-state space must be given a manifold/topology (not done)"
+          ],
+          "domain_and_scale": "abstract dynamical system; state space undefined",
+          "source_quote": "**Moral improvement is gradient ascent:**\n$$\\frac{d\\psi}{dt} = \\nabla_\\psi \\Phi$$"
+        },
+        {
+          "name": "Category-theoretic functor V: InfoStates → MoralStates",
+          "symbol_or_equation": "V: InfoStates \\to MoralStates preserving integration",
+          "input": "objects/morphisms of InfoStates",
+          "transformation": "functor",
+          "output": "objects/morphisms of MoralStates",
+          "invariant_or_constraint": "\"V preserves integration\"",
+          "boundary_conditions": [
+            "categories not defined; functoriality not verified"
+          ],
+          "domain_and_scale": "abstract",
+          "source_quote": "**Virtue as functor:** V: InfoStates → MoralStates"
+        }
+      ],
+      "why_this_status": "The equations are syntactically well-formed and partially formalizable (Z3/Lean consistency checkable), but no functional form, state space, or units are provided. It is a valid modeling sketch, not established mathematics tied to a physical or psychological instantiation.",
+      "what_would_verify_it": [
+        "Provide explicit form of 𝒱 (e.g. logistic) and prove monotonicity/boundedness",
+        "Prove the gradient flow is well-posed and converges to argmax Φ",
+        "Prove or refute functoriality of V: InfoStates → MoralStates with concrete categories"
+      ],
+      "nearest_overclaim": "Treating Z3/Lean consistency of the conditional as proof of the substantive claim"
+    },
+    "language": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Terminology coordination ('virtue', 'coherence', 'Φ', 'Logos')",
+          "symbol_or_equation": "n/a",
+          "input": "ordinary-language virtue vocabulary",
+          "transformation": "re-description in information-theoretic and theological terms",
+          "output": "dual-vocabulary phrase set",
+          "invariant_or_constraint": "none asserted",
+          "boundary_conditions": [
+            "requires that 'virtue' and 'coherence' be definitionally linked, which the node asserts but does not define"
+          ],
+          "domain_and_scale": "conceptual",
+          "source_quote": "**[[091_T11.1_Virtue-As-High-Phi|T11.1]] bridges ancient virtue ethics with modern information theory.**"
+        }
+      ],
+      "why_this_status": "The node performs a lexical and conceptual translation project, but no semantic mapping rules, no definition of 'virtue' or 'coherence' tokens, and no testable linguistic operations are given. This is an interpretive bridge, not a native linguistic operation.",
+      "what_would_verify_it": [
+        "A formal definition of 'virtue' as a predicate and 'coherence' as a predicate such that the correspondence is testable in ordinary-language judgments"
+      ],
+      "nearest_overclaim": "Claiming the vocabulary bridge is a semantic equivalence rather than an analogy"
+    },
+    "consciousness": {
+      "mapping_status": "structural_correspondence",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "IIT Φ as measure of integrated consciousness",
+          "symbol_or_equation": "\\Phi = \\min_{partition} I(whole) - I(parts)",
+          "input": "a system's causal structure (undefined here)",
+          "transformation": "minimum information loss across bipartitions",
+          "output": "scalar Φ",
+          "invariant_or_constraint": "minimum over partitions",
+          "boundary_conditions": [
+            "a defined causal system with a partition set",
+            "IIT's own axioms (node does not state them)"
+          ],
+          "domain_and_scale": "psychological/neural in IIT; here applied to a 'soul state ψ' that is not defined",
+          "source_quote": "$$\\Phi = \\min_{partition} I(whole) - I(parts)$$"
+        }
+      ],
+      "why_this_status": "IIT is a real formal theory, but the node applies Φ to an undefined 'soul state' whose partition structure is never specified, and it maps Φ onto virtue rather than phenomenal consciousness. This is a structural correspondence in name only — no term-by-term mapping to features of experience, and no invariant beyond the definitional formula.",
+      "what_would_verify_it": [
+        "Specify the causal graph of a ψ system and compute Φ",
+        "Show Φ across psychometric virtue measures with pre-registered prediction that high-virtue subjects have higher Φ",
+        "Show that virtue-specific ψ partitionings are not artifact of measurement choice"
+      ],
+      "nearest_overclaim": "Claiming 'virtuous people are more coherent' as an established IIT consequence"
+    },
+    "emotion": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Component-wise virtue–integration claim for character traits",
+          "symbol_or_equation": "\\vec{V} = (V_{faith}, V_{hope}, V_{charity}, V_{prudence}, V_{justice}, V_{temperance}, V_{fortitude})",
+          "input": "seven character-trait scores",
+          "transformation": "claimed correlation with 'aspects of Φ'",
+          "output": "vector V and its norm ||V||",
+          "invariant_or_constraint": "none stated; claim that each component correlates with a distinct integration mode",
+          "boundary_conditions": [
+            "requires instruments for each V_i and for each Φ aspect (neither specified)"
+          ],
+          "domain_and_scale": "trait-level psychometrics, scale undefined",
+          "source_quote": "**Claim:** Each component V_i correlates with a specific integration mode (different aspects of Φ)."
+        }
+      ],
+      "why_this_status": "Emotion and character are referenced via trait names, but no scalar reduction of persons to V is warranted, no affect model is given, and the mapping to Φ aspects is only asserted. Treat as interpretive bridge pending measurement.",
+      "what_would_verify_it": [
+        "Pre-registered study linking validated virtue/character instruments to IIT-informed Φ estimates",
+        "Demonstrate that the 7-dimensional vector is real (factor structure) rather than imposed"
+      ],
+      "nearest_overclaim": "Reducing a person's moral-affective life to a single Φ-value or to ||V||"
+    },
+    "logic": {
+      "mapping_status": "native_operation",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Material implication well-formedness check",
+          "symbol_or_equation": "virtue(x) \\Rightarrow \\Phi(x) > \\Phi_{mean}",
+          "input": "formalized premise set (partially unspecified)",
+          "transformation": "Z3 satisfiability / Lean proof of the conditional",
+          "output": "consistency verdict",
+          "invariant_or_constraint": "consistency; the conditional is satisfiable under premises",
+          "boundary_conditions": [
+            "premises unspecified; consistency ≠ truth",
+            "Lean/Z3 do not certify the substantive claim or bridges"
+          ],
+          "domain_and_scale": "formal logic only",
+          "source_quote": "Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges."
+        },
+        {
+          "name": "Kill condition / countermodel discipline",
+          "symbol_or_equation": "for all countermodel M: if M satisfies premises and not claim then falsified",
+          "input": "candidate countermodel",
+          "transformation": "satisfiability check",
+          "output": "verdict",
+          "invariant_or_constraint": "formal consistency",
+          "boundary_conditions": [
+            "must be a formalized claim with premises"
+          ],
+          "domain_and_scale": "formal",
+          "source_quote": "| Kill condition | Rigorous countermodels or empirical disproof of the stated relation. |"
+        }
+      ],
+      "why_this_status": "The node explicitly invokes Z3 and Lean and states that only consistency of the displayed conditional is established; this is a genuine native logical operation. The theorem status is a logical-form status, not a truth status.",
+      "what_would_verify_it": [
+        "Publish premise list used in Lean/Z3",
+        "Show chain-position consistency with upstream BC6, D11.1"
+      ],
+      "nearest_overclaim": "Treating Lean compilation as truth or as canonical admission"
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      "Mathematics ↔ Logic: the Lean/Z3 conditional formalization",
+      "Mathematics ↔ Consciousness: IIT Φ definitional formula",
+      "Mathematics ↔ Physics (candidate): phase coherence C and S ∝ -log Φ"
+    ],
+    "proposed_bridges": [
+      "Virtue (moral) ↔ IIT Φ (consciousness), via monotone mapping",
+      "Virtue (moral) ↔ phase coherence C (physics-adjacent), via 'internal phases aligned toward the Logos'",
+      "Virtue ↔ χ-field coherence functional C[χ]",
+      "Virtue ↔ game-theoretic Nash equilibrium of iterated games",
+      "Virtue ↔ 7-dimensional vector with categorical-product cardinal virtues"
+    ],
+    "conflicts": [
+      "Node asserts both 'proportionality, not identity' and 'Virtue as high Φ'; sliding between correlation and identification",
+      "Node claims falsifiability through psychophysiological research, but no operationalization of Φ in subjects is given, so falsifiability is aspirational",
+      "Category-theoretic functor claim inconsistent with the proportionality/inequality claim (monotone map is not a functor; 'preserves integration' undefined)",
+      "Node combines 'V(ψ) = f(Φ(ψ)) for some monotonically increasing f' and 'ψ_virtue = argmax Φ', which exclude trade-offs and contradict the stated asymptotic lim_{Φ→∞} V=1 at any finite Φ maximum"
+    ],
+    "missing_definitions": [
+      "SoulStates domain and topology",
+      "Definition of ψ and its partition structure for computing Φ",
+      "Explicit functional form of the monotone map and f",
+      "χ-field action or equation of motion",
+      "Definition of 'virtue' as a measurable predicate independent of Φ",
+      "Which integration mode corresponds to which cardinal virtue",
+      "Sign σ and coupling g referenced but never defined",
+      "The unnamed seventh lens (explicitly withheld)"
+    ],
+    "priority_tests": [
+      "Pre-register an EEG-coherence × virtue-survey correlation (node's own prediction 1)",
+      "Pre-register an fMRI integration × moral-behavior correlation (node's prediction 2)",
+      "Independently operationalize Φ in subjects and test the 7-vector factor structure",
+      "Construct a Z3 countermodel where the conditional holds but proportionality fails",
+      "Check upward consistency of the theorem with BC6 and D11.1 in the sealed master"
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "monotone-mapping from integrated information to virtue (Φ ↦ V)",
+    "operation_badges": [
+      "formal_analogue",
+      "interpretive_bridge",
+      "theorem_status",
+      "FW_EXTENDED",
+      "scaffold_component"
+    ],
+    "warning_badges": [
+      "proportionality_slides_into_identity",
+      "Z3_Lean_consistency_is_not_truth",
+      "soul_state_undefined",
+      "phi_operationalization_missing",
+      "falsifiability_claimed_but_not_specified",
+      "seventh_lens_withheld"
+    ],
+    "one_sentence_boundary": "T11.1 is a framework-extended theorem asserting a monotone mapping from integrated information Φ to virtue V within an admitted-God frame; its Lean/Z3 checks confirm only the consistency of the displayed conditional under premises, not physical instantiation, psychological measurement, or theological identification."
+  },
+  "focus_findings": {
+    "distinctions_preserved": "Native: logic (Lean/Z3 consistency discipline). Formal analogue: the IIT Φ formula and math equations as model sketches. Structural correspondence (weak): Φ-virtue mapping; requires term-by-term mapping and invariant, not supplied. Interpretive bridge: physics (S ∝ -log Φ, C[χ]), consciousness (Φ on soul state), emotion (virtue vector), and theology ('Logos gradient' alignment). No lens is upgraded beyond its evidence.",
+    "no_fabrication_note": "Lens objects deliberately do NOT manufacture native operations; the physics lens carries only the two equations the node actually shows (S ∝ -log Φ and C[χ]), both flagged as non-native.",
+    "equations_audited": "Virtue(x) → Φ(x) > Φ_mean is a first-order conditional; dV/dΦ > 0 assumes differentiability not established; ψ̇ = ∇Φ presumes a manifold structure for SoulStates never given; S ∝ -log Φ has no Boltzmann constant or partition function; C[χ] = ∫|χ|² f(∇χ) d⁴x lacks an action, so it is a shape, not a law; Φ = min_partition I(whole) − I(parts) is IIT-correct but applied to an undefined system.",
+    "five_most_important_things_not_asked": [
+      {
+        "item": "The 7-dimensional virtue vector and virtue-as-norm is a substantive numerological commitment (seven cardinal/Pauline virtues) that constrains downstream structure.",
+        "location": "Section 1, 'The Seven-Virtue Vector'",
+        "why_it_matters": "If the 7 components are arbitrary, the 'categorical products of simpler moral components' claim collapses and T11.2's decoherence-via-phase-scatter loses its target space."
+      },
+      {
+        "item": "The node's own kill condition promises 'rigorous countermodels or empirical disproof', and expressly names Z3_AND_LEAN as the test route, but this route cannot in principle test the empirical bridge.",
+        "location": "Section 4, Warrant Panel",
+        "why_it_matters": "It establishes the node's honesty ceiling: anything beyond formal consistency is admitted only as bridge candidate, so downstream nodes cannot inherit 'theorem' as truth."
+      },
+      {
+        "item": "The χ-field functional C[χ] = ∫|χ|² f(∇χ) d⁴x is unique to the extended framework and appears to be the physical hook the whole T11 series leans on, though no paper here defines χ.",
+        "location": "Section 2.4, 'Connection to χ-Field'",
+        "why_it_matters": "If χ is undefined elsewhere, this whole physics lens is a placeholder; the single highest-leverage dependency to trace for possible upgrade."
+      },
+      {
+        "item": "The self-identified downstream damage set (T11.2 vice-decoherence, A11.1 moral realism, A11.2 coherence-morality identity) shows T11.1 is load-bearing for the entire Moral series.",
+        "location": "Governing Questions, Q3 'What breaks if this atom is false'",
+        "why_it_matters": "Failures propagate; reviewers should test T11.1 before trusting T11.2's decoherence framing."
+      },
+      {
+        "item": "The explicit theological caution 'without reducing the Creator to a creaturely physical field' is doing real work against the χ-field/Logos-gradient analogy it sits next to.",
+        "location": "Section 2.3, Theological Layer",
+        "why_it_matters": "The framework formally disallows a pantheist collapse of χ into God; downstream 'Logos gradient' uses must be checked for that same guard."
+      }
+    ],
+    "notes": [
+      "NOTE: 'Virtue' is used in two incompatible ways: as output of the monotone map 𝒱(Φ) and as input of Virtue(x) → Φ(x) > Φ_mean. The direction of dependence reverses; downstream readers should not treat them as the same relation.",
+      "NOTE: 'Logos' appears both as a moral attractor ('Logos gradient') and as the Christian Second Person, with an explicit anti-pantheist guard. Same term, two registers — pattern to watch across T11.2 and A11.2.",
+      "NOTE: The companion claims 'falsifiable through psychophysiological research' but its stated test route is Z3_AND_LEAN; these are incompatible verification paradigms. Whichever is authoritative for the series should be declared.",
+      "NOTE: 'Coherence' means at least three distinct quantities — IIT Φ, phase coherence C, and χ-field C[χ] — without an explicit relation. Likely source of equivocation in the coherence-morality line; a crosswalk paper defining the three and their possible relations is high-value.",
+      "NOTE: The 'screening lane ALGEBRAIC_OR_FINITE_MODEL' plus 'Z3_AND_LEAN' is a reusable honesty tag across the corpus; scanning all 191 nodes' screening lanes could identify which nodes' 'theorem' badges are only formal-model theorems.",
+      "NOTE: Category-theoretic claim ('V: InfoStates → MoralStates' preserving integration) has no accompanying definitions; check whether any earlier node defines InfoStates/MoralStates categories. If not, it is decorative."
+    ],
+    "processes": [
+      "PROCESS: Moral improvement as continuous ascent — ψ evolves by ψ̇ = ∇_ψ Φ. Closest math: gradient flow on a scalar potential (Lyapunov descent, dΦ/dt = |∇Φ|² ≥ 0). Closest theology: sanctification as growth toward God. Rung: PARALLEL (same ascent-toward-maximum steps), not isomorphism until Φ is operationalized and predicted on both sides.",
+      "PROCESS: Vice as decoherence / scatter of internal phases — internal phases lose alignment, C drops. Closest physics: dephasing of a density matrix, C = |(1/N)Σ e^{iφ_i}|; Lindblad dephasing. Closest theology: sin as disintegration under the Logos. Rung: ANALOGY (sounds alike; no signal, no equation, no checkable prediction given here).",
+      "PROCESS: Virtue training increasing neural Φ (empirical prediction). Closest neuroscience: long-range synchrony / network integration growth under training (analogous to criticality tuning). Closest theology: habituation in virtue via practice. Rung: ANALOGY (prediction stated but not operationalized; no training-dynamics equation)."
+    ]
+  },
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "109_T11_1_Virtue_As_High_Phi.md",
+  "source_hash": "0e0c5558a9329a35ad0093de29d144f2fa5aa417b9f564d3706a6bf723c3410b",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}

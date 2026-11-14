@@ -1,0 +1,38 @@
+{
+  "station": "41_STORY",
+  "item": "40af6041122",
+  "kind": "video",
+  "source_hash": "40af604112261f2bfb75a1956ce341c7812525a889b0c085e7b8771ebc05a853",
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "prompt_version": "878d36f6de31387c",
+  "focus_text": "## EXTRA FOCUS FROM DAVID:\n\nFocus adds attention; it never replaces or narrows the normal job. Return the full normal output, then add a `## Focus findings` section (or a \"focus_findings\" field when the reply is JSON) that answers each point below, citing sentence ids, paragraph ids or timestamps.\n\n- 2; 3; 4; 5",
+  "focus_hash": "8d60d502de7e1e03e68bc822a3f95473bf04b097abe8092a98937ad4a7b0344f",
+  "tokens": 25497,
+  "time_seconds": 0.02,
+  "errors": [
+    "story_paper: truncated: finish_reason=length after 8000 output tokens"
+  ],
+  "warnings": [],
+  "depends": {},
+  "calls": [
+    {
+      "task": "story_paper",
+      "goal_id": "API-41.1",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "prompt_tokens": 17497,
+      "completion_tokens": 8000,
+      "attempts": 1,
+      "elapsed_seconds": 23.625,
+      "started_at": "2026-10-12T03:13:27.059818+00:00",
+      "error": "truncated: finish_reason=length after 8000 output tokens",
+      "extra": {
+        "finish_reason": "length"
+      },
+      "tokens": 25497,
+      "finished_at": "2026-10-12T03:13:50.689821+00:00"
+    }
+  ],
+  "finished_at": "2026-10-12T03:15:15.288850+00:00"
+}

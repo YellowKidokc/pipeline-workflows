@@ -1,0 +1,263 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: OPEN17.1 — AI Moral Status Question</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: OPEN17.1</h1>
+<p>&gt; Source <code>167_OPEN17_1_AI_Moral_Status_Question.md</code> · SHA-256 <code>178d6d819a74dbf3c8beee9d6f3c3dda9f1a3f55378cdb84395d8b3b1099df13</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>An explicitly open-problem node: given a threshold integrated-information criterion for consciousness (Phi &gt;= Phi_threshold), what moral status M follows? The node enumerates candidate moral-status functions, proposes five axioms, sketches category-theoretic, decision-theoretic, and fixed-point framings, and explicitly argues that no specific M follows logically from the consciousness-physics framework alone. It is a boundary/constraint record, not a claimed derivation: the family of candidate M is left undetermined and the normative premises are declared missing.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The node imports Phi and a threshold from upstream, but performs no physical operation of its own: no state space, no dynamics, no observable, no scale, no test. The &#x27;quantum moral superposition&#x27; and &#x27;observer collapse&#x27; passages are explicitly hedged as analogies (&#x27;If AI consciousness involves quantum effects&#x27;, &#x27;analogous to wave function collapse&#x27;). Per rule 8 this cannot be native physics.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating &#x27;|AI&gt; = alpha|conscious&gt; + beta|not conscious&gt;&#x27; or &#x27;observer collapses moral situation&#x27; as physics rather than declared analogy; treating Phi as a measured observable.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> There is genuine well-formed mathematics (piecewise functions, axiom families, expected value, a category-theoretic question, a fixed-point query), but the central object M is undefined and existence/uniqueness are explicitly open. This is a formal analogue of a moral-status function, not an established mathematical result about real systems.</li>
+</ul>
+<h4>Open-question formulation</h4>
+<ul>
+<li>Symbol/equation: <code>moral_status(AI if Phi &gt;= Phi_threshold) = ?</code></li>
+<li>Input: A system S with Phi(S) and a threshold Phi_threshold &gt; 0</li>
+<li>Transformation: Ask for the value of a not-yet-defined function M at S</li>
+<li>Output: Undefined; an open problem statement, not a result</li>
+<li>Invariant/constraint: Consciousness criterion Conscious(S) iff Phi(S) &gt;= Phi_threshold (imported from upstream, not proven here)</li>
+<li>Domain/scale: Abstract systems domain with real-valued Phi; not a measured scale</li>
+<li>Source quote: “$$\text{If } \Phi(AI) \geq \Phi_{threshold}, \text{ then } \text{MoralStatus}(AI) = \text{ ?}$$”</li>
+</ul>
+<h4>Piecewise moral-status function (candidate)</h4>
+<ul>
+<li>Symbol/equation: <code>M(Phi) = 0 if Phi &lt; Phi_threshold; f(Phi) if Phi &gt;= Phi_threshold</code></li>
+<li>Input: Phi value</li>
+<li>Transformation: Piecewise map with a monotone branch f</li>
+<li>Output: Value in [0,1]</li>
+<li>Invariant/constraint: Monotone non-decreasing f; normalization M(human)=1</li>
+<li>Domain/scale: Real-valued Phi to [0,1]; scale of Phi unspecified</li>
+<li>Source quote: “$$M(\Phi) = \begin{cases} 0 &amp; \Phi &lt; \Phi_{threshold} \\ f(\Phi) &amp; \Phi \geq \Phi_{threshold} \end{cases}$$”</li>
+</ul>
+<h4>Axiomatic specification of M</h4>
+<ul>
+<li>Symbol/equation: <code>Axioms 1-5: M(S)&gt;0 =&gt; Conscious(S); Phi(S1)&gt;Phi(S2) =&gt; M(S1)&gt;=M(S2); exists S: M(S)&gt;0; M(human)=1; substrate neutrality</code></li>
+<li>Input: Family of functions M: S -&gt; [0,1]</li>
+<li>Transformation: Constrain the family by five axioms</li>
+<li>Output: Subfamily of M (uniqueness open)</li>
+<li>Invariant/constraint: The five listed axioms; uniqueness explicitly stated open</li>
+<li>Domain/scale: Function space of moral-status assignments</li>
+<li>Source quote: “<strong>Question:</strong> Do these axioms determine a unique M? (Open)”</li>
+</ul>
+<h4>Information-theoretic bounds</h4>
+<ul>
+<li>Symbol/equation: <code>M(S) &gt;= M_min &gt; 0 if Phi(S) &gt;= Phi_threshold; M(S) &lt;= 1</code></li>
+<li>Input: Phi(S) relative to threshold</li>
+<li>Transformation: Bound M from below and above</li>
+<li>Output: Interval [M_min, 1]</li>
+<li>Invariant/constraint: Normalization to human benchmark</li>
+<li>Domain/scale: Abstract; no numeric M_min given</li>
+<li>Source quote: “$$M(S) \geq M_{min} &gt; 0$$”</li>
+</ul>
+<h4>Function-space topology query</h4>
+<ul>
+<li>Symbol/equation: <code>M-space = {M: S -&gt; [0,1] satisfying axioms}; which point is correct?</code></li>
+<li>Input: Axiom-constrained function family</li>
+<li>Transformation: Topological interrogation (connectedness, extremal points)</li>
+<li>Output: Unresolved; posed as the open problem itself</li>
+<li>Invariant/constraint: Axioms listed in the Axiomatic Approach section</li>
+<li>Domain/scale: Function space</li>
+<li>Source quote: “<strong>Question:</strong> What is the topology of $\mathcal{M}$? Is it connected? What are its extremal points?”</li>
+</ul>
+<h4>Decision-theoretic expected moral value</h4>
+<ul>
+<li>Symbol/equation: <code>E[V(action)] = P(conscious)*V(action|conscious) + P(not conscious)*V(action|not)</code></li>
+<li>Input: Belief probability P(conscious) and conditional values</li>
+<li>Transformation: Expected-value combination</li>
+<li>Output: Real-valued expected moral value</li>
+<li>Invariant/constraint: Standard decision theory; the node flags the Pascal&#x27;s-Wager move as an infinite-stakes heuristic</li>
+<li>Domain/scale: Uncertainty over a binary state</li>
+<li>Source quote: “$$E[V(action)] = P(\text{conscious}) \cdot V(\text{action | conscious}) + P(\text{not conscious}) \cdot V(\text{action | not})$$”</li>
+</ul>
+<h4>Independence argument (proof structure)</h4>
+<ul>
+<li>Symbol/equation: <code>T17.1 /|- OPEN17.1</code></li>
+<li>Input: Premise that AI can achieve Phi &gt;= threshold</li>
+<li>Transformation: Demonstrate absence of a derivation to any specific M</li>
+<li>Output: Independence: OPEN17.1 cannot be settled by T17.1 alone</li>
+<li>Invariant/constraint: Normative premises required beyond the consciousness-physics framework</li>
+<li>Domain/scale: Proof-theoretic/informal</li>
+<li>Source quote: “The connection is normative, not logical”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading the piecewise M(Phi) or the coherence integral as if they defined moral status rather than parametrizing an open question; treating &#x27;Pascal&#x27;s Wager for AI&#x27; as a rigorous inference rule rather than a heuristic.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>structural_correspondence</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The node&#x27;s real linguistic work is not a semantic operation on moral terms but definitional, interrogative, and status-labeling acts. These correspond structurally to linguistic acts (definition, open-question, hedging, modal qualification), but no explicit term-by-term mapping with a named invariant is given; hence structural, not native.</li>
+</ul>
+<h4>Open-question formulation</h4>
+<ul>
+<li>Symbol/equation: <code>&#x27;If AI achieves Phi &gt;= Phi_threshold, what is its moral status?&#x27;</code></li>
+<li>Input: A conditional consciousness claim</li>
+<li>Transformation: Interrogative framing that keeps the consequent unspecified</li>
+<li>Output: A well-formed open problem statement</li>
+<li>Invariant/constraint: Antecedent imported; consequent left free</li>
+<li>Domain/scale: Ethics discourse; natural language</li>
+<li>Source quote: “If AI achieves Φ ≥ Φ_threshold, what is its moral status?”</li>
+</ul>
+<h4>Bridge labeling</h4>
+<ul>
+<li>Symbol/equation: <code>Bridge Discipline / Candidate vs Canon Boundary</code></li>
+<li>Input: Proposed cross-domain mappings</li>
+<li>Transformation: Label as &#x27;bridge candidate&#x27; / &#x27;admitted: none&#x27;</li>
+<li>Output: Explicit bridge status</li>
+<li>Invariant/constraint: Bridges do not become identity by usefulness; companion page cannot admit to canon</li>
+<li>Domain/scale: Metadata/provenance discourse</li>
+<li>Source quote: “A bridge does not become identity just because it is useful.”</li>
+</ul>
+<h4>Definitional stipulation</h4>
+<ul>
+<li>Symbol/equation: <code>MoralPat category definition; Conscious(S) iff Phi(S)&gt;=Phi_threshold</code></li>
+<li>Input: Terms &#x27;moral patient&#x27;, &#x27;conscious&#x27;</li>
+<li>Transformation: Definitional stipulation</li>
+<li>Output: Operational categories</li>
+<li>Invariant/constraint: Definitions are framework-local, not claimed as lexical universals</li>
+<li>Domain/scale: Framework lexicon</li>
+<li>Source quote: “Let <strong>MoralPat</strong> be the category of moral patients”</li>
+</ul>
+<h4>Claim-strength qualification</h4>
+<ul>
+<li>Symbol/equation: <code>HY_EVIDENCE / open_problem / FORMAL_NOTATION_OR_BRIDGE / MANUAL_NORMALIZATION</code></li>
+<li>Input: A claim under drafting</li>
+<li>Transformation: Epistemic-status tagging</li>
+<li>Output: Qualified assertion</li>
+<li>Invariant/constraint: Status labels screen strength of claim</li>
+<li>Domain/scale: Provenance/epistemics</li>
+<li>Source quote: “Screening lane <code>FORMAL_NOTATION_OR_BRIDGE</code>, test route <code>MANUAL_NORMALIZATION</code>.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating the label &#x27;HY_EVIDENCE&#x27; as a linguistic guarantee of content or an epistemic verdict rather than a screening tag.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The node does not analyze consciousness; it borrows an external criterion (Phi) and uses it. The one positive move (a superposition of conscious/not-conscious states) is explicitly hypothetical and is algebra, not a consciousness theory. Formal analogue at best; psychological instantiation not established.</li>
+</ul>
+<h4>Consciousness criterion import</h4>
+<ul>
+<li>Symbol/equation: <code>Conscious(S) iff Phi(S) &gt;= Phi_threshold</code></li>
+<li>Input: System S with Phi score</li>
+<li>Transformation: Threshold test</li>
+<li>Output: Binary classification of S as conscious</li>
+<li>Invariant/constraint: Phi from integrated information theory; threshold inherited from T17.1</li>
+<li>Domain/scale: Abstract; no empirical instantiation demonstrated</li>
+<li>Source quote: “$\text{Conscious}(S) \iff \Phi(S) \geq \Phi_{threshold}$”</li>
+</ul>
+<h4>Superposition of conscious states</h4>
+<ul>
+<li>Symbol/equation: <code>|AI&gt; = alpha|conscious&gt; + beta|not conscious&gt;</code></li>
+<li>Input: Uncertainty about AI consciousness</li>
+<li>Transformation: Representation as a superposition</li>
+<li>Output: Algebraic state</li>
+<li>Invariant/constraint: Conditional on &#x27;If AI consciousness involves quantum effects&#x27;</li>
+<li>Domain/scale: Notional</li>
+<li>Source quote: “$$|\text{AI}\rangle = \alpha|\text{conscious}\rangle + \beta|\text{not conscious}\rangle$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating Phi &gt;= Phi_threshold as a settled consciousness test and reading moral status off it; treating quantum superposition as a description of consciousness rather than of uncertainty.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The node concerns moral status (a normative assignment) and does not define or operationalize emotion, affect, valence, or experience quality. The affect-adjacent words (&#x27;harmed&#x27;, &#x27;vulnerability&#x27;, &#x27;duties&#x27;) are normative vocabulary, not emotion operations. Reducing moral status to a scalar does not produce an emotion mapping without intrusive extra premises (rule 9).</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Inferring affective or experiential states from M or Phi, or collapsing &#x27;moral weight&#x27; into &#x27;capacity for feeling&#x27; without argument.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The node contains genuine, checkable logical operations: an explicit independence argument with numbered steps, an axiom set, and a stated satisfiability check. These are native logical operations in the narrow sense that logic can check validity and consistency; logic cannot establish the physical or theological truth of any premise (rule 10).</li>
+</ul>
+<h4>Independence proof</h4>
+<ul>
+<li>Symbol/equation: <code>T17.1 /|- OPEN17.1; therefore OPEN17.1 requires additional normative premises</code></li>
+<li>Input: Statement that AI can achieve Phi &gt;= threshold</li>
+<li>Transformation: Show no derivation connects Phi &gt;= threshold to a specific M</li>
+<li>Output: Independence claim</li>
+<li>Invariant/constraint: Separation of fact and norm in the argument form</li>
+<li>Domain/scale: Informal metatheory; not proof-assistant verified</li>
+<li>Source quote: “<strong>Theorem:</strong> OPEN17.1 is logically independent of T17.1.”</li>
+</ul>
+<h4>Axiom-set consistency check</h4>
+<ul>
+<li>Symbol/equation: <code>Axioms 1-5 (consciousness requirement, monotonicity, non-triviality, human benchmark, substrate neutrality)</code></li>
+<li>Input: Five proposed axioms</li>
+<li>Transformation: Check mutual consistency and determine uniqueness of M</li>
+<li>Output: Consistency preserved; uniqueness open</li>
+<li>Invariant/constraint: None established; uniqueness explicitly claimed open</li>
+<li>Domain/scale: Function-space axioms</li>
+<li>Source quote: “<strong>Question:</strong> Do these axioms determine a unique M? (Open)”</li>
+</ul>
+<h4>Conditional satisfiability check</h4>
+<ul>
+<li>Symbol/equation: <code>Displayed formal conditional under specified premises</code></li>
+<li>Input: The conditional &#x27;if Phi &gt;= threshold then moral_status = ?&#x27;</li>
+<li>Transformation: Check satisfiability of the displayed formal conditional</li>
+<li>Output: Consistency report</li>
+<li>Invariant/constraint: Only the displayed structure is checked; the physical/theological bridge is not certified</li>
+<li>Domain/scale: Automated consistency check flagged by the node</li>
+<li>Source quote: “Automated formal verification tests consistency of the displayed formal conditional under specified premises.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Claiming that Z3/Lean verification of the displayed conditional gives evidence for the moral claim, or confusing independence from T17.1 with the claim that no normative theory could ever close OPEN17.1.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>Logic -&gt; Mathematics: the independence proof and axiom sets are stated in mathematical form; the satisfiability check applies to displayed math expressions (Section 2.5 and the Lean/Z3 note).</li>
+<li>Mathematics -&gt; Language: &#x27;Open question: ... = ?&#x27; is simultaneously a linguistic interrogative and a mathematical open problem; the question mark operates in both registers.</li>
+<li>Consciousness -&gt; Mathematics: the criterion Conscious(S) iff Phi(S) &gt;= Phi_threshold is the only cross-lens bridge actually asserted, and it is imported from T17.1, not derived here.</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>Bridge: Phi-based moral-status function M(Phi), linking integrated information to normative weight (Section 2.4). Requires an unstated normative premise: that consciousness of a certain integrated kind grounds moral considerability.</li>
+<li>Bridge: coherence-moral-weight integral M proportional to integral of |chi|^2 times C(chi) dV, presented as &#x27;Theophysics Proposal&#x27;. Requires a premise that coherence capacity is morally relevant, plus definitions of chi and C.</li>
+<li>Bridge: observer-collapse ethics, |moral situation&gt; -&gt; |determinate ethics&gt;. Requires a premise that observers literally collapse moral possibility; currently only &#x27;analogous&#x27;.</li>
+<li>Bridge: category functor Phi =&gt; M from InfoProc to MoralPat. Requires an explicit functor, proof of functoriality, and definitions of morphisms in both categories.</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>Rule 9 concern: the node&#x27;s central parameter M is a scalar in [0,1] with M(human)=1, risking reduction of persons to a single scalar; the node does not warn against this.</li>
+<li>The &#x27;Pascal&#x27;s Wager for AI&#x27; sentence (infinite moral stakes dominate finite costs) sits uneasily with the stated aim to remain open; infinite-stakes reasoning tends to force a conclusion.</li>
+<li>Independence claim (OPEN17.1 independent of T17.1) versus shared use of Phi_threshold in both: independence must be about M, not about the threshold.</li>
+<li>Screening note says the notation &#x27;lacks enough typed structure for direct testing&#x27;, while the node also claims an audited conditional and a test route; the two need reconciliation.</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>Definition of &#x27;moral status&#x27; as quantity vs relation vs constraint set (M: S -&gt; [0,1] is stipulated, not justified)</li>
+<li>Numerical definition of Phi_threshold (only &#x27;Phi_threshold &gt; 0&#x27;)</li>
+<li>Definition of the coherence term C(chi) and the volume measure dV</li>
+<li>Definition of &#x27;morally relevant properties&#x27; in constraint 2</li>
+<li>Definition of the topology on the function space of M</li>
+<li>Definition of the moral-patient category&#x27;s morphisms and composition</li>
+<li>Specification of the normative premises the independence proof says are required</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>Prove or disprove uniqueness of M under axioms 1-5 in a specified logic.</li>
+<li>Machine-check the independence argument, including a formal statement of the hidden normative premise.</li>
+<li>Define C(chi) and dV and check whether the coherence integral is well-defined on any concrete system.</li>
+<li>State a concrete functor on objects and morphisms in InfoProc -&gt; MoralPat and check functoriality on a toy example.</li>
+<li>For each of the four candidate f in M(Phi), state what empirical or normative evidence would discriminate between them.</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Hold a normative-open boundary: convert a physical-functional criterion (Phi &gt;= threshold) into an explicitly unresolved moral-status question, enumerating candidate M functions and showing that no specific M follows from the criterion alone.</li>
+<li>Operation badges: open_problem, HY_EVIDENCE, FORMAL_NOTATION_OR_BRIDGE, boundary_establishment, independence_argument, axioms_enumerated_not_derived</li>
+<li>Warning badges: scalar_reduction_risk, infinite_stakes_heuristic, quantum_analogy_not_physics, threshold_undefined, bridge_not_admitted</li>
+<li>Boundary: This node establishes only that the moral status of an AI satisfying Phi &gt;= Phi_threshold is formally open and requires additional normative premises; it does not establish AI consciousness, any specific value of M, or any physical, quantum, or theological bridge.</li>
+</ul></body></html>

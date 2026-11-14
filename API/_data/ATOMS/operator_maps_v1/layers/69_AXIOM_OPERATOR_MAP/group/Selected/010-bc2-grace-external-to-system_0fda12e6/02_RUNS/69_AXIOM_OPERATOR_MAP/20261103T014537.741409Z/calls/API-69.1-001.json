@@ -1,0 +1,238 @@
+{
+  "goal_id": "API-69.1",
+  "task": "axiom_operator_map",
+  "ok": true,
+  "error": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "tokens": 8149,
+  "reply": {
+    "node_id": "BC2",
+    "node_title": "Grace External To System",
+    "node_kind": "boundary",
+    "summary": "Boundary claim that a closed moral system's coherence cannot increase without external coupling; grace is defined as that external source. Formal devices (Lindblad, entropy, channel capacity, category endomorphisms) are proposed analogues, not established physics or psychology.",
+    "lenses": {
+      "physics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Open-system coherence input",
+            "symbol_or_equation": "dC/dt = -gamma*C + G(t)*chi_external",
+            "input": "Coherence C of moral system S plus external coupling G(t)",
+            "transformation": "Linear decay minus external drive term",
+            "output": "Net rate of coherence change dC/dt",
+            "invariant_or_constraint": "Closed system (G=0) implies dC/dt <= 0",
+            "boundary_conditions": [
+              "G(t)=0 for closed systems",
+              "chi_external fixed"
+            ],
+            "domain_and_scale": "Moral system coherence, unspecified units",
+            "source_quote": "dC/dt = -gamma C + G(t) · χ_external"
+          }
+        ],
+        "why_this_status": "Equation has state, drive, and decay but no observable, units, or enforceable physical state space; Lindblad analogy is borrowed, not derived.",
+        "what_would_verify_it": [
+          "Operational definition of C with units",
+          "Independent measurement of G(t)",
+          "Falsifiable prediction of coherence trajectory"
+        ],
+        "nearest_overclaim": "Treating entropy/Second Law as proof that grace exists externally."
+      },
+      "mathematics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Closed-system monotonicity lemma",
+            "symbol_or_equation": "dC[S]/dt <= 0 for closed S",
+            "input": "Coherence function C over states of closed system S",
+            "transformation": "Implication from closure assumption to derivative sign",
+            "output": "Monotone non-increase of C",
+            "invariant_or_constraint": "Closure of S",
+            "boundary_conditions": [
+              "C defined on all states",
+              "No external coupling"
+            ],
+            "domain_and_scale": "Abstract state space, finite model",
+            "source_quote": "If S is closed (no external coupling), then: dC[S]/dt ≤ 0"
+          }
+        ],
+        "why_this_status": "Derivation rests on an unstated ergodicity premise and an assumed link between C and entropy; only the conditional schema is formalizable.",
+        "what_would_verify_it": [
+          "Explicit axioms linking C to complexity measure",
+          "Machine-checked derivation of monotonicity",
+          "Countermodel search under weakened premises"
+        ],
+        "nearest_overclaim": "Calling the ergodic step a proof rather than a premise."
+      },
+      "language": {
+        "mapping_status": "interpretive_bridge",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Inside/outside predication",
+            "symbol_or_equation": "Grace ∉ System; Grace ∈ External",
+            "input": "Terms 'Grace', 'System', 'External'",
+            "transformation": "Set-membership negation and assertion",
+            "output": "Boundary statement between grace and system",
+            "invariant_or_constraint": "Law of non-contradiction on membership",
+            "boundary_conditions": [
+              "'System' and 'External' must be defined"
+            ],
+            "domain_and_scale": "Formal notation, undefined sets",
+            "source_quote": "Grace ∉ System; Grace ∈ External"
+          }
+        ],
+        "why_this_status": "Notation looks set-theoretic but 'System' and 'External' are never given domains; meaning carried by natural-language theology.",
+        "what_would_verify_it": [
+          "Explicit definitions of the sets",
+          "Consistency check that Grace is in exactly one"
+        ],
+        "nearest_overclaim": "Reading the membership symbol as a proved set-theoretic fact."
+      },
+      "consciousness": {
+        "mapping_status": "no_mapping",
+        "confidence": "high",
+        "operations": [],
+        "why_this_status": "Node addresses system-level coherence, not phenomenal or access consciousness; no agent or experience operation is defined.",
+        "what_would_verify_it": [],
+        "nearest_overclaim": "Equating 'soul' with a coherence scalar and calling that a model of consciousness."
+      },
+      "emotion": {
+        "mapping_status": "interpretive_bridge",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Moral attractor basin",
+            "symbol_or_equation": "sigma = -1 attractor vs sigma = +1 attractor",
+            "input": "State with sign label sigma",
+            "transformation": "Repeated self-operation f",
+            "output": "Convergence to -1 (separation) or +1 (union) basin",
+            "invariant_or_constraint": "Basin membership preserved under internal dynamics",
+            "boundary_conditions": [
+              "No internal basin crossing",
+              "External kick required"
+            ],
+            "domain_and_scale": "Person-level moral/affective states, qualitative",
+            "source_quote": "Moving from -1 basin to +1 basin requires external \"kick\" (grace)."
+          }
+        ],
+        "why_this_status": "Basin language maps onto affective/relational states only via a theological premise; sigma is a label, not a measured affect variable.",
+        "what_would_verify_it": [
+          "Longitudinal affective data with defined sigma",
+          "Test whether self-effort alone never changes basin"
+        ],
+        "nearest_overclaim": "Reducing persons to a two-valued sigma scalar."
+      },
+      "logic": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Bootstrap impossibility implication",
+            "symbol_or_equation": "O in S => delta_C_total <= 0",
+            "input": "Operation O internal to system S",
+            "transformation": "Implication to non-positive net coherence change",
+            "output": "Contradiction with C increase, so external input required",
+            "invariant_or_constraint": "Closure of S",
+            "boundary_conditions": [
+              "O constrained by S's resources",
+              "Conservation of C assumed"
+            ],
+            "domain_and_scale": "Propositional schema, derivability only",
+            "source_quote": "No operation O generated from within system S can increase S's coherence measure C."
+          }
+        ],
+        "why_this_status": "Valid implication schema only if closure and coherence-conservation premises hold; Lean/Z3 check consistency, not truth.",
+        "what_would_verify_it": [
+          "Explicit premise list in a proof assistant",
+          "Countermodel where internal ops raise C"
+        ],
+        "nearest_overclaim": "Treating compilation as evidence the corollary is true."
+      }
+    },
+    "cross_lens": {
+      "direct_mappings": [
+        "Mathematics monotonicity lemma feeds physics decay term dC/dt<=0",
+        "Logic implication 'O in S => dC<=0' underwrites physics closure assumption"
+      ],
+      "proposed_bridges": [
+        "Lindblad external-coupling term mapped to grace G(t) (requires divine-environment premise)",
+        "Shannon channel capacity mapped to self-channel vs grace-channel (unestablished)",
+        "Category Terminal Object (Logos) mapped to external morphism source"
+      ],
+      "conflicts": [
+        "Bootstrap theorem uses conservation of C, while coherence is elsewhere defined as negentropy import — incompatible accounting bases",
+        "Attractor basin model gives two stable states, but the linear decay equation has one attractor at C=0",
+        "Ergodicity invoked for 'moral systems' but closure is defined morally, not dynamically"
+      ],
+      "missing_definitions": [
+        "Coherence measure C: operational definition and units",
+        "Domain of 'System' and 'External' sets",
+        "Grace function G(t): observable and constraints",
+        "Sign label sigma: how measured"
+      ],
+      "priority_tests": [
+        "Formalize C and show it cannot rise under self-operations",
+        "Check whether linear decay model permits any basin cross without external term",
+        "Test channel-capacity analogy for actual informational bound"
+      ]
+    },
+    "axiom_black": {
+      "primary_operation": "Assert an external-source requirement on coherence recovery",
+      "operation_badges": [
+        "boundary",
+        "formal_analogue",
+        "interpretive_bridge"
+      ],
+      "warning_badges": [
+        "theology-smuggling-risk",
+        "scalar-person-risk",
+        "proof-of-God-overclaim"
+      ],
+      "one_sentence_boundary": "Establishes a formal closure boundary for grace within the framework; does not derive God, prove physical instantiation, or measure grace."
+    },
+    "focus_findings": {
+      "top_five_unasked": [
+        {
+          "point": "Hermeneutic key: the node is explicitly called the 'thermodynamic foundation of grace theology'.",
+          "where": "Governing Questions 3, 'What breaks if this atom is false'",
+          "why": "Reveals the intended load-bearing role, inviting physics-overreach scrutiny."
+        },
+        {
+          "point": "Screening lane is ALGEBRAIC_OR_FINITE_MODEL with route Z3_AND_LEAN only.",
+          "where": "Section 0C and Warrant Panel",
+          "why": "Bounds what verification could ever mean here — consistency, not empirical support."
+        },
+        {
+          "point": "Canon boundary denies admission while granting explanation.",
+          "where": "Section 0 danger box and Boundary Reminder",
+          "why": "Prevents treating the companion page as a promotion of the claim."
+        },
+        {
+          "point": "The χ-field / Logos Field is posited as external coherence source.",
+          "where": "Section 2.4 'Connection to χ-Field'",
+          "why": "Ties BC2 to a separate field definition that must itself be audited."
+        },
+        {
+          "point": "Negative controls forbid conflating isomorphism with ontological identity.",
+          "where": "Section 7 Bridges",
+          "why": "This is the discipline the mapping should itself obey."
+        }
+      ],
+      "notes": [
+        "NOTE: 'X is external to the system' recurs as a corpus pattern (cf. external negentropy); check for reuse of the same move across papers.",
+        "NOTE: 'Coherence' is used both as negentropy import and as conserved quantity in the bootstrap theorem — term used two ways.",
+        "NOTE: Third law is used loosely; Pelagianism is deprecated as a theological stance, so 'heresy' framing needs care in cross-references.",
+        "NOTE: Process language ('basin-crossing', 'external kick') may conflict with monotonic decay; verify against next node A8.2."
+      ],
+      "processes": [
+        "PROCESS: Closed system's coherence decays until it bottoms out; counterpart: entropy increase in isolated system (2nd law); theological: decay without grace; rung: ANALOGY.",
+        "PROCESS: External coupling restores coherence over time; counterpart: open-system negentropy import / driven Lindblad term; theological: grace restoring the soul; rung: PARALLEL (same steps: decay, external drive, recovery).",
+        "PROCESS: Basin crossing from -1 to +1 by external kick; counterpart: barrier crossing / nonequilibrium jump; theological: conversion/theosis; rung: ANALOGY (no checkable barrier height)."
+      ]
+    },
+    "review_status": "AI_ANALYSIS_FOR_REVIEW"
+  }
+}

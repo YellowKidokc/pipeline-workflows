@@ -1,0 +1,218 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: D19.6 — Law VI: Coherence Non-Increase</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: D19.6</h1>
+<p>&gt; Source <code>050_D19_6_Law_VI_Coherence_Non-Increase.md</code> · SHA-256 <code>7a6a7709ff84b1bda0de45f2c1856960b8ae9093dd15379c388009b203b57c2e</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>A scaffold definition stating that closed systems cannot increase their own coherence, formalized as dC/dt ≤ 0 and bound to the second law of thermodynamics, von Neumann entropy non-decrease under unitary evolution, and the data processing inequality. The node explicitly carries an interpretive extension into moral/grace language (&#x27;self-salvation impossibility&#x27;) which is not a native physical claim.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The thermodynamic and quantum-information operations listed are legitimate physics, but the node&#x27;s named object &#x27;coherence C_chi&#x27; is not given a physical state space, observable, or units; the physics operations attach to entropy/S, not to a defined C. Therefore the physics content is a valid analogue for the claimed law rather than a native operation on a specified coherence variable.</li>
+</ul>
+<h4>Second-law entropy non-decrease for isolated systems</h4>
+<ul>
+<li>Symbol/equation: <code>dS_total ≥ 0; dC/dt ≤ 0 (closed system)</code></li>
+<li>Input: Isolated thermodynamic system state</li>
+<li>Transformation: Spontaneous evolution under internal dynamics</li>
+<li>Output: Total entropy S_total non-decreasing</li>
+<li>Invariant/constraint: dS_total ≥ 0 for isolated systems</li>
+<li>Domain/scale: Macroscopic thermodynamic systems</li>
+<li>Source quote: “Entropy Statement: Total entropy of isolated system never decreases</li>
+</ul>
+<p>$$dS_{total} \geq 0$$”</p>
+<h4>von Neumann entropy non-decrease under subadditivity</h4>
+<ul>
+<li>Symbol/equation: <code>S(ρ_χ(t)) ≥ S(ρ_χ(0))</code></li>
+<li>Input: Chi-subsystem reduced density matrix ρ_χ</li>
+<li>Transformation: Unitary evolution of system+environment, partial trace</li>
+<li>Output: Monotone non-decreasing von Neumann entropy</li>
+<li>Invariant/constraint: Subadditivity S(ρ_AB) ≤ S(ρ_A)+S(ρ_B); unitary invariance of total entropy</li>
+<li>Domain/scale: Quantum density-matrix subsystems</li>
+<li>Source quote: “For an isolated chi-system, von Neumann entropy is non-decreasing:</li>
+</ul>
+<p>$$S(\rho_\chi(t)) \geq S(\rho_\chi(0))$$”</p>
+<h4>Irreversible entropy production</h4>
+<ul>
+<li>Symbol/equation: <code>\dot{S}_{irr} = \dot{S}_{tot} - \dot{S}_{rev} \geq 0; \dot{S}_{irr}^{\chi} = \sum_i J_i \cdot X_i \geq 0</code></li>
+<li>Input: Thermodynamic fluxes J_i and conjugate forces X_i</li>
+<li>Transformation: Bilinear flux-force summation</li>
+<li>Output: Non-negative entropy production rate</li>
+<li>Invariant/constraint: Second law in local form</li>
+<li>Domain/scale: Continuum thermodynamics, meso/macro</li>
+<li>Source quote: “Irreversible entropy production:</li>
+</ul>
+<p>$$\dot{S}_{irr} = \dot{S}_{tot} - \dot{S}_{rev} \geq 0$$”</p>
+<h4>Data processing inequality for chi-field Markov chain</h4>
+<ul>
+<li>Symbol/equation: <code>I(χ_1;χ_3) ≤ I(χ_1;χ_2)</code></li>
+<li>Input: Joint distribution over chi-field observables forming a Markov chain</li>
+<li>Transformation: Channel composition</li>
+<li>Output: Bounded mutual information</li>
+<li>Invariant/constraint: Markov chain X→Y→Z; data processing inequality</li>
+<li>Domain/scale: Information-theoretic; classical/quantum channels</li>
+<li>Source quote: “For chi-field observables $\chi_1, \chi_2, \chi_3$ forming Markov chain:</li>
+</ul>
+<p>$$I(\chi_1; \chi_3) \leq I(\chi_1; \chi_2)$$”</p>
+<p><strong>Nearest overclaim:</strong> Reading &#x27;dC/dt ≤ 0&#x27; as an established physical law when C is only defined by analogy to entropy and no independent measurement of C exists.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> Standard entropy inequalities and DPI are real mathematics; the master inequality dC/dt ≤ 0 is a generic monotonicity constraint with no independent derivation of C. The math is sound as a model of an entropy-like functional, but the coherence variable itself is undefined.</li>
+</ul>
+<h4>Monotonicity statement</h4>
+<ul>
+<li>Symbol/equation: <code>dC/dt ≤ 0 (closed system)</code></li>
+<li>Input: Real-valued function C(t) on a closed-system trajectory</li>
+<li>Transformation: Time derivative; sign constraint</li>
+<li>Output: Non-increasing C</li>
+<li>Invariant/constraint: Sign of derivative (definitional constraint, not derived)</li>
+<li>Domain/scale: Formal scaffold; no domain specified</li>
+<li>Source quote: “$$\frac{dC_\chi}{dt} \leq 0$$”</li>
+</ul>
+<h4>Entropy functional axioms</h4>
+<ul>
+<li>Symbol/equation: <code>S(ρ) ≥ 0; concavity; subadditivity; strong subadditivity</code></li>
+<li>Input: Density operator ρ</li>
+<li>Transformation: Functional evaluation</li>
+<li>Output: Real-valued entropy satisfying four inequalities</li>
+<li>Invariant/constraint: Positivity, concavity, sub-/strong-subadditivity</li>
+<li>Domain/scale: Quantum information mathematics</li>
+<li>Source quote: “Entropy satisfies:</li>
+</ul>
+<p>1. <strong>Positivity:</strong> $S(\rho) \geq 0$ with equality iff $\rho$ is pure</p>
+<p>...”</p>
+<h4>Category-theoretic entropy functor</h4>
+<ul>
+<li>Symbol/equation: <code>S: Dens → ℝ; T: QChan → Poset order-preserving</code></li>
+<li>Input: Quantum channel E in QChan</li>
+<li>Transformation: Functor to entropy-ordered states</li>
+<li>Output: Order-preserving map; S(E(ρ)) ≥ S(ρ) for mixing E</li>
+<li>Invariant/constraint: Unital (mixing) channels E(1/d)=1/d</li>
+<li>Domain/scale: Category theory / CPTP maps</li>
+<li>Source quote: “<strong>Arrow of Time Functor:</strong> Define $\mathcal{T}: \mathbf{QChan} \to \mathbf{Poset}$ mapping channels to entropy-ordered states. Law VI states $\mathcal{T}$ is order-preserving.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating Lean/Z3 &#x27;LEAN_SPECIFICATION&#x27; as establishing the mathematical claim rather than only checking consistency of the displayed conditional; the node itself warns of this.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>structural_correspondence</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> There is a real linguistic operation in the closed-system qualifier and the modal &#x27;cannot,&#x27; but no stated mapping to a linguistic theory. Treating as structural correspondence only insofar as the scoping behavior is explicit; otherwise this is close to no_mapping.</li>
+</ul>
+<h4>Negation/closed-system qualifier</h4>
+<ul>
+<li>Symbol/equation: <code>dC/dt ≤ 0 (closed system)</code></li>
+<li>Input: Sentence &#x27;Closed systems cannot increase own coherence&#x27;</li>
+<li>Transformation: Scope-restriction by &#x27;closed&#x27; qualifier</li>
+<li>Output: Law restricted to closed systems; open systems exempt</li>
+<li>Invariant/constraint: Scoped claim – the word &#x27;closed&#x27; does work</li>
+<li>Domain/scale: Natural-language scoping</li>
+<li>Source quote: “Law VI: Closed systems cannot increase own coherence.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading &#x27;cannot&#x27; as metaphysical impossibility when &#x27;closed system&#x27; has not been independently defined.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The move from entropy of a chi-field to &#x27;cognitive decay&#x27; requires the additional premise that mind is a chi-field described by these equations. That is an interpretive bridge, not a native consciousness operation, and the node itself lists no admitted bridges.</li>
+</ul>
+<h4>Decoherence analogy for mindset</h4>
+<ul>
+<li>Symbol/equation: <code>S(ρ_χ(t)) ≥ S(ρ_χ(0))</code></li>
+<li>Input: Mind modelled as a chi-system without external input</li>
+<li>Transformation: Decoherence/entropy increase</li>
+<li>Output: Cognitive decay / increasing mixture</li>
+<li>Invariant/constraint: Requires chi-field model of mind (bridging premise)</li>
+<li>Domain/scale: Psychological interpretation, unbounded</li>
+<li>Source quote: “| Mind | Without grace | Cognitive decay |”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating &#x27;cognitive decay&#x27; as measured consequence of decoherence rather than as metaphor.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The node offers no emotional-state variables, no valence or arousal operation, and no emotional process. Only &#x27;moral entropy&#x27; and &#x27;grace flow&#x27; are named, which are ethical/theological, not affective. Filling this lens would be manufacturing.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading &#x27;cognitive decay&#x27; or &#x27;moral entropy&#x27; as an emotion.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The subadditivity argument is valid conditional logic and the unitary argument is formally valid; but the derivation of &#x27;self-salvation impossibility&#x27; depends on the unproven premise that self-transformation is unitary. Logic checks validity, not the truth of that premise.</li>
+</ul>
+<h4>Subadditivity proof of entropy non-decrease</h4>
+<ul>
+<li>Symbol/equation: <code>S(ρ_χ(0))+S(ρ_E(0)) ≤ S(ρ_χ(t))+S(ρ_E(t)) ⟹ S(ρ_χ(t)) ≥ S(ρ_χ(0))</code></li>
+<li>Input: Product initial state; unitary evolution; subadditivity</li>
+<li>Transformation: Deductive chain (8 steps)</li>
+<li>Output: Conditional conclusion, given &#x27;environment entropy bounded&#x27;</li>
+<li>Invariant/constraint: Implication valid only if the environment-entropy bounded premise holds</li>
+<li>Domain/scale: Deductive proof in quantum information</li>
+<li>Source quote: “8. If environment entropy bounded: $S(\rho_\chi(t)) \geq S(\rho_\chi(0))$ $\square$”</li>
+</ul>
+<h4>Unitary invariance of entropy</h4>
+<ul>
+<li>Symbol/equation: <code>S_σ(UσU^†) = S_σ(σ)</code></li>
+<li>Input: Self-transformation as unitary U</li>
+<li>Transformation: Conjugation</li>
+<li>Output: Invariant moral entropy</li>
+<li>Invariant/constraint: Self-operations modelled as unitary</li>
+<li>Domain/scale: Moral domain via bridge</li>
+<li>Source quote: “Self-transformation: $\sigma \to U\sigma U^\dagger$ where $U$ is unitary.</li>
+</ul>
+<p>$$S_\sigma(U\sigma U^\dagger) = S_\sigma(\sigma)$$”</p>
+<p><strong>Nearest overclaim:</strong> Presenting &#x27;you cannot save yourself&#x27; as a consequence of a theorem, when it follows only from a modelling assumption (self-ops = unitary).</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>Second law (dS_total ≥ 0) ↔ stated dC/dt ≤ 0, restricted to described closed systems</li>
+<li>Subadditivity proof ↔ von Neumann entropy non-decrease for reduced state</li>
+<li>Data processing inequality ↔ chi-field Markov chain information bound</li>
+<li>Unitary invariance of entropy ↔ moral entropy invariance under self-operation</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>Coherence ↔ negentropy (implicit in &#x27;Grace as negentropy injection&#x27;)</li>
+<li>Chi-field ↔ physical field (no Lagrangian, units, or measurement specified)</li>
+<li>Moral entropy S_σ ↔ von Neumann entropy (by assumed unitary self-operation)</li>
+<li>Grace flow G(t) ↔ external non-unitary intervention</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>Node says &#x27;Under unitary evolution, dS_chi/dt = 0&#x27; but the theorem claims S(ρ_χ(t)) ≥ S(ρ_χ(0)) for the reduced state — these are compatible only because the theorem applies to the reduced state while the dS/dt = 0 line refers to conserved |χ|^2; the two entropy notions coexist without reconciliation.</li>
+<li>The node asserts &#x27;Total system evolves unitarily&#x27; and &#x27;unitarily preserves total entropy&#x27; but later derives entropy *non-increase of coherence* through subadditivity; if total entropy is strictly conserved and the environment is unbounded, the conclusion fails — the theorem relies on &#x27;If environment entropy bounded,&#x27; which is not motivated.</li>
+<li>Law VI states dC/dt ≤ 0 for closed systems, but the DPI and subadditivity results are not equivalent to this; C is not shown equal to S.</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>Definition of &#x27;coherence&#x27; C_chi as distinct from entropy S_chi</li>
+<li>Definition of &#x27;closed system&#x27;</li>
+<li>Definition of chi-field with state space and units</li>
+<li>Definition of &#x27;grace flow rate&#x27; G(t) and how it is measured</li>
+<li>Definition of moral entropy S_σ and moral orientation σ as a state variable</li>
+<li>Reconciliation between &#x27;dS_chi/dt = 0 under unitary evolution&#x27; and &#x27;dS_chi/dt &gt; 0 under decoherence&#x27; as the claimed core of the law</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>1. Formalize C_chi on a specified state space in Lean and prove dC/dt ≤ 0 is not vacuous</li>
+<li>2. Exhibit a channel/state where coherence as defined increases without external input — this would falsify the law as stated</li>
+<li>3. Falsify &#x27;self-transformation is unitary&#x27; by giving any counterexample; if self-transformation can be non-unitary, self-salvation impossibility does not follow</li>
+<li>4. Operationalize &#x27;cognitive decay&#x27; to test the mind analogy or retire it</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Monotone non-increase constraint on an entropy-like coherence functional for closed systems</li>
+<li>Operation badges: dC/dt ≤ 0, second_law_analogue, DPI_analogue, unitary-invariance</li>
+<li>Warning badges: C_undefined, closed_not_defined, bridge_to_grace_unadmitted, LEAN_only_consistency, self-unitarity_premise_unproven</li>
+<li>Boundary: D19.6 defines a coherence-monotonicity scaffold assembled from the second law, von Neumann subadditivity, and DPI, and flags itself as an AX_SCAFFOLD definition whose physical and theological bridges are not admitted here.</li>
+</ul></body></html>

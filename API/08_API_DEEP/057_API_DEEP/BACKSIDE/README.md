@@ -1,5 +1,9 @@
 # 48_API_DEEP
 
+## Individual-paper analytics preview (2026-10-25)
+
+The saved JSON outputs also feed the unified individual-paper shell. Normal station completion invokes the local assembly hook after saving its standard reports; `ANALYTICS.html` opens the latest version. See `ANALYTICS_ADAPTER.md` for template-path configuration, immutable version folders, status receipts and local retries without API calls. Existing `reports.py` detail builders are reused; the native `REPORT.html` remains intact. Intermediate assembly during the model chain is not yet connected.
+
 One chain, one run per paper: **Fruits → Axioms → Atoms → Lean → Stories → Master Equation → Coherence**
 (David, 2026-09-26: "There's no way that I don't run one and not run them all").
 

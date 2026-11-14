@@ -1,0 +1,370 @@
+{
+  "goal_id": "API-69.1",
+  "task": "axiom_operator_map",
+  "ok": true,
+  "error": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "tokens": 15144,
+  "reply": {
+    "node_id": "T16.6",
+    "node_title": "Atheism Fails All BCs",
+    "node_kind": "theorem",
+    "summary": "A framework-internal theorem claiming that metaphysical atheism (taken to entail naturalism and causal closure) satisfies 0/8 boundary conditions (BC1–BC8). The argument is conditional: it defines atheism as absence of God, defines BCs as requiring transcendent presence, and concludes incompatibility. Physical and quantum-thermodynamic vocabulary (Phi, entropy, collapse, heat death) is used as illustration and schematic formalization, not as established empirical physics. The only audited route is Z3_CONDITIONAL_ONLY under a declared constraint table.",
+    "lenses": {
+      "physics": {
+        "mapping_status": "structural_correspondence",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Measurement (schematic state reduction)",
+            "symbol_or_equation": "|psi> --measurement--> |outcome>",
+            "input": "A quantum state ket |psi>",
+            "transformation": "An 'observer' interaction is asserted to yield a definite outcome",
+            "output": "A single measurement outcome ket",
+            "invariant_or_constraint": "None stated; no Hamiltonian, no Born rule probability, no decoherence rate",
+            "boundary_conditions": [
+              "Requires an 'observer' whose identity is left undefined in the note"
+            ],
+            "domain_and_scale": "Quantum-mechanical state space; scale unspecified; no numerical parameters",
+            "source_quote": "$$|\\psi\\rangle \\xrightarrow{measurement} |outcome\\rangle$$"
+          },
+          {
+            "name": "Entropy monotonicity (Second Law constraint)",
+            "symbol_or_equation": "dS_{universe} >= 0",
+            "input": "Universe entropy S",
+            "transformation": "Time evolution bounded below by non-decreasing entropy",
+            "output": "Entropy at later time >= entropy at earlier time",
+            "invariant_or_constraint": "Total entropy non-decrease for closed system",
+            "boundary_conditions": [
+              "Assumes the universe IS a closed system (naturalism premise)",
+              "Assumes coherence C ~ -S, which is a heuristic not a standard thermodynamic identity"
+            ],
+            "domain_and_scale": "Cosmological scale; no measured values given",
+            "source_quote": "$$dS_{universe} \\geq 0$$"
+          },
+          {
+            "name": "Heat-death limit",
+            "symbol_or_equation": "lim_{t->infty} T_{universe} = T_{equilibrium}; E_{available}(t) -> 0",
+            "input": "Cosmological time t and temperature T",
+            "transformation": "Asymptotic relaxation to thermal equilibrium",
+            "output": "Zero available work / usable energy",
+            "invariant_or_constraint": "Maximum entropy state",
+            "boundary_conditions": [
+              "Depends on cosmological model chosen; note itself says 'finite (or zero, depending on cosmological model)'",
+              "Not an empirically observed endpoint, only a model prediction"
+            ],
+            "domain_and_scale": "Cosmological; far-future asymptote",
+            "source_quote": "$$\\lim_{t \\to \\infty} T_{universe} = T_{equilibrium}$$"
+          }
+        ],
+        "why_this_status": "The note cites genuine physics vocabulary (state vectors, entropy, heat death) but supplies no state space, no dynamical law, no measurable observable, no numerical scale, and no proposed discriminating test for any of them. The quantities (Phi = infinity, I_soul, coherence C) are not physics observables. What is present is a term-level correspondence between named physics concepts and BC requirements, so this is a structural correspondence at best, and a weak one because the invariant is asserted by fiat (e.g., 'coherence C ~ -S'). It is NOT native physics.",
+        "what_would_verify_it": [
+          "An explicit operator and Hamiltonian defining the claimed measurement map, with Born-rule probabilities",
+          "An operational definition of coherence C independent of the -S identification, with a measurable decay law",
+          "A falsifiable prediction distinguishing atheistic-naturalist from theistic trajectories that does not presuppose the BC table"
+        ],
+        "nearest_overclaim": "That 'Atheism: 0/8 BCs satisfied' shows a physics result. It shows a score against a table whose entries were defined by the framework; the audited ledger itself restricts to a declared-constraint table and explicitly disclaims truth or fairness of the theological predicates."
+      },
+      "mathematics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Category construction with terminal object claim",
+            "symbol_or_equation": "A = {physical entities}; NOT exists T: forall X in A, exists! f: X -> T; Hom(A, External) = empty",
+            "input": "A set of objects plus causal morphisms",
+            "transformation": "Ask whether a terminal object exists and whether external morphisms exist",
+            "output": "Negative existence claims under the atheist category",
+            "invariant_or_constraint": "Uniqueness requirement on morphisms to a terminal object",
+            "boundary_conditions": [
+              "Only valid if 'causal relation' is a category (composability, identities) — never checked in the note",
+              "The uniqueness 'exists!' in the morphism condition is not justified for causal relations"
+            ],
+            "domain_and_scale": "Abstract category; no instantiation argued",
+            "source_quote": "$$\\neg\\exists T: \\forall X \\in \\mathbf{A}: \\exists! f: X \\to T$$"
+          },
+          {
+            "name": "Conditional unsat proof (contradiction derivation)",
+            "symbol_or_equation": "N AND BC1 |- bottom",
+            "input": "Premises N (physicalism) and BC1 (exists x with Phi(x)=infinity)",
+            "transformation": "Introduce auxiliary premise 'all physical entities have finite Phi'; derive Phi=infinity and Phi<infinity",
+            "output": "Contradiction",
+            "invariant_or_constraint": "Classical logic, ex falso and non-contradiction",
+            "boundary_conditions": [
+              "Result is relative to the auxiliary premise 'physical => finite Phi', which is asserted, not derived",
+              "Z3 can only check the encoded conditional, not the premise"
+            ],
+            "domain_and_scale": "Propositional/first-order logic over a declared constraint table",
+            "source_quote": "$$N \\land BC1 \\vdash \\bot$$"
+          },
+          {
+            "name": "Modal exclusion of worlds",
+            "symbol_or_equation": "{w: Atheism(w)} intersect {w: BC_all(w)} = empty",
+            "input": "Sets of possible worlds",
+            "transformation": "Intersection test",
+            "output": "Empty set",
+            "invariant_or_constraint": "Definition of atheism as absence of God",
+            "boundary_conditions": [
+              "Claimed to be analytic, not empirical — so it rests entirely on the definitions supplied",
+              "The step 'A -> N' (atheism typically implies naturalism) is hedged with 'typically' in the note itself"
+            ],
+            "domain_and_scale": "Modal logic / possible worlds",
+            "source_quote": "$$\\{w: Atheism(w)\\} \\cap \\{w: BC_{all}(w)\\} = \\emptyset$$"
+          },
+          {
+            "name": "Function-of-brain annihilation argument",
+            "symbol_or_equation": "S(t) = f(brain(t)); brain(t_death+) = decomposed matter; therefore S(t_death+) does not exist",
+            "input": "Self as a function of brain state",
+            "transformation": "Substitute decomposed brain into f",
+            "output": "Nonexistence of S after death",
+            "invariant_or_constraint": "Premise: no self from non-integrated matter",
+            "boundary_conditions": [
+              "Requires f to be undefined on decomposed matter — asserted, not shown",
+              "Only applies under the physicalist premise it is meant to critique"
+            ],
+            "domain_and_scale": "Abstract model of personal identity",
+            "source_quote": "S(t) = f(brain(t))"
+          }
+        ],
+        "why_this_status": "The mathematics here is internally valid as a conditional derivation: given the encoded premises, the contradiction and the empty intersection follow. But every load-bearing step is an asserted premise (physical -> finite Phi, coherence C ~ -S, no self from non-integrated matter). The category-theoretic section is not verified as a category. So this is a formal analogue: mathematics validly models the argument's structure, with no physical or psychological instantiation established.",
+        "what_would_verify_it": [
+          "Prove that the causal-relation structure satisfies category axioms (composition, associativity, identities) — otherwise the terminal-object claim is ill-formed",
+          "Publish the actual Z3 encoding so the conditional can be independently re-run and its premises enumerated",
+          "Show that dropping any single premise produces a model where atheism satisfies at least one BC"
+        ],
+        "nearest_overclaim": "The label 'theorem' in the header. What is proven is a conditional on a hand-built constraint table; the ledger's own screening note says it 'can test a declared constraint table, not the truth or fairness of the theological predicates.'"
+      },
+      "language": {
+        "mapping_status": "interpretive_bridge",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Definitional framing of 'atheism'",
+            "symbol_or_equation": "A = not exists x (God(x))",
+            "input": "The natural-language term 'atheism'",
+            "transformation": "Fixed as a formal negation of existence of a God-predicate",
+            "output": "A precise but stipulative term used throughout the proof",
+            "invariant_or_constraint": "The definition must be held fixed or the proof collapses",
+            "boundary_conditions": [
+              "Excludes non-theistic positions that are not naturalist (e.g., some Buddhist, Platonist, panpsychist views) which the note itself lists under 'escape routes'"
+            ],
+            "domain_and_scale": "Terminology / semantic stipulation",
+            "source_quote": "**Definitions:**\n- Let $A$ denote metaphysical atheism: $\\neg\\exists God$"
+          },
+          {
+            "name": "Hedged bridge 'A -> N'",
+            "symbol_or_equation": "A -> N (atheism typically implies naturalism)",
+            "input": "Atheism",
+            "transformation": "Inference to naturalism",
+            "output": "Naturalism premise for all subsequent failures",
+            "invariant_or_constraint": "Hedge word 'typically' is the load-bearing caveat",
+            "boundary_conditions": [
+              "Not universally true; a non-naturalist atheist (e.g., Platonist or panpsychist) breaks the chain"
+            ],
+            "domain_and_scale": "Philosophical terminology",
+            "source_quote": "$A \\to N$ (atheism typically implies naturalism)"
+          }
+        ],
+        "why_this_status": "The node's work in the language lens is terminological: it stipulates 'atheism', 'naturalism', 'soul', 'self', 'coherence', and then reads conclusions off those stipulations. Meaning-change is the engine of the argument (absence vs presence), so this is a genuine operation in language — but it is an interpretive bridge because it moves from stipulation to a claim about real positions, and the stipulation does not match the actual diversity of atheist positions.",
+        "what_would_verify_it": [
+          "A survey showing 'atheist' as used in the target literature entails naturalism at high frequency",
+          "A demonstration that the framework's 'soul' and 'self' terms are consistent with how the note uses S(t) and I_soul"
+        ],
+        "nearest_overclaim": "Treating the stipulative definition of atheism as the definition, so that any counterexample is reclassified as a 'problematic escape route' rather than counted against the theorem."
+      },
+      "consciousness": {
+        "mapping_status": "formal_analogue",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Terminal Observer requirement (Phi = infinity)",
+            "symbol_or_equation": "exists O_T: Phi(O_T) = infinity",
+            "input": "An entity with integrated information Phi",
+            "transformation": "Require unbounded Phi",
+            "output": "A terminal, eternal observer",
+            "invariant_or_constraint": "Phi as a measure of integrated information",
+            "boundary_conditions": [
+              "IIT's Phi is defined for finite systems; Phi = infinity is outside the theory's own domain",
+              "The note itself states Phi_max^atheism = Phi_human ~ finite, conceding the comparison is between a finite quantity and an undefined one"
+            ],
+            "domain_and_scale": "Consciousness theory (IIT); scale unbounded",
+            "source_quote": "$$\\Phi_{max}^{atheism} = \\Phi_{human} \\approx finite$$"
+          },
+          {
+            "name": "First-person information termination",
+            "symbol_or_equation": "I_person(t_death) = 0 for that person as subject",
+            "input": "Integrated information pattern of a subject",
+            "transformation": "Dissipation at death",
+            "output": "Zero first-person information",
+            "invariant_or_constraint": "Claim that the pattern is unrecoverable",
+            "boundary_conditions": [
+              "Confuses 'information is thermodynamically inaccessible' with 'information is zero'; the note itself concedes unitarity may preserve information"
+            ],
+            "domain_and_scale": "Information-theoretic model of personhood",
+            "source_quote": "$$I_{person}(t) = 0 \\text{ for } t > t_{death}$$"
+          }
+        ],
+        "why_this_status": "The note borrows a consciousness theory (integrated information) but puts Phi=infinity outside the theory's domain, and treats 'self = f(brain)' as a definition rather than a claim about conscious subjects. That is a formal analogue, not a native operation of consciousness science. It also does not reduce a person to a scalar in the ordinary cases; the scalar appears only in the idealized bc table — but the reduction risk is real in 'I_person = 0'.",
+        "what_would_verify_it": [
+          "A well-defined extension of Phi to the infinite limit, or an argument that no such extension is needed",
+          "Evidence bearing on whether personal identity supervenes on brain integration in the way f() presupposes"
+        ],
+        "nearest_overclaim": "That quantizing a person's information to zero at death is a consciousness-science result. It is a physicalist premise stated as an output."
+      },
+      "emotion": {
+        "mapping_status": "no_mapping",
+        "confidence": "high",
+        "operations": [],
+        "why_this_status": "The node argues over BC satisfaction scores, information and logical incompatibility. There is no affective state, no valence/arousal, no appraisal, no emotional operation performed or required. The one place feelings could appear — the sting of 'death is annihilation' — is not analyzed; it is asserted. Adding an emotional operation would be manufacturing.",
+        "what_would_verify_it": [
+          "An account of whether 'atheism fails BCs' has any distinctive affective signature, e.g., existential anxiety/dread as a predictor — not present in this node"
+        ],
+        "nearest_overclaim": "Reading the phrase 'death = annihilation' as an emotional claim. It is a metaphysical/identity claim."
+      },
+      "logic": {
+        "mapping_status": "native_operation",
+        "confidence": "high",
+        "operations": [
+          {
+            "name": "Modus ponens with contraposition",
+            "symbol_or_equation": "A -> N, N -> not BC1, therefore A -> not BC1",
+            "input": "Conditionals about atheism, naturalism, and BC1",
+            "transformation": "Chained implication",
+            "output": "Atheism implies failure of BC1",
+            "invariant_or_constraint": "Classical propositional logic",
+            "boundary_conditions": [
+              "Claims are only as good as the premises; logic does not license the physical reading of 'physical => finite Phi'"
+            ],
+            "domain_and_scale": "Propositional logic",
+            "source_quote": "$$A \\to N \\equiv \\forall x(Exists(x) \\to Physical(x))$$"
+          },
+          {
+            "name": "Reductio / inconsistency check",
+            "symbol_or_equation": "N AND BC1 |- bottom, therefore not(N AND BC1)",
+            "input": "Two premises",
+            "transformation": "Derive contradiction",
+            "output": "Incompatibility conclusion",
+            "invariant_or_constraint": "Non-contradiction",
+            "boundary_conditions": [
+              "Premise 4 ('physical entities have finite Phi') is an additional assumption not stated in the initial setup"
+            ],
+            "domain_and_scale": "First-order logic with predicates Observer, Physical, Phi",
+            "source_quote": "6. Therefore: $\\neg(N \\land BC1)$"
+          },
+          {
+            "name": "Modal necessity claim",
+            "symbol_or_equation": "Box(Atheism -> not(BC1 AND BC2 AND ... AND BC8))",
+            "input": "Atheism and BCs",
+            "transformation": "Modal scope operator",
+            "output": "Necessary failure",
+            "invariant_or_constraint": "'Why Necessary: ... This is analytic, not empirical'",
+            "boundary_conditions": [
+              "The necessity is of the definitions, not of the world; calling it necessary is true of the language game, not of physical reality"
+            ],
+            "domain_and_scale": "Modal logic S5-style possible worlds",
+            "source_quote": "$$\\Box(Atheism \\to \\neg(BC1 \\land BC2 \\land ... \\land BC8))$$"
+          },
+          {
+            "name": "Consistency test under a declared constraint table",
+            "symbol_or_equation": "Z3_CONDITIONAL_ONLY",
+            "input": "Encoded conditional and constraints",
+            "transformation": "SAT/UNSAT check",
+            "output": "Consistency verdict",
+            "invariant_or_constraint": "Z3 satisfiability (not truth)",
+            "boundary_conditions": [
+              "The note explicitly disclaims that this certifies physical or theological bridges"
+            ],
+            "domain_and_scale": "SMT solver",
+            "source_quote": "Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges."
+          }
+        ],
+        "why_this_status": "Logic is the one lens in which the node natively operates: it poses conditional proofs, derives contradictions, uses modal quantifiers, and is slated for a Z3 consistency check. The operations are genuinely logical. But per rule 10, this establishes implication and consistency only — it does not establish that the premises are physically or theologically true.",
+        "what_would_verify_it": [
+          "Independent re-run of the Z3 encoding with all premises enumerated and visible",
+          "Demonstration that removing 'physical => finite Phi' (or 'G_ext requires outside') yields a satisfiable atheistic model for at least one BC"
+        ],
+        "nearest_overclaim": "Confusing 'the conditional is satisfiable / unsatisfiable' with 'atheism is false'. The header word 'theorem' plus the QED invites that conflation."
+      }
+    },
+    "cross_lens": {
+      "direct_mappings": [
+        "logic <-> mathematics: the contradiction proof (N AND BC1 |- bottom) is simultaneously a logic operation and a first-order formalization.",
+        "language <-> logic: the stipulative definition of atheism is what makes the modal necessity claim analytic; unchanged definitions would break the 'Box' claim.",
+        "consciousness <-> physics: 'Phi = infinity' is the pivot between an IIT-style quantity and the BC1 physics-flavored requirement."
+      ],
+      "proposed_bridges": [
+        "Physics <-> theology bridge candidates (causal closure vs external grace; heat death vs infinite source) are stated but are NOT admitted by the note: 'Admitted bridges: None admitted by this companion page.'",
+        "Information theory <-> anthropology: the channel C: I_pre-death -> I_post-death is offered as the BC7 requirement; unclear whether this is a formal model or a claim about persons."
+      ],
+      "conflicts": [
+        "The note asserts 'Under N, total energy is finite (or zero, depending on cosmological model)' — an internal hedge that undercuts the crisp 'E_source = infinity' failure.",
+        "The note concedes unitarity may conserve information globally, yet writes I_person = 0; information loss vs inaccessibility are conflated.",
+        "BC5 is marked '?' in the table for atheism while the section headings claim Atheism fails ALL BCs.",
+        "Atheism row shows '?' for BC5, so '0/8' is inconsistent with the table's own SAT column (should be 0/8 with BC5 indeterminate).",
+        "Claim 'A -> N' is hedged with 'typically', but the modal necessity claim depends on it being strict."
+      ],
+      "missing_definitions": [
+        "'Phi' — not defined; whether it is IIT's Phi, a renamed quantity, or a fresh symbol.",
+        "'Coherence C' — asserted C ~ -S with no units, no operational definition.",
+        "'Soul' — used in I_soul and in BC requirements; not defined.",
+        "'Observer' in |psi> --measurement--> |outcome> — left undefined (decoherence? consciousness? apparatus?).",
+        "'External to the system' — the word 'system' bounds the universe; boundary not specified.",
+        "'BC1'–'BC8' themselves are only referenced by link, not restated here, which makes the audit dependent on sibling nodes."
+      ],
+      "priority_tests": [
+        "Publish the Z3 file; enumerate every premise; determine which single premise removal gives an atheistic model satisfying BC1 and BC2.",
+        "Provide an operational definition of 'Phi = infinity' or drop the BC1 quantification over infinities.",
+        "Test whether 'A -> N' holds narrowly (metaphysical atheism) or only typically (the note's own hedge).",
+        "Check the BC5 row: is atheism '?' or 'fails'? Acknowledge which one makes 'Atheism fails all BCs' accurate."
+      ]
+    },
+    "axiom_black": {
+      "primary_operation": "Conditional inconsistency derivation: define atheism as absence of God, define BCs as requiring transcendent presence, derive 0/8, and seal it as a Z3_CONDITIONAL_ONLY theorem under a declared constraint table.",
+      "operation_badges": [
+        "logic.native_operation",
+        "mathematics.formal_analogue",
+        "physics.structural_correspondence",
+        "language.interpretive_bridge",
+        "consciousness.formal_analogue",
+        "emotion.no_mapping"
+      ],
+      "warning_badges": [
+        "stipulative-atheism",
+        "A->N only 'typically'",
+        "Phi=infinity outside IIT domain",
+        "unitarity vs I_person=0 conflict",
+        "BC5 row marks '?' yet headline says ALL fail",
+        "no admitted bridges",
+        "score table not an empirical test"
+      ],
+      "one_sentence_boundary": "T16.6 establishes a framework-internal conditional boundary — that an atheism defined as absence of a transcendent ground scores 0/8 on a BC table built to require presence — and does not establish that any physical, psychological, or theological premise so used is true."
+    },
+    "focus_findings": {
+      "distinction_audit": "Native: logic (the contradiction/contraposition derivations). Formal analogue: mathematics (the conditional is valid; category-theoretic section unverified as a category). Structural correspondence at best: physics (vocabulary only — no state space, dynamics, or test). Interpretive bridge: language (stipulation to real-world claim). Theology is asserted not bridged: 'Admitted bridges: None admitted by this companion page.'",
+      "no_manufactured_operations": "Emotion returned no_mapping (no affective process exists in the node). Physics returned low-confidence structural correspondence rather than native, because no state space, observable, or test is provided.",
+      "equation_audit": "Audited as claims: (a) |psi> -> |outcome> is schematic not physics; (b) dS>=0 is standard second law under a closed-universe premise; (c) Phi_max^atheism = Phi_human ~ finite conflates a finite value with an undefined infinite; (d) I_person = 0 conflicts with the note's own concession that unitarity may preserve information; (e) S(t)=f(brain(t)) is a premise not a result.",
+      "interface_readiness": "node_id T16.6; status theorem; Z3_CONDITIONAL_ONLY route; five warning badges emitted; sources and SHA placeholders left as empty strings in the note and carried through rather than invented.",
+      "top_five_unasked": [
+        "The note asserts A -> N with the hedge 'atheism typically implies naturalism' — this hedge is the single most load-bearing word in the entire theorem and lives in a parenthetical. (Formal Proof section, immediately after 'Let N denote naturalism'.)",
+        "The 'escape routes' list (panpsychism, simulation, Platonism, multiverse) quietly concedes that the theorem only holds for a naturalist atheism — the author names the counterexamples rather than excluding them by definition. (Governing Questions, 'Possible escape routes'.)",
+        "The note says the failure is 'analytic, not empirical' — this is an honest self-limitation that the header word 'theorem' and QED presentation both work against. (Modal Analysis, 'Why Necessary'.)",
+        "The comparative table lists atheism as '~0/8' rather than '0/8' while the formal core states 'Atheism: 0/8 BCs satisfied' — the exact-vs-approximate mismatch is not acknowledged. (Comparative Summary table vs. Mathematical Core.)",
+        "The audited ledger's screening note says it 'can test a declared constraint table, not the truth or fairness of the theological predicates' — this single sentence is the most important epistemic guard in the whole record and lives in an italicized aside. (Audited Math Ledger Equations, Screening Note.)"
+      ],
+      "notes": [
+        "NOTE: 'bc' (boundary condition) is used here as a theological-physical requirement (Terminal Observer, external grace) rather than the mathematical sense of boundary condition on a differential equation — the term is doing two jobs. Cross-check BC1–BC8 nodes for whether they are ever defined mathematically.",
+        "NOTE: The 'A -> N (atheism typically implies naturalism)' step recurs structurally in T16.5 (Hinduism) and probably T16.7+; the hedge word 'typically' may be inherited or may vary — worth cross-checking the atheism-fails paper series for consistency.",
+        "NOTE: The pattern 'define target as absence -> define requirement as presence -> conclude incompatibility' is a general template for all T16.x comparative failure records; if this template is reused, the theorems are not independently load-bearing.",
+        "NOTE: 'Phi = infinity' is outside IIT's own domain (IIT defines Phi for finite systems). This is a place where the framework borrows a named scientific quantity and then uses it in a regime where the source theory makes no claim — a pattern to flag in any node that uses equations from IIT.",
+        "NOTE: The note concedes 'unitarity may preserve information' but writes I_person = 0; this is the information-loss vs inaccessibility distinction, and it recurs in BC7-type nodes. Worth checking whether BC7 explicitly distinguishes the two or elides them."
+      ]
+    },
+    "processes": [
+      "PROCESS: state -> measurement -> definite outcome. Closest physics: von Neumann / projective measurement, |psi> -> P |psi>/||...||, Born rule. Closest theological: divine act of determination / Logos giving form to indeterminate. Rung: ANALOGY (sounds alike; no operator, no probability, no collapse model specified).",
+      "PROCESS: closed system accumulates entropy -> available work -> 0. Closest physics: Second Law, dS>=0; heat death as t->inf, T->T_eq. Closest theological: creation running down absent sustaining grace; eschatological consummation. Rung: PARALLEL (same steps: closure, monotone drift, terminal fixed point), but the note gives no equations beyond dS>=0 and no sustained-grace dynamical law, so not isomorphic.",
+      "PROCESS: integrated self disintegrates -> person ceases. Closest physics/mathematics: decay of an integrated information pattern to thermodynamic inaccessibility (not to zero, contra the note). Closest theological: death as separation of soul from body, with soul retained. Rung: ANALOGY (structural shape matches; no shared conserved quantity is defined on both sides)."
+    ],
+    "review_status": "AI_ANALYSIS_FOR_REVIEW"
+  }
+}

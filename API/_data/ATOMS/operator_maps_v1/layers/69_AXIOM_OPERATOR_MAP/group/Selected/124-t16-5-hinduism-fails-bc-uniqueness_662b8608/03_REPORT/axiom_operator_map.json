@@ -1,0 +1,425 @@
+{
+  "node_id": "T16.5",
+  "node_title": "Hinduism Fails BC Uniqueness",
+  "node_kind": "theorem",
+  "summary": "A theological CSP/identification claim that Hinduism, because it is internally plural (Advaita, Dvaita, Vishishtadvaita, etc.), supplies multiple mutually divergent answers to the BC boundary-condition system, so it cannot yield a unique solution; the node's formal apparatus (wave equation, BC_i(W)=1, entropy, category terminal object, fixed point, modal operators, superposition) is used to encode non-uniqueness, not to derive it empirically.",
+  "lenses": {
+    "physics": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Wave-equation-with-boundary-conditions (used as illustrative claim only)",
+          "symbol_or_equation": "\\frac{\\partial^2 \\phi}{\\partial t^2} = c^2 \\nabla^2 \\phi",
+          "input": "Field configuration phi over spacetime",
+          "transformation": "Second-order linear hyperbolic evolution subject to boundary conditions",
+          "output": "A unique solution phi(x,t) given well-posed BCs",
+          "invariant_or_constraint": "Lorentz invariance; well-posedness of the IBVP",
+          "boundary_conditions": [
+            "Well-posed spatial boundary conditions not specified in node"
+          ],
+          "domain_and_scale": "Classical field theory on continuous spacetime; scale unspecified in node",
+          "source_quote": "$$\\frac{\\partial^2 \\phi}{\\partial t^2} = c^2 \\nabla^2 \\phi$$"
+        }
+      ],
+      "why_this_status": "The wave equation appears as an analogy ('Deterministic Systems: Physical equations typically have unique solutions given boundary conditions'). No state space for a world-view W is defined, no observable is specified, no scale, and no test. Classical well-posedness is real physics but is not being applied to any physical system in the node.",
+      "what_would_verify_it": [
+        "An explicit state space for W with measurable variables",
+        "A declared BC operator with units and measurement procedure",
+        "A falsifiable prediction distinguishing unique vs non-unique solutions in an actual physical system"
+      ],
+      "nearest_overclaim": "'Hinduism is like a permanent quantum superposition / underdetermined system' — quantum superposition language is decorative; there is no Hilbert space, no collapse operator, no measurement."
+    },
+    "mathematics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Cardinality/Non-uniqueness test",
+          "symbol_or_equation": "|\\{\\mathcal{W}: \\bigwedge_{i=1}^{8} BC_i(\\mathcal{W}) = 1\\}| = 1",
+          "input": "Set of world-views W and BC predicate family",
+          "transformation": "Filter W by conjunction of BC_i(.)=1 and count solutions",
+          "output": "Cardinality of solution set (1 for unique)",
+          "invariant_or_constraint": "Solution-set cardinality as uniqueness criterion",
+          "boundary_conditions": [
+            "BC_i predicates must be well-defined and decidable",
+            "Domain of W must be specified"
+          ],
+          "domain_and_scale": "Abstract constraint-satisfaction; no scale",
+          "source_quote": "$$|\\{\\mathcal{W}: \\bigwedge_{i=1}^{8} BC_i(\\mathcal{W}) = 1\\}| = 1$$"
+        },
+        {
+          "name": "Shannon entropy of solution distribution",
+          "symbol_or_equation": "H(\\mathcal{S}) = -\\sum_{i} p_i \\log p_i",
+          "input": "Probability distribution p_i over candidate solutions",
+          "transformation": "Entropy functional",
+          "output": "Nonneg scalar H; zero iff support is singleton",
+          "invariant_or_constraint": "Joint entropy nonnegativity; max at uniform",
+          "boundary_conditions": [
+            "Requires justified probabilities p_i, which the node does not supply"
+          ],
+          "domain_and_scale": "Information theory over discrete alphabets",
+          "source_quote": "H(\\mathcal{S}) = -\\sum_{i} p_i \\log p_i"
+        },
+        {
+          "name": "Category terminal-object test",
+          "symbol_or_equation": "\\neg\\exists S \\in \\mathbf{H}: \\forall S' \\in \\mathbf{H}: \\exists! f: S' \\to S",
+          "input": "Category H with objects schools and morphisms interpretive relations",
+          "transformation": "Check existence of a terminal object",
+          "output": "Boolean non-existence claim",
+          "invariant_or_constraint": "Uniqueness of morphisms to candidate terminal",
+          "boundary_conditions": [
+            "Composition/identity axioms for morphisms are not verified in node"
+          ],
+          "domain_and_scale": "Category theory",
+          "source_quote": "\\neg\\exists S \\in \\mathbf{H}: \\forall S' \\in \\mathbf{H}: \\exists! f: S' \\to S"
+        },
+        {
+          "name": "Fixed-point test",
+          "symbol_or_equation": "F(\\mathcal{W}^*) = \\mathcal{W}^*",
+          "input": "World-view W and map F",
+          "transformation": "Iterate/apply F",
+          "output": "Fixed points of F",
+          "invariant_or_constraint": "F(.)= .",
+          "boundary_conditions": [
+            "F must be specified as a well-defined map; node leaves F informal ('determine BC solution')"
+          ],
+          "domain_and_scale": "Abstract dynamical map",
+          "source_quote": "F(\\mathcal{W}^*) = \\mathcal{W}^*"
+        },
+        {
+          "name": "Modal assertion",
+          "symbol_or_equation": "\\Box(Hinduism_{pluralist} \\to \\neg Unique)",
+          "input": "Proposition",
+          "transformation": "Necessity operator",
+          "output": "Modal claim",
+          "invariant_or_constraint": "Kripke-frame semantics not specified",
+          "boundary_conditions": [
+            "Accessibility relation unspecified"
+          ],
+          "domain_and_scale": "Modal logic",
+          "source_quote": "\\Box(Hinduism_{pluralist} \\to \\neg Unique)"
+        },
+        {
+          "name": "Contradiction check (P and BC2_unique)",
+          "symbol_or_equation": "P \\land BC2_{unique} \\vdash \\bot",
+          "input": "Premises P (all paths valid) and BC2_unique (unique mechanism)",
+          "transformation": "Derivation to contradiction",
+          "output": "Bottom",
+          "invariant_or_constraint": "Classical propositional consistency",
+          "boundary_conditions": [
+            "Identification Mechanism(Jnana) != Mechanism(Bhakti) must be stipulated"
+          ],
+          "domain_and_scale": "Propositional logic",
+          "source_quote": "P \\land BC2_{unique} \\vdash \\bot"
+        }
+      ],
+      "why_this_status": "Several mathematical operations (cardinality, entropy, fixed point, category terminal object, modals, contradiction derivation) are syntactically valid, but they are applied to a place-holder object 'BC(W)' that is never given a domain, signature, or interpretation. So they are formally valid analogues, not instantiations. Z3_CONDITIONAL_ONLY confirms only that the displayed conditional is internally consistent under premises.",
+      "what_would_verify_it": [
+        "Explicit definition of the BC_i predicates and the W-domain",
+        "Construction of the category with verified composition and identity laws",
+        "Justification of p_i in the entropy expression",
+        "A model of the modal frame"
+      ],
+      "nearest_overclaim": "The category-theoretic and entropy formulations appear as if they were results; they are restatements of 'pluralism means non-uniqueness' in richer notation."
+    },
+    "language": {
+      "mapping_status": "structural_correspondence",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Term-divergence mapping",
+          "symbol_or_equation": "BC_1(H_1) \\neq BC_1(H_2)",
+          "input": "Names of schools H_i (Advaita, Dvaita, ...)",
+          "transformation": "Compare the value assigned to a BC predicate across schools",
+          "output": "Inequality claim per BC index",
+          "invariant_or_constraint": "Same label 'Brahman' is intended to denote the same term role",
+          "boundary_conditions": [
+            "Needs philological evidence that schools in fact disagree on the mapped BC content, not just on vocabulary"
+          ],
+          "domain_and_scale": "Comparative religious vocabulary",
+          "source_quote": "BC_1(H_1) \\neq BC_1(H_2) [Different concepts of Brahman as observer]"
+        },
+        {
+          "name": "Quote-as-warrant for pluralism",
+          "symbol_or_equation": "",
+          "input": "Sanskrit maxim 'Ekam sat vipra bahudha vadanti'",
+          "transformation": "Read as a self-description: truth is one, sages call it many names",
+          "output": "Inference that no unique name/school is privileged",
+          "invariant_or_constraint": "Meaning-preservation of the maxim",
+          "boundary_conditions": [
+            "Rig Veda 1.164.46 context; not an official magisterium statement"
+          ],
+          "domain_and_scale": "Vedic Sanskrit, translation to English",
+          "source_quote": "\"Ekam sat vipra bahudha vadanti\" (Truth is one; sages call it by many names)"
+        }
+      ],
+      "why_this_status": "The node operates on terms: 'Brahman exists (but which Brahman?)', 'moksha (but what is moksha?)'. The term-by-term comparison (same label, different referent) is explicit and has a stated invariant (same BC index). However, it relies on translational claims about Sanskrit, and 'Christianity has orthodoxy as terminal object' is itself a contested historical claim.",
+      "what_would_verify_it": [
+        "A side-by-side glossary of BC_i terms with citations to each school's primary text",
+        "Independent philological check of the Rig Veda maxim in context",
+        "Argument that the term-divergence is not merely stylistic"
+      ],
+      "nearest_overclaim": "'Agreement on terminology masks disagreement on substance' could equally be applied to intra-Christian creeds; the criterion is not symmetric in the node."
+    },
+    "consciousness": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Terminal-observer candidate comparison",
+          "symbol_or_equation": "O_T \\in \\{Brahman_{Advaita}, Vishnu, Shiva, Brahman_{Dvaita}, Shakti, ...\\}",
+          "input": "Candidate identifications of the ultimate observer across schools",
+          "transformation": "Compare identity claims",
+          "output": "Multiplicity of candidate O_T",
+          "invariant_or_constraint": "O_T designated as the unique terminal observer under the framework's own BC1/BC4",
+          "boundary_conditions": [
+            "Consciousness/observer notions across schools are not commensurable; 'observer' means different things"
+          ],
+          "domain_and_scale": "Theology of person; not a cognitive-science state space",
+          "source_quote": "O_T \\in \\{Brahman_{Advaita}, Vishnu, Shiva, Brahman_{Dvaita}, Shakti, ...\\}"
+        }
+      ],
+      "why_this_status": "The word 'observer' appears, but the node is not doing consciousness science. It uses 'observer' as a theological role. To call this a native consciousness mapping would renametheological identification as cognitive science. Interpretive bridge: depends on the premise that BC1's 'observer' is the same referent across the schools it compares.",
+      "what_would_verify_it": [
+        "Specification of what 'observer' means operationally in the framework's BC1",
+        "Independent cross-cultural comparison of Brahman/Advaita atman theory against a standard account of consciousness"
+      ],
+      "nearest_overclaim": "That Advaita atman = Brahman is a claim about consciousness comparable in kind to a scientific theory of mind — Advaita is a metaphysical soteriology, not a theory subject to third-person testing."
+    },
+    "emotion": {
+      "mapping_status": "no_mapping",
+      "confidence": "high",
+      "operations": [],
+      "why_this_status": "No affective state, valence, appraisal, or emotion process appears anywhere in the node. 'Bhakti' is named as a soteriological mechanism, not as an emotion to be modeled. Scalar entropy is about solution-set uncertainty, not feeling.",
+      "what_would_verify_it": [
+        "n/a — no emotional operation is proposed"
+      ],
+      "nearest_overclaim": "Reading the entropy H(S) as 'devotional uncertainty' would be an unwarranted emotional reduction — the entropy is over solution hypotheses, not persons."
+    },
+    "logic": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Pluralism/exclusivism contradiction",
+          "symbol_or_equation": "P \\land BC2_{unique} \\vdash \\bot",
+          "input": "P: all margas valid; BC2_unique: unique mechanism",
+          "transformation": "Classical reductio",
+          "output": "Contradiction",
+          "invariant_or_constraint": "Non-contradiction",
+          "boundary_conditions": [
+            "Step 5 'Self-knowledge != Divine Grace' is an identification stipulation, not a derived identity",
+            "P and BC2_unique are claims about different subjects; equivocation risk between 'valid path' and 'unique mechanism'"
+          ],
+          "domain_and_scale": "Propositional derivation",
+          "source_quote": "Therefore: \\neg(P \\land BC2_{unique})"
+        },
+        {
+          "name": "Non-uniqueness from cardinality",
+          "symbol_or_equation": "|\\{H_i: BC(H_i)\\}| > 1 \\Rightarrow \\neg Unique",
+          "input": "Set of H_i satisfying BC",
+          "transformation": "Count",
+          "output": "Non-unique claim",
+          "invariant_or_constraint": "Uniqueness = cardinality 1",
+          "boundary_conditions": [
+            "Fails if the BC system only requires at least one solution, or if 'multiple manifestations of one truth' counts as one solution under a different identity relation"
+          ],
+          "domain_and_scale": "Cardinality reasoning",
+          "source_quote": "Therefore: |\\{H_i: BC(H_i)\\}| > 1 [Multiple \"answers\"]"
+        },
+        {
+          "name": "Selection function non-existence",
+          "symbol_or_equation": "\\nexists Select",
+          "input": "Family of schools H",
+          "transformation": "Existence claim about a selection function",
+          "output": "Nonexistence",
+          "invariant_or_constraint": "Selection must be authoritative",
+          "boundary_conditions": [
+            "Empirical/historical claim about Hindu institutional authority, not a logical necessity"
+          ],
+          "domain_and_scale": "Existential logic over social facts",
+          "source_quote": "\\nexists Select"
+        },
+        {
+          "name": "Modal necessity assertion",
+          "symbol_or_equation": "\\Box(Hinduism_{pluralist} \\to \\neg Unique)",
+          "input": "Definition of pluralism",
+          "transformation": "Box",
+          "output": "Necessity",
+          "invariant_or_constraint": "Frame unspecified",
+          "boundary_conditions": [
+            "Trivial if pluralism is defined as non-uniqueness; the box adds nothing beyond the definition"
+          ],
+          "domain_and_scale": "Modal logic",
+          "source_quote": "\\Box(Hinduism_{pluralist} \\to \\neg Unique)"
+        }
+      ],
+      "why_this_status": "The reductio is valid only under the stipulated identification Mechanism(Jnana) != Mechanism(Bhakti) and the assumption that multiple valid paths imply non-unique mechanism. Logic checks the implication from these premises; it does not establish that the premises are true of any actual tradition, nor that the comparison terms ('valid path' vs 'unique mechanism') are used univocally.",
+      "what_would_verify_it": [
+        "A precise semantics of 'valid path' and 'salvation mechanism'",
+        "A proof that the definition of Hindu pluralism used in P is not circular",
+        "A Z3 model showing the conditional holds under stated premises and a countermodel when premises are dropped"
+      ],
+      "nearest_overclaim": "The 'QED' presentation makes the conclusion look deductively forced by definition; the actual force comes from premise P and BC2_unique plus the identity stipulation, all of which are contestable."
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      {
+        "from": "mathematics.cardinality",
+        "to": "logic.non-uniqueness",
+        "note": "|solution set| = 1 is the same criterion as \\exists! — the two lenses are literally the same operation in different notation."
+      },
+      {
+        "from": "language.term-divergence",
+        "to": "logic.reductio",
+        "note": "The reductio's step 5 (Self-knowledge != Divine Grace) is the language-level term-divergence claim re-used as a logical premise."
+      }
+    ],
+    "proposed_bridges": [
+      {
+        "bridge": "physics wave-equation well-posedness ↔ world-view determinacy",
+        "premises": "An assumption that a world-view is a unique solution of an equation of state, plus an identification of 'BC' with boundary-condition predicates.",
+        "status": "proposed, not admitted"
+      },
+      {
+        "bridge": "quantum superposition ↔ pluralist non-determinacy",
+        "premises": "A Hilbert-space realisation of W and a measurement/collapse semantics for 'truth selection' — absent from the node.",
+        "status": "proposed, weak"
+      },
+      {
+        "bridge": "Shannon entropy H(S) ↔ epistemic uncertainty about THE answer",
+        "premises": "A justified prior distribution p_i over schools; not supplied.",
+        "status": "proposed"
+      }
+    ],
+    "conflicts": [
+      {
+        "conflict": "'Hinduism has no central authority / no terminal object' vs 'Christianity has orthodoxy as terminal object' is presented as a structural fact but is an empirical-historical claim about institutional authority, not a category-theoretic necessity.",
+        "severity": "medium"
+      },
+      {
+        "conflict": "The node both says 'The intersection is too vague' and 'Trimurti fails BC4 on multiple dimensions' — the first treats the comparison as indeterminate, the second as determinate; the criteria for deciding which verdict applies are not stated.",
+        "severity": "high"
+      },
+      {
+        "conflict": "Definition of pluralism (all paths valid) is used as a premise P and also as the definition of Hinduism; the contradiction depends on the definition, not an independent fact.",
+        "severity": "medium"
+      },
+      {
+        "conflict": "Z3_CONDITIONAL_ONLY is cited as a verification route, but the node also asserts the truth of the conclusion ('theorem'); conditional consistency does not upgrade the conclusion to a proved theorem about real traditions.",
+        "severity": "high"
+      }
+    ],
+    "missing_definitions": [
+      "What a BC_i predicate is operationally (signature, domain, value space)",
+      "What 'solution of the BC system' means for a lived tradition",
+      "Whether 'valid path' and 'salvation mechanism' are the same sort of thing",
+      "What counts as 'one solution' — one school, one essence, one name?",
+      "Whether 'Trimurti is not co-essential' is a claim about texts or about practitioners",
+      "The selection function's codomain and authority basis"
+    ],
+    "priority_tests": [
+      {
+        "test": "Formalise P, BC2_unique, and Mechanisms in Lean/Z3 with explicit predicates and produce both a model of the conditional and a countermodel when the identity stipulation is removed.",
+        "what_it_would_show": "Whether the contradiction is entailed or stipulated"
+      },
+      {
+        "test": "Build the term-by-term glossary (BC1..BC8 content across Advaita, Dvaita, Vishishtadvaita) from primary texts.",
+        "what_it_would_show": "Whether the multiplicity is substantive or vocabulary"
+      },
+      {
+        "test": "Test the category H's composition/identity laws and terminal-object claim against a formal definition of morphisms.",
+        "what_it_would_show": "Whether the category-theoretic claim is a result or a metaphor"
+      },
+      {
+        "test": "Empirical check on Whether 'Select' exists — e.g., did any Hindu institution function as adjudicating orthodoxy (e.g., mathas, shankaracharya lineages)?",
+        "what_it_would_show": "Whether the no-orthodoxy premise survives historical review"
+      }
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "Solvability/uniqueness test of a Declared Constraint Table (Theorem-status, conditional only)",
+    "operation_badges": [
+      "formal_analogue",
+      "Z3_CONDITIONAL_ONLY",
+      "cross-tradition comparison",
+      "no-empirical-instantiation"
+    ],
+    "warning_badges": [
+      "theological_comparison_not_derivation",
+      "Sanskrit-translation-dependent",
+      "asymmetric-orthodoxy-claim",
+      "equations-as-metaphor"
+    ],
+    "one_sentence_boundary": "T16.5 shows that, given the framework's own BC predicates and its definition of Hindu pluralism, no unique solution can be selected; it does not show that the BC predicates are true of anything, and Z3 conditional consistency is not empirical or theological proof."
+  },
+  "focus_findings": {
+    "distinctions_preserved": "Native science: none — the wave equation is illustrative only. Mathematics: cardinality, entropy, category, fixed point, and modal operators are formally valid but applied to an undefined object BC(W); hence formal_analogue. Language: explicit term-divergence mapping with a named invariant (same BC index, different referent), but dependent on Sanskrit translation and a contested historical claim about Christian orthodoxy. Structural correspondence: proposed for the category H, but composition/identity laws are not verified. Interpretive bridge: 'observer' -> consciousness, and the superposition analogy. Theology: the Christian-vs-Hindu comparison and 'Christianity returns itself as the unique solution' are theological framing, not results.",
+    "no_manufactured_operations": "Emotion is no_mapping (no affective operation is present). Consciousness is only interpretive_bridge because 'observer' is doing theological, not cognitive-science, work. Physics is interpretive_bridge because wave-equation well-posedness is illustrated but never instantiated on a state space.",
+    "equations_treated_as_claims": "The wave equation, BC_i(W)=1, Shannon H(S), the category terminal-object formula, F(W*)=W*, and Box(pluralist -> not Unique) are all classified as claims. Z3_CONDITIONAL_ONLY is recorded as consistency-checking of a conditional, not as certification of physics or theology.",
+    "five_things_questions_did_not_ask": [
+      {
+        "thing": "The node's own statement that 'agreement on terminology masks disagreement on substance' is precisely the criticism that could be levelled at the Christian side of the comparison (Nicene vs Arian vs Nestorian all use 'God the Son').",
+        "location": "Section 2.4, The Intersection Problem / Structural Comparison table",
+        "why_it_matters": "The asymmetry undermines the direction of the conclusion: the criterion may favour neither tradition."
+      },
+      {
+        "thing": "The node explicitly asserts that the axiom is 'robust because Hinduism explicitly rejects exclusivism', which makes the conclusion follow from a definition rather than an empirical finding.",
+        "location": "Governing Questions §3, bolded paragraph",
+        "why_it_matters": "It shows the theorem is a definitional consequence; the burden shifts to whether 'Hinduism' = 'non-exclusivist' is a fair definition."
+      },
+      {
+        "thing": "The comparison table asserts the Trimurti is 'not co-essential', 'not co-eternal' (Brahma created), and 'sometimes conflict' — these are contested sectarian readings, not settled facts.",
+        "location": "Section 2.4, Structural Comparison / Trimurti vs Trinity",
+        "why_it_matters": "The whole BC4 contrast rests on a single reading of Puranic sources; alternative Shaiva/Shakta theologies would change the table."
+      },
+      {
+        "thing": "The node includes the Rig Veda maxim 'Ekam sat vipra bahudha vadanti' as its own self-witness of pluralism but also says this is 'the BC problem' — conflating a poetic Vedic statement with a claim about a formal system.",
+        "location": "Governing Questions §3, final paragraph",
+        "why_it_matters": "Treats an ancient hymn as a data point about constraint satisfiability; the inference from 'many names' to 'no unique solution' needs an unstated premise that names exhaust solutions."
+      },
+      {
+        "thing": "The scoring/verification route is Z3_CONDITIONAL_ONLY, and the ledger notes it 'can test a declared constraint table, not the truth or fairness of the theological predicates'.",
+        "location": "Audited Math Ledger Equations, Screening Note",
+        "why_it_matters": "This is the strongest self-limit in the node and should be surfaced every time T16.5 is cited."
+      }
+    ],
+    "notes": [
+      "NOTE: The phrase 'Christianity has orthodoxy as terminal object' is a claim in the language of category theory applied to institutional history — the same pattern recurs in T16.6 (Atheism Fails All BCs) and probably throughout Series 16; flag it as an interpretive-bridge family worth checking corpus-wide.",
+      "NOTE: 'Terminal observer' (BC1) is used here and in 058_BC1; check that both papers use 'observer' with the same referent — the node distinguishes O_T candidates by school, which presupposes a single BC1 semantics.",
+      "NOTE: Z3_CONDITIONAL_ONLY is becoming a recurring 'verification' that tests only consistency; there is a systemic risk that downstream nodes cite it as if it were empirical or theological warrant.",
+      "NOTE: The Trimurti/Trinity table is a candidate source of contradiction with any paper that treats Hindu traditions as internally adjudicable; scan for cross-paper asymmetries.",
+      "NOTE: 'BC' is used two ways: (a) boundary condition in the physics illustration and (b) 'Boundary Condition' node IDs BC1..BC8. Conflating them in downstream copy would be a terminology bug."
+    ]
+  },
+  "processes": [
+    {
+      "process": "Pluralism -> multiple solution candidates -> absence of selection function -> declared failure of uniqueness",
+      "closest_physics_or_math": "Ill-posed boundary-value problem: |solution set| != 1 (contrast well-posed IBVP for the wave equation)",
+      "closest_theological": "Conciliar adjudication that selects orthodoxy from competing christologies",
+      "rung": "PARALLEL",
+      "why": "Same steps (many candidates -> need for selection -> verdict) but the two sides are described structurally; no checkable prediction on both sides."
+    },
+    {
+      "process": "Term-divergence -> BC predicate divergence -> contradiction with BC2_unique (reductio)",
+      "closest_physics_or_math": "Consistency proof by contradiction (P and Q -> bottom)",
+      "closest_theological": "Apologetic reductio of incompatible doctrines",
+      "rung": "ANALOGY",
+      "why": "Form is the same (reductio), but the identity Mechanism(Jnana) != Mechanism(Bhakti) is stipulated rather than derived; no physical process is matched."
+    },
+    {
+      "process": "Analyzing a world-view W under F yields either a fixed point (Christianity) or a multi-valued image (Hinduism)",
+      "closest_physics_or_math": "Iterated map fixed-point vs multi-valued map",
+      "closest_theological": "Self-consistent revelation returning to itself vs. divergent schools",
+      "rung": "ANALOGY",
+      "why": "F is never defined; the 'process' is a metaphor for self-identification, not an identifiable dynamical step sequence."
+    }
+  ],
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "124_T16_5_Hinduism_Fails_BC_Uniqueness.md",
+  "source_hash": "662b860826e0a86893e584627f871b240c37dddbd76eaed2c3c879d5a5252783",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}

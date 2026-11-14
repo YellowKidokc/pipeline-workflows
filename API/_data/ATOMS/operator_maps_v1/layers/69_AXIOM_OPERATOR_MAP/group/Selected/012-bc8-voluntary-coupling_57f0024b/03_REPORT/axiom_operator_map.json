@@ -1,0 +1,380 @@
+{
+  "node_id": "BC8",
+  "node_title": "Voluntary Coupling",
+  "node_kind": "boundary",
+  "summary": "BC8 is a boundary node asserting that the coupling between an observer and grace must be voluntary (V(Ψ) not determined by prior state), so that forced coupling would violate observer integrity. It presents this as an axiom-level constraint on a Divine-domain framework, with supporting gestures toward agent causation, an idempotent-looking 'voluntary coupling operator' with eigenvalues in [0,1], prisoners'-dilemma game theory, modal logic, category theory, the Conway–Kochen free will theorem, quantum measurement, and retrocausality. None of these are substantiated as native physics; the node is a formal-notation bridge with an explicit admission boundary that it does not establish God from neutral ground.",
+  "lenses": {
+    "physics": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Grace-gated state update (χ-field coupling)",
+          "symbol_or_equation": "dΨ/dt = H_self Ψ + V(Ψ)·G_offer·χ_Logos",
+          "input": "Soul/observer state Ψ, grace offer G_offer(t), χ_Logos field",
+          "transformation": "Self-Hamiltonian evolution plus a coupling term scaled by voluntary coefficient V(Ψ)",
+          "output": "Rate of change of Ψ (dΨ/dt); implied trajectory",
+          "invariant_or_constraint": "V(Ψ) ∈ [0,1] and not determined by prior state; G(t)=G_offer·V(Ψ), with 'G(t) activates fully when V(Ψ) > 0'",
+          "boundary_conditions": [
+            "V→1 = 'open', V→0 = 'closed'",
+            "Morally significant choices only",
+            "For conscious agents with Φ > 0 for the quantum-collapse variant"
+          ],
+          "domain_and_scale": "Divine/soul domain; no stated spatial or temporal scale; observer-scale quantum variant invoked but not specified",
+          "source_quote": "$$\\frac{d\\Psi}{dt} = H_{self}\\Psi + V(\\Psi) \\cdot G_{offer} \\cdot \\chi_{Logos}$$"
+        },
+        {
+          "name": "Voluntary coupling operator (eigenvalue gating)",
+          "symbol_or_equation": "V̂|ψ⟩ = v|ψ⟩, v ∈ [0,1]",
+          "input": "Observer state |ψ⟩",
+          "transformation": "Acts as a scalar multiplier chosen by agent, not computed from |ψ⟩",
+          "output": "Eigenvalue v; projection onto v=1 (consent) or v=0 (rejection) eigenspace",
+          "invariant_or_constraint": "v not determined by |ψ⟩ alone; requires agent input",
+          "boundary_conditions": [
+            "Partial consent 0<v<1 treated as ambivalence"
+          ],
+          "domain_and_scale": "Undefined Hilbert-like space; no physical observable named",
+          "source_quote": "**Action:** V̂|ψ⟩ = v|ψ⟩ where v ∈ [0,1]"
+        }
+      ],
+      "why_this_status": "The node borrows physics vocabulary (Hamiltonian, eigenspace, χ-field, collapse) but supplies no state space, no observable, no units, no measurement protocol, and no scale. The equations are 'notation' by the node's own screening note, and V(Ψ) is stipulated as non-deterministic and agent-caused, which removes them from any standard physical dynamical law. That makes them an interpretive bridge, not a native physics operation.",
+      "what_would_verify_it": [
+        "A specified Hilbert space / state space and a measurement prescription for V(Ψ)",
+        "An experiment distinguishing V(Ψ)-dependent outcomes from Born-rule statistics at the stated scale",
+        "Independent replication of a χ-field-like term with stated units and coupling constant",
+        "A test that distinguishes 'agent-caused v' from classical hidden variables"
+      ],
+      "nearest_overclaim": "'This is the mathematical location of free will in the formalism' and 'This is not magic—it's the interface between consciousness and physics that the measurement problem leaves open' both imply physical instantiation the node never establishes."
+    },
+    "mathematics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Eigenvalue projection / projorem-like selection",
+          "symbol_or_equation": "V̂|ψ⟩ = v|ψ⟩; projector P₁ at v=1, P₀ at v=0",
+          "input": "State vector |ψ⟩ and a chosen eigenvalue v",
+          "transformation": "Selects/weights state by v",
+          "output": "Scaled state; definite outcome at v=0 or v=1",
+          "invariant_or_constraint": "v ∈ [0,1]; agent-supplied, not derived",
+          "boundary_conditions": [
+            "Pure consent v=1",
+            "Pure rejection v=0",
+            "Mixed 0<v<1"
+          ],
+          "domain_and_scale": "Abstract only; no vector space declared",
+          "source_quote": "**Consent as eigenvalue:** An agent \"consents\" when projected onto the v = 1 eigenspace."
+        },
+        {
+          "name": "Modal freedom characterization",
+          "symbol_or_equation": "◇(V=1) ∧ ◇(V=0); ¬□(V=1) ∧ ¬□(V=0)",
+          "input": "Proposition V (voluntary coefficient set)",
+          "transformation": "Modal operators ◇ (possibility) and □ (necessity)",
+          "output": "Truth conditions: both outcomes possible, neither necessary",
+          "invariant_or_constraint": "Consistency requires a frame where both are satisfiable",
+          "boundary_conditions": [
+            "Requires libertarian (not compatibilist) reading"
+          ],
+          "domain_and_scale": "Propositional modal logic; unspecified accessibility relation",
+          "source_quote": "- ◇(V = 1) and ◇(V = 0)—both options are genuinely possible"
+        },
+        {
+          "name": "Choice functor / non-factorization",
+          "symbol_or_equation": "Choice: Agent × Options → Outcomes",
+          "input": "Agent object × Options object",
+          "transformation": "Functor mapping to Outcome category",
+          "output": "Outcome object",
+          "invariant_or_constraint": "Coupling morphism cannot be factored through deterministic morphisms alone",
+          "boundary_conditions": [
+            "Agent is a primitive source object"
+          ],
+          "domain_and_scale": "Category-theoretic sketch; categories and functors not fully specified",
+          "source_quote": "The coupling morphism cannot be factored through deterministic morphisms alone."
+        }
+      ],
+      "why_this_status": "The eigenvalue and modal-logic pieces are syntactically valid mathematics but are not tied to a defined space, accessibility relation, or category; the functor claim is a programmatic sketch. Treating V̂ as an operator on an unspecified Hilbert space is a formal analogue, not a demonstrated mathematical result, and no theorem about it is proved in the node.",
+      "what_would_verify_it": [
+        "Explicit definition of the carrier space and inner product for V̂",
+        "A stated modal frame (accessibility relation) and a completeness proof",
+        "Fully specified categories/functors for the Choice functor and a proof of non-factorization",
+        "A Lean/Z3 theorem showing the conditional holds and stating its premises"
+      ],
+      "nearest_overclaim": "Calling V̂ 'the voluntary coupling operator' and 'the mathematical location of free will' misrepresents a scalar-multiplication sketch as an established operator with proven properties."
+    },
+    "language": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Definitional constraint / normative framing",
+          "symbol_or_equation": "Coupling(Observer, Grace) = Voluntary; ¬Forced",
+          "input": "Terms 'coupling', 'observer', 'grace', 'voluntary', 'forced'",
+          "transformation": "Defines a relational predicate as a constraint statement",
+          "output": "A normative structural claim (not a truth-valued empirical claim)",
+          "invariant_or_constraint": "'Forced coupling violates observer integrity' — an evaluative premise",
+          "boundary_conditions": [
+            "Holds within the framework where God is the admitted root"
+          ],
+          "domain_and_scale": "Natural/mixed language; Divine domain",
+          "source_quote": "The coupling between observer and grace must be voluntary — forced coupling violates observer integrity."
+        }
+      ],
+      "why_this_status": "The node's primary content is a stipulative, partly normative definition ('must be voluntary') expressed in ordinary language, with heavy load-bearing on undefined terms (observer integrity, grace, voluntary). Its force is a linguistic/conceptual stipulation inside a framework, so this is an interpretive bridge, not a formal-language result.",
+      "what_would_verify_it": [
+        "Explicit definitions of 'observer integrity', 'voluntary', and 'grace' in the node",
+        "A disambiguation table for quantum senses of 'observer' vs the node's person-level sense",
+        "Translation into a formal language with fixed interpretation"
+      ],
+      "nearest_overclaim": "Reading 'violates observer integrity' as a demonstrated consequence rather than an asserted evaluative premise."
+    },
+    "consciousness": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Agent-caused selection at measurement",
+          "symbol_or_equation": "For Φ>0 agents, outcome selection involves agent causation; will 'participates in collapse'",
+          "input": "Conscious agent (Φ > 0), superposition, moral-choice context",
+          "transformation": "Agent causation selects/weights outcome",
+          "output": "Definite outcome or coupling decision",
+          "invariant_or_constraint": "'Phi > 0' used as a consciousness threshold; not defined here",
+          "boundary_conditions": [
+            "Particularly for morally significant choices like coupling to the Logos",
+            "Explicitly flagged as 'not magic'"
+          ],
+          "domain_and_scale": "Phenomenal/agent scale; no operational measure of Φ provided",
+          "source_quote": "For conscious agents (Φ > 0), the \"choice\" of outcome involves agent causation. The will participates in collapse"
+        }
+      ],
+      "why_this_status": "The node invokes consciousness (Φ > 0, will, consent, ambivalence) but provides no operational definition, no measure, and no experiment. 'Φ' is borrowed IIT vocabulary, unconnected here to a computed value. The consciousness content is a conceptual assertion used to bridge to physics, so interpretive.",
+      "what_would_verify_it": [
+        "An operational measure of Φ for the 'conscious agents' in question",
+        "A specified mechanism or experiment linking agent choice to outcome statistics",
+        "Independent falsifiable prediction distinguishing agent-caused from random collapse"
+      ],
+      "nearest_overclaim": "Using Φ > 0 as if it were a calibrated consciousness threshold while never defining or measuring it."
+    },
+    "emotion": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Partial consent as ambivalence",
+          "symbol_or_equation": "0 < v < 1 '− representing ambivalence, partial opening'",
+          "input": "An agent's mixed motivational state",
+          "transformation": "Maps ambivalence onto an intermediate scalar coupling value",
+          "output": "An interior v value",
+          "invariant_or_constraint": "Endpoints v=0 (rejection), v=1 (consent) are pure states",
+          "boundary_conditions": [
+            "Assumes interior values correspond to partial openness"
+          ],
+          "domain_and_scale": "Not specified; person-level affect mapped to a scalar",
+          "source_quote": "**Mixed states:** Partial consent (0 < v < 1) is possible—representing ambivalence, partial opening."
+        }
+      ],
+      "why_this_status": "Emotion appears only as the word 'ambivalence' and the phrase 'partial opening' mapped onto a scalar. This is a conceptual/interpretive bridge; it must not be read as evidence that affective states are literally scalar eigenvalues.",
+      "what_would_verify_it": [
+        "A validated psychological scale for 'consent to grace' that maps to v",
+        "A test of whether ambivalence behaves linearly (mixture) or not",
+        "Correlation of v estimates with independent affective measures"
+      ],
+      "nearest_overclaim": "Treating 'ambivalence' as literally a partial eigenvalue, i.e., reducing person-level affect to a scalar coefficient."
+    },
+    "logic": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Modal necessity/possibility consistency check",
+          "symbol_or_equation": "◇(V=1) ∧ ◇(V=0); ¬□(V=1) ∧ ¬□(V=0)",
+          "input": "Modal propositions about V",
+          "transformation": "Satisfiability/consistency check under a frame",
+          "output": "Consistent or inconsistent modal set",
+          "invariant_or_constraint": "Logical consistency of the freedom claim",
+          "boundary_conditions": [
+            "Libertarian (not compatibilist) requirement stated as a premise"
+          ],
+          "domain_and_scale": "Propositional modal logic",
+          "source_quote": "Neither is necessitated: ¬□(V = 1) and ¬□(V = 0)"
+        },
+        {
+          "name": "Implication audit of the argument",
+          "symbol_or_equation": "BC8 conjunct BC6 → downstream framework validity (no explicit formal derivation given)",
+          "input": "Premises (God as admitted root; grace external; voluntary coupling)",
+          "transformation": "Implication claims in the 'what breaks if false' list",
+          "output": "Consistency of stated consequences",
+          "invariant_or_constraint": "No circularity; does not use downstream conclusions to prove upstream premises",
+          "boundary_conditions": [
+            "Requires the framework premises to be granted"
+          ],
+          "domain_and_scale": "Informal argument; Lean/Z3 described only as consistency checks",
+          "source_quote": "**If [[065_BC8_Voluntary-Coupling|BC8]] fails:** God forces salvation (violates love's nature)"
+        }
+      ],
+      "why_this_status": "The node states genuinely logical material (modal possibility/necessity, a failure-consequence argument, non-circularity discipline) but the formal content is a valid analogue: the modal claims are asserted, not proved under a specified frame, and the 'what breaks if false' consequences are an informal contrapositive list rather than a derivation. Lean/Z3 are described as checking consistency, which does not establish truth.",
+      "what_would_verify_it": [
+        "A written derivation of each 'if BC8 fails then X' consequence",
+        "Z3/Lean encoding with explicit premises and a completion check reported",
+        "Proof that the modal frame is sound for the intended free-will semantics"
+      ],
+      "nearest_overclaim": "'BC8 is the freedom axiom that makes love and morality coherent' — a coherence claim at the level of implication, treated as if it were evidence."
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      {
+        "from": "mathematics",
+        "to": "physics",
+        "claim": "V̂|ψ⟩ = v|ψ⟩ offered as the 'mathematical location of free will' affecting quantum collapse",
+        "status": "interpretive_bridge",
+        "note": "Hilbert space never specified; 'non-deterministic eigenvalue' breaks standard operator semantics"
+      },
+      {
+        "from": "logic",
+        "to": "consciousness",
+        "claim": "◌(V=1) ∧ ◇(V=0) with neither □-necessitated is offered as libertarian free will",
+        "status": "formal_analogue",
+        "note": "Consistent modal claim does not establish libertarian agency"
+      },
+      {
+        "from": "mathematics",
+        "to": "emotion",
+        "claim": "0<v<1 = ambivalence",
+        "status": "interpretive_bridge",
+        "note": "Scalar interior value used as affect; no validated measure"
+      }
+    ],
+    "proposed_bridges": [
+      {
+        "bridge": "Game-theoretic salvation (prisoner's dilemma / Nash equilibrium at G_offer×V=1)",
+        "status": "formal_analogue",
+        "note": "Belief that the equilibrium is Pareto optimal is stated ('Both parties win') not proved; utility functions undefined"
+      },
+      {
+        "bridge": "Choice functor non-factorization → irreducible agent causation",
+        "status": "proposed",
+        "note": "Would need full categories and a theorem of non-factorization"
+      },
+      {
+        "bridge": "χ_Logos field as grace conduit",
+        "status": "proposed",
+        "note": "Field is named but no equation of motion, units, or observable; downstream D2.2 cited"
+      }
+    ],
+    "conflicts": [
+      {
+        "conflict": "Node says 'Automated formal verification tests consistency ... It does not certify unstated physical or theological bridges,' while the Scientific Layer presents the χ-field and collapse claims as descriptive science",
+        "note": "Internal tension between warrant control and scientific-layer rhetoric"
+      },
+      {
+        "conflict": "'V(Ψ) is not determined by prior physical state' vs. dΨ/dt equation where V(Ψ) is a function of Ψ, which evolves under that same equation",
+        "note": "Functional dependence on Ψ undercuts the non-determinism claim unless V is an independent input channel, which is not formalized"
+      },
+      {
+        "conflict": "'G(t) activates fully when V(Ψ) > 0' vs. G(t)=G_offer·V(Ψ) linear scaling",
+        "note": "'Activates fully for any V>0' contradicts continuous proportional flow; discontinuous vs. linear behavior is not reconciled"
+      },
+      {
+        "conflict": "Compatibilism is declared to 'fail here' but the modal argument does not argue against compatibilist readings",
+        "note": "Premise asserted, not supported"
+      }
+    ],
+    "missing_definitions": [
+      "Observer (quantum sense) vs. observer (person/agent sense)",
+      "Grace (operational content beyond 'G_offer')",
+      "Observer integrity",
+      "V(Ψ): function vs. operator vs. agent input channel",
+      "χ_Logos field: type, units, dynamics",
+      "Φ > 0 threshold and its measurement",
+      "Utility functions and strategy spaces for the salvation game",
+      "'Morally significant choices' operational criterion",
+      "The carrier space of V̂"
+    ],
+    "priority_tests": [
+      "Formalize V(Ψ) as an independent (exogenous) input and test whether the dΨ/dt system is consistent and admits both V=0 and V=1 trajectories (MANUAL_NORMALIZATION route)",
+      "Z3/Lean: check the modal set {◇(V=1), ◇(V=0), ¬□(V=1), ¬□(V=0)} for satisfiability under an explicitly stated frame",
+      "Reconcile the 'activates fully when V>0' statement with linear G=G_offer·V; decide threshold vs. proportional and encode one",
+      "Specify the Hilbert space and whether V̂ is a projection-valued measure or a scalar multiplier; if scalar, drop the eigenspace/consent language",
+      "Produce the game model with explicit utilities and verify whether mutual cooperation is the unique or merely a Pareto-efficient Nash equilibrium"
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "Stipulate a non-determined, agent-supplied coupling coefficient V ∈ [0,1] between grace offer G_offer and observer state Ψ, with V not derivable from prior state.",
+    "operation_badges": [
+      "boundary",
+      "AX_DERIVED",
+      "FORMAL_NOTATION_OR_BRIDGE",
+      "MANUAL_NORMALIZATION",
+      "requires_human_review"
+    ],
+    "warning_badges": [
+      "no_state_space",
+      "no_measurement_prescription",
+      "operator_status_unproven",
+      "phi_threshold_undefined",
+      "modal_premises_asserted",
+      "internal_threshold_vs_linear_conflict",
+      "theological_bridge_labeled"
+    ],
+    "one_sentence_boundary": "BC8 sets a framework boundary that grace-observer coupling is voluntary and not forced, using formal notation only as an uninstantiated bridge; it does not establish a physical equation, a quantum-mechanical mechanism, or the existence of the God it admits as root."
+  },
+  "focus_findings": {
+    "distinctions_preserved": "Physics: interpretive_bridge (no state space, no observable). Mathematics: formal_analogue (modal logic and eigenvalue sketch, no proved theorems). Language: interpretive_bridge (stipulative normative definition). Consciousness/Emotion: interpretive_bridge (Φ and ambivalence undefined/measured). Logic: formal_analogue (consistency ≠ truth). Theology remains explicitly labeled and is not upgraded.",
+    "no_manufactured_operations": "Emotion and consciousness were given a single low-confidence interpretive operation each because the node does contain the words 'ambivalence', 'consent', 'Φ > 0', and 'will'; no further operations were invented, and physics was not upgraded to native despite the Hamiltonian and eigenspace vocabulary.",
+    "equations_audited_not_accepted": "The audited ledger equations G(t)=G_offer·V(Ψ) and dΨ/dt=H_selfΨ+V(Ψ)G_offerχ_Logos were classified as formal notation, and two internal inconsistencies were flagged: V(Ψ) as a function of Ψ vs. 'not determined by prior state'; and 'activates fully when V>0' vs. linear G=G_offer·V.",
+    "interface_ready": "node_kind=boundary, badges, warning badges, and one_sentence_boundary supplied for Axiom Black; source quotes reproduce the node exactly rather than paraphrasing.",
+    "unasked_things": [
+      {
+        "sentence_or_id": "Section 2.4: '**This is not magic—it's the interface between consciousness and physics that the measurement problem leaves open.**'",
+        "why_it_matters": "This is the strongest meta-claim in the node and it is doing rhetorical work: it pre-empts the 'magic' objection by borrowing the measurement problem's open status, treating an unresolved problem as license rather than as a constraint."
+      },
+      {
+        "sentence_or_id": "Section 0 'Canon Boundary': 'It does not discover God from a neutral secular domain, nor does it smuggle unstated premises across disciplinary thresholds.'",
+        "why_it_matters": "The node self-describes the exact failure mode its own Scientific Layer risks: moving assumptions across thresholds while calling them 'structural.'"
+      },
+      {
+        "sentence_or_id": "Section 2.4: '**Game-Theoretic Freedom** ... Mutal cooperation (G_offer × V = 1) is Pareto optimal. Both parties \"win\" in salvation.'",
+        "why_it_matters": "A game-theoretic optimum is not a theological result; 'salvation as Nash equilibrium' imports a decision-theoretic frame with undefined utilities and treats Pareto optimality as if it settled the theology."
+      },
+      {
+        "sentence_or_id": "Section 2.4: '**[[065_BC8_Voluntary-Coupling|BC8]] addition:** For conscious agents (Φ > 0), the \"choice\" of outcome involves agent causation.'",
+        "why_it_matters": "'Φ > 0' is borrowed from integrated information theory but used here as an undiscussed conscious-agent threshold, creating an apparent scientific warrant that is never operationalized."
+      },
+      {
+        "sentence_or_id": "Section 0C 'Recovery-Supplied / Pending Crosswalk Fields': 'Math ledger file ... Audited 2026-09-03'; 'Screening lane ... FORMAL_NOTATION_OR_BRIDGE'",
+        "why_it_matters": "The node's own audit trail already classifies the math as notation-or-bridge, meaning the scientific layer's confidence exceeds what the node's own ledger admits. This should govern downstream citation."
+      }
+    ],
+    "notes": [
+      "NOTE: The node contains a clear internal contradiction: 'G(t) activates fully when V(Ψ) > 0' versus the linear G(t)=G_offer·V(Ψ) which implies G is proportional to V. Subsequent documents citing BC8 should adopt one reading (threshold/digital vs. proportional/analog) explicitly.",
+      "NOTE: V(Ψ) is the same functional form, quite plausibly homonymous, appearing in two incompatible roles: as an operator V̂ with eigenvectors/eigenvalues and as a scalar coefficient multiplying a source term. This term-slippage should be standardized across the corpus.",
+      "NOTE: The term 'observer' is used in at least two senses (quantum measurement 'observer' and person-level 'observer' with moral agency); this is the same ambiguity that appears in BC1/ID7.1 (Terminal Observer = God) and should be tracked as a corpus-wide term-of-art.",
+      "NOTE: 'Both parties win' in the salvation game assumes commensurable utilities between God and creature; this is a strong premise that other nodes likely assume without stating. Worth flagging for the game-theory-adjacent nodes."
+    ]
+  },
+  "process_findings": [
+    {
+      "process": "Agent opens or closes to grace; the coupling coefficient is chosen rather than computed, changing how much grace flows and how the soul-state evolves.",
+      "closest_physics_or_math": "Exogenous control parameter in a forced ODE: dΨ/dt = H_selfΨ + u(t)·G_offer·χ_Logos, where u(t)=V(Ψ) is an external input not a derived state function.",
+      "closest_theological": "Libertarian assent to grace (cooperating with prevenient grace), where the creature consents and the divine offer is constant.",
+      "rung": "PARALLEL — same order (offer present → agent consents/refuses → coupling strength changes → state evolves), but the mapping does not predict a checkable quantity on either side."
+    },
+    {
+      "process": "A superposition becomes a definite outcome; the node assigns the selection step to agent causation for morally significant choices.",
+      "closest_physics_or_math": "Quantum measurement / collapse: superposition → definite eigenstate, standard treatment probabilistic via Born rule.",
+      "closest_theological": "The soul's decisive 'yes' or 'no' actualizing one of two real possibilities in a freely willed act.",
+      "rung": "ANALOGY — the terms 'choice' and 'outcome selection' sound alike, but no mechanism or measurable correspondence is specified."
+    },
+    {
+      "process": "Future choices are claimed to influence past outcomes, tying free will to retrocausal effects.",
+      "closest_physics_or_math": "Delayed-choice / retrocausal formulations of quantum mechanics where later measurement settings correlate with earlier observed outcomes.",
+      "closest_theological": "Eschatological retroactivity — final divine purposes shaping or re-reading prior history, consistent with the node's mention of 'Theophysics' eschatological claims.'",
+      "rung": "ANALOGY — stated analogy only; no shared invariant or checkable correspondence is given."
+    }
+  ],
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "012_BC8_Voluntary_Coupling.md",
+  "source_hash": "57f0024b2dc77b4714aa10743da33e54ab9df3aebc3143cd92dcc51e11ee1895",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}

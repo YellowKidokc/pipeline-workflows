@@ -1,0 +1,400 @@
+{
+  "node_id": "BC7",
+  "node_title": "BC7 — Information Conservation",
+  "node_kind": "boundary",
+  "summary": "A boundary/framework node claiming total information is conserved and that a soul's identifying information (N_S) is invariant under all transformations, including death. It assembles real physics and mathematics fragments (unitarity, Liouville, a Noether-style symmetry-to-conservation analogue, Kolmogorov invariance up to an additive constant, the no-hiding theorem) but supplies no state space, Hamiltonian, or observable that would make soul-information conservation a physical claim. The native operation is a conservation-law constraint (dN_S/dt = 0); everything soul-specific is an interpretive bridge resting on the admitted root God and an undefined chi-field.",
+  "lenses": {
+    "physics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Unitary evolution / invertibility",
+          "symbol_or_equation": "|psi(t)> = U(t)|psi(0)>, U-dagger U = I",
+          "input": "quantum state |psi(0)>",
+          "transformation": "application of unitary operator U(t)",
+          "output": "|psi(t)> with recoverable |psi(0)> = U-dagger |psi(t)>",
+          "invariant_or_constraint": "norm and von Neumann entropy S = -Tr(rho ln rho) constant",
+          "boundary_conditions": [
+            "closed system",
+            "no measurement or decoherence included in the stated map"
+          ],
+          "domain_and_scale": "quantum mechanical, closed systems",
+          "source_quote": "**Unitary evolution:** |ψ(t)⟩ = U(t)|ψ(0)⟩ where U†U = I."
+        },
+        {
+          "name": "Liouville phase-space volume conservation",
+          "symbol_or_equation": "phase space volume conserved under Hamiltonian flow",
+          "input": "phase-space distribution",
+          "transformation": "Hamiltonian flow",
+          "output": "same phase-space volume at a later time",
+          "invariant_or_constraint": "phase-space volume (Liouville measure)",
+          "boundary_conditions": [
+            "Hamiltonian dynamics",
+            "no dissipation"
+          ],
+          "domain_and_scale": "classical mechanics",
+          "source_quote": "**Classical:** Phase space volume is conserved under Hamiltonian flow."
+        },
+        {
+          "name": "No-hiding theorem",
+          "symbol_or_equation": "information removed from a subsystem appears in subsystem-environment correlations",
+          "input": "subsystem information",
+          "transformation": "removal from subsystem",
+          "output": "correlation-encoded information in environment",
+          "invariant_or_constraint": "total information of the bipartite whole",
+          "boundary_conditions": [
+            "standard quantum mechanics",
+            "linearity"
+          ],
+          "domain_and_scale": "quantum information theory",
+          "source_quote": "**Theorem (Braunstein & Pati 2007):** If information disappears from a subsystem, it must appear in the correlation between subsystem and environment."
+        }
+      ],
+      "why_this_status": "The node cites real physics operations, but the load-bearing claim that soul information Psi_soul = f(chi(x,t); N_S) is conserved has no specified state space, Hamiltonian, observable, or measured quantity, and the chi-field is undefined in this note. The physics entries are valid models standing in for an unestablished instantiation.",
+      "what_would_verify_it": [
+        "Explicit definition of the chi-field as a physical field with dynamics (Lagrangian or Hamiltonian)",
+        "An observable O with a measurement protocol whose value is invariant across the claimed transformations",
+        "Demonstration that dN_S/dt = 0 follows from a stated symmetry rather than by analogy to Noether",
+        "Independent replication distinguishing chi-correlations from ordinary decoherence"
+      ],
+      "nearest_overclaim": "Reading 'BC7 as Liouville' or 'N_S is a conserved quantity like charge' as established physics rather than an asserted analogy."
+    },
+    "mathematics": {
+      "mapping_status": "native_operation",
+      "confidence": "high",
+      "operations": [
+        {
+          "name": "Zero-derivative conservation constraint",
+          "symbol_or_equation": "dI_total/dt = 0 ; dN_S/dt = 0",
+          "input": "time-parametrized quantity I_total or N_S",
+          "transformation": "differentiation with respect to t",
+          "output": "zero (vanishing rate of change)",
+          "invariant_or_constraint": "I_total (or N_S) constant in t",
+          "boundary_conditions": [
+            "closed system",
+            "N_S assumed well-defined"
+          ],
+          "domain_and_scale": "algebraic/ODE form; finite model screening lane",
+          "source_quote": "dI_total/dt = 0 (information neither created nor destroyed)"
+        },
+        {
+          "name": "Kolmogorov invariance up to additive constant",
+          "symbol_or_equation": "K(x) invariant up to additive constant across UTMs",
+          "input": "string x",
+          "transformation": "re-description under a different universal Turing machine",
+          "output": "K(x) differing by at most O(1)",
+          "invariant_or_constraint": "complexity modulo additive constant",
+          "boundary_conditions": [
+            "choice of universal machine"
+          ],
+          "domain_and_scale": "computability theory",
+          "source_quote": "**Conservation:** K(x) is invariant up to an additive constant across different universal Turing machines."
+        },
+        {
+          "name": "Symmetry-to-conservation (Noether-style analogue)",
+          "symbol_or_equation": "soul-identity invariance implies N_S conservation",
+          "input": "a stated symmetry",
+          "transformation": "Noether correspondence",
+          "output": "conserved current or charge",
+          "invariant_or_constraint": "existence of the symmetry",
+          "boundary_conditions": [
+            "requires a Lagrangian or action, which is not supplied"
+          ],
+          "domain_and_scale": "stated as analog, not derived",
+          "source_quote": "**Noether's theorem analog:** If there's a symmetry (soul-identity invariance), there's a conservation law (N_S conservation)."
+        },
+        {
+          "name": "Category-theoretic isomorphism and absence of a zero object",
+          "symbol_or_equation": "all physical transformations are isomorphisms; no morphism to a zero object",
+          "input": "information states as objects",
+          "transformation": "information-preserving morphisms",
+          "output": "bijective, invertible morphisms",
+          "invariant_or_constraint": "non-trivial target of every morphism",
+          "boundary_conditions": [
+            "requires the category to actually be defined"
+          ],
+          "domain_and_scale": "proposed structure only",
+          "source_quote": "All physical transformations are isomorphisms in the information category—bijective, invertible."
+        }
+      ],
+      "why_this_status": "The displayed forms are ordinary mathematics: a zero-derivative constraint, an additive-constant invariance, and a stated but unproved categorical structure. Z3 and Lean testing establish consistency of the conditional, not the truth of the premises or physical instantiation.",
+      "what_would_verify_it": [
+        "Full statement of the Lean/Z3 premises used for the ALGEBRAIC_OR_FINITE_MODEL screen",
+        "A worked derivation of dN_S/dt = 0 from a written symmetry and action",
+        "Explicit construction of the information category with objects, morphisms, and proof of the claimed isomorphisms"
+      ],
+      "nearest_overclaim": "Treating the Z3/Lean pass as mathematical proof of information conservation in the world rather than consistency of an encoding."
+    },
+    "language": {
+      "mapping_status": "structural_correspondence",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Definition-by-assertion of 'conserved'",
+          "symbol_or_equation": "'N_S is a conserved quantity like charge or baryon number'",
+          "input": "term 'conserved'",
+          "transformation": "transfer from physics vocabulary to soul vocabulary",
+          "output": "soul identity described as a conserved quantum number",
+          "invariant_or_constraint": "the word 'conserved' keeps its physics sense only by analogy",
+          "boundary_conditions": [
+            "term is borrowed; no formal identity asserted"
+          ],
+          "domain_and_scale": "terminological transfer",
+          "source_quote": "**Interpretation:** N_S is a conserved quantity like charge or baryon number. Souls are not created or destroyed after initial instantiation."
+        },
+        {
+          "name": "Fixed-point framing of identity",
+          "symbol_or_equation": "'identity-encoding information is a fixed point under all physical transformations'",
+          "input": "'fixed point' as a mathematical term",
+          "transformation": "rhetorical reuse as a claim about personal identity",
+          "output": "death described as transformation preserving a fixed point",
+          "invariant_or_constraint": "'fixed point' is not shown to be a fixed point of any specified map",
+          "boundary_conditions": [
+            "no map is given"
+          ],
+          "domain_and_scale": "metaphorical reuse of a mathematical term",
+          "source_quote": "**[[064_BC7_Information-Conservation|BC7]] guarantees:** The identity-encoding information is a fixed point under all physical transformations."
+        }
+      ],
+      "why_this_status": "Terms are transferred term-by-term (conserved, fixed point, volume, isomorphisms), which is an explicit structural mapping at the vocabulary level with a named invariant (N_S), but the map itself is not defined, so this stays correspondence rather than identity.",
+      "what_would_verify_it": [
+        "A glossary fixing 'chi-field', 'soul', 'N_S', and 'terminal observer' once, with one meaning each across the corpus",
+        "Checking 'fixed point' usage against the actual transformation set in BC8"
+      ],
+      "nearest_overclaim": "Reading 'guarantees' as a mathematical guarantee rather than an in-framework assertion."
+    },
+    "consciousness": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Identity persistence through body decoupling",
+          "symbol_or_equation": "Psi_soul = f(chi(x,t); N_S), N_S fixed",
+          "input": "soul configuration coupled to body",
+          "transformation": "death as decoupling from body",
+          "output": "Psi_soul continues as a chi-field configuration",
+          "invariant_or_constraint": "N_S",
+          "boundary_conditions": [
+            "requires the chi-field to exist and to carry identity"
+          ],
+          "domain_and_scale": "not operationalized; no measure of consciousness given",
+          "source_quote": "**Death as decoupling:** At death, Ψ_soul decouples from the body but doesn't vanish. The χ-field configuration continues."
+        }
+      ],
+      "why_this_status": "No consciousness science (access, report, or behavioral criterion) is used. The mapping rests on the theological and metaphysical premise that personal identity is a conserved information pattern, plus the framework's admitted root God.",
+      "what_would_verify_it": [
+        "An operational definition of 'soul identity' distinct from memory, personality, and biographical record",
+        "A test distinguishing continued chi-encoded information from ordinary environmental information spreading"
+      ],
+      "nearest_overclaim": "Sliding from 'information about a person persists' to 'the person persists'."
+    },
+    "emotion": {
+      "mapping_status": "no_mapping",
+      "confidence": "high",
+      "operations": [],
+      "why_this_status": "The node contains no affect, valence, motivation, or emotional-state machinery. The scalar N_S is not an emotional variable and must not be treated as one.",
+      "what_would_verify_it": [
+        "Nothing in this node; a different node would be required"
+      ],
+      "nearest_overclaim": "Reading 'identity fixed point' as emotional continuity or comfort, which the text does not claim."
+    },
+    "logic": {
+      "mapping_status": "native_operation",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Consistency check of the conditional",
+          "symbol_or_equation": "premises entail dI_total/dt = 0 (ALGEBRAIC_OR_FINITE_MODEL)",
+          "input": "stated premises and displayed form",
+          "transformation": "Z3 satisfiability or Lean proof",
+          "output": "consistency verdict",
+          "invariant_or_constraint": "non-contradiction",
+          "boundary_conditions": [
+            "only under the specified premises, which are not given in full here"
+          ],
+          "domain_and_scale": "formal verification of the conditional",
+          "source_quote": "Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges."
+        },
+        {
+          "name": "Consequence enumeration (if BC7 fails)",
+          "symbol_or_equation": "not-BC7 implies souls annihilable, identity contingent, resurrection impossible, omniscience fails",
+          "input": "negation of the conservation claim",
+          "transformation": "modus tollens / downstream propagation",
+          "output": "set of framework consequences",
+          "invariant_or_constraint": "stated logical dependency, not physical entailment",
+          "boundary_conditions": [
+            "consequences are internal to the framework's premises"
+          ],
+          "domain_and_scale": "framework-internal implication",
+          "source_quote": "**If [[064_BC7_Information-Conservation|BC7]] fails:**\n- Souls can be annihilated (permanent death possible)"
+        }
+      ],
+      "why_this_status": "Logic can check that the stated consequences follow from the framework's premises and that the formal encoding is consistent. It cannot establish that the premises are true.",
+      "what_would_verify_it": [
+        "Publication of the exact premise set fed to Z3/Lean",
+        "Checking that the 'if BC7 fails' consequences are genuine logical consequences rather than rhetorical associations"
+      ],
+      "nearest_overclaim": "Treating 'BC7 fails implies the black hole information paradox is real' as a logical entailment; the two claims are independent."
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      {
+        "from": "mathematics (dN_S/dt = 0)",
+        "to": "physics (conserved charge / baryon number)",
+        "statement": "N_S is presented as a conserved quantum number",
+        "status": "formal_analogue"
+      },
+      {
+        "from": "physics (unitarity, no-hiding theorem)",
+        "to": "theology (resurrection as error correction)",
+        "statement": "Death-related body decay is treated as a correctable error on encoded logical soul information",
+        "status": "interpretive_bridge"
+      },
+      {
+        "from": "mathematics (Kolmogorov invariance up to additive constant)",
+        "to": "consciousness (soul identity survives transformation)",
+        "statement": "the compressed soul description persists",
+        "status": "structural_correspondence"
+      }
+    ],
+    "proposed_bridges": [
+      {
+        "bridge": "chi-field mapped to a physical field with a Lagrangian",
+        "premise_needed": "a written action and conjugate observables for chi(x,t)"
+      },
+      {
+        "bridge": "soul mapped to a logical qubit in a QEC code",
+        "premise_needed": "an explicit code and noise model, plus a decoder"
+      },
+      {
+        "bridge": "N_S conservation mapped to a Noether charge",
+        "premise_needed": "the claimed soul-identity symmetry must be a symmetry of a defined action"
+      }
+    ],
+    "conflicts": [
+      {
+        "conflict": "'Information is preserved; black holes are scramblers' assumes a closed system, while 'soul information encoded in environment/chi-field correlations' imports an open subsystem. The note never fixes the system boundary (closed versus open) for which dI_total/dt = 0 holds.",
+        "severity": "medium"
+      },
+      {
+        "conflict": "Von Neumann entropy constant under unitary evolution is stated alongside a claim of death-as-transformation; unitary evolution is reversible but no measurement or post-selection map is given for the decoupling step.",
+        "severity": "medium"
+      },
+      {
+        "conflict": "'Guarantees' (fixed point under all physical transformations) exceeds what the mathematics supports; a fixed point requires a specified map.",
+        "severity": "high"
+      }
+    ],
+    "missing_definitions": [
+      "chi-field (chi(x,t))",
+      "Psi_soul",
+      "N_S beyond 'unique identifier from D-108'",
+      "terminal observer",
+      "information category (objects and morphisms not defined)",
+      "'soul-identity invariance' symmetry"
+    ],
+    "priority_tests": [
+      "Define chi-field dynamics and check whether N_S is conserved by them",
+      "State the system boundary for dI_total/dt = 0 and check consistency with the black-hole discussion",
+      "Publish the full Z3/Lean premise set for the ALGEBRAIC_OR_FINITE_MODEL screen",
+      "Test whether the 'fixed point' claim holds for any concrete transformation set from BC8"
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "Conservation constraint on a claimed soul-number: dN_S/dt = 0 with Psi_soul = f(chi(x,t); N_S)",
+    "operation_badges": [
+      "conservation_law",
+      "zero_derivative",
+      "formal_analogue",
+      "interpretive_bridge",
+      "framework_boundary"
+    ],
+    "warning_badges": [
+      "undefined_chi_field",
+      "system_boundary_unfixed",
+      "analogy_dressed_as_theorem",
+      "no_observable_stated",
+      "noether_claim_unproved",
+      "lean_z3_consistency_not_truth"
+    ],
+    "one_sentence_boundary": "This node asserts, but does not physically derive, that soul-identifying information is conserved; the physics and mathematics quoted are real analogues, and the load-bearing soul claims rest on the admitted root God plus an undefined chi-field."
+  },
+  "focus_findings": {
+    "distinctions_preserved": {
+      "native_science": "Only the quoted literature physics (unitarity, Liouville, Braunstein-Pati no-hiding) is native; all soul application is not.",
+      "mathematics": "dN_S/dt = 0, Kolmogorov additive invariance, and category isomorphism are native mathematics; Z3/Lean checks consistency, not truth.",
+      "formal_analogy": "'BC7 as Liouville', 'Noether's theorem analog', and 'N_S like baryon number' are analogy or analogue, explicitly labeled in places.",
+      "structural_correspondence": "Term transfer of 'conserved', 'fixed point', and 'volume' with the named invariant N_S, but no defined map.",
+      "interpretive_bridge": "Resurrection as error correction; death as decoupling; soul information in chi-correlations — requires the theological premise (God as admitted root).",
+      "theology": "'The terminal observer preserves all information' and 'God's omniscience' are theological claims, not derivable here."
+    },
+    "equations_treated_as_claims": {
+      "dI_total/dt = 0": "Claim, not established: no system boundary or total-information observable is defined.",
+      "dN_S/dt = 0": "Claim by assertion; N_S is defined only as 'unique identifier of soul'.",
+      "Psi_soul = f(chi(x,t); N_S)": "Structural placeholder; f and chi are undefined.",
+      "S = -Tr(rho ln rho) constant under U": "True physics, but only for closed unitary systems.",
+      "K(x) invariant up to additive constant": "True mathematics; it does not bear on the persistence of a person."
+    },
+    "five_most_important_things_not_asked": [
+      {
+        "item": "The failure-consequence list does the real argumentative work: BC7 is defended by what breaks without it (annihilation, resurrection impossibility, omniscience failure), which is a coherence motive, not evidence.",
+        "location": "Governing Questions 3, 'What breaks if this atom is false'",
+        "why_it_matters": "Makes visible that the node's force is framework-coherence pressure; downstream nodes inherit this as if it were warrant."
+      },
+      {
+        "item": "The node openly names God as the admitted root and disclaims neutral-domain discovery, which constrains how any physics in it may be read.",
+        "location": "Canon Boundary callout and Section 2.3",
+        "why_it_matters": "Sets the honest ceiling on the physics lens and prevents citing BC7 as secular evidence."
+      },
+      {
+        "item": "The recovered math ledger equations (Psi_soul = f(chi(x,t); N_S); dN_S/dt = 0) are marked as a candidate for exact algebraic testing only after definitions and assumptions are recovered.",
+        "location": "Audited Math Ledger Equations, Screening Note",
+        "why_it_matters": "Admits the definitions are missing, which is the single most actionable repair item for this node."
+      },
+      {
+        "item": "The Black Hole Information Paradox is treated as a shared battleground: 'If BC7 fails ... the black hole information paradox is real (physics in crisis).'",
+        "location": "Governing Questions 3 bullet list",
+        "why_it_matters": "Couples a theology-adjacent node to a live physics controversy and risks borrowing the 2004-present consensus as support for a soul claim."
+      },
+      {
+        "item": "Recovery-supplied crosswalk fields (legacy ID AX-064, math ledger 064, screening lane, test route) are explicitly flagged as not production-confirmed here.",
+        "location": "Section 0C",
+        "why_it_matters": "Provenance is partly provisional; any citation of the Z3/Lean route should carry this caveat."
+      }
+    ],
+    "notes": [
+      "NOTE: 'conserved' is used in three registers here — physics (real), algebraic (dN_S/dt = 0), and theological (souls not annihilated). Check whether other BC-series nodes split them cleanly; the pattern risks equivocation across the chain.",
+      "NOTE: The chi-field appears as a soul substrate here but is undefined; expect it to be load-bearing in BC8 (Voluntary Coupling) and check whether BC8 supplies the missing dynamics.",
+      "NOTE: 'Resurrection as error correction' is a strong candidate pattern shared with later nodes; track whether any node supplies an actual code, noise model, or decoder, without which it stays interpretive_bridge everywhere.",
+      "NOTE: Contradiction risk — the same node asserts a closed system for dI_total/dt = 0 and an open system (information escaping into environment correlations) for the soul. Worth flagging in the crosswalk for the corpus's system-boundary conventions.",
+      "NOTE: Source worth checking — Braunstein and Pati (2007) no-hiding theorem is correctly characterized; it is the strongest real-physics anchor in the node and could be cited honestly if separated from the soul claim."
+    ],
+    "processes": [
+      {
+        "process": "PROCESS: A soul decouples from a body at death; its identifying configuration continues while its form changes.",
+        "closest_physics_or_math": "Unitary evolution with |psi(t)> = U(t)|psi(0)>, U-dagger U = I — an invertible map that preserves the norm: the state changes but the information is recoverable.",
+        "closest_theological": "Death and resurrection: the person is transformed and not annihilated, with identity held by God.",
+        "rung": "PARALLEL — same step order (state, then transformation, then recovered state), but chi-field dynamics are unspecified, so there is no checkable prediction on both sides."
+      },
+      {
+        "process": "PROCESS: Disordered body decay is treated as noise corrected by an encoder that restores the original soul information.",
+        "closest_physics_or_math": "Quantum error correction: encoding into a code subspace, syndrome measurement, and a recovery map R composed with N composed with E approximately equal to I.",
+        "closest_theological": "Resurrection as restoration of the person by divine action from preserved identity.",
+        "rung": "ANALOGY — the vocabulary matches, but no code, noise model, or decoder is given and nothing is predicted."
+      },
+      {
+        "process": "PROCESS: Information seemingly lost from a subsystem reappears in subsystem-environment correlations rather than vanishing.",
+        "closest_physics_or_math": "No-hiding theorem (Braunstein and Pati 2007): information removed from a subsystem must appear in correlations.",
+        "closest_theological": "God's omniscience retaining what creatures lose; nothing falls out of the divine register.",
+        "rung": "PARALLEL — same steps (loss from subsystem, then relocation to correlations), but there is no checkable theological prediction; the soul extension is interpretive."
+      }
+    ]
+  },
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "011_BC7_Information_Conservation.md",
+  "source_hash": "d1f96254ee19b1d02c6bffc92c285417c17d479e39d4f9b3add361f607a73507",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}

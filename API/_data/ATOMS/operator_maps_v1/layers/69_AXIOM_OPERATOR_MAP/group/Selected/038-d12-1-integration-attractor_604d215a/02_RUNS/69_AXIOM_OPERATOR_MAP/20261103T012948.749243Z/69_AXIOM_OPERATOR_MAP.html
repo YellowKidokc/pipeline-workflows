@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: D12.1 — Integration Attractor</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: D12.1</h1>
+<p>&gt; Source <code>038_D12_1_Integration_Attractor.md</code> · SHA-256 <code>604d215a09d32b85357aa9b570cb4f335349a5011e7535aae50eb72916c29898</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>Defines a high-coherence fixed point A+ = {x : Φ(x) = Φmax} of a scalar coherence field on a metric space, with logistic dynamics dΦ/dt = σγ(Φmax−Φ)Φ for σ = +1 having global asymptotic stability at Φmax and transcritical bifurcation at σ = 0. The node labels Φmax as &#x27;heaven&#x27; and reads σ = 0 as a moral decision point; the mathematics is internally well-formed (Lean/Z3 candidate), but the physical and theological identifications are interpretive bridges, not established operations.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The ODE is a valid logistic/carrying-capacity model, but the node supplies no state space for a physical system, no observable identified with Φ, no units, no scale, and no proposed measurement. Φ is described as &#x27;coherence&#x27; with no operational definition. Thermodynamic and Logos-Field framing in §2.4 is verbal, not a measured free-energy relation.</li>
+</ul>
+<h4>Logistic coherence growth</h4>
+<ul>
+<li>Symbol/equation: <code>dΦ/dt = +γ(Φmax − Φ)Φ</code></li>
+<li>Input: scalar coherence Φ in (0, Φmax)</li>
+<li>Transformation: autonomous first-order ODE with carrying capacity Φmax</li>
+<li>Output: Φ(t) monotonically increasing to Φmax</li>
+<li>Invariant/constraint: 0 &lt; Φ &lt; Φmax; γ &gt; 0; σ = +1</li>
+<li>Domain/scale: scalar ODE on 1D state space; no units, no calibrated scale, no observable σ field</li>
+<li>Source quote: “$$\frac{d\Phi}{dt} = +\gamma \cdot (\Phi_{\max} - \Phi) \cdot \Phi$$”</li>
+</ul>
+<h4>Lyapunov stability certificate</h4>
+<ul>
+<li>Symbol/equation: <code>V(Φ) = −ln(Φ/Φmax) + Φ/Φmax − 1; dV/dt = −γ(Φmax−Φ)^2/Φmax ≤ 0</code></li>
+<li>Input: Φ in (0, Φmax)</li>
+<li>Transformation: evaluate V and its Lie derivative along flow</li>
+<li>Output: non-increasing V, strict decrease off equilibrium</li>
+<li>Invariant/constraint: V ≥ 0 with equality only at Φmax</li>
+<li>Domain/scale: mathematical certificate only; no measurement protocol for V</li>
+<li>Source quote: “$$= -\gamma \cdot \frac{(\Phi_{\max} - \Phi)^2}{\Phi_{\max}} \leq 0$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating &#x27;thermodynamically permitted because the soul-system is open to the Logos Field&#x27; as established physics; openness permits local entropy decrease but does not establish the soul-system or the Logos Field.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> Definitions, Lyapunov function, transcritical normal form, and LaSalle argument are standard and check the described claims in 1D. The note itself flags Z3/Lean tractability. Two gaps: existence of A+ requires Φmax to be attained on M (not shown), and the &#x27;Morse function&#x27; remark in §2.4 is loose (Φmax is a maximum, identified as index 0 for the inverted potential, but no nondegeneracy check).</li>
+</ul>
+<h4>Attractor set definition</h4>
+<ul>
+<li>Symbol/equation: <code>A+ := {x ∈ M : Φ(x) = Φmax}</code></li>
+<li>Input: metric space (M, d), function Φ: M → [0, Φmax]</li>
+<li>Transformation: level-set extraction at maximum</li>
+<li>Output: subset A+ ⊆ M</li>
+<li>Invariant/constraint: requires Φ bounded above by Φmax</li>
+<li>Domain/scale: arbitrary metric space; note does not specify M</li>
+<li>Source quote: “$$\mathcal{A}^+ := \{x \in \mathcal{M} : \Phi(x) = \Phi_{\max}\}$$”</li>
+</ul>
+<h4>Global asymptotic stability via Lyapunov/LaSalle</h4>
+<ul>
+<li>Symbol/equation: <code>λ = −γΦmax &lt; 0; dV/dt ≤ 0; LaSalle&#x27;s Invariance Principle</code></li>
+<li>Input: ODE with γ &gt; 0, σ = +1, Φ0 ∈ (0, Φmax)</li>
+<li>Transformation: linearization + Lyapunov argument + LaSalle</li>
+<li>Output: all trajectories converge to Φmax</li>
+<li>Invariant/constraint: Φ0 strictly inside (0, Φmax)</li>
+<li>Domain/scale: 1D autonomous ODE</li>
+<li>Source quote: “By LaSalle&#x27;s Invariance Principle, all trajectories in $(0, \Phi_{\max})$ converge to $\Phi_{\max}$.”</li>
+</ul>
+<h4>Transcritical bifurcation at σ = 0</h4>
+<ul>
+<li>Symbol/equation: <code>dΦ/dt = σγΦmaxΦ − σγΦ^2</code></li>
+<li>Input: bifurcation parameter σ</li>
+<li>Transformation: normal-form reduction near σ = 0</li>
+<li>Output: exchange of stability between Φ = 0 and Φ = Φmax</li>
+<li>Invariant/constraint: γ, Φmax fixed; σ crosses zero</li>
+<li>Domain/scale: 1D normal form</li>
+<li>Source quote: “The destiny equation exhibits a <strong>transcritical bifurcation</strong> at $\sigma = 0$”</li>
+</ul>
+<h4>Exponential convergence bound</h4>
+<ul>
+<li>Symbol/equation: <code>|Φ(t) − Φmax| ≤ |Φ0 − Φmax|·e^{−γΦmax t}</code></li>
+<li>Input: Φ0 near Φmax</li>
+<li>Transformation: Gronwall-type bound from linearization</li>
+<li>Output: exponential decay of distance to Φmax</li>
+<li>Invariant/constraint: local (near attractor) only</li>
+<li>Domain/scale: local neighborhood</li>
+<li>Source quote: “$$|\Phi(t) - \Phi_{\max}| \leq |\Phi_0 - \Phi_{\max}| \cdot e^{-\gamma \Phi_{\max} t}$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Calling Φ a &#x27;Morse function&#x27; without checking nondegeneracy of critical points, and treating the &#x27;contractible basin&#x27; theorem as proved when no proof is given in the node.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>structural_correspondence</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The node explicitly marks &#x27;heaven&#x27; in the definition gloss but §7 says &#x27;Admitted bridges: None,&#x27; producing a controlled equivocation between a mathematical fixed point and an eschatological referent. This is a labeled structural correspondence in vocabulary, not a semantics-native operation; term-by-term mapping is named (&#x27;coherence&#x27; ↔ &#x27;Φ&#x27;, &#x27;heaven&#x27; ↔ &#x27;Φmax&#x27;) but the invariant is only the shared maximality, not an established referent.</li>
+</ul>
+<h4>Definition-binding (label-to-formal-object)</h4>
+<ul>
+<li>Symbol/equation: <code>A+ ↦ &#x27;Integration Attractor&#x27; ↦ &#x27;heaven&#x27;</code></li>
+<li>Input: formal object A+ and natural-language glosses</li>
+<li>Transformation: layered labeling</li>
+<li>Output: a term used as definition, then reused as theological signifier</li>
+<li>Invariant/constraint: each label change must be flagged; note flags bridges as candidate only</li>
+<li>Domain/scale: terminology across §1, §2.3, §7</li>
+<li>Source quote: “Integration attractor defined — the high-coherence fixed point (heaven).”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading &#x27;(heaven)&#x27; in the formal definition as establishing an identity rather than a labeled gloss.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The symbol Φ and phrase &#x27;integration&#x27; evoke Integrated Information Theory, but no bridge premise is given; the node does not measure, define, or operationalize consciousness. The bridge would require an explicit premise &#x27;Φ_D12.1 = Φ_IIT&#x27; (or similar), which is absent and would need independent warrant.</li>
+</ul>
+<h4>Coherence-as-consciousness bridge</h4>
+<ul>
+<li>Symbol/equation: <code>Φ (described as &#x27;high-Φ fixed point&#x27;) → consciousness/integration</code></li>
+<li>Input: scalar Φ</li>
+<li>Transformation: interpretation of Φ as a measure of integrated consciousness</li>
+<li>Output: claim that Φmax corresponds to maximal conscious integration</li>
+<li>Invariant/constraint: requires an additional premise identifying Φ with a consciousness measure (e.g., IIT&#x27;s Φ)</li>
+<li>Domain/scale: none specified</li>
+<li>Source quote: “high-Φ fixed point”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Taking the symbol Φ and the word &#x27;integration&#x27; as evidence of an IIT-style consciousness mapping.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> Emotion is not modeled: σ is a sign parameter, and &#x27;moral orientation&#x27; is read theologically, not affectively. The bridge would require a premise tying σ to volition or affect, which is not provided; the node itself warns against reducing the person to the scalar Φ.</li>
+</ul>
+<h4>σ = 0 as &#x27;decision point&#x27;</h4>
+<ul>
+<li>Symbol/equation: <code>σ ∈ {−1, +1}, σ = 0 bifurcation</code></li>
+<li>Input: moral sign parameter σ</li>
+<li>Transformation: sign choice determines attractor</li>
+<li>Output: trajectory captured by integration or fragmentation attractor</li>
+<li>Invariant/constraint: σ is a discrete sign, not a continuous affective variable; &#x27;no neutral position&#x27; is asserted</li>
+<li>Domain/scale: no person-level or affective scale specified</li>
+<li>Source quote: “The bifurcation at $\sigma = 0$ represents the <strong>decision point</strong>”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating σ = 0 &#x27;decision point&#x27; as a model of moral or emotional choice rather than a normal-form label.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The node contains genuine formal implications and case analysis, testable as a conditional in Lean/Z3. Logic verifies the conditional and its consistency; it does not verify that σ exists as a physical or moral parameter, that Φmax is attained, or that the whole node is true.</li>
+</ul>
+<h4>Conditional derivation of stability</h4>
+<ul>
+<li>Symbol/equation: <code>σ = +1 ∧ γ &gt; 0 ∧ Φ0 ∈ (0, Φmax) ⟹ lim Φ(t) = Φmax</code></li>
+<li>Input: premises on σ, γ, Φ0, and ODE form</li>
+<li>Transformation: implication via linearization + Lyapunov</li>
+<li>Output: convergence conclusion</li>
+<li>Invariant/constraint: conditional; premises are hypotheses, not established truths</li>
+<li>Domain/scale: formal conditional</li>
+<li>Source quote: “For $\sigma = +1$ and initial condition $\Phi_0 \in (0, \Phi_{\max})$, the Integration Attractor $\Phi_{\max}$ is globally asymptotically stable.”</li>
+</ul>
+<h4>Bifurcation exhaustive-case reasoning</h4>
+<ul>
+<li>Symbol/equation: <code>σ &gt; 0 / σ &lt; 0 / σ = 0 cases</code></li>
+<li>Input: sign of σ</li>
+<li>Transformation: case split over σ</li>
+<li>Output: stability classification of Φ = 0 and Φ = Φmax</li>
+<li>Invariant/constraint: the classification is consistent with the normal form</li>
+<li>Domain/scale: 1D normal form</li>
+<li>Source quote: “- For $\sigma &gt; 0$: $\Phi_{\max}$ is stable, $\Phi = 0$ is unstable - For $\sigma &lt; 0$: $\Phi_{\max}$ is unstable, $\Phi = 0$ is stable”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading a passing Z3/Lean check as evidence that the physical and theological interpretations are warranted.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>Φ (math: bounded scalar on metric space) ↔ &#x27;coherence&#x27; (semantic) ↔ &#x27;heaven&#x27; (eschatological gloss) — sequential label extension, not identity</li>
+<li>σ ∈ {±1} (math: sign parameter) ↔ moral orientation (theological interpretation, §2.4)</li>
+<li>γ (math: rate constant) ↔ &#x27;growth&#x27; of coherence (thermodynamic interpretation in §2.4, not measured)</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>Logistic ODE (§2.4) ↔ &#x27;open soul-system coupled to Logos Field&#x27; — requires a premise identifying open thermodynamic systems with soul-systems and coupling to χ</li>
+<li>Φ ↔ IIT-style integrated information φ — requires explicit identity premise, absent</li>
+<li>σ = 0 bifurcation ↔ &#x27;decision point&#x27; — requires premise linking σ-crossing to moral volition</li>
+<li>V(Φ) ↔ free energy F = −k_B T ln Z(Φ) — requires the identification of the Lyapunov function with free energy, absent in the note</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>§1 Formal Definition glosses &#x27;heaven&#x27; inside the definition, while §7 lists &#x27;Admitted bridges: None&#x27; — operating conflict in warrant; a reader can mistake a labeled gloss for an admitted identity</li>
+<li>§2.4 calls the system &#x27;thermodynamically permitted because the soul-system is open&#x27; but no entropy budget or coupling term is written; the openness permission is necessary but not sufficient</li>
+<li>The &#x27;Morse function&#x27; claim requires nondegeneracy of critical points, contradicting the flat, degenerate form of Φmax−Φ dynamics at Φmax when σ changes sign there</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>Metric space M and its elements (souls? persons? states?) — not specified</li>
+<li>Observable (or behavioral) counterpart of Φ and a measurement scale</li>
+<li>&#x27;Coherence&#x27; — no operational definition, only &#x27;high-Φ&#x27; gloss</li>
+<li>&#x27;Soul-system&#x27; and &#x27;Logos Field χ&#x27; coupling terms — referenced but not defined in this node</li>
+<li>σ — what determines its value, and whether it can change over time</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>Lean/Z3: prove the conditional (σ=+1 ⟹ global asymptotic stability) and exhibit the transcritical normal form equivalence</li>
+<li>Check attainment of Φmax on M (a tightness/compactness argument or explicit assumption)</li>
+<li>Construct a countermodel showing the node&#x27;s claims fail for σ = −1 in the same ODE family</li>
+<li>Operationalize Φ independently of the framework and fit logistic dynamics to a real system before any physical claim is made</li>
+<li>Test whether the free-energy interpretation §2.4 is logically compatible with the Lyapunov form — the two have different signs/invariances unless additional structure is added</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Defines a stable fixed point A+ = {Φ = Φmax} of a logistic coherence flow and proves (conditionally, for σ = +1) global asymptotic convergence, with σ = 0 as a transcritical bifurcation.</li>
+<li>Operation badges: ODE_FIXED_POINT, LYAPUNOV_STABILITY, TRANSVERSAL_BIFURCATION, GLOSS_HEAVEN, BRIDGE_NONE_ADMITTED</li>
+<li>Warning badges: SCALAR_OVER_PERSON, Φ_IDENTITY_UNSTATED, OPENNESS_NOT_SUFFICIENT, MORSE_DEGENERACY_UNCHECKED, THERMO_BRIDGE_VERBAL</li>
+<li>Boundary: The node is a well-formed formal conditional about one scalar ODE; it does not define a physical system, an observable for Φ, a consciousness measure, an affective variable, or the theological referent &#x27;heaven,&#x27; all of which are labeled glosses or claimed bridges with no admitted warrant in this node.</li>
+</ul></body></html>

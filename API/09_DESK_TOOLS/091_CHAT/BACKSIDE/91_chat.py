@@ -26,9 +26,14 @@ TEXT = {".txt", ".md", ".csv", ".json", ".xml", ".html", ".htm", ".py", ".lean",
 
 def system_message() -> str:
     p = HERE / "templates" / "chat_system.txt"
-    if p.exists():
-        return p.read_text(encoding="utf-8").strip()
-    return "You are a helpful research assistant."
+    station_message = p.read_text(encoding="utf-8").strip() if p.exists() else "You are a helpful research assistant."
+    config = HERE.parents[2] / "_system" / "config"
+    posture = "\n\n".join(
+        path.read_text(encoding="utf-8-sig").strip()
+        for path in (config / "THEOPHYSICS_WORK_COVENANT.md", config / "AI_WORKING_POSTURE.md")
+        if path.is_file()
+    )
+    return posture + "\n\n" + station_message if posture else station_message
 
 
 def inputs() -> list[Path]:

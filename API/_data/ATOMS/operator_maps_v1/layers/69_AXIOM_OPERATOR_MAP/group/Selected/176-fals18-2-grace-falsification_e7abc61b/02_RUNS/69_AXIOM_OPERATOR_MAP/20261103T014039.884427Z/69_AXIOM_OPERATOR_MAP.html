@@ -1,0 +1,211 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: FALS18.2 — Grace Falsification</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: FALS18.2</h1>
+<p>&gt; Source <code>176_FALS18_2_Grace_Falsification.md</code> · SHA-256 <code>e7abc61b761b3d0bae7c60e01bb2c5b01a5422e9f037168504c84e618bc9e4bc</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>A falsification-clause node: it defines a scalar chi-field with internal relaxation dynamics plus an external forcing term G_ext, then declares the framework falsified if chi increases while G_ext = 0. The mathematics is a coherent reduced-order dynamical model (double-well potential, damping, noise, barrier-crossing work); its physical and theological referents (a measurable chi, a divine source term) are asserted, not established. Its load-bearing content is a consistency condition on the framework&#x27;s own model, plus named experimental protocols that are currently unrun.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The displayed equations are structurally legitimate stochastic-dynamics and energy-accounting statements and are internally consistent as a reduced model, but the node supplies no state-space ontology, no units, no measured observable, no scale, and no performed test. Nothing identifies χ with a physical field, and no experiment is reported. This is a model, not an instantiated physics claim.</li>
+</ul>
+<h4>Overdamped relaxation of a driven scalar field</h4>
+<ul>
+<li>Symbol/equation: <code>dχ/dt = -γχ - V&#x27;(χ) + G_ext(t) + η(t)</code></li>
+<li>Input: Initial field value χ0, potential V with double well (ego minimum χ_low, grace minimum χ_high), damping coefficient γ&gt;0, forcing history G_ext(t), zero-mean noise η(t)</li>
+<li>Transformation: Deterministic relaxation toward the nearest well plus noise-driven fluctuation and external work; expectation obeys d⟨χ⟩/dt = -(γ+k)(⟨χ⟩ - k χ_low/(γ+k))</li>
+<li>Output: Trajectory χ(t); time-asymptotic value; basin occupancy; escape statistics</li>
+<li>Invariant/constraint: With G_ext = 0, ⟨χ⟩ is monotone toward the ego-basin steady state k χ_low/(γ+k); it cannot cross to χ_high</li>
+<li>Domain/scale: Abstract scalar order parameter; no units, no identification of χ with any measured quantity, no spatial extent or time scale given</li>
+<li>Source quote: “If χ increases without external input, the framework fails.”</li>
+</ul>
+<h4>Barrier-crossing work requirement</h4>
+<ul>
+<li>Symbol/equation: <code>W_ext = ∫ G_ext(χ&#x27;) dχ&#x27; ≥ ΔV = V(χ_barrier) - V(χ_low)</code></li>
+<li>Input: Potential barrier height ΔV, forcing profile G_ext along χ</li>
+<li>Transformation: Energy accounting: d/dt(½χ̇² + V) = -γχ̇² + G_ext χ̇, integrated from χ_low to χ_high</li>
+<li>Output: Minimum external work needed for basin transition</li>
+<li>Invariant/constraint: Dissipation term -γ∫χ̇²dt ≥ 0 always subtracts, so external work must exceed ΔV</li>
+<li>Domain/scale: Same abstract chi-field; barrier height is a modelling parameter, not a measured energy</li>
+<li>Source quote: “At minimum, grace must overcome the potential barrier: W_ext ≥ ΔV &gt; 0”</li>
+</ul>
+<h4>Fluctuation-dissipation bound on spontaneous escape</h4>
+<ul>
+<li>Symbol/equation: <code>⟨η(t)η(t&#x27;)⟩ = 2γk_BT δ(t-t&#x27;); P(χ_high) ∝ exp(-(V(χ_high)-V(χ_low))/k_BT)</code></li>
+<li>Input: Temperature T, damping γ, barrier ΔV</li>
+<li>Transformation: Noise variance is tied to dissipation; escape probability is Arrhenius-suppressed</li>
+<li>Output: Exponentially small probability of fluctuation-driven crossing that is not sustained</li>
+<li>Invariant/constraint: For ΔV ≫ k_BT the escape probability is exponentially small; noise alone gives no sustained force</li>
+<li>Domain/scale: Analogically imported thermodynamics; k_BT and T have no specified referent in the chi-field</li>
+<li>Source quote: “Therefore, fluctuations cannot produce sustained high chi.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading &#x27;chi relaxes to the ego-basin without external input&#x27; as an established physical law, when it is a modeling consequence of a hand-chosen double-well and linear damping with an unidentified order parameter.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The derivations are valid given their stated premises: linear-ODE closure, energy accounting, Arrhenius law, and a contrapositive falsification schema. Native mathematics is appropriate here — the claims are about the model&#x27;s own consistency. Note that formal validity says nothing about whether χ or G_ext exist.</li>
+</ul>
+<h4>Expectation closure of a Langevin-type ODE</h4>
+<ul>
+<li>Symbol/equation: <code>d⟨χ⟩/dt = -(γ+k)⟨χ⟩ + k χ_low  ⇒  ⟨χ(t)⟩ = ⟨χ⟩_ss + (χ0 - ⟨χ⟩_ss)e^{-(γ+k)t}</code></li>
+<li>Input: χ0, γ, k, χ_low</li>
+<li>Transformation: Take expectation, impose zero-mean noise and quadratic expansion of V&#x27;, solve linear ODE</li>
+<li>Output: Closed-form monotone relaxation, steady state ⟨χ⟩_ss = k χ_low/(γ+k)</li>
+<li>Invariant/constraint: Sign of d⟨χ⟩/dt is fixed by sign of (⟨χ⟩_ss - ⟨χ⟩); no crossing to χ_high for G_ext = 0</li>
+<li>Domain/scale: Real scalar; no scale claimed</li>
+<li>Source quote: “Without external input, chi relaxes to ego-basin, never crosses to grace-basin.”</li>
+</ul>
+<h4>Necessity implication (contrapositive falsification test)</h4>
+<ul>
+<li>Symbol/equation: <code>∀t: dχ/dt &gt; 0 ⇒ G_ext(t) &gt; 0; violation ⇒ framework falsified</code></li>
+<li>Input: Trajectories, forcing history</li>
+<li>Transformation: Universal implication check; a single counterexample refutes</li>
+<li>Output: Boolean pass/fail</li>
+<li>Invariant/constraint: One counterexample suffices; this is a falsifiability claim, not a proof of the antecedent</li>
+<li>Domain/scale: Formal logic applied to a model</li>
+<li>Source quote: “The grace necessity condition states: $$\forall t: \frac{d\chi}{dt} &gt; 0 \implies G_{\text{ext}}(t) &gt; 0$$”</li>
+</ul>
+<h4>Falsification functor to Bool</h4>
+<ul>
+<li>Symbol/equation: <code>F_G: Dynamics → Bool, F_G(χ̇&gt;0, G_ext=0) = False</code></li>
+<li>Input: Pair (sign of dχ/dt, G_ext)</li>
+<li>Transformation: Functorial map from dynamics category to truth values</li>
+<li>Output: Truth value</li>
+<li>Invariant/constraint: Composition-preserving only if Morphisms in Dynamics are honestly specified (the node does not specify them beyond &#x27;causal relations&#x27;)</li>
+<li>Domain/scale: Category theory; light formal dressing rather than a load-bearing construction</li>
+<li>Source quote: “maps chi dynamics to truth values: $$\mathcal{F}_G(\dot{\chi} &gt; 0, G_{\text{ext}} = 0) = \text{False (framework fails)}$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Presenting &#x27;the grace necessity condition&#x27; as if violation is a live physical possibility rather than a statement about a model that already assumes the answer; the conditional is near-tautological given the forcing term&#x27;s definition.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>structural_correspondence</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> There is an explicit term-by-term renaming (grace/ego/salvation-effort into forcing/well/basin), which is a real correspondence at the level of vocabulary roles. But the named invariant is only &#x27;the implication must hold,&#x27; and the analogy is presented without a semantic theory; hence correspondence, not native.</li>
+</ul>
+<h4>Definition-by-negation / falsification clause</h4>
+<ul>
+<li>Symbol/equation: <code>&#x27;If χ increases without external input, the framework fails.&#x27;</code></li>
+<li>Input: A candidate framework statement</li>
+<li>Transformation: Encode the framework&#x27;s failure condition as a first-class formal object</li>
+<li>Output: A bounded claim with named kill condition</li>
+<li>Invariant/constraint: The failure condition must be decidable in principle for the clause to do work</li>
+<li>Domain/scale: Prose of the atom; whole document</li>
+<li>Source quote: “If χ increases without external input, the framework fails.”</li>
+</ul>
+<h4>Terminological mapping (grace → G_ext, ego → χ_low, grace-state → χ_high)</h4>
+<ul>
+<li>Symbol/equation: <code>G_ext ≙ grace; χ_low ≙ ego state; χ_high ≙ grace state; &#x27;Pelagianism&#x27; ≙ (G_ext=0 AND dχ/dt&gt;0)</code></li>
+<li>Input: Theological vocabulary</li>
+<li>Transformation: Substitution into dynamical-model roles</li>
+<li>Output: A bilingual vocabulary table</li>
+<li>Invariant/constraint: Mapping must be one-to-one on the roles used, and stated as convention not identity</li>
+<li>Domain/scale: Lexical/semantic</li>
+<li>Source quote: “Similarly, the chi-field in a &quot;fallen&quot; environment has natural tendency toward $\chi_{\text{low}}$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating the grace/forcing renaming as a definition rather than a stipulation; the text elsewhere admits it is an analogy, so equal-weight use of both registers invites slippage.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The node posits a chi-field with an &#x27;ego state&#x27; and a &#x27;grace state&#x27; but provides no phenomenology, no first-person report, no access/global-workspace or integration measure, and no subject. &#x27;Ego-state&#x27; is a thermodynamic basin, not a conscious state; no operation on experience is defined. Manufacturing a mapping here would require premises not in the note.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading Protocol 1&#x27;s &#x27;experienced meditators&#x27; as evidence that chi tracks consciousness, when meditators are only a convenience population chosen for supposed elevated chi.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The receptivity function f is the only candidate for an affective/volitional variable, and it is undefined, unmeasured, and scalar. Any bridge from f to a felt state requires an added philosophical premise (that receptivity is a measurable affective disposition) that the note does not supply. Per rule 9 the scalar is not a person.</li>
+</ul>
+<h4>Ego-basin confinement / receptivity gating</h4>
+<ul>
+<li>Symbol/equation: <code>G_ext = G0 · Θ(t - t_encounter) · f(receptivity)</code></li>
+<li>Input: Encounter time t_encounter, receptivity state f</li>
+<li>Transformation: Grace forcing switches on at encounter and is scaled by a receptivity function</li>
+<li>Output: Effective forcing magnitude</li>
+<li>Invariant/constraint: f is a human factor but G0 and the event are external; grace &#x27;is not created by the subject&#x27;</li>
+<li>Domain/scale: Unspecified; scalar but not thereby a measure of feeling</li>
+<li>Source quote: “where: - $G_0$ = grace magnitude (divine parameter) - $\Theta$ = Heaviside step function (grace begins at encounter) - $f$ = receptivity function (human cooperation)”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> &#x27;Ego-state&#x27; functioning as a stand-in for sin, pride, or low spiritual affect, which imports moral psychology into a dynamical variable without argument.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The contrapositive structure is clean and the blast-radius reasoning is a legitimate dependency audit. Z3 or Lean checking this would only confirm what is already visible: the conditional is consistent. Note that the implication is nearly definitional, since G_ext enters as the sole positive forcing term, so its falsifiability rests entirely on whether G_ext can be detected independently.</li>
+</ul>
+<h4>Falsification via contradiction</h4>
+<ul>
+<li>Symbol/equation: <code>Framework ⊢ (χ̇&gt;0 ⇒ G_ext&gt;0). Observation: (χ̇&gt;0 ∧ G_ext=0). ⇒ ⊥</code></li>
+<li>Input: Framework consequence plus an observed or stipulated counterexample</li>
+<li>Transformation: Modus tollens against a universal implication</li>
+<li>Output: Framework rejected (or premise set repaired)</li>
+<li>Invariant/constraint: The implication must have independently evaluable antecedent and consequent, otherwise not falsifiable</li>
+<li>Domain/scale: Formal logic over the model</li>
+<li>Source quote: “Violation of this condition falsifies the framework.”</li>
+</ul>
+<h4>Implication-consistency audit of upstream/downstream</h4>
+<ul>
+<li>Symbol/equation: <code>D9.1 ⇒ FALS18.2 ⇒ {FALS18.3, grace cosmology, grace-dependent theology}</code></li>
+<li>Input: Dependency claims stated in the node</li>
+<li>Transformation: Check that falsification of FALS18.2 propagates as stated</li>
+<li>Output: Downstream collapse set</li>
+<li>Invariant/constraint: The propagation is only as sound as the arrows; the node asserts &#x27;Critical - core theological and physical principle&#x27;</li>
+<li>Domain/scale: Dependency graph</li>
+<li>Source quote: “<strong>Theological Crisis:</strong> The framework&#x27;s core theological claim (grace necessity) would be refuted.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Claiming the framework &#x27;would be refuted&#x27; theologically by a failed chi-field measurement, when a model failure refutes only that model unless a separate identification premise is admitted.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>Mathematics↔Physics: the double-well Langevin equation is a standard model; the node&#x27;s physics claim inherits the mathematics but not an instantiation</li>
+<li>Logic↔Mathematics: the falsification clause is a modus tollens whose antecedent is a model equation — logical form transfers cleanly, empirical content does not</li>
+<li>Language↔Theology: &#x27;grace → G_ext&#x27;, &#x27;Pelagianism → (G_ext=0 ∧ χ̇&gt;0)&#x27; is an explicit role-renaming, stated as analogy in the text</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>{&#x27;bridge&#x27;: &#x27;G_ext as an information channel from Divine to soul (Theorem 4)&#x27;, &#x27;premise_needed&#x27;: &quot;That entropy/information conservation applies to &#x27;the subject&#x27; as a closed information system and that a Divine source is an information source in the Shannon sense&quot;, &#x27;status&#x27;: &#x27;interpretive_bridge, low confidence — the sign convention I_G &lt; 0 for a subject gaining information is nonstandard and needs repair before any use&#x27;}</li>
+<li>{&#x27;bridge&#x27;: &#x27;Thermodynamic relaxation dT/dt = -κ(T - T0) as a model for chi relaxation&#x27;, &#x27;premise_needed&#x27;: &#x27;Identification of chi with a temperature-like variable, which requires a units and equilibrium argument the note does not give&#x27;, &#x27;status&#x27;: &#x27;formal_analogue&#x27;}</li>
+<li>{&#x27;bridge&#x27;: &#x27;Receptivity f as a person-level cooperative variable&#x27;, &#x27;premise_needed&#x27;: &#x27;A measurable psychology of receptivity&#x27;, &#x27;status&#x27;: &#x27;proposed only, undefined&#x27;}</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>Two different dynamics appear: dχ/dt = -γ(χ-χ_low) + G_ext (Section 2.4) and dχ/dt = -γχ - V&#x27;(χ) + G_ext + η (full form). The steady state χ_ss = G_ext/γ belongs to the first and is not the steady state of the double-well version.</li>
+<li>&#x27;Grace is not created by the subject&#x27; vs. G_ext = G0·Θ(t-t_encounter)·f(receptivity), where f is human cooperation — the standard Augustinian distinction between prevenient and cooperative grace is needed but not named; as written, human cooperation modulates the source term.</li>
+<li>Theorem 2&#x27;s quasi-static step (χ̇ small) is invoked while the work term ∫G_ext dχ is a path integral requiring motion; the inequality survives but the derivation as displayed is not rigorous.</li>
+<li>The falsification condition requires observing G_ext = 0, but no independent operational definition of G_ext is given anywhere, making the condition practically unfalsifiable.</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>χ — the field itself; not defined in this node, only presupposed from FALS18.1</li>
+<li>G_ext measurement procedure; how would one observe &#x27;no external input&#x27;?</li>
+<li>receptivity f(·) — no form, no scale, no instrument</li>
+<li>the double-well potential V(χ) — parameters not given, only its existence is claimed</li>
+<li>&#x27;closed system&#x27; for a person or soul</li>
+<li>the bridge premise licensing &#x27;model fails ⇒ theological claim refuted&#x27;</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>Operationalize G_ext independently of χ; if impossible, restate the node as a model-consistency lemma rather than an empirical falsification</li>
+<li>Run Protocol 1 with pre-registered decay constant γ; report whether the fit is to the predicted shifted-baseline curve χ(t)=χ0 e^{-γt} + χ_low(1-e^{-γt})</li>
+<li>Reconcile the two chi-field equations and publish one canonical form with stated V(χ)</li>
+<li>Test Protocol 2 (external-practice vs internal-meditation groups) with blinding and a pre-specified primary outcome</li>
+<li>Formalize the D9.1 ⇒ FALS18.2 ⇒ downstream arrows and mark which are derivation and which are admission-by-bridge</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Falsification-by-contrapositive on a stipulated stochastic dynamical model</li>
+<li>Operation badges: falsification_clause, stochastic_ODE_model, energy_accounting, term_renaming_analogy</li>
+<li>Warning badges: unidentified_order_parameter, no_units_no_scale, forcing_term_not_independently_measurable, theology_via_model_failure, scalar_not_a_person, two_incompatible_dynamics, protocols_unrun</li>
+<li>Boundary: This node delivers a coherent falsification clause inside its own chi-field model — if the model&#x27;s chi rises with zero external forcing, the model is dead — but it delivers no measurement of chi, no independent detection of G_ext, and no empirical run; the step from &#x27;model fails&#x27; to &#x27;grace is unnecessary&#x27; is a theological bridge that remains unadmitted.</li>
+</ul></body></html>

@@ -1,0 +1,412 @@
+{
+  "goal_id": "API-69.1",
+  "task": "axiom_operator_map",
+  "ok": true,
+  "error": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "tokens": 11511,
+  "reply": {
+    "node_id": "T3.1",
+    "node_title": "Coherence Cannot Self-Increase",
+    "node_kind": "theorem",
+    "summary": "A derived theorem asserting an informational Second Law: for any self-generated operation f on a system S with coherence measure C, C[f(s)] ≤ C[s] + ε, with ε→0 as isolation increases. Coherence is defined as negentropy C[χ] = S_max − S[χ]. The node chains four borrowed arguments (data processing inequality, Liouville/phase-space conservation, algorithmic incompressibility, fixed-point attractor) to argue no closed system can raise its own coherence, and then bridges to theology via an explicit 'external source' term G(t)·C[χ_source]. The bridge from 'no internal increase' to 'the Logos/Grace is required' is theological, not derived.",
+    "lenses": {
+      "physics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Entropy non-decrease in an isolated system",
+            "symbol_or_equation": "dS/dt ≥ 0 (isolated); dC/dt ≤ 0 where C = S_max − S",
+            "input": "Isolated macroscopic system with entropy S",
+            "transformation": "Hamiltonian/statistical evolution toward higher-entropy macrostates",
+            "output": "Non-decreasing entropy / non-increasing negentropy",
+            "invariant_or_constraint": "Second Law; number of compatible microstates W (S = k_B ln W)",
+            "boundary_conditions": [
+              "System isolation (no heat/matter/work exchange)",
+              "Equilibrium or near-equilibrium regime",
+              "Coarse-grained macrostate definition fixed"
+            ],
+            "domain_and_scale": "Thermodynamic; macroscopic to mesoscopic",
+            "source_quote": "Modern statement: For isolated systems, entropy is non-decreasing: dS/dt ≥ 0."
+          },
+          {
+            "name": "Liouville / unitary phase-space conservation",
+            "symbol_or_equation": "Phase-space volume conserved under Hamiltonian flow; unitary evolution preserves Hilbert-space volume",
+            "input": "Hamiltonian system (classical) or state vector (quantum)",
+            "transformation": "Hamiltonian flow / unitary operator",
+            "output": "Conserved phase-space (Hilbert) volume",
+            "invariant_or_constraint": "Unitarity / symplectic structure",
+            "boundary_conditions": [
+              "Closed Hamiltonian system",
+              "No measurement or coupling to reservoir"
+            ],
+            "domain_and_scale": "Classical and quantum mechanics",
+            "source_quote": "You cannot concentrate a system into a smaller region of phase space through internal dynamics. That would be coherence increase—forbidden."
+          },
+          {
+            "name": "Dissipative self-organization (Prigogine) — control case",
+            "symbol_or_equation": "Order maintained only under continuous energy throughput (Bénard cells, hurricanes)",
+            "input": "Far-from-equilibrium open system with energy flux",
+            "transformation": "Spontaneous symmetry breaking into ordered structures",
+            "output": "Local order with net entropy export",
+            "invariant_or_constraint": "Total entropy (system + bath) non-decreasing",
+            "boundary_conditions": [
+              "Open system",
+              "Sustained external free-energy input"
+            ],
+            "domain_and_scale": "Non-equilibrium thermodynamics",
+            "source_quote": "Self-organization is not self-creation. It's organization purchased by dissipation."
+          },
+          {
+            "name": "Fluctuation theorems — sustained vs momentary decrease",
+            "symbol_or_equation": "⟨e^{-W/kT}⟩ = e^{-ΔF/kT} (Jarzynski); Crooks relation",
+            "input": "Stochastic trajectory ensemble",
+            "transformation": "Work/entropy production statistics over trajectories",
+            "output": "Exponentially suppressed probability of entropy-decreasing trajectories",
+            "invariant_or_constraint": "Average entropy production ≥ 0",
+            "boundary_conditions": [
+              "Finite-time, small-system regime",
+              "Equilibrium initial distribution"
+            ],
+            "domain_and_scale": "Stochastic thermodynamics; nanoscale",
+            "source_quote": "While entropy can *fluctuate* down momentarily, sustained decrease requires sustained work input."
+          }
+        ],
+        "why_this_status": "The thermodynamic and Liouville arguments are genuine physics with state spaces, laws, and testable boundaries — but the node's C is not a measured physical observable with an operational protocol. C[χ] = S_max − S[χ] is a definition, and the claim dC/dt ≤ 0 for 'closed systems' reduces to the Second Law only where S is a real thermodynamic entropy. The χ-field (Logos field) terms are not physical fields with a Lagrangian, so the composed claim is a formal analogue, not a native physical law.",
+        "what_would_verify_it": [
+          "Define C as an operational measurable on a specified physical substrate (e.g., a real entropy estimator in a closed lab system) and measure strict non-increase",
+          "Show the χ-field reduces to a known physical field with units, dynamics, and a Lagrangian",
+          "Demonstrate the DPI step applies to a real external reference channel with a defined mutual-information variable",
+          "Test that observed 'self-organization' cases are all accounted for by the open-system G(t) term rather than falsifying T3.1"
+        ],
+        "nearest_overclaim": "Treating 'coherence' as a conserved/entropy-like physical quantity identical to thermodynamic entropy, and thus reading 'informational Second Law' as an established physical law rather than a stipulative definition."
+      },
+      "mathematics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Data processing inequality",
+            "symbol_or_equation": "I(X;Z) ≤ I(X;Y) for Markov chain X → Y → Z",
+            "input": "Random variables forming a Markov chain",
+            "transformation": "Composition of stochastic channels",
+            "output": "Mutual information bound",
+            "invariant_or_constraint": "Markov condition; consistency of the joint distribution",
+            "boundary_conditions": [
+              "Genuine Markov chain",
+              "Well-defined source distribution"
+            ],
+            "domain_and_scale": "Information theory",
+            "source_quote": "If X → Y → Z forms a Markov chain, then I(X;Z) ≤ I(X;Y)."
+          },
+          {
+            "name": "Incompressibility of algorithmically random strings",
+            "symbol_or_equation": "K(x) ≈ |x| for random x; no algorithm systematically compresses random data",
+            "input": "Binary string x",
+            "transformation": "Optimal compression algorithm",
+            "output": "Shortest program length K(x)",
+            "invariant_or_constraint": "Counting argument over program lengths",
+            "boundary_conditions": [
+              "Fixed universal machine",
+              "Single-shot compression claim"
+            ],
+            "domain_and_scale": "Algorithmic information theory",
+            "source_quote": "No algorithm can systematically compress random data."
+          },
+          {
+            "name": "Fixed-point / monotone-map iteration",
+            "symbol_or_equation": "f^n(s) → s* with C[s*] ≤ C[s]",
+            "input": "Coherence-non-increasing map f on state space",
+            "transformation": "Iterated application",
+            "output": "Attractor s*",
+            "invariant_or_constraint": "Monotonic decrease of C",
+            "boundary_conditions": [
+              "Compact state space or convergence assumption",
+              "f well-defined on all states"
+            ],
+            "domain_and_scale": "Dynamical systems",
+            "source_quote": "The attractor has minimal coherence among accessible states. Without external input, systems asymptote to maximum entropy / minimum coherence."
+          },
+          {
+            "name": "Functorial monotonicity",
+            "symbol_or_equation": "C: Systems → ℝ⁺, monotone decreasing on internal morphisms",
+            "input": "Category of systems with internal vs external morphisms",
+            "transformation": "Functor C",
+            "output": "Coherence value; monotonicity property",
+            "invariant_or_constraint": "C(f(s)) ≤ C(s) for internal f",
+            "boundary_conditions": [
+              "Category well-defined; 'terminal object (Logos)' is imported, not derived"
+            ],
+            "domain_and_scale": "Category theory (structural framing)",
+            "source_quote": "The coherence functor is monotonically decreasing under internal morphisms. Only morphisms from the terminal object (Logos) can increase it."
+          }
+        ],
+        "why_this_status": "The DPI, AIT incompressibility, fixed-point/attractor, and monotone-functor statements are valid mathematical results in their home domains. But the composition of them into the theorem C[f(s)] ≤ C[s] + ε requires that C be a genuine information/entropy measure with the DPI-relevant channel structure — which the node asserts rather than derives. The 'terminal object (Logos)' is a category-theoretic label grafted onto a theological claim, not a derived terminal object, so the chain is a formal analogue.",
+        "what_would_verify_it": [
+          "A complete formal proof (not just Z3 consistency) that all four argued branches reduce to a single theorem with stated premises",
+          "Explicit definition of the Markov chain and the external-reference variable Y = Logos",
+          "Demonstration that the category's 'terminal object' satisfies actual terminal-object axioms and is not merely named Logos",
+          "Proof that ε is a controlled function of isolation with an explicit bound"
+        ],
+        "nearest_overclaim": "Calling the composed statement a 'theorem' (proof step 5: 'Coherence requires external reference (the Logos standard)') when that step is a premise injected between DPI and the conclusion, not derived from the preceding four steps."
+      },
+      "language": {
+        "mapping_status": "structural_correspondence",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Analogical paraphrase across registers",
+            "symbol_or_equation": "'Inductive' claim rendered as human / metaphysical / theological / scientific / mathematical doorways",
+            "input": "One axiom sentence",
+            "transformation": "Re-description in six reader registers",
+            "output": "Six-layer explanatory lens",
+            "invariant_or_constraint": "Same core sentence retained across registers",
+            "boundary_conditions": [
+              "Each register labeled as door, not as identity"
+            ],
+            "domain_and_scale": "Document-level rhetoric",
+            "source_quote": "This is the main reader-orientation layer. It lets a person choose the doorway they need: human, metaphysical, theological, scientific, mathematical, or external-reference."
+          },
+          {
+            "name": "Lexical borrowing across domains",
+            "symbol_or_equation": "'coherence' used for (a) logical consistency, (b) negentropy, (c) χ-field amplitude, (d) moral coherence",
+            "input": "Single word 'coherence'",
+            "transformation": "Re-instantiated per domain via C[χ] = S_max − S[χ]",
+            "output": "Overlapping but non-identical referents",
+            "invariant_or_constraint": "Formal equation shared; semantic content shifts per lens",
+            "boundary_conditions": [
+              "Bridge discipline stated: 'Do not conflate analogy or mathematical isomorphism with ontological identity'"
+            ],
+            "domain_and_scale": "Terminological / conceptual",
+            "source_quote": "Do not conflate analogy or mathematical isomorphism with ontological identity."
+          }
+        ],
+        "why_this_status": "There is a real, explicit term-by-term mapping (six labeled doors carrying the same sentence) with a named invariant (the single claim restated). That meets structural correspondence. It is not a native linguistic operation in the technical sense (no grammatical/phonological transformation rule), so it is not marked native.",
+        "what_would_verify_it": [
+          "Show that 'coherence' in each of the four uses is formally interchangeable (a type-checked identity), or else explicitly declare them homonyms",
+          "Verify the six doors do not alter truth conditions of the core sentence"
+        ],
+        "nearest_overclaim": "Assuming that sharing the word 'coherence' across thermodynamic, logical, χ-field, and moral uses means the same quantity is being measured."
+      },
+      "consciousness": {
+        "mapping_status": "interpretive_bridge",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Human-door translation of an informational constraint",
+            "symbol_or_equation": "'order, intelligibility, and consistency are maintained in thought and observation'",
+            "input": "The theorem statement",
+            "transformation": "Re-rendering as a claim about mental/observational order",
+            "output": "Human-experience gloss",
+            "invariant_or_constraint": "None stated beyond retention of the sentence",
+            "boundary_conditions": [
+              "No cognitive model, task, or measure is given"
+            ],
+            "domain_and_scale": "First-person description only",
+            "source_quote": "In human experience, this reflects how order, intelligibility, and consistency are maintained in thought and observation."
+          }
+        ],
+        "why_this_status": "The node touches consciousness only through a rhetorical 'Human Door' gloss. There is no cognitive architecture, no state space, no empirical measure, and no cognitive-science operation. A bridge is possible only via the added premise that 'coherence of thought' is the same commodity as negentropy — a philosophical claim not established here.",
+        "what_would_verify_it": [
+          "A cognitive model with a measurable coherence quantity that demonstrably obeys a non-increase-under-internal-processing law",
+          "Evidence that thought-order cannot be raised by internal inference without external input"
+        ],
+        "nearest_overclaim": "Conflating 'order of thought' with thermodynamic negentropy as if the same scalar C were being measured in both."
+      },
+      "emotion": {
+        "mapping_status": "no_mapping",
+        "confidence": "low",
+        "operations": [],
+        "why_this_status": "The node does not model affect, valence, arousal, or any emotional process. The closest is a parenthetical analogy ('Moral coherence may fluctuate up briefly, but sustained increase requires sustained grace'), which is a moral/theological claim, not an emotion operation. Rule 9 forbids scalarizing persons; no emotional operation is warranted.",
+        "what_would_verify_it": [
+          "Any explicit affective state space and measure",
+          "Evidence that emotional regulation depends on external input in the same structural way"
+        ],
+        "nearest_overclaim": "Reading 'sustained grace' as an emotional-regulation mechanism when the node supplies no emotional model."
+      },
+      "logic": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Implication under stated premises",
+            "symbol_or_equation": "Premises {self-generated f, DPI, external reference required} ⊢ C[f(s)] ≤ C[s] + ε",
+            "input": "Four premise steps",
+            "transformation": "Deductive composition",
+            "output": "Theorem statement",
+            "invariant_or_constraint": "Classical/standard logic; premise validity",
+            "boundary_conditions": [
+              "Step 5 ('Coherence requires external reference') is a premise, not a theorem",
+              "ε→0 limit must be made rigorous"
+            ],
+            "domain_and_scale": "Propositional/modal fragment",
+            "source_quote": "Formalizable only after predicates and modal scope are made explicit."
+          },
+          {
+            "name": "Consistency / countermodel checking (Z3 fragment)",
+            "symbol_or_equation": "Z3_FRAGMENT_OR_COUNTERMODEL on LOGICAL_OR_MODAL_CLAIM",
+            "input": "Displayed formal conditional under specified premises",
+            "transformation": "SMT satisfiability / model search",
+            "output": "Consistency verdict on the conditional",
+            "invariant_or_constraint": "SMT semantics of given fragment",
+            "boundary_conditions": [
+              "Z3 result certifies consistency, not physical or theological truth (Rule 7)"
+            ],
+            "domain_and_scale": "Automated logic",
+            "source_quote": "Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges."
+          }
+        ],
+        "why_this_status": "The node makes a genuine logical move (implication from four argument branches) and it is screened in a LOGICAL_OR_MODAL_CLAIM lane. But the argument has a suppressed premise — 'coherence requires external reference (the Logos standard)' — bridging to theology. The logic lens can validate the conditional's form, not the premises. Hence formal analogue.",
+        "what_would_verify_it": [
+          "Explicit listing of all premises with modal scope so the conditional is fully checkable",
+          "A countermodel showing whether the conclusion holds without the external-reference premise",
+          "Machine-checked proof (not mere satisfiability) of the theorem"
+        ],
+        "nearest_overclaim": "Treating a Z3 satisfiability pass as establishing the theorem's truth, when it only confirms the displayed conditional is consistent with its stated premises."
+      }
+    },
+    "cross_lens": {
+      "direct_mappings": [
+        {
+          "lens_pair": "physics ↔ mathematics",
+          "mapping": "Second Law / negentropy C = S_max − S is algebraically the entropy non-decrease statement",
+          "confidence": "high"
+        },
+        {
+          "lens_pair": "mathematics ↔ physics",
+          "mapping": "Liouville/unitary volume conservation cited as the same non-concentration constraint",
+          "confidence": "medium"
+        },
+        {
+          "lens_pair": "logic ↔ physics",
+          "mapping": "DPI → 'cannot increase information about external reference' → 'cannot increase coherence'",
+          "confidence": "medium"
+        }
+      ],
+      "proposed_bridges": [
+        {
+          "bridge": "The G(t)·C[χ_source] source term in dC[χ_local]/dt = −γC + G(t)·C[χ_source]",
+          "from_lens": "physics (driven-system / relaxation dynamics)",
+          "to_lens": "theology (grace as external input)",
+          "requires_premise": "Identification of χ_source with God/Logos and of G(t) with grace is a theological bridge, not derived."
+        },
+        {
+          "bridge": "'Terminal object (Logos)' in the coherence functor",
+          "from_lens": "mathematics (category theory)",
+          "to_lens": "theology",
+          "requires_premise": "That the framework actually has a terminal object satisfying terminal-object axioms, and that it is the Logos."
+        },
+        {
+          "bridge": "Human Door: order of thought ↔ negentropy",
+          "from_lens": "consciousness",
+          "to_lens": "physics/mathematics",
+          "requires_premise": "A cognitive science identifying mental coherence with a physical coherence measure."
+        }
+      ],
+      "conflicts": [
+        {
+          "conflict": "Dissipative structures (Prigogine) show spontaneous order increase in open systems, while the theorem's headline is 'coherence cannot self-increase' — the node handles this by rescoping to closed systems, but the headline phrase is misleading absent the openness qualifier.",
+          "lens": "physics",
+          "severity": "medium"
+        },
+        {
+          "conflict": "Fluctuation theorems permit momentary entropy decrease, which the node acknowledges; this shows the strict dC/dt ≤ 0 rendering is idealized/averaged, not pointwise.",
+          "lens": "physics",
+          "severity": "low"
+        },
+        {
+          "conflict": "Step 5 ('Coherence requires external reference (the Logos standard)') appears as a proof step but is a theological premise; placing it inside a proof conflicts with the node's own boundary reminder that bridges stay labeled.",
+          "lens": "logic",
+          "severity": "high"
+        }
+      ],
+      "missing_definitions": [
+        "Operational definition of coherence C as a measurable, with units and estimator",
+        "Definition of 'closed system' as used (isolated? adiabatic? no information exchange?)",
+        "Formal statement of the Markov chain relating X, Y (Logos), Z",
+        "Definition of χ-field and χ_source as physical or non-physical",
+        "Rigorous meaning of ε (function of what variable, with bound)",
+        "Category-theoretic specification of 'Systems' and its terminal object"
+      ],
+      "priority_tests": [
+        "Attempt a countermodel in which an internally generated operation raises C under an independently specified C — does T3.1 hold?",
+        "Show C = S_max − S is positive and well-defined for every state space used (avoids S > S_max)",
+        "Operationalize an information-theoretic C on a real closed system and test strict non-increase",
+        "Formally derive 'coherence requires external reference' from A2.2 and D3.1, or downgrade it to an explicit theological premise",
+        "Check whether the χ-field equation with G(t)=0 has only the trivial decaying solution (it does; verify the source term is load-bearing)"
+      ]
+    },
+    "axiom_black": {
+      "primary_operation": "Constrain closed-system coherence to non-increase and route any increase through an external source term.",
+      "operation_badges": [
+        "information_theory_analogue",
+        "thermodynamic_analogue",
+        "category_theoretic_framing",
+        "theological_bridge_explicit"
+      ],
+      "warning_badges": [
+        "suppressed premise at proof step 5",
+        "coherence term underdefined",
+        "Z3 consistency ≠ proof",
+        "headline omits openness qualifier",
+        "Logos labeled terminal object without derivation"
+      ],
+      "one_sentence_boundary": "T3.1 establishes a defensible formal-conceptual constraint that internal processing cannot systematically increase an entropy-based coherence measure, and explicitly labels its step to an external Logos as a theological bridge rather than a derived physical or logical result."
+    },
+    "focus_findings": {
+      "distinction_preserved": "Native physics is present only for the Second Law, Liouville/unitary evolution, fluctuation theorems, and dissipative structures. C = S_max − S is a definition; the composed theorem is a formal analogue. The χ-field, G(t) grace term, and Logos terminal object are interpretive/theological bridges (Bridges, Section 7: 'Admitted bridges: None admitted by this companion page').",
+      "no_manufactured_operations": "Emotion is returned as no_mapping with an empty operations array. Consciousness is returned as a low-confidence interpretive_bridge restricted to the 'Human Door' gloss with no cognitive model.",
+      "equations_audited_not_accepted": "dC/dt ≤ 0 is accepted only as a restatement of the Second Law in the isolated case; the χ-field ODE is flagged as a driven-system analogue with a theological source term; C[f(s)] ≤ C[s] + ε is flagged as having a suppressed premise (step 5). The Z3 route is explicitly cited as consistency-only.",
+      "interface_concreteness": "Node id, kind, per-lens operation fields (state space, transformation, output, constraint, boundaries, scale, quote), cross-lens conflicts, missing definitions, and priority tests are all populated, with exact source quotes and low/medium confidence marked where uncertainty remains.",
+      "most_important_unasked": [
+        {
+          "sentence": "'[[025_T3.1_Coherence-Cannot-Self-Increase|T3.1]] is the entropy-equivalent theorem that grounds the necessity of the Logos.'",
+          "location": "Governing Questions, item 3",
+          "why_it_matters": "It states the real load the node is carrying: the entropy argument is being used to ground a theological necessity claim, so a breakdown in the physics chain propagates directly into theology."
+        },
+        {
+          "sentence": "'Formalizable only after predicates and modal scope are made explicit.'",
+          "location": "Audited Math Ledger Equations, Screening Note",
+          "why_it_matters": "This is an honest self-assessment that the node is not yet formally well-formed; it should temper any claim that Lean/Z3 screening supports the theorem."
+        },
+        {
+          "sentence": "'Structural: Downstream derivations depending on T3.1 lose their formal warrant and structural grounding.'",
+          "location": "Governing Questions, item 3, What breaks if this atom is false",
+          "why_it_matters": "It maps the blast radius — this is a scaffold for the entire thermodynamic foundation of the salvation account, so its weakness is not local."
+        },
+        {
+          "sentence": "'The formal representation is governed by dC/dt ≤ 0 (closed system, no external input).'",
+          "location": "Section 2.5",
+          "why_it_matters": "It shows the whole node reduces to one scalar inequality with an openness qualifier, so the entire theological apparatus is attached to a single-line constraint."
+        },
+        {
+          "sentence": "'Do not use downstream conclusions to prove upstream premises.'",
+          "location": "Section 8, Reality Mirror, Closed-loop warning",
+          "why_it_matters": "It blocks circularity — a discipline the node will need if the Logos identification is challenged, since 'coherence requires external reference' can otherwise look downstream-derived."
+        }
+      ]
+    },
+    "notes": [
+      "NOTE: The phrase 'coherence' is used in at least four distinct senses in this note (logical consistency, negentropy, χ-field amplitude, moral coherence). Downstream papers should explicitly disambiguate or declare homonymy before treating any coherence claim as transferring across domains.",
+      "NOTE: The theorem's argument pattern is DPI → incompressibility → Liouville → attractor → 'therefore external source', which is the same structure as a Landauer/Shannon non-increase argument with a source; worth checking whether other nodes in the corpus use the same structure and whether any supply a genuine source decoherence channel.",
+      "NOTE: Prigogine dissipative structure case is a potential internal tension with the headline phrase 'coherence cannot self-increase'; it is handled by the openness qualifier but the headline should be tracked as an overclaim risk.",
+      "NOTE: 'Logos as terminal object' in the functor framing is a named label, not a derived category-theoretic property — flag for any category-theory audit of the corpus.",
+      "NOTE: The math ledger file is '025_T3.1_Coherence-Cannot-Self-Increase.md' while the production node is '0009_T3.1...' — a numbering mismatch worth reconciling in crosswalk."
+    ],
+    "processes": [
+      {
+        "process": "PROCESS: Internal processing cannot raise information about a source beyond what is present; each application of a self-operation weakly reduces or preserves it. Closest physics/math: data processing inequality I(X;Z) ≤ I(X;Y) applied to a Markov chain. Closest theology: creation can only re-render, never self-add to, the Logos it reflects. Rung: PARALLEL — the steps match only if 'external reference' is identified as an information source, which the node asserts rather than derives."
+      },
+      {
+        "process": "PROCESS: A closed system driven by internal dynamics asymptotes toward an attractor of minimum coherence. Closest physics/math: monotone map iteration f^n(s) → s* under C[f(s)] ≤ C(s) (or relaxation to equilibrium). Closest theology: apart from sustaining grace, created order decays. Rung: PARALLEL — same steps; checkable if a real coherence estimator shows the predicted attractor coherence C[s*]."
+      },
+      {
+        "process": "PROCESS: Sustained coherence increase requires sustained external input; momentary fluctuations aside, average production is non-negative. Closest physics/math: Jarzynski/Crooks fluctuation theorems and the driven-system ODE dC/dt = −γC + G(t)·C[χ_source]. Closest theology: sanctification/grace as sustained external work. Rung: ISOMORPHISM candidate ONLY if G(t)·C[χ_source] is specified with an explicit source channel and the predicted relaxation timescale (1/γ) is measured; otherwise ANALOGY."
+      }
+    ],
+    "focus_findings_summary": "Native science limited to Second Law/Liouville/fluctuation theorems; C is a definition; the theorem is a formal analogue with a suppressed theological premise at step 5; emotion is no_mapping; consciousness is a low-confidence interpretive bridge.",
+    "review_status": "AI_ANALYSIS_FOR_REVIEW"
+  }
+}

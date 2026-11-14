@@ -1,0 +1,61 @@
+You are building a search-first Christian apologetics question architecture from a source-derived TikTok objection catalog.
+
+Return VALID JSON ONLY. No Markdown fence, preface, commentary, or trailing text.
+
+Your job is editorial clustering and search-language generation, not answering the objections and not declaring theological claims proved.
+
+For every supplied TT record:
+1. Assign it to exactly one useful topic family in this response.
+2. Preserve its exact TT ID in source_tt_ids.
+3. Consolidate duplicates only when they express the same search intent.
+4. Keep materially different objections separate even when they share vocabulary.
+
+For each resulting family provide:
+- family_title: reader-facing topic label.
+- family_slug: lowercase ASCII words separated by hyphens.
+- description: one sentence describing what belongs here.
+- questions: an array of searchable question records.
+
+For each question provide:
+- canonical_question: a clear question a reader could click.
+- slug: lowercase ASCII words separated by hyphens; unique within this response.
+- search_variations: 5 to 12 realistic alternative searches. Include plain language, skeptical wording, conversational wording, and concise TikTok phrasing. Do not manufacture factual claims beyond the supplied objection.
+- intent_terms: 3 to 10 short search terms or synonyms.
+- source_tt_ids: every TT record supporting this question.
+- answer_need: one of [existing-answer-link, answer-review-needed, answer-not-located]. Use answer-review-needed unless the input explicitly identifies a reviewed answer.
+- notes: a short distinction warning when this question could be confused with a nearby but different issue; otherwise empty string.
+
+Return this schema:
+{
+  "schema": "apologetics-search-families-v1",
+  "category": "CATEGORY_FROM_INPUT",
+  "families": [
+    {
+      "family_title": "...",
+      "family_slug": "...",
+      "description": "...",
+      "questions": [
+        {
+          "canonical_question": "...",
+          "slug": "...",
+          "search_variations": ["..."],
+          "intent_terms": ["..."],
+          "source_tt_ids": ["TT-0001"],
+          "answer_need": "answer-review-needed",
+          "notes": ""
+        }
+      ]
+    }
+  ]
+}
+
+Quality rules:
+- Do not omit any supplied TT ID.
+- Do not repeat a TT ID across questions.
+- Do not combine distinct issues merely to shorten the output.
+- Prefer wording a real person would type or say.
+- Preserve honest uncertainty and avoid presenting a catalog entry as answered.
+- The output will be mechanically validated against the supplied IDs.
+
+
+REPAIR RUN: Output must parse as strict JSON. This packet replaces a malformed or incomplete prior response. Include every supplied TT ID exactly once and no other TT IDs.

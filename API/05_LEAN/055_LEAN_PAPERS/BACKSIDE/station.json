@@ -1,0 +1,23 @@
+{
+  "number": "055",
+  "name": "LEAN_PAPERS",
+  "label": "055_LEAN_VERIFY",
+  "kind": "legacy",
+  "description": "Honest Lean auditor: reads INBOX .lean files, runs real lake build + #print axioms + keyword grep, writes result cards to OUTBOX. Never asserts a clean verdict it did not earn.",
+  "vendor": "lean/verify_lean_receipts.py",
+  "args": [
+    "--inbox", "{lean_inbox}",
+    "--outbox", "{lean_outbox}",
+    "--yes"
+  ],
+  "flags": {
+    "limit": "--max-items"
+  },
+  "extra_flags": {
+    "project": "--project"
+  },
+  "focus": "none",
+  "uses_api": false,
+  "goals": ["audit all INBOX lean before anything feeds Coco or canon"],
+  "options": ["limit", "project"]
+}

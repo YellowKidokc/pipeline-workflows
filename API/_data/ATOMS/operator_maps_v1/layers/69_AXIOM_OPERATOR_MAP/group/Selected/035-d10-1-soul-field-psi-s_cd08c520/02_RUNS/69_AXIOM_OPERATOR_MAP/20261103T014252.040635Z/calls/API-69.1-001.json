@@ -1,0 +1,317 @@
+{
+  "goal_id": "API-69.1",
+  "task": "axiom_operator_map",
+  "ok": true,
+  "error": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "tokens": 10547,
+  "reply": {
+    "node_id": "D10.1",
+    "node_title": "Soul Field Psi_S",
+    "node_kind": "definition",
+    "summary": "A scaffold definition introducing a complex-valued 'soul field' Ψ_S on a manifold, given Klein-Gordon dynamics, a Noether soul-number charge, a χ-field superposition, an IIT-style Φ criterion, a moral-sector tensor factor, and a coupling Hamiltonian to a neural field. It is a formal/conceptual boundary statement, not an empirical or native physical result; every physical and psychological reading requires a bridge.",
+    "lenses": {
+      "physics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Klein-Gordon propagation of a massive scalar mode",
+            "symbol_or_equation": "(□ + m_S^2)Ψ_S = 0",
+            "input": "soul field configuration Ψ_S(x,t) and mass parameter m_S",
+            "transformation": "second-order hyperbolic evolution; plane-wave solutions with ω² = k² + m_S²",
+            "output": "propagating localized excitation with Compton scale λ_S = ℏ/(m_S c)",
+            "invariant_or_constraint": "Lorentz covariance; v < c for m_S > 0",
+            "boundary_conditions": [
+              "m_S > 0 required for finite range/localization",
+              "m_S = 0 would spread everywhere, excluded by individuation"
+            ],
+            "domain_and_scale": "field-theoretic, unbounded spacetime; no stated energy or length scale for m_S",
+            "source_quote": "$$(□ + m_S^2)\\Psi_S = 0$$"
+          },
+          {
+            "name": "Noether charge of a complex scalar field",
+            "symbol_or_equation": "N_S = i ∫ d³x (Ψ_S* ∂_t Ψ_S − Ψ_S ∂_t Ψ_S*)",
+            "input": "complex field and its first time derivative",
+            "transformation": "integrate the conserved U(1) current",
+            "output": "scalar conserved charge interpreted as 'soul number'",
+            "invariant_or_constraint": "conservation under Klein-Gordon dynamics only",
+            "boundary_conditions": [
+              "requires U(1) symmetry and complex field",
+              "broken by coupling unless coupling preserves symmetry"
+            ],
+            "domain_and_scale": "global charge; interpretation as persons is a bridge",
+            "source_quote": "**Soul number (from Noether's theorem):**"
+          },
+          {
+            "name": "Bilinear coupling to a neural field",
+            "symbol_or_equation": "H_coupling = g_SB ∫ d³x Ψ_S(x) · Φ_neural(x)",
+            "input": "soul field Ψ_S and neural field configuration Φ_neural",
+            "transformation": "energy exchange via coupling constant g_SB",
+            "output": "effective interaction energy, binding/persistence behavior",
+            "invariant_or_constraint": "requires definition of Φ_neural and of g_SB units",
+            "boundary_conditions": [
+              "life: strong coupling (stated)",
+              "death: g_SB → 0 (stated as stipulation, not derived)"
+            ],
+            "domain_and_scale": "unspecified; no numerical value or network scale given",
+            "source_quote": "$$H_{coupling} = g_{SB} \\int d^3x \\, \\Psi_S(x) \\cdot \\Phi_{neural}(x)$$"
+          }
+        ],
+        "why_this_status": "The equations are standard QFT forms (Klein-Gordon, Noether charge, coupling Hamiltonian), so they are valid mathematical models, but no state space is specified for Φ_neural, no value or bound for m_S or g_SB, no observable is defined, and no empirical test is proposed. Also the node is internally split between real-valued and complex-valued Ψ_S.",
+        "what_would_verify_it": [
+          "A specified measurement operator that is non-invasively distinguishable from any standard physical field",
+          "An upper bound on g_SB from known neural decoherence/energetics data",
+          "A defined Φ_neural (e.g., LFP or firing-rate field) with expressed units",
+          "Test of N_S conservation against any measurable proxy"
+        ],
+        "nearest_overclaim": "[[084_D10.1_Soul-Field-Psi_S|D10.1]] is where souls become real physical objects—excitations of the fundamental field."
+      },
+      "mathematics": {
+        "mapping_status": "native_operation",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Field typing assignment",
+            "symbol_or_equation": "Ψ_S: M → ℂ",
+            "input": "manifold M (spacetime)",
+            "transformation": "assigns a complex amplitude to each point",
+            "output": "complex-valued function on a manifold",
+            "invariant_or_constraint": "well-typedness; smoothness (implicit)",
+            "boundary_conditions": [
+              "domain M must be specified; not stated explicitly"
+            ],
+            "domain_and_scale": "unspecified manifold; ℝ⁴ assumed from recovered section",
+            "source_quote": "Ψ_S: M → ℂ — soul field (complex-valued on manifold)"
+          },
+          {
+            "name": "Hilbert space tensor factorization",
+            "symbol_or_equation": "H_soul = H_position ⊗ H_moral ⊗ H_internal",
+            "input": "component Hilbert spaces",
+            "transformation": "tensor product; state |Ψ_S⟩ = ψ(x) ⊗ |σ⟩",
+            "output": "composite state space with separable structure",
+            "invariant_or_constraint": "tensor product dimension = product of factors",
+            "boundary_conditions": [
+              "H_moral stipulated 2-dimensional (sign ±1)",
+              "H_internal unspecified"
+            ],
+            "domain_and_scale": "abstract functional-analytic structure",
+            "source_quote": "$$\\mathcal{H}_S = L^2(\\mathbb{R}^3) \\otimes \\mathcal{H}_{moral}$$"
+          },
+          {
+            "name": "Second-quantized number operator",
+            "symbol_or_equation": "N̂_S = ∫ d³k/(2π)³ a_k† a_k",
+            "input": "mode occupation numbers",
+            "transformation": "sum over modes",
+            "output": "integer-valued soul count",
+            "invariant_or_constraint": "canonical commutator [a_k, a_k'†] = (2π)³δ³(k−k')",
+            "boundary_conditions": [
+              "one soul per individual stipulated as N_S = 1"
+            ],
+            "domain_and_scale": "Fock space",
+            "source_quote": "$$\\hat{N}_S = \\int \\frac{d^3k}{(2\\pi)^3} a_k^\\dagger a_k$$"
+          }
+        ],
+        "why_this_status": "These are genuine, standard mathematical constructions (field typing, tensor products, Fock-space number operator) and they type-check as mathematics; correctness of interpretation is a separate bridge claim, as the node's own screening note states.",
+        "what_would_verify_it": [
+          "Satisfiability of the full constraint set (Lean/Z3) without hidden axioms",
+          "Consistency check that the real-valued and complex-valued definition do not both stand",
+          "Explicit specification of H_internal"
+        ],
+        "nearest_overclaim": "Treating the Fock-space number operator as evidence that 'souls are quanta' rather than as a formal label."
+      },
+      "language": {
+        "mapping_status": "structural_correspondence",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Term introduced by definition",
+            "symbol_or_equation": "'Soul field Ψ_S' := complex-valued field representing individual consciousness",
+            "input": "label 'soul' + label 'field'",
+            "transformation": "explicit definitional stipulation (Mode: AX_SCAFFOLD)",
+            "output": "a named technical object usable downstream",
+            "invariant_or_constraint": "definitional warrant only; no empirical claim",
+            "boundary_conditions": [
+              "companion page cannot admit to canon"
+            ],
+            "domain_and_scale": "document/terminology level",
+            "source_quote": "Soul field Ψ_S defined — complex-valued field representing individual consciousness."
+          },
+          {
+            "name": "Metaphor-into-notation conversion",
+            "symbol_or_equation": "'High amplitude = strong soul presence'",
+            "input": "natural-language predicate 'presence'",
+            "transformation": "mapped to field amplitude |Ψ_S|",
+            "output": "quantitative phrasing of a qualitative term",
+            "invariant_or_constraint": "mapping is stipulated, not argued",
+            "boundary_conditions": [
+              "no operational definition of 'presence' given"
+            ],
+            "domain_and_scale": "interpretive lexicon",
+            "source_quote": "**Soul field Ψ_S(x,t):** Assigns a \"soul amplitude\" to each point. High amplitude = strong soul presence."
+          }
+        ],
+        "why_this_status": "The node does real terminological work — it fixes a symbol and stipulates its referent — and it explicitly relabels metaphor as amplitude, but the term-by-term mapping to 'soul' and 'presence' is asserted, so the correspondence is to a stipulated invariant (definitional use) rather than to established usage.",
+        "what_would_verify_it": [
+          "A glossary entry constraining 'presence' by an observable",
+          "Check that downstream nodes use Ψ_S consistently with this definition"
+        ],
+        "nearest_overclaim": "Reading 'soul amplitude' as a measurement result rather than a stipulated notation."
+      },
+      "consciousness": {
+        "mapping_status": "interpretive_bridge",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "IIT-style integration criterion",
+            "symbol_or_equation": "Φ[Ψ_S] = ∫ |Ψ_S|² · f(∇Ψ_S) d³x ; Φ > Φ_threshold → conscious",
+            "input": "a field configuration Ψ_S",
+            "transformation": "weighted spatial integral of a gradient-dependent integrand",
+            "output": "scalar Φ and a thresholded conscious/not-conscious verdict",
+            "invariant_or_constraint": "f must measure non-decomposability (stipulated, not defined)",
+            "boundary_conditions": [
+              "Φ_threshold value not stated",
+              "f not specified"
+            ],
+            "domain_and_scale": "unknown; IIT's native Φ is over a causal mechanism, not a field",
+            "source_quote": "$$\\Phi[\\Psi_S] = \\int |\\Psi_S|^2 \\cdot f(\\nabla\\Psi_S) \\, d^3x$$"
+          }
+        ],
+        "why_this_status": "The node borrows the name 'Φ' and the threshold idea from IIT, but the integral is not IIT's integrated-information measure (no causal repertoire, no minimum-information partition), so the bridge requires the additional premise that a field integral of this form tracks consciousness; that premise is not supplied.",
+        "what_would_verify_it": [
+          "A derivation showing the integral equals or bounds IIT Φ for a model system",
+          "A threshold value and an empirical calibration",
+          "A test distinguishing conscious from non-conscious configurations by measured Φ"
+        ],
+        "nearest_overclaim": "Calling this 'IIT-style coherence' and then treating Φ > Φ_threshold as a consciousness criterion (reduce-persons-to-scalar risk)."
+      },
+      "emotion": {
+        "mapping_status": "no_mapping",
+        "confidence": "medium",
+        "operations": [],
+        "why_this_status": "The node contains no affective states, valence variables, appraisal dynamics, or emotional observables. 'Moral sign σ' is a two-dimensional label (±1) in a tensor factor, not an emotion; mapping it to affect would require an extra premise the node does not state.",
+        "what_would_verify_it": [
+          "Explicit development of an affect variable in a later node that references D10.1"
+        ],
+        "nearest_overclaim": "Reading 'H_moral' or 'moral orientation' as an emotional state."
+      },
+      "logic": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Definitional entailment / dependency",
+            "symbol_or_equation": "D10.1 : BC6 ⊢ (subject for E10.1, P10.1)",
+            "input": "definition D10.1 and upstream BC6",
+            "transformation": "modus ponens over stated dependency edges",
+            "output": "availability of a subject for downstream nodes",
+            "invariant_or_constraint": "no circularity: downstream must not prove upstream",
+            "boundary_conditions": [
+              "self-declared closed-loop warning in §8"
+            ],
+            "domain_and_scale": "proof-graph level",
+            "source_quote": "It provides the verified prerequisite basis for subsequent nodes in the sequence."
+          },
+          {
+            "name": "Type-check vs. truth separation",
+            "symbol_or_equation": "typechecks(Ψ_S: M→ℂ) ⊬ interpretation_correct",
+            "input": "formal expression",
+            "transformation": "consistency check (Lean/Z3)",
+            "output": "consistency verdict only",
+            "invariant_or_constraint": "satisfiability ≠ empirical truth",
+            "boundary_conditions": [
+              "stated screening note"
+            ],
+            "domain_and_scale": "metalogical",
+            "source_quote": "Definition may type-check, but correctness of the interpretation is a separate bridge claim."
+          }
+        ],
+        "why_this_status": "Logic here does legitimate work (dependency propagation and the typecheck/truth distinction), but it establishes consistency and implication only — it never establishes that the premises or bridges are true. Also two mutually incompatible formal definitions of Ψ_S (real-valued in ℝ⁴ vs complex-valued on M) coexist, which is a live consistency issue.",
+        "what_would_verify_it": [
+          "A single canonical definition resolving the ℝ vs ℂ conflict",
+          "A proof that BC6 actually entails what D10.1 claims to receive"
+        ],
+        "nearest_overclaim": "Reading 'Proof / test: LEAN_SPECIFICATION' as evidence for the physical or theological claim."
+      }
+    },
+    "cross_lens": {
+      "direct_mappings": [
+        "Physics Klein-Gordon ↔ Mathematics hyperbolic PDE: genuine, standard",
+        "Mathematics Fock number operator ↔ node's 'soul number': genuine math construction, interpretive in use",
+        "Logic typecheck/truth separation ↔ Warrant panel kill condition: consistent stance"
+      ],
+      "proposed_bridges": [
+        "Consciousness Φ integral → IIT Φ: needs an explicit non-decomposability measure and a threshold",
+        "Ψ_S observable → any physical instrument: requires a specified interaction term with known matter",
+        "H_moral (±1) → moral-theological orientation: requires a stated bridge premise"
+      ],
+      "conflicts": [
+        "Ψ_S is defined real-valued (ℝ⁴ → ℝ) in the recovered section but complex-valued (M → ℂ) in the Formal Definition and §5 math core",
+        "'Souls become real physical objects' (§ Governing Questions 3) contradicts the Canon Boundary and §7 Bridge Discipline stating no bridge is admitted",
+        "Klein-Gordon plus coupling Hamiltonian: the coupling term generally violates the U(1) symmetry whose Noether charge is claimed conserved",
+        "N_S conserved says souls never appear/disappear 'after initial creation', but second quantization permits creation operators a_k†"
+      ],
+      "missing_definitions": [
+        "Φ_neural: no field definition, units, or scale",
+        "f(·) in the Φ integral",
+        "Φ_threshold numeric value",
+        "m_S numerical value or bound",
+        "g_SB numerical value or bound",
+        "H_internal and H_moral's physical referents",
+        "Domain manifold M",
+        "Observable / detection channel for Ψ_S"
+      ],
+      "priority_tests": [
+        "Resolve ℝ vs ℂ definition conflict in one canonical record",
+        "Derive or bound g_SB from known neural energetics to test 'strong coupling at life'",
+        "Specify f and Φ_threshold, then check whether the integral is monotone in any IIT Φ for a toy model",
+        "Verify whether H_coupling preserves the U(1) charge used to define N_S",
+        "Assign m_S and check Compton scale against any claimed individuation scale"
+      ]
+    },
+    "axiom_black": {
+      "primary_operation": "Stipulate a complex scalar field as the formal bearer of individual consciousness and its conserved 'soul number'.",
+      "operation_badges": [
+        "definition",
+        "typecheck-tested",
+        "stipulated-ontology",
+        "Klein-Gordon-typed",
+        "Noether-charge-label"
+      ],
+      "warning_badges": [
+        "real-vs-complex-conflict",
+        "no-observable-defined",
+        "unadmitted-bridge",
+        "overclaim-in-downstream-claim",
+        "scalar-reduction-risk"
+      ],
+      "one_sentence_boundary": "D10.1 may type a field and label a conserved charge; it does not show that any soul field exists, that Φ measures consciousness, or that souls are physical objects."
+    },
+    "focus_findings": {
+      "distinctions_preserved": "Physics is called formal_analogue only (standard QFT forms, no observables/scale). Mathematics is native as pure structure. The Φ→consciousness step and 'souls become real physical objects' are flagged interpretive_bridge/overclaim. The theological layer (Logos background field χ_0) is kept as an explicit bridge candidate, not an identification.",
+      "no_manufactured_operations": "Emotion is no_mapping. Consciousness has one interpretive_bridge entry, not a claimed native operation. No lens was filled for the sake of completeness.",
+      "equations_treated_as_claims": "Klein-Gordon, Noether N_S, H_coupling, Φ-integral, and the Fock number operator are each classified and audited; the node's own screening note ('Definition may type-check, but correctness of the interpretation is a separate bridge claim') is treated as controlling.",
+      "interface_readiness": "Fields are concise, source quotes retained verbatim, and the boundary sentence names exactly what is not established. Uncertainty carried via confidence: low for physics and consciousness.",
+      "five_unasked_items": [
+        "The node's own screening note 'Definition may type-check, but correctness of the interpretation is a separate bridge claim' (Audited Math Ledger) is the strongest epistemic sentence on the page and pre-empts most overclaims — worth promoting to the interface.",
+        "The Hilbert space H_moral being 2-dimensional with sign ±1 (Hilbert Space Structure section) makes 'moral orientation' a binary scalar, which is a substantive and contestable modeling choice, not a neutral notation.",
+        "The near-orthogonality condition ∫Ψ_{S,i}*Ψ_{S,j}d³x ≈ δ_ij (Localization and Individuation) is the actual individuation mechanism, and it is the load-bearing claim for personhood-distinctness — heavier than the field equation.",
+        "The Einstein-summed χ(x,t) = χ_0 + Σ_i Ψ_{S,i} + Ψ_other makes the χ-field linear/additive, which quietly forbids soul–soul interaction at leading order; that constrains what later 'interaction' claims can be made.",
+        "Death is modeled as g_SB → 0 (Coupling to Body), i.e. a parameter discontinuity rather than an event; this is a modeling shortcut that later resurrection physics (E10.1, P10.1) will inherit and should be flagged."
+      ],
+      "notes_for_corpus": [
+        "NOTE: Two incompatible formal definitions of Ψ_S (real ℝ⁴→ℝ versus complex M→ℂ) coexist in one node — a recurring pattern worth a corpus-wide scan for 'definition drift within a node'.",
+        "NOTE: 'Φ' is used here as a bespoke field integral while elsewhere it is IIT's integrated information; term used two ways across the corpus (see A3.2 Coherence Measure).",
+        "NOTE: The 'God as root' boundary plus 'souls become real physical objects' is exactly the kind of contradiction the Bridge Discipline table is meant to prevent; check other D-series nodes for the same slip.",
+        "NOTE: The 'χ-field' with Logos background χ_0 is a term worth cross-checking against Logos usage in 01_GOD_AS_ROOT.md for definitional consistency."
+      ],
+      "processes": [
+        "PROCESS: Soul localization/individuation — an excitation forming and staying distinct: closest physics is a massive Klein-Gordon mode with Compton scale λ_S = ℏ/(m_S c) giving finite range; closest theology is creation-and-sustaining of a distinct creature by Logos; rung PARALLEL (same steps: emergence→localization→persistence) but not isomorphism, since individuation predicts δ_ij orthogonality with no measurable counterpart.",
+        "PROCESS: Soul-body binding and release at death — coupling strengthens, then g_SB → 0: closest physics is a two-field interaction Hamiltonian whose coupling is switched off, like decoupling in an expanding/phase-changing medium; closest theology is embodiment and then bodily death with the soul persisting; rung ANALOGY (sounds alike) — no equation predicts an actual death transition.",
+        "PROCESS: Threshold-crossing to consciousness — Φ accumulates and crosses Φ_threshold: closest mathematics is a scalar order parameter crossing a critical value (bifurcation): rung ANALOGY only; no functional f, no threshold value, so nothing checkable on both sides."
+      ]
+    },
+    "review_status": "AI_ANALYSIS_FOR_REVIEW"
+  }
+}

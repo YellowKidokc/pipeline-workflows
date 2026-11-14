@@ -1,0 +1,11 @@
+{
+  "name": "fis-folder",
+  "version": "1.0",
+  "execution": "local-service",
+  "entry": "BACKSIDE/run.py",
+  "url": "http://127.0.0.1:28280/fis/",
+  "commands": ["scan", "refresh", "read", "ask", "pause", "resume"],
+  "flow": ["central-command-receipt", "resolve-most-specific-hub", "scope-check", "inventory-or-read-or-ask", "regenerate-html-view", "local-mana-outbox"],
+  "source_mutation": false,
+  "automatic_model_calls": false
+}

@@ -1,0 +1,391 @@
+{
+  "node_id": "SC-NEURAL",
+  "node_title": "Neural Scale Coherence",
+  "node_kind": "definition",
+  "summary": "A scale-definition node asserting that at the neural scale coherence means synchronized neural activity and binding, formalized as chi(neural) = neural_integration = Phi. It aggregates IIT Phi, graph-theoretic small-world measures, Kuramoto-style phase synchrony, transfer entropy and Granger causality, criticality/metastability, and Tononi-Sporns-Edelman neural complexity, then asserts a binding-requires-coherence argument and a Neural-to-Individual emergence formula. Status is FW_EXTENDED / scale_definition with test route DATA_REQUIRED; no bridge is admitted by the page itself.",
+  "lenses": {
+    "physics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Phase synchronization of neural oscillators",
+          "symbol_or_equation": "dphi_i/dt = omega_i + sum_j K_ij sin(phi_j - phi_i); r = (1/N)|sum_j e^{i phi_j}|",
+          "input": "set of neural oscillators with natural frequencies omega_i and coupling matrix K_ij",
+          "transformation": "coupled phase evolution; global order parameter r computed from phases",
+          "output": "phase-locked ensemble (r approaching 1) or desynchrony (r approaching 0)",
+          "invariant_or_constraint": "phase coupling topology K_ij and oscillation frequency band fixed during a trial",
+          "boundary_conditions": [
+            "coupling above critical threshold",
+            "timescale within 1-100 Hz band"
+          ],
+          "domain_and_scale": "neural ensembles, milliseconds to seconds; classical dynamical systems applied to biological tissue",
+          "source_quote": "Neurons as coupled oscillators with natural frequency $\\omega_i$ and coupling $K_{ij}$. Above critical coupling, synchronization (coherence) emerges."
+        },
+        {
+          "name": "Spectral coherence between regions",
+          "symbol_or_equation": "C_xy(f) = |S_xy(f)|^2 / (S_xx(f) S_yy(f))",
+          "input": "LFP time series from two regions x and y",
+          "transformation": "cross-spectral density normalized by auto-spectra",
+          "output": "coherence value in [0,1] at frequency f",
+          "invariant_or_constraint": "stationarity assumed over the analysis window",
+          "boundary_conditions": [
+            "adequate signal-to-noise in LFP",
+            "single-target frequency bin"
+          ],
+          "domain_and_scale": "regional mesoscale, 1-100 Hz, LFP",
+          "source_quote": "Local field potentials (LFPs) reflect summed synaptic activity. LFP coherence between regions indicates neural coherence"
+        },
+        {
+          "name": "Directed information flow (transfer entropy)",
+          "symbol_or_equation": "T_{j -> i} = H(X_i^{t+1} | X_i^t) - H(X_i^{t+1} | X_i^t, X_j^t)",
+          "input": "simultaneously recorded time series X_i, X_j",
+          "transformation": "conditional entropy contrast via time-lagged prediction",
+          "output": "directed influence estimate j to i",
+          "invariant_or_constraint": "temporal ordering of samples; stationarity",
+          "boundary_conditions": [
+            "sufficient trial length",
+            "model order selected"
+          ],
+          "domain_and_scale": "regional to whole-brain, tens to hundreds of ms lag",
+          "source_quote": "Measures causal influence from region $j$ to $i$. Directed coherence (one region driving another)."
+        },
+        {
+          "name": "Criticality power-law divergence",
+          "symbol_or_equation": "chi_N ~ |T - T_c|^{-gamma}",
+          "input": "control parameter T (a neuronal excitability proxy)",
+          "transformation": "measurement of a susceptibility-like quantity across T",
+          "output": "divergent susceptibility near T_c",
+          "invariant_or_constraint": "critical point T_c and exponent gamma fixed",
+          "boundary_conditions": [
+            "proximity to T_c",
+            "finite-size scaling accounted for"
+          ],
+          "domain_and_scale": "neural network to whole brain",
+          "source_quote": "Neural systems may operate near a critical point - maximizing information transmission and coherence range:"
+        }
+      ],
+      "why_this_status": "The equations (Kuramoto coupling, spectral coherence, transfer entropy) are legitimate dynamical-systems operators, but the note's identification of 'coherence' with chi_N and then with Phi is left as a naming equation rather than a measurement protocol. No state space, observable, constraints list, or falsifying experiment is specified against a specific brain system, so the mapping is formal analogue, not native.",
+      "what_would_verify_it": [
+        "A pre-registered experiment measuring order parameter r together with an independent integration measure (e.g., perturbational PCI) in the same subjects",
+        "Demonstration that a Kuramoto model fit to LFP data predicts a specific chi_N outcome not otherwise predicted",
+        "A clear falsification test of the chi_N ~ |T-T_c|^-gamma relation with reported exponents and controls"
+      ],
+      "nearest_overclaim": "Equating the chi-field formalism to a uniquely identified physical field, and treating criticality as demonstrated rather than hypothesized."
+    },
+    "mathematics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "IIT minimum-information partition (Phi)",
+          "symbol_or_equation": "Phi = min_cut [ I(whole) - I(parts) ]",
+          "input": "a system with a specified mechanism set and transition probabilities",
+          "transformation": "minimization over bipartitions of integrated information",
+          "output": "scalar Phi",
+          "invariant_or_constraint": "partition family and causal model fixed",
+          "boundary_conditions": [
+            "finite system",
+            "well-defined transition probabilities"
+          ],
+          "domain_and_scale": "abstract causal system; computational cost explodes with system size",
+          "source_quote": "$$\\Phi = \\min_{cut} [I(\\text{whole}) - I(\\text{parts})]$$"
+        },
+        {
+          "name": "Graph clustering coefficient and global efficiency",
+          "symbol_or_equation": "C_i = 2 e_i / (k_i (k_i - 1)); E_global = (1/(N(N-1))) sum_{i!=j} 1/d_ij",
+          "input": "graph G = (V, E) of regions and functional edges",
+          "transformation": "local clustering and distance-based efficiency",
+          "output": "local and global coherence scalars",
+          "invariant_or_constraint": "graph fixed under analysis window",
+          "boundary_conditions": [
+            "connected graph for finite d_ij",
+            "degree at least 2 for nonzero C_i"
+          ],
+          "domain_and_scale": "abstract networks; brain graph at region resolution",
+          "source_quote": "Brains are \"small-world\" networks: high clustering + short path lengths. This balances local and global coherence."
+        },
+        {
+          "name": "Tononi-Sporns-Edelman neural complexity",
+          "symbol_or_equation": "CN = sum_k [ H(X^k) - (1/N) H(X) ]",
+          "input": "subset entropies of a system's parts",
+          "transformation": "sum of difference between subset entropy and mean whole-system entropy over subset sizes",
+          "output": "complexity scalar peaking at intermediate values",
+          "invariant_or_constraint": "subsets chosen by size k",
+          "boundary_conditions": [
+            "finite N",
+            "proper entropy estimator"
+          ],
+          "domain_and_scale": "abstract stochastic system",
+          "source_quote": "Measures how much a system's parts are both differentiated and integrated - key coherence property."
+        },
+        {
+          "name": "Dual-integral formulation of neural coherence",
+          "symbol_or_equation": "chi_N(t) = int int_Omega Phi_local(x,t) C(x,y,t) Phi_local(y,t) dx dy",
+          "input": "local integration density and coherence kernel over brain volume",
+          "transformation": "bilinear spatial kernel integration",
+          "output": "chi_N scalar",
+          "invariant_or_constraint": "kernel C(x,y,t) defined",
+          "boundary_conditions": [
+            "bounded brain volume",
+            "integrable fields"
+          ],
+          "domain_and_scale": "whole-brain, mesoscale to macroscale",
+          "source_quote": "$$\\chi_N(t) = \\int_{\\Omega_{brain}} \\Phi_{local}(x,t) \\cdot C(x,y,t) \\cdot \\Phi_{local}(y,t) \\, dx \\, dy$$"
+        }
+      ],
+      "why_this_status": "The mathematical objects are standard (IIT Phi, graph metrics, complexity measures). However the central equality chi(neural) = neural_integration = Phi is an assertion of identity between three independently defined quantities, and the note itself flags it as audited under EMPIRICAL_OR_PROTOCOL / DATA_REQUIRED. No derivation shows the three are the same functional.",
+      "what_would_verify_it": [
+        "A derivation or numerical experiment showing chi_N and Phi coincide on the same system rather than being independently defined scalars",
+        "A published calculation of IIT Phi for the stated kernel C(x,y,t) compared with measured EEG coherence"
+      ],
+      "nearest_overclaim": "The proof that binding requires coherence is asserted rather than derived; step 5 (functional connectivity with temporal precision = synchrony = coherence) is a definitional slide, not a theorem."
+    },
+    "language": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Term redefinition (coherence := synchrony := binding)",
+          "symbol_or_equation": "",
+          "input": "ordinary-language words coherence, synchrony, binding",
+          "transformation": "equated in the sentence coherence = synchronized neural activity, binding",
+          "output": "single technical referent for coherence in the framework",
+          "invariant_or_constraint": "does not distinguish existing scientific senses (spectral coherence, phase synchrony, feature binding)",
+          "boundary_conditions": [
+            "scoped to neural scale"
+          ],
+          "domain_and_scale": "terminology at the scale-definition level",
+          "source_quote": "At neural scale, coherence = synchronized neural activity, binding."
+        }
+      ],
+      "why_this_status": "This is a definitional stipulation with an implicit philosophical premise (that experiential unity tracks neural unity). It is not a linguistic operation proper, but it is a real operation on the framework's vocabulary.",
+      "what_would_verify_it": [
+        "A glossary check confirming no other scale in the chain uses coherence differently",
+        "Consistency check against SC-PHYSICAL and SC-INDIVIDUAL definitions of coherence"
+      ],
+      "nearest_overclaim": "Treating the triple equation as one operation when it packs three distinct scientific terms (spectral, phase, feature binding) under one label."
+    },
+    "consciousness": {
+      "mapping_status": "formal_analogue",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "IIT integrated-information identification with experience",
+          "symbol_or_equation": "Phi = min_cut [ I(whole) - I(parts) ]; IIT axioms: existence, composition, information, integration, exclusion",
+          "input": "causal structure of a system",
+          "transformation": "min-cut over candidate partitions",
+          "output": "Phi as an index proposed to be identical with consciousness",
+          "invariant_or_constraint": "requires committing to IIT identity thesis",
+          "boundary_conditions": [
+            "system with definable causal grain",
+            "theory-dependent"
+          ],
+          "domain_and_scale": "abstract system up to whole brain; scale-invariant claim in IIT",
+          "source_quote": "# Integrated Information Theory (IIT)\n\n**Phi Definition:**"
+        }
+      ],
+      "why_this_status": "The note imports IIT without defense and slides from Phi measures integration to Phi is neural_integration = coherence, then to a theorem that unified conscious experience requires chi_N above a critical value. IIT identity claim is contested in philosophy of mind; that alone caps confidence at low and blocks a native mapping.",
+      "what_would_verify_it": [
+        "Independent empirical test of IIT core prediction (Phi of a candidate substrate tracks reported experience)",
+        "Explicit statement in the note of which philosophical identity premise is being assumed"
+      ],
+      "nearest_overclaim": "The Proof: Binding Requires Coherence treats a philosophical premise (unified experience = integration) as a lemma, then concludes no coherence means no unified experience, which is a premise, not a derivation."
+    },
+    "emotion": {
+      "mapping_status": "no_mapping",
+      "confidence": "high",
+      "operations": [],
+      "why_this_status": "The node contains no operation on affective states. It discusses frequency bands, metabolic cost, and thermodynamic dissipation, but never refers to valence, arousal, or feeling; the words relaxed attention and consciousness for gamma are not an emotion operation.",
+      "what_would_verify_it": [
+        "An added subsection mapping chi_N or gamma synchrony to a specific affect variable (e.g., reported valence) with a falsifiable prediction"
+      ],
+      "nearest_overclaim": "None present in the note; the risk is downstream readers inferring that coherence means emotional wellbeing."
+    },
+    "logic": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Conditional consistency check",
+          "symbol_or_equation": "If (premises of the displayed conditionals) then (displayed form)",
+          "input": "stated premises in the math ledger",
+          "transformation": "Lean/Z3 consistency check",
+          "output": "satisfiability / formal consistency of the exhibited conditional",
+          "invariant_or_constraint": "premises as written",
+          "boundary_conditions": [
+            "does not certify empirical premises"
+          ],
+          "domain_and_scale": "formal syntax",
+          "source_quote": "Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges."
+        },
+        {
+          "name": "Binding argument as implication chain",
+          "symbol_or_equation": "",
+          "input": "steps 1-5 of the binding proof",
+          "transformation": "each step presupposes a definitional slide",
+          "output": "conclusion binding requires coherence",
+          "invariant_or_constraint": "only as strong as the weakest definitional slide",
+          "boundary_conditions": [
+            "does not establish that coherence suffices for binding"
+          ],
+          "domain_and_scale": "argument structure",
+          "source_quote": "5. Functional connectivity with temporal precision = synchrony = coherence.\n6. Therefore, binding requires coherence."
+        }
+      ],
+      "why_this_status": "The logical skeleton is valid as an implication only if the definitional equalities in steps 2-5 are accepted; the proof establishes a necessary-condition claim but nothing about sufficiency.",
+      "what_would_verify_it": [
+        "Formal statement of the proof with the definitional equalities as named premises",
+        "A stated counterexample search: a case with high chi_N but no reported binding"
+      ],
+      "nearest_overclaim": "Presenting the sequence as a theorem when it is a chain of definitional stipulations plus one empirical premise (binding requires integration)."
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      {
+        "from": "physics phase synchronization",
+        "to": "mathematics dual-integral formulation",
+        "mapping": "order parameter and LFP spectral coherence supply the kernel C(x,y,t) in the chi_N integral",
+        "status": "formal_analogue"
+      },
+      {
+        "from": "consciousness IIT Phi",
+        "to": "mathematics IIT Phi",
+        "mapping": "Phi is single-sourced; the note's bridge is to the framework label chi (neural_integration)",
+        "status": "formal_analogue"
+      },
+      {
+        "from": "logic binding argument",
+        "to": "consciousness binding claim",
+        "mapping": "the binding-requires-coherence argument is the logical spine for chi_N as a consciousness index",
+        "status": "interpretive_bridge"
+      }
+    ],
+    "proposed_bridges": [
+      {
+        "name": "chi-field identity bridge",
+        "from": "physics neural coherence (synchrony/integration)",
+        "to": "consciousness unified experience",
+        "premise_needed": "IIT identity thesis that integrated information IS experience, plus a specific definition of unified experience that maps to chi_N above a critical value",
+        "confidence": "low"
+      }
+    ],
+    "conflicts": [
+      {
+        "conflict": "The node names chi_N = neural_integration = Phi but also defines Phi via IIT minimum-information partition. These two constraints can produce different values on the same system; the note shows naming, not equality.",
+        "severity": "high"
+      },
+      {
+        "conflict": "Coherence is used for at least three distinct measurable quantities: spectral coherence C_xy(f), order parameter r, and IIT integrated information Phi. The scale-definition claim that they are all coherence suppresses the distinctions.",
+        "severity": "high"
+      },
+      {
+        "conflict": "The note claims a theorem (proof square) for binding requires coherence, but step 5 is a definitional identification, not a derived consequence.",
+        "severity": "medium"
+      }
+    ],
+    "missing_definitions": [
+      "A measurable definition of chi_N above chi_crit that could be computed independently of the conclusion it supports",
+      "A definition of unified experience that is not itself derived from integration",
+      "Explicit statement of which philosophical identity premise licenses the IIT to consciousness step"
+    ],
+    "priority_tests": [
+      "Pre-registered test: measure order parameter r, LFP spectral coherence, and perturbational PCI in the same subjects across anesthesia-waking transitions; test whether they diverge",
+      "Compute IIT Phi for a stated neural mass model and compare to the dual-integral chi_N on the same model; report any discrepancy",
+      "Test the criticality divergence chi_N ~ |T-T_c|^-gamma in awake vs anesthetized cortex with those measurements and controls",
+      "Falsification search: identify any case with high chi_N (by the operational definition) and no reported binding"
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "Defines a scale-level term: neural coherence is stipulated to mean synchronized/integrated neural activity, operationalized provisionally as chi_N and identified provisionally with IIT Phi.",
+    "operation_badges": [
+      "scale_definition",
+      "FW_EXTENDED",
+      "DATA_REQUIRED",
+      "formal_analogue",
+      "interpretive_bridge_pending"
+    ],
+    "warning_badges": [
+      "equating_three_quantities_by_name",
+      "IIT_identity_assumed",
+      "proof_is_definitional_slide",
+      "no_empirical_premise_adjudication",
+      "no_emotion_mapping"
+    ],
+    "one_sentence_boundary": "SC-NEURAL defines what the framework will call neural coherence and lists candidate formalizations, but does not establish that chi_N, Phi, and phase synchrony are the same quantity, does not prove that coherence is either necessary or sufficient for binding, and does not admit any bridge to theology or to empirical fact."
+  },
+  "focus_findings": {
+    "standing_focus_checks": [
+      {
+        "point": "Distinction native science vs mathematics vs formal analogy vs structural correspondence vs interpretive bridge",
+        "finding": "The physics content is formal analogue (real operators, unproven physical identification); the mathematics is formal analogue because the central equality is asserted; the consciousness bridge is interpretive, resting on IIT unstated identity thesis; no structural correspondence (term-by-term plus named invariant) is exhibited for any lens.",
+        "sentence_refs": [
+          "At neural scale, coherence = synchronized neural activity, binding.",
+          "chi(neural) = neural_integration = Phi",
+          "Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges."
+        ]
+      },
+      {
+        "point": "No manufactured operations",
+        "finding": "Emotion is set to no_mapping with an empty operations array; no operation was invented merely to fill it. Language is interpretive_bridge because the note performs a real terminological redefinition even though it is not a linguistic transformation in the technical sense.",
+        "sentence_refs": [
+          "At neural scale, coherence = synchronized neural activity, binding."
+        ]
+      },
+      {
+        "point": "Equations treated as claims, not accepted physics",
+        "finding": "Every equation is placed under formal_analogue; the note itself assigns the whole atom to DATA_REQUIRED / EMPIRICAL_OR_PROTOCOL and says the theorem prover cannot establish the empirical premise. The IIT identity claim and the criticality relation are recorded as hypotheses, not findings.",
+        "sentence_refs": [
+          "Screening Note: A theorem prover cannot establish the empirical premise from prose.",
+          "Neural systems may operate near a critical point - maximizing information transmission and coherence range:"
+        ]
+      }
+    ],
+    "most_important_unasked_things": [
+      {
+        "what": "The note silently imports IIT axioms (existence, composition, information, integration, exclusion) as coherence properties of the chi-field without defending any of the five.",
+        "sentence": "These axioms map directly to coherence properties in the chi-field.",
+        "why_it_matters": "The entire consciousness mapping rests on this one sentence; if IIT axioms are contested (they are), the downstream claim that consciousness has a neural explanation collapses to stipulation."
+      },
+      {
+        "what": "The Proof: Binding Requires Coherence is labeled as a theorem with a proof square, but steps 2-5 are definitional equations, not consequences.",
+        "sentence": "Theorem: Unified conscious experience requires neural coherence (chi_N > chi_crit).",
+        "why_it_matters": "Downstream nodes may cite this as a proved result; in fact it only establishes a necessary condition if the definitions are accepted, and says nothing about sufficiency."
+      },
+      {
+        "what": "A hidden second kernel appears at the Neural-to-Individual step: a memory kernel M(t,t') extends chi_N over time.",
+        "sentence": "Where $M(t, t')$ is a memory kernel. Individual coherence includes temporal integration of neural coherence - the self emerges from coherent neural history.",
+        "why_it_matters": "This is the seed for SC-INDIVIDUAL (node 147); it is currently undefined and untested, and is the likely weakest joint in the scale ladder."
+      },
+      {
+        "what": "The note provides frequency-band identifications (delta to gamma) that read as established fact but carry no qualification.",
+        "sentence": "- Gamma (30-100 Hz): Binding, consciousness",
+        "why_it_matters": "Frequency-band-to-function claims are contested (gamma is not uniquely a consciousness band); downstream nodes may treat them as settled."
+      },
+      {
+        "what": "The Negative Controls field exists but no negative control is actually specified.",
+        "sentence": "| Negative controls | Do not conflate analogy or mathematical isomorphism with ontological identity. |",
+        "why_it_matters": "The stated discipline is exactly the one being tested throughout this node; without a concrete negative control, the boundary is aspirational rather than operational."
+      }
+    ],
+    "memos": [
+      "NOTE: The term coherence is used at least four ways in this node: spectral coherence C_xy(f), phase order parameter r, IIT Phi, and a narrative sense of the self binding moments. Later scale nodes (SC-PHYSICAL, SC-INDIVIDUAL) should be checked for the same conflation.",
+      "NOTE: The chi_N = Phi identity is a naming, not a derivation; any downstream node that cites this node for the identification should be flagged.",
+      "NOTE: The criticality exponent gamma appears without a value; if a value is later inserted, cross-check against published exponents for cortex.",
+      "NOTE: Memory kernel M(t,t') in the Neural-to-Individual step is a promising but undefined object, a likely place for a genuine formal result or a genuine failure ahead.",
+      "NOTE: The proof square is display; when mapping to Lean, only the conditional if premises then conclusion is checkable, not the theorem label.",
+      "NOTE: The Physical Analogies Table is the most disciplined part of the note (explicit three-column mapping with a Chi-Field Interpretation column) and should be reused as a template for other scale nodes."
+    ],
+    "processes": [
+      "PROCESS: Neural populations synchronize when coupling exceeds a critical threshold; closest physics: Kuramoto model above critical coupling, order parameter r rising (dphi_i/dt = omega_i + sum K_ij sin(phi_j - phi_i)); closest theology: none matched in this node; rung: ANALOGY.",
+      "PROCESS: Brain transitions anesthesia to waking as a chi_N threshold crossing at a critical transition; closest physics: continuous phase transition at T_c (chi_N ~ |T-T_c|^-gamma); closest theology: none in this node; rung: ANALOGY.",
+      "PROCESS: The self emerges by integrating chi_N over a neural history via memory kernel M(t,t'); closest mathematics: a Volterra-type temporal kernel convolution; closest theology: narrative binding asserted downstream in SC-INDIVIDUAL, not in this node; rung: ANALOGY."
+    ]
+  },
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "146_SC-NEURAL_SC_NEURAL_Neural_Scale_Coherence.md",
+  "source_hash": "26bd9378f81e304c6d4c2cb3986b37487602cadfdb96fb91f7d6b566a7bf938b",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}

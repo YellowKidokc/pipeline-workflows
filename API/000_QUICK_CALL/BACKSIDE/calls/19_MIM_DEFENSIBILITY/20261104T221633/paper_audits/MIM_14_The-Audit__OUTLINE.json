@@ -1,0 +1,151 @@
+{
+  "paper": "MIM_14_The-Audit__OUTLINE.md",
+  "development_status": "OUTLINE",
+  "thesis": "Every claim can be checked and every heart is weighed: formal proof checking (Lean/Coq) supplies complete verification in mathematics, and the divine audit of Daniel 5 / 1 Sam 16:7 supplies the moral analogue, so that the same operation — submitting a candidate to a correctness-checking judgment — is present in both domains, with the moral audit being the older and deeper instance.",
+  "indispensable_contribution": "The Apollo 13 / Belshazzar framing supplies the paper's one genuinely load-bearing move: the distinction between a reading and a wish, i.e. between a measurement that can be wrong and a report that is merely reassuring. That distinction is the only thing in the outline that could survive as a real epistemic claim (fallibilism plus the refusal to substitute preference for evidence). Everything else — 'every claim can be checked,' 'complete verification is possible,' 'the oldest audit is a moral one' — is either false as stated or is a theological assertion dressed as a formal result. If the paper disappears, the cumulative argument loses a vivid illustration of fallible measurement and the moral refusal to falsify; it does not lose a premise that any other paper depends on.",
+  "claims": [
+    {
+      "claim": "Every claim can be checked.",
+      "epistemic_class": "PHILOSOPHICAL",
+      "verdict": "FAILS",
+      "reason": "The outline's own boundary note concedes the point: 'the scene does not justify the outline's unrestricted claim that every claim can be checked completely.' The headline claim is unrestricted ('every claim'), but the supporting evidence is a proof checker, which checks formal derivations against rules and premises only. Empirical claims, historical claims, claims about other minds, and evaluative claims are not checked by Lean/Coq. The claim is also self-undermining in the usual way: 'every claim can be checked' is itself a claim whose checking procedure is not specified. The outline lists 'Boundary: None needed,' which directly contradicts the boundary paragraph it prints above.",
+      "defensible_version": "Some claims — specifically formal derivations relative to explicit rules and premises — can be mechanically checked, and the existence of such checking is a real and important fact about mathematics.",
+      "strongest_objection": "Gödelian and Tarskian limits aside, the mundane objection suffices: no proof checker verifies that its own formalization is faithful to the informal claim, that the premises are true, or that the encoding is adequate. 'Complete verification' is complete only relative to a formalization choice that is itself unchecked.",
+      "kill_condition": "A single class of claim (e.g., an empirical or evaluative claim) for which no checking procedure exists, or a demonstration that formalization adequacy is itself unverifiable by the checker."
+    },
+    {
+      "claim": "Formal proof checking (Lean, Coq) makes complete verification possible in mathematics.",
+      "epistemic_class": "FORMAL",
+      "verdict": "NARROW",
+      "reason": "True only in a relativized sense: a proof checker verifies that a derivation conforms to the rules of the formal system from the stated axioms. It does not verify that the axioms are true, that the formalization captures the intended informal statement, or that the checker and hardware are correct. 'Complete verification' is therefore complete-relative-to-a-formalization, not complete simpliciter. The outline's own boundary paragraph says exactly this, so the headline bullet and the boundary paragraph are in tension.",
+      "defensible_version": "Proof checkers provide high-confidence, machine-verifiable checking of derivations relative to explicit axioms and rules; this is a genuine and distinctive form of audit in mathematics.",
+      "strongest_objection": "The de Bruijn criterion and the formalization-adequacy problem: the gap between informal claim and formal encoding is not closed by the checker, and that gap is where most mathematical error and all mathematical interpretation live.",
+      "kill_condition": "Showing that formalization adequacy can itself be mechanically checked without regress, or that the intended claim is fully captured by the formal statement."
+    },
+    {
+      "claim": "The LORD looketh on the heart (1 Sam 16:7) is the moral analogue of formal proof checking.",
+      "epistemic_class": "THEOLOGICAL",
+      "verdict": "NARROW",
+      "reason": "As a theological assertion it is internally coherent within a Christian frame: God's judgment is exhaustive and infallible in a way human audits are not. But it is not an analogue of proof checking in any operationally useful sense. Proof checking is a public, mechanical, rule-governed procedure; the divine audit is private, non-mechanical, and not rule-governed in any way a human can run. Calling them 'the same operation' equivocates between 'is checked by some standard' and 'is checked by a procedure we can execute.' The verse also cuts against the outline's framing: it says humans look on the outward appearance, i.e. human audits are systematically incomplete — the opposite of the 'complete verification is possible' claim.",
+      "defensible_version": "Within Christian theology, moral standing is fully known to God even where human audit is partial and fallible; this is a claim about divine omniscience and judgment, not a claim that moral judgment is formally checkable.",
+      "strongest_objection": "The naturalist: 'the LORD looketh on the heart' is a claim about a being whose existence and epistemic access are not established by anything in the outline; it cannot do evidential work for a structural claim about morality.",
+      "kill_condition": "Showing that the divine audit is not rule-governed or public in any sense that would make it structurally comparable to proof checking, or that the verse's point is the incompleteness of human audit rather than its completeness."
+    },
+    {
+      "claim": "The oldest audit in history is a moral one (Belshazzar's feast, Daniel 5:26–27).",
+      "epistemic_class": "THEOLOGICAL",
+      "verdict": "FAILS",
+      "reason": "This is a historical-superlative claim ('oldest in history') supported only by a scriptural narrative, and the narrative is itself a theological composition, not a historical record of the first audit. Even granting the narrative's historicity, 'oldest audit' is an empirical historical claim that the outline does not and cannot support from the supplied material. The rhetorical force ('the oldest audit is a moral one') is doing argumentative work that the evidence does not license.",
+      "defensible_version": "The Daniel 5 narrative presents a moral audit — 'weighed in the balances and found wanting' — as a paradigm of divine judgment, and this paradigm is older in the biblical corpus than modern formal verification.",
+      "strongest_objection": "The historical claim is unsupported and probably false on any ordinary reading of 'audit'; and even if true, antiquity is not evidence for structural identity.",
+      "kill_condition": "Any earlier documented audit (accounting, legal, or administrative) in the historical record, or a demonstration that Daniel 5 is not a historical record of an audit."
+    },
+    {
+      "claim": "There is a single operation — submit a candidate to a correctness-checking judgment — present identically in mathematical proof checking and moral judgment.",
+      "epistemic_class": "PHILOSOPHICAL",
+      "verdict": "FAILS",
+      "reason": "This is the outline's actual operation-level hypothesis, and it fails on the disanalogy the prompt flags: choosing which operation to perform versus the deterministic result of a fixed operation. In mathematics, once the operation and inputs are fixed, the result is determined; the 'audit' checks a derivation against rules. In morality, the 'audit' evaluates an agent's choice, which is not the output of a fixed operation on fixed inputs — it involves agency, intention, and consequence. The outline conflates (a) selecting a proof strategy or answer with (b) the deterministic correctness of the resulting derivation, and then maps the moral case onto (a) while claiming the rigor of (b). Logic alone supplies no normativity: a derivation's correctness is a fact, not a duty; the moral audit purports to issue a verdict of ought, not merely is. Correctness is not univocal: mathematical correctness is truth-preservation relative to axioms; moral correctness is (at least) conformity to a norm that binds action. The moral delta contains facts absent from mathematical error — intention, foreseeable consequence, culpability, repentance — none of which have a mathematical analogue.",
+      "defensible_version": "There is a structural analogy: in both domains a candidate is evaluated against a standard, and in both domains the evaluation can be correct or incorrect. The analogy is instructive but not an identity, and the disanalogies (agency, normativity, consequence, intention) are load-bearing.",
+      "strongest_objection": "The naturalist and the error theorist both press: the moral 'audit' has no established checking procedure, no public rules, and no convergence; the mathematical audit has all three. The structural similarity is at the level of 'something is evaluated,' which is too thin to carry the argument.",
+      "kill_condition": "A demonstration that moral judgment can be represented as the deterministic output of a fixed operation on fixed inputs (which would collapse agency), or that mathematical correctness itself carries intrinsic normative force (which would collapse the is/ought gap on the mathematical side)."
+    },
+    {
+      "claim": "The Apollo 13 CO₂ episode illustrates that a reading can be wrong but a wish cannot replace it.",
+      "epistemic_class": "PHILOSOPHICAL",
+      "verdict": "SURVIVES",
+      "reason": "This is the outline's strongest and most defensible claim. It is a fallibilist epistemic point: measurements are defeasible, must be interpreted and cross-checked, and the possibility of instrument error is a reason for more careful checking, not for preferring a reassuring answer. This is a genuine epistemic norm and it is well illustrated by the scene. It does not, however, establish the stronger claims about complete verification or moral audit; it establishes only that fallible checking is better than wishful reporting.",
+      "defensible_version": "In both measurement and moral self-assessment, the possibility of error is a reason to check more carefully rather than to substitute a preferred answer for the evidence.",
+      "strongest_objection": "The analogy to moral self-assessment is suggestive but not argued: the outline asserts that the moral question is 'whether we are willing to face a judgment that may not match the story we have told about ourselves,' which is a psychological claim about self-deception, not a structural claim about moral judgment.",
+      "kill_condition": "Showing that in the moral case there is no independent check analogous to the CO₂ reading — i.e., that moral 'readings' have no external standard against which they can be corrected."
+    },
+    {
+      "claim": "The moral question is whether we are willing to face a judgment that may not match the story we have told about ourselves.",
+      "epistemic_class": "PHILOSOPHICAL",
+      "verdict": "NARROW",
+      "reason": "This is a claim about self-deception and honesty, not about the structure of moral judgment. It is plausible and important, but it is a claim about the psychology of moral agents, not a claim that moral judgment is formally checkable. It also quietly shifts the paper's thesis from 'there is an audit' to 'are you willing to face the audit,' which is a different question (the outline's own 'question in / question out' registers this shift).",
+      "defensible_version": "A central moral question is whether an agent is willing to submit self-assessment to a standard that may contradict self-flattering narrative.",
+      "strongest_objection": "Expressivist and error-theoretic replies: if moral judgments are expressions of attitude rather than reports of fact, then 'facing a judgment' is facing a social or psychological pressure, not an audit against a standard.",
+      "kill_condition": "A demonstration that moral self-assessment has no standard independent of the agent's attitudes."
+    },
+    {
+      "claim": "Question in / question out: Is there an audit? → Can the audit save me?",
+      "epistemic_class": "THEOLOGICAL",
+      "verdict": "NARROW",
+      "reason": "The move from 'is there an audit' to 'can the audit save me' is a soteriological move, not a logical entailment. It presupposes that the audit is the kind of thing that could save, which is a theological claim about atonement and grace, not a consequence of the existence of an audit. The outline presents this as a natural progression; it is a theological interpretation, and should be labeled as such.",
+      "defensible_version": "Within Christian theology, the recognition of a moral audit raises the soteriological question of how one can stand in it, and the answer is given by grace rather than by passing the audit.",
+      "strongest_objection": "The naturalist: the move from 'there is a standard' to 'can the standard save me' is a category error unless one already accepts a theological framework in which standards are personal and salvific.",
+      "kill_condition": "Showing that the existence of an audit has no soteriological implications without additional theological premises."
+    },
+    {
+      "claim": "Needs: 9, 13.",
+      "epistemic_class": "SPECULATIVE",
+      "verdict": "UNRESOLVED",
+      "reason": "The outline references papers 9 and 13 as dependencies but does not state what they supply. Without the supplied packet's content for those papers, the dependency cannot be assessed. If paper 9 or 13 carries the normativity bridge (logic → ought) or the agency bridge (choice → free will), then this paper inherits their unresolved status.",
+      "defensible_version": "This paper's claims are conditional on the results of papers 9 and 13, and should be read as such.",
+      "strongest_objection": "Cumulative arguments can hide their weakest link in a dependency; if 9 and 13 fail, this paper's moral side has no independent support.",
+      "kill_condition": "Demonstration that papers 9 and 13 do not supply the needed bridges, or that they supply them only by the same equivocations flagged here."
+    }
+  ],
+  "argument_chain": [
+    {
+      "from": "Formal proof checkers verify derivations against rules and premises",
+      "to": "Complete verification is possible in mathematics",
+      "bridge_verdict": "NARROW",
+      "missing_warrant": "The step from 'derivations are checkable relative to a formalization' to 'complete verification' requires that formalization adequacy and axiom truth are themselves checkable, which they are not by the checker."
+    },
+    {
+      "from": "Complete verification is possible in mathematics",
+      "to": "Every claim can be checked",
+      "bridge_verdict": "FAILS",
+      "missing_warrant": "Universal generalization from a formal-domain result to all claims; the outline's own boundary paragraph denies this warrant."
+    },
+    {
+      "from": "Every claim can be checked",
+      "to": "Every heart is weighed (moral audit)",
+      "bridge_verdict": "FAILS",
+      "missing_warrant": "An equivocation between mechanical, public, rule-governed checking and divine, private, non-mechanical judgment; no shared procedure is specified."
+    },
+    {
+      "from": "1 Sam 16:7 ('the LORD looketh on the heart')",
+      "to": "The moral audit is structurally the same operation as proof checking",
+      "bridge_verdict": "FAILS",
+      "missing_warrant": "The verse asserts divine epistemic access, not a checkable procedure; and its contrast is between divine and human audit, which undercuts the completeness claim."
+    },
+    {
+      "from": "Daniel 5:26–27 (weighed and found wanting)",
+      "to": "The oldest audit in history is a moral one",
+      "bridge_verdict": "FAILS",
+      "missing_warrant": "Historical-superlative claim unsupported by scriptural narrative; antiquity does not establish structural identity."
+    },
+    {
+      "from": "Apollo 13 CO₂ readings must be interpreted and cross-checked",
+      "to": "A reading can be wrong but a wish cannot replace it",
+      "bridge_verdict": "SURVIVES",
+      "missing_warrant": "None for the epistemic point; the warrant is fallibilism plus the norm against wishful reporting."
+    },
+    {
+      "from": "A reading can be wrong but a wish cannot replace it",
+      "to": "The moral question is whether we will face a judgment that may not match our self-narrative",
+      "bridge_verdict": "NARROW",
+      "missing_warrant": "The analogy from measurement to moral self-assessment requires an argument that moral self-assessment has an external standard; the outline asserts rather than argues this."
+    },
+    {
+      "from": "There is an audit",
+      "to": "Can the audit save me?",
+      "bridge_verdict": "NARROW",
+      "missing_warrant": "Soteriological premise: that the audit is personal and grace is available; this is theological interpretation, not entailment."
+    }
+  ],
+  "sources_or_results_to_verify": [
+    "Lean and Coq proof checkers: the claim that they provide 'complete verification' — verify the relativization to formalization and axioms (de Bruijn criterion).",
+    "1 Sam 16:7 — verify the verse's contrast between divine and human looking, and whether it supports or undercuts the completeness claim.",
+    "Daniel 5:26–27 — verify the 'weighed in the balances' text and whether it is presented as the 'oldest audit in history.'",
+    "Hebrews 4:12 — verify the 'discerner of the thoughts and intents of the heart' text and its relevance to the audit claim.",
+    "NASA 'Houston, We've Had a Problem' mission narrative and Glynn Lunney Apollo XIII firsthand account — verify the CO₂ episode details and the claim that readings required interpretation and cross-checking.",
+    "The claim that 'the oldest audit in history is a moral one' — verify against the historical record of accounting and legal audits.",
+    "Papers 9 and 13 (MIM series) — verify what they supply as dependencies for this paper's normativity and agency bridges."
+  ],
+  "overall_verdict": "FAILS",
+  "confidence": 0.82,
+  "source_sha256": "a93c35e01865daeac91ccf7efe608f8c8239a0c7a7e34d75c727d338606c1c19"
+}

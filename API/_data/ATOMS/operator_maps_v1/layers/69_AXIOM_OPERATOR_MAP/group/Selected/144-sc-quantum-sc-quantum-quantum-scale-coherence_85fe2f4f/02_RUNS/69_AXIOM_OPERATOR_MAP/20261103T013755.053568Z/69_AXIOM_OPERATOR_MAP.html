@@ -1,0 +1,220 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: SC-QUANTUM — Quantum Scale Coherence</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: SC-QUANTUM</h1>
+<p>&gt; Source <code>144_SC-QUANTUM_SC_QUANTUM_Quantum_Scale_Coherence.md</code> · SHA-256 <code>85fe2f4f5a5272796794a56c14df86efa1687ac083c9afbf3b835c6c6bc82f8b</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>A scale-definition node asserting that at quantum scale, coherence equals superposition, entanglement, and interference. It bundles standard quantum-information formalism (density matrices, von Neumann entropy, l1-coherence, concurrence, Lindblad decoherence, C*-algebras, topos approaches) with a proposed chi-field notation (chi_Q) whose physical status is unestablished. The node explicitly admits no bridges and defers empirical warrant to DATA_REQUIRED under EMPIRICAL_OR_PROTOCOL.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The quantum-information equations (density matrix, Lindblad, visibility, entropy, concurrence) are recognized physics and pass as operations. The chi-field equations chi_Q = |psi|^2 e^{i phi} and its decoherence ODE are not derived from or identified with any measured quantity; they are proposed formal analogues dressed in standard notation. No state space, observable mapping, or test is provided for chi_Q itself, so the node&#x27;s own chi-claim stays formal_analogue, not native.</li>
+</ul>
+<h4>Unitary phase-preserving evolution (coherence preservation)</h4>
+<ul>
+<li>Symbol/equation: <code>rho -&gt; U rho U^dagger, U = exp(-iHt/hbar); d rho/dt = -(i/hbar)[H, rho]</code></li>
+<li>Input: Density matrix rho on Hilbert space H</li>
+<li>Transformation: Reversible unitary conjugation by Hamiltonian-generated U</li>
+<li>Output: Evolved density matrix with off-diagonals (coherences) preserved</li>
+<li>Invariant/constraint: Trace = 1; positivity; von Neumann entropy S(rho) constant for closed system</li>
+<li>Domain/scale: Quantum scale; single through few-body systems; femtoseconds to coherence time</li>
+<li>Source quote: “$$\frac{d\rho}{dt} = -\frac{i}{\hbar}[H, \rho] + \mathcal{L}[\rho]$$”</li>
+</ul>
+<h4>Lindblad decoherence</h4>
+<ul>
+<li>Symbol/equation: <code>\mathcal{L}[\rho] = \sum_k \gamma_k ( L_k \rho L_k^\dagger - \frac{1}{2}\{L_k^\dagger L_k, \rho\} )</code></li>
+<li>Input: Density matrix rho plus environment collapse operators L_k</li>
+<li>Transformation: Non-unitary completely positive trace-preserving map</li>
+<li>Output: rho with suppressed off-diagonal elements rho_ij -&gt; 0</li>
+<li>Invariant/constraint: Trace preservation; complete positivity</li>
+<li>Domain/scale: Open quantum systems; mesoscopic to macroscopic; tau_decoherence ~ hbar^2/(m k_B T lambda^2)</li>
+<li>Source quote: “$$\mathcal{L}[\rho] = \sum_k \gamma_k \left( L_k \rho L_k^\dagger - \frac{1}{2}\{L_k^\dagger L_k, \rho\} \right)$$”</li>
+</ul>
+<h4>Interference visibility as coherence observable</h4>
+<ul>
+<li>Symbol/equation: <code>V = (I_max - I_min)/(I_max + I_min)</code></li>
+<li>Input: Measured intensity pattern of interfering amplitudes</li>
+<li>Transformation: Fringe contrast extraction</li>
+<li>Output: Scalar visibility V in [0,1]</li>
+<li>Invariant/constraint: V=1 for pure coherent superposition, V=0 for complete decoherence</li>
+<li>Domain/scale: Optical / matter-wave interferometry; lab to astronomical baselines</li>
+<li>Source quote: “$V = 1$ for perfect coherence; $V = 0$ for complete decoherence. Visibility IS coherence measure.”</li>
+</ul>
+<h4>Coarse-graining to physical scale</h4>
+<ul>
+<li>Symbol/equation: <code>\chi_P = \int \chi_Q(x) \cdot W(x, \bar{x}) \, dx</code></li>
+<li>Input: Quantum-scale field chi_Q and window W</li>
+<li>Transformation: Spatial/temporal averaging</li>
+<li>Output: Physical-scale coherence chi_P</li>
+<li>Invariant/constraint: Not specified in the node</li>
+<li>Domain/scale: Quantum-to-physical scale transition</li>
+<li>Source quote: “$$\chi_P = \int \chi_Q(x) \cdot W(x, \bar{x}) \, dx$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading &#x27;coherence = superposition, entanglement, interference&#x27; as an identity rather than a family of distinct information-theoretic quantities (l1-coherence, concurrence, purity, visibility are not the same measure).</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> Each equation listed is a recognized mathematical object in quantum information theory, categorical quantum mechanics, or algebraic QFT; the operations are valid transformations with stated invariants. The chi-field notation chi_Q(x,t) = |psi|^2 e^{i phi} is dimensionally and structurally ambiguous (mixing a modulus-squared probability density with a phase) and should be flagged as an informal composite rather than sanctioned mathematics.</li>
+</ul>
+<h4>Density matrix representation and purity</h4>
+<ul>
+<li>Symbol/equation: <code>rho = \sum_i p_i |psi_i&gt;&lt;psi_i|; Tr(rho^2) = 1 pure, &lt; 1 mixed</code></li>
+<li>Input: Statistical ensemble of pure states or partial trace of a global state</li>
+<li>Transformation: Convex combination / partial trace</li>
+<li>Output: Positive semidefinite trace-one operator</li>
+<li>Invariant/constraint: Tr rho = 1; rho &gt;= 0</li>
+<li>Domain/scale: Any Hilbert space dimension d</li>
+<li>Source quote: “$$\text{Tr}(\rho^2) = 1 \text{ (pure state, maximal coherence)}$$”</li>
+</ul>
+<h4>Von Neumann entropy and relative entropy of coherence</h4>
+<ul>
+<li>Symbol/equation: <code>S(rho) = -Tr(rho log rho); C_rel(rho) = S(rho_diag) - S(rho)</code></li>
+<li>Input: Density matrix rho</li>
+<li>Transformation: Spectral functional; dephasing to rho_diag</li>
+<li>Output: Nonnegative coherence monotone</li>
+<li>Invariant/constraint: C_rel &gt;= 0; zero iff rho is incoherent in the chosen basis</li>
+<li>Domain/scale: Finite d; any quantum state</li>
+<li>Source quote: “$$C_{rel}(\rho) = S(\rho_{diag}) - S(\rho)$$”</li>
+</ul>
+<h4>l1-norm of coherence</h4>
+<ul>
+<li>Symbol/equation: <code>C_{\ell_1}(\rho) = \sum_{i \neq j} |\rho_{ij}|</code></li>
+<li>Input: Density matrix rho in a fixed basis</li>
+<li>Transformation: Sum of absolute off-diagonal magnitudes</li>
+<li>Output: Scalar coherence measure</li>
+<li>Invariant/constraint: Monotone under incoherent operations (stated in literature, not proved in node)</li>
+<li>Domain/scale: Finite d</li>
+<li>Source quote: “$$C_{\ell_1}(\rho) = \sum_{i \neq j} |\rho_{ij}|$$”</li>
+</ul>
+<h4>Concurrence / entanglement entropy</h4>
+<ul>
+<li>Symbol/equation: <code>C(rho) = max(0, lambda_1 - lambda_2 - lambda_3 - lambda_4); S_E = -Tr(rho_A log rho_A)</code></li>
+<li>Input: Two-qubit density matrix; reduced state rho_A</li>
+<li>Transformation: Eigenvalue ordering of rho rho-tilde; partial trace plus entropy</li>
+<li>Output: Entanglement scalar in [0,1]; entanglement entropy</li>
+<li>Invariant/constraint: C=1 maximally entangled, C=0 separable (stated)</li>
+<li>Domain/scale: Bipartite quantum systems</li>
+<li>Source quote: “$C = 1$ for maximally entangled; $C = 0$ for separable.”</li>
+</ul>
+<h4>GNS construction / C*-algebraic state</h4>
+<ul>
+<li>Symbol/equation: <code>omega: A -&gt; C positive linear functional; pi_omega(a) on H_omega with cyclic vector Omega</code></li>
+<li>Input: C*-algebra A and state omega</li>
+<li>Transformation: GNS representation</li>
+<li>Output: Hilbert space representation (H_omega, pi_omega, Omega)</li>
+<li>Invariant/constraint: omega(a*a) &gt;= 0; omega(1)=1</li>
+<li>Domain/scale: Algebraic quantum theory</li>
+<li>Source quote: “The Gelfand-Naimark-Segal construction derives Hilbert space representation from algebraic states.”</li>
+</ul>
+<h4>Coarse-graining integral map</h4>
+<ul>
+<li>Symbol/equation: <code>\chi_P = \int \chi_Q(x) \cdot W(x, \bar{x}) \, dx</code></li>
+<li>Input: Field chi_Q and kernel W</li>
+<li>Transformation: Linear integral transform</li>
+<li>Output: Averaged field chi_P</li>
+<li>Invariant/constraint: Unspecified</li>
+<li>Domain/scale: Phenomenological</li>
+<li>Source quote: “$$\chi_P = \int \chi_Q(x) \cdot W(x, \bar{x}) \, dx$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Calling chi_Q a &#x27;field&#x27; whose ODE &#x27;chi_Q-dot = -Gamma chi_Q + G&#x27; governs decoherence, when it is structurally identical to a first-order relaxation equation already covered by classical and quantum Lindblad dynamics; no new content is established.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The node&#x27;s key sentence is a lexical equating of four terms that designate related but formally distinct quantities. This is a semantic/definitional act, not a linguistic operation. Calling it a bridge only because a sentence connects the words would inflate it; the only real content is terminological stipulation.</li>
+</ul>
+<h4>Equative definition by synonym stack</h4>
+<ul>
+<li>Symbol/equation: <code>coherence := superposition + entanglement + interference</code></li>
+<li>Input: Word &#x27;coherence&#x27;</li>
+<li>Transformation: Definitional association with three other technical terms</li>
+<li>Output: A family of distinct measures treated as one</li>
+<li>Invariant/constraint: None stated</li>
+<li>Domain/scale: Lexical/definitional</li>
+<li>Source quote: “At quantum scale, coherence = superposition, entanglement, interference.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating &#x27;coherence = superposition + entanglement + interference&#x27; as an equation when it is a slogan compressing four inequivalent observables.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The node lists &#x27;consciousness&#x27; only as a downstream item whose bridge &#x27;breaks&#x27; if SC-QUANTUM fails. There is no operation, state space, or transformation on conscious states. Per rule 9, we must not reduce consciousness to a scalar or to a chi field. Requires an additional premise (a theory identifying physical coherence with phenomenal unity) before any bridge could exist.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading &#x27;the bridge from quantum to consciousness breaks&#x27; as evidence that quantum coherence grounds consciousness.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> Nothing in the node defines, measures, or transforms emotional states. The phrase about human experience (&#x27;order, intelligibility, and consistency are maintained in thought and observation&#x27;) is a rhetorical register, not a psychological operation.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Using &#x27;coherence&#x27; as a metaphor for emotional integration without any affective measurement.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The &#x27;Theorem: without coherence QM reduces to classical probability&#x27; is a valid and standard implication (dephasing a state yields a classical ensemble); treated here as a logical operation. The Kochen-Specker / topoi notes and the failure of distributivity in the quantum internal language are cited but not worked out; those remain interpretive. Logic establishing the implication does not establish the physical or theological truth of the premises (rule 10).</li>
+</ul>
+<h4>Classical-to-quantum reduction proof</h4>
+<ul>
+<li>Symbol/equation: <code>rho_ij = 0 (i != j) implies rho = sum p_i |i&gt;&lt;i|, i.e., classical probability</code></li>
+<li>Input: A diagonal density operator in some basis</li>
+<li>Transformation: Off-diagonal zeroing</li>
+<li>Output: Classical probability distribution</li>
+<li>Invariant/constraint: Probability normalization sum p_i = 1</li>
+<li>Domain/scale: Propositional / quantum-logical</li>
+<li>Source quote: “Set all off-diagonal elements of $\rho$ to zero. Then $\rho = \sum_i p_i |i\rangle \langle i|$ is diagonal in some basis.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading a Z3/Lean check of a formal conditional (per the ledger) as evidence for the chi-field interpretation.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>{&#x27;lens_pair&#x27;: [&#x27;physics&#x27;, &#x27;mathematics&#x27;], &#x27;mapping&#x27;: &#x27;density matrix rho and its coherence measures (S, C_rel, C_l1, concurrence)&#x27;, &#x27;status&#x27;: &#x27;native_operation&#x27;}</li>
+<li>{&#x27;lens_pair&#x27;: [&#x27;logic&#x27;, &#x27;physics&#x27;], &#x27;mapping&#x27;: &#x27;dephasing to diagonal implies classical probability&#x27;, &#x27;status&#x27;: &#x27;native_operation&#x27;}</li>
+<li>{&#x27;lens_pair&#x27;: [&#x27;physics&#x27;, &#x27;physics&#x27;], &#x27;mapping&#x27;: &#x27;chi_Q |psi|^2 e^{i phi} and chi-dot relaxation ODE presented as quantum decoherence&#x27;, &#x27;status&#x27;: &#x27;formal_analogue_only&#x27;}</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>{&#x27;bridge&#x27;: &#x27;chi_Q -&gt; chi_P coarse graining as the mechanism of scale transition&#x27;, &#x27;premise_needed&#x27;: &#x27;A stated window W, a specification of what chi_P measures, and an empirical test&#x27;, &#x27;current_status&#x27;: &#x27;unadmitted&#x27;}</li>
+<li>{&#x27;bridge&#x27;: &#x27;coherence -&gt; consciousness&#x27;, &#x27;premise_needed&#x27;: &#x27;A theory of consciousness that identifies physical coherence with phenomenal unity&#x27;, &#x27;current_status&#x27;: &#x27;unadmitted&#x27;}</li>
+<li>{&#x27;bridge&#x27;: &#x27;coherence -&gt; divine Logos / sustaining wisdom&#x27;, &#x27;premise_needed&#x27;: &#x27;Theological premise of creation and providence; this is explicitly a theological bridge per §2.3&#x27;, &#x27;current_status&#x27;: &#x27;interpretive_bridge&#x27;}</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>{&#x27;conflict&#x27;: &quot;Identity claim &#x27;coherence = superposition, entanglement, interference&#x27; vs. formally distinct measures (l1-coherence, concurrence, purity, visibility)&quot;, &#x27;resolution_needed&#x27;: &#x27;Reframe as a family of measures, or name the specific measure intended&#x27;}</li>
+<li>{&#x27;conflict&#x27;: &#x27;chi_Q(x,t) = |psi|^2 e^{i phi} is not a standard physical field; its decoherence ODE duplicates Lindblad dynamics without identification&#x27;, &#x27;resolution_needed&#x27;: &#x27;Either derive chi-ODE from Lindblad or demote chi to a label&#x27;}</li>
+<li>{&#x27;conflict&#x27;: &quot;Node simultaneously claims FW_EXTENDED/scale_definition status and language that presupposes downstream conclusions (&#x27;bridge from quantum to consciousness breaks&#x27;)&quot;, &#x27;resolution_needed&#x27;: &#x27;Keep the downstream bridge as a candidate, not as a stated consequence&#x27;}</li>
+<li>{&#x27;conflict&#x27;: &quot;Warrant says &#x27;empirical correlations&#x27; but test route is DATA_REQUIRED; no actual empirical correlation is cited for chi_Q&quot;, &#x27;resolution_needed&#x27;: &#x27;Cite specific experiments (e.g. Engel 2007 for biology) as evidence for coherence generally, not for chi&#x27;}</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>Operational definition of chi_Q and chi_P</li>
+<li>What the window W is</li>
+<li>Which coherence measure is intended by the unadorned term &#x27;coherence&#x27;</li>
+<li>The rule for how | Scale | is delimited (what counts as &#x27;quantum scale&#x27;)</li>
+<li>Status of the e^{i phi} factor: is it the phase of rho_ij, of psi, or a separate field?</li>
+<li>Meaning of &#x27;the bridge from quantum to consciousness breaks&#x27;</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>Falsifiable prediction from chi-ODE differing from vanilla Lindblad for a specific open quantum system</li>
+<li>Explicit quantitative mapping from l1-coherence or relative entropy of coherence to a chi value in a known experiment (photosynthetic complex, NV centre, etc.)</li>
+<li>Show that the coarse-graining integral yields a quantity measurable with a named observable</li>
+<li>Lean/Z3 formalization of the reduction theorem plus statement of the physical premises left unformalized</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Define quantum-scale coherence as a family of information-theoretic measures (density matrix coherences, entanglement, interference visibility) and propose a chi-field notation for cross-scale propagation</li>
+<li>Operation badges: density_matrix_coherence, entanglement_measure, interference_visibility, lindblad_decoherence, c_star_algebra_state, topos_quantum_logic, chi_field_proposed</li>
+<li>Warning badges: chi_field_undemonstrated, identity_slogan, scale_window_unspecified, downstream_bridge_presumed, test_route_DATA_REQUIRED</li>
+<li>Boundary: The node grounds quantum coherence in standard QM formalism with high confidence, but the chi_Q/chi_P field and its cross-scale coarse-graining are unproven formal analogues; no bridge to consciousness, emotion, or theology is admitted here.</li>
+</ul></body></html>

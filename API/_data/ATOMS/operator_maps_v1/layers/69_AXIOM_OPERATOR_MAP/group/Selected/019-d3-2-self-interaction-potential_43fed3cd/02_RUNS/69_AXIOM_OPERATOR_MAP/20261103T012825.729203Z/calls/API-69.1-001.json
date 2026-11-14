@@ -1,0 +1,318 @@
+{
+  "goal_id": "API-69.1",
+  "task": "axiom_operator_map",
+  "ok": true,
+  "error": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "tokens": 8567,
+  "reply": {
+    "node_id": "D3.2",
+    "node_title": "Self-Interaction Potential",
+    "node_kind": "definition",
+    "summary": "A scaffold definition naming the χ-field self-interaction potential in spontaneous-symmetry-breaking form, given both as the Mexican-hat quartic V(χ)=λ(χ²−v²)² and as a Taylor-expanded polynomial with a path-integral partition function. The note explicitly admits no physical or theological bridge, marks its test route as Lean specification of a formal conditional, and repeatedly states that displayed math does not establish physical instantiation or theological identification.",
+    "lenses": {
+      "physics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Scalar-field self-interaction potential (quartic/quartic+sextic)",
+            "symbol_or_equation": "V(χ) = -μ²/2 χ² + λ/4! χ⁴ + ν/6! χ⁶ + ...",
+            "input": "Real scalar order parameter χ (no state space, units, or scale specified in the node)",
+            "transformation": "Polynomial energy density in χ with quadratic (mass) and quartic/sextic (self-coupling) terms",
+            "output": "Potential energy density evaluated at field value χ",
+            "invariant_or_constraint": "Coupling constants μ², λ, ν treated as fixed parameters; no renormalization or running specified",
+            "boundary_conditions": [
+              "Domain of χ unspecified",
+              "Sign of λ and μ² not fixed in text"
+            ],
+            "domain_and_scale": "Not stated in the node; standard scalar-field conventions would imply field-theoretic scale but the note gives none",
+            "source_quote": "V(χ) = -\\frac{\\mu^2}{2} \\chi^2 + \\frac{\\lambda}{4!} \\chi^4 + \\frac{\\nu}{6!} \\chi^6 + ..."
+          },
+          {
+            "name": "Spontaneous symmetry breaking form (Mexican hat)",
+            "symbol_or_equation": "V(χ) = λ(χ² - v²)²",
+            "input": "Field χ, vacuum expectation value v, quartic coupling λ",
+            "transformation": "Quartic potential minimized on the circle |χ| = v rather than at χ = 0",
+            "output": "Degenerate vacuum manifold |χ| = v; SSB of the χ → −χ symmetry",
+            "invariant_or_constraint": "λ > 0 required for boundedness below; residual SO(n−1) after breaking",
+            "boundary_conditions": [
+              "Quartic truncation assumed",
+              "Sextic term ignored in this form"
+            ],
+            "domain_and_scale": "Standard electroweak/critical-phenomena quartic scalar; scale not specified in the node",
+            "source_quote": "V(χ) = λ(χ² - v²)² — Mexican hat potential"
+          },
+          {
+            "name": "Euclidean path integral (generating functional)",
+            "symbol_or_equation": "Z = ∫ Dχ e^{-S[χ]}",
+            "input": "Field configurations χ and Euclidean action S[χ]",
+            "transformation": "Weighted sum over field configurations by Boltzmann factor e^{-S}",
+            "output": "Partition function Z (normalization for correlators)",
+            "invariant_or_constraint": "Requires a specified action S, measure, and regulator — none given in the node",
+            "boundary_conditions": [
+              "S[χ] not defined explicitly",
+              "Integration domain and regularization absent"
+            ],
+            "domain_and_scale": "Quantum/statistical field theory; not scaled in the node",
+            "source_quote": "Z = \\int \\mathcal{D}\\chi \\, e^{-S[\\chi]}"
+          }
+        ],
+        "why_this_status": "The three equations are genuine textbook scalar-field objects and together form a coherent formal model of a self-interacting field with symmetry breaking. But the node supplies no state space, units, scale, observable, or test; it explicitly disclaims physical instantiation. Therefore formal analogue, not native physics.",
+        "what_would_verify_it": [
+          "A specified state space (field configuration space, dimension, units)",
+          "A stated observable (e.g. mass gap, vacuum expectation value) with a measurement proposal",
+          "A stated scale, coupling values, and renormalization scheme",
+          "A concrete falsifiable prediction distinguishing this quartic from alternatives"
+        ],
+        "nearest_overclaim": "Reading 'spontaneous symmetry breaking form' as evidence that the χ-field is a physical field in nature, or that the zero of the Mexican hat corresponds to a real cosmological/ontological transition."
+      },
+      "mathematics": {
+        "mapping_status": "native_operation",
+        "confidence": "high",
+        "operations": [
+          {
+            "name": "Polynomial potential as a function of one real variable",
+            "symbol_or_equation": "V(χ) = aλχ² + bχ⁴ + cχ⁶ + … (coefficients as given)",
+            "input": "Real (or complex) χ",
+            "transformation": "Polynomial evaluation",
+            "output": "Real number V(χ)",
+            "invariant_or_constraint": "Polynomial is smooth; degree fixed by truncation",
+            "boundary_conditions": [
+              "Coefficient signs determine boundedness"
+            ],
+            "domain_and_scale": "Pure real analysis; scale-free",
+            "source_quote": "$$V(\\chi) = -\\frac{\\mu^2}{2} \\chi^2 + \\frac{\\lambda}{4!} \\chi^4 + \\frac{\\nu}{6!} \\chi^6 + ...$$"
+          },
+          {
+            "name": "Critical-point / vacuum analysis of a quartic",
+            "symbol_or_equation": "∂V/∂χ = 4λχ(χ² − v²) = 0",
+            "input": "Quartic potential V(χ)=λ(χ²−v²)²",
+            "transformation": "Set derivative to zero and solve",
+            "output": "Critical points χ = 0 and χ = ±v; second derivative classifies minima",
+            "invariant_or_constraint": "λ > 0 ensures a global minimum exists (bounded below)",
+            "boundary_conditions": [
+              "Only valid for the quartic truncation"
+            ],
+            "domain_and_scale": "Single-variable calculus; scale-free",
+            "source_quote": "V(χ) = λ(χ² - v²)² — Mexican hat potential"
+          },
+          {
+            "name": "Formal specification of a definitional conditional",
+            "symbol_or_equation": "Lean specification under DEFINITION_OR_MEASURE",
+            "input": "Declared coefficients and the potential expression",
+            "transformation": "Type-check / proof of a stated conditional consistency statement",
+            "output": "A checked formal statement (not a physical claim)",
+            "invariant_or_constraint": "Consistency only; premises stated explicitly",
+            "boundary_conditions": [
+              "Covers only what was formally encoded"
+            ],
+            "domain_and_scale": "Proof assistant domain; no physical scale",
+            "source_quote": "Route: `LEAN_SPECIFICATION` under `DEFINITION_OR_MEASURE`."
+          }
+        ],
+        "why_this_status": "The displayed expressions are well-formed mathematical objects with well-defined transformations (polynomial evaluation, extremization, formal specification) that live in their own domain independent of any physical interpretation.",
+        "what_would_verify_it": [
+          "Explicit statement of the domain of χ (real vs complex, dimension)",
+          "Explicit coefficient sign constraints used in the Lean spec",
+          "A written proof that ∂V=0 yields the stated critical points"
+        ],
+        "nearest_overclaim": "Treating Lean type-checking as though it confirmed the potential's physical or theological meaning; the note itself flags this."
+      },
+      "language": {
+        "mapping_status": "structural_correspondence",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Terminology transfer ('self-interaction', 'potential', 'spontaneous symmetry breaking')",
+            "symbol_or_equation": "",
+            "input": "Physics vocabulary",
+            "transformation": "Applied to an Ontological domain claim about a χ-field",
+            "output": "An ontological-scaffold sentence about self-interaction of the χ-field",
+            "invariant_or_constraint": "None stated",
+            "boundary_conditions": [
+              "No dictionary given between physics terms and ontological terms"
+            ],
+            "domain_and_scale": "Not specified",
+            "source_quote": "Self-interaction potential of the χ-field — spontaneous symmetry breaking form."
+          }
+        ],
+        "why_this_status": "The node reuses scientific vocabulary inside an ontological claim without an explicit term-by-term mapping or named invariant; the fit is lexical rather than structural. Hence interpretive at best, and here only a weak structural correspondence in vocabulary.",
+        "what_would_verify_it": [
+          "An explicit two-column glossary mapping each physics term to its ontological correlate",
+          "A stated invariant preserved across the mapping"
+        ],
+        "nearest_overclaim": "Assuming 'self-interaction potential' in the ontological domain means the same kind of thing as the physics potential just because the words are identical."
+      },
+      "consciousness": {
+        "mapping_status": "no_mapping",
+        "confidence": "high",
+        "operations": [],
+        "why_this_status": "The node never mentions experience, awareness, first-person access, or any operation on consciousness; only a field and a potential are defined.",
+        "what_would_verify_it": [
+          "Any statement relating χ to experience or observers"
+        ],
+        "nearest_overclaim": "Treating the χ-field or symmetry breaking as a model of consciousness because the word 'self-interaction' sounds introspective."
+      },
+      "emotion": {
+        "mapping_status": "no_mapping",
+        "confidence": "high",
+        "operations": [],
+        "why_this_status": "No affective state, valence, or appraisal process appears in the note. The scalar λ/μ²/ν parameters are potential coefficients, not emotion measures.",
+        "what_would_verify_it": [
+          "Any explicit mapping of χ or V(χ) to an affective variable with a stated scale"
+        ],
+        "nearest_overclaim": "Reading the scalar potential as a scalar 'emotional potential' — the note itself warns against reducing persons to scalars."
+      },
+      "logic": {
+        "mapping_status": "native_operation",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Definitional implication / dependency",
+            "symbol_or_equation": "A2.2 ⊢ D3.2 → D3.3",
+            "input": "Upstream axiom A2.2",
+            "transformation": "Definitional extension introducing the χ-potential",
+            "output": "Availability of D3.2 as a premise for D3.3",
+            "invariant_or_constraint": "No circular use of downstream results to prove upstream (stated closed-loop warning)",
+            "boundary_conditions": [
+              "Only formal consistency is checked"
+            ],
+            "domain_and_scale": "Axiom chain; scale-free",
+            "source_quote": "Connects `A2.2` to downstream framework theorems."
+          },
+          {
+            "name": "Consistency check via formal specification",
+            "symbol_or_equation": "Lean: `DEFINITION_OR_MEASURE`",
+            "input": "Stated premises for the potential",
+            "transformation": "Proof of a conditional consistency statement",
+            "output": "Consistency result under premises",
+            "invariant_or_constraint": "Premises must be stated",
+            "boundary_conditions": [
+              "Validity confined to premises"
+            ],
+            "domain_and_scale": "Proof assistant",
+            "source_quote": "Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges."
+          },
+          {
+            "name": "Kill condition / falsification clause",
+            "symbol_or_equation": "",
+            "input": "The stated relation",
+            "transformation": "Test for countermodels",
+            "output": "Acceptance or rejection of the claim",
+            "invariant_or_constraint": "Rigorous countermodels constitute disproof",
+            "boundary_conditions": [
+              "Only as strong as the model class considered"
+            ],
+            "domain_and_scale": "Logic of testing",
+            "source_quote": "Kill condition | Rigorous countermodels or empirical disproof of the stated relation."
+          }
+        ],
+        "why_this_status": "The node explicitly frames itself as a definition entering a dependency chain with a stated kill condition and a Lean consistency route. Implications are checkable; truth of premises is not what logic delivers.",
+        "what_would_verify_it": [
+          "An explicit statement of the axioms used by the Lean spec",
+          "Independent verification that D3.3 actually needs D3.2",
+          "A written countermodel space for the stated relation"
+        ],
+        "nearest_overclaim": "Concluding from D3.2's consistency that its premises (God as root, χ-field) are physically true."
+      }
+    },
+    "cross_lens": {
+      "direct_mappings": [
+        {
+          "lens_pair": [
+            "physics",
+            "mathematics"
+          ],
+          "mapping": "The two displayed potentials are the same object at two levels of truncation; the Mexican-hat form is the quartic truncation of the Taylor series.",
+          "source_quote": "V(χ) = λ(χ² - v²)² — Mexican hat potential"
+        },
+        {
+          "lens_pair": [
+            "logic",
+            "physics"
+          ],
+          "mapping": "Lean specification of the displayed conditional, explicitly bounded to consistency only, does not touch physical instantiation.",
+          "source_quote": "Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges."
+        }
+      ],
+      "proposed_bridges": [
+        {
+          "bridge": "χ-field → ontological self-interaction",
+          "premise_required": "An ontology in which a scalar order-parameter-like quantity represents something (a creaturely structure, a coherence measure) that can be called a 'field'.",
+          "why_needed": "The node names the χ-field but never defines it."
+        },
+        {
+          "bridge": "Chosen vacuum |χ|=v → a metaphysical 'ground' or 'order'",
+          "premise_required": "A metaphysical premise that the minimum of a potential models a ground state of reality rather than a physical vacuum."
+        }
+      ],
+      "conflicts": [
+        {
+          "conflict": "The node lists 'Physics' among Native domains in §7, yet also says it does not establish physical instantiation. Native-domain claim vs formal-analogue status.",
+          "source_quote": "Native domains | Physics, Mathematics, Theology, Information Theory"
+        },
+        {
+          "conflict": "Section 2.4 calls the domain 'Scientific' and describes it as clearly empirical, while §4 Evidence admits only a formal/definitional Lean route.",
+          "source_quote": "Scientific theories in the Ontological domain observe and formalize the empirical regularities associated with Self-Interaction Potential."
+        }
+      ],
+      "missing_definitions": [
+        "Definition of χ (real vs complex, dimensions, units)",
+        "Definition of v, μ², λ, ν as parameters rather than placeholders",
+        "Definition of 'Ontological domain' as used here",
+        "Explicit statement of which relation the Lean spec encodes"
+      ],
+      "priority_tests": [
+        "Write down χ's domain and units, then check the potential's boundedness explicitly",
+        "State the exact Lean proposition and reproduce the check independently",
+        "Confirm whether D3.3 actually consumes D3.2 or merely references it",
+        "Try a countermodel in which V(χ) is not bounded below and see if downstream still 'works'"
+      ]
+    },
+    "axiom_black": {
+      "primary_operation": "Define a self-interacting scalar χ-field via a quartic/sextic potential and a path integral, at scaffold status.",
+      "operation_badges": [
+        "definition",
+        "scaffold",
+        "formal-analogue",
+        "consistency-checked"
+      ],
+      "warning_badges": [
+        "no-physical-instantiation",
+        "no-theological-identification",
+        "scalar-field-undefined",
+        "quartic-truncation-assumed",
+        "lean-consistency-not-evidence"
+      ],
+      "one_sentence_boundary": "This node defines the χ-field's self-interaction potential in formal quartic form; it does not establish that any physical or theological field corresponds to χ."
+    },
+    "focus_findings": {
+      "distinction_preservation": "Native mathematics: the polynomial and its extremization. Formal analogue: the scalar-field reading of the potential with path integral. Structural correspondence: vocabulary reuse from physics in the ontology claim. Interpretive bridge: proposed but not admitted. Theology: only 'bridge candidate' language; the node explicitly refuses to smuggle it across (\"It does not discover God from a neutral secular domain\").",
+      "no_manufactured_operations": "Consciousness and emotion were returned as `no_mapping` because no experiential or affective variable is present. The scalar potential is not reassigned as an emotion scalar (rule 9).",
+      "equations_treated_as_claims": "All three equations are classified, not endorsed. V(χ) and Z are checked for input/transformation/output/constraints and flagged as underdetermined (no state space, no action S for Z, no scale). Lean is explicitly noted as consistency only (rule 7).",
+      "axiom_black_interface": "Fields are populated with operation/warning badge strings and a one-sentence boundary suitable for direct display; source quotes preserved verbatim in lens operations.",
+      "top_five_unasked_things": [
+        "1. The dependency chain treats D3.3 as a hard consumer of D3.2 — \"Breaks downstream: [[020_D3.3_Interaction-Lagrangian]]\" — establishing an obligation to verify the actual dependency, not just its assertion.",
+        "2. The partition function Z = ∫Dχ e^{−S[χ]} appears without a defined S, so the node's most physically loaded object is the least specified.",
+        "3. The note self-titles as 'reader-facing support page' and 'does not grant canon admission' while also calling Physics a native domain — an internal promotion/demotion tension (§7 vs §0C and §4).",
+        "4. The recovery-supplied fields (Nabla address, Periodic-15 markers) are marked MISSING / NOT EXTRACTED, meaning the node's indexing is incomplete at authoring time.",
+        "5. The 'Orientation' panel (ASCENT | TRANSLATION | DESCENT) is a structure with no operational content attached, inherited from the framework but not defined here."
+      ],
+      "notes": [
+        "NOTE: 'Ontological domain' is used without a definition; if the same term appears in neighboring nodes, its sense should be reconciled across the chain.",
+        "NOTE: The two potential forms are inconsistent by default — one is quartic-only, one is a sextic Taylor series; the note should state which is load-bearing for D3.3.",
+        "NOTE: 'Mexican hat' terminology is borrowed from physics (electroweak / Landau–Ginzburg); a term used in two senses here (physical and ontological) that deserves cross-paper monitoring.",
+        "NOTE: The 'Native domains' list includes Theology as native while §2.3 calls theology only 'bridge candidates'; this pattern is likely to recur and should be tracked across the corpus.",
+        "NOTE: The path integral Z without S is a candidate for structural holes — worth checking whether the interaction Lagrangian D3.3 supplies the missing S."
+      ],
+      "processes": [
+        "PROCESS: Field settles from unstable symmetric maximum (χ=0) to a symmetry-broken vacuum at |χ|=v; in physics this is the SSB extremization of V(χ)=λ(χ²−v²)²; in theology the closest analog is a created order taking determinate form from an undifferentiated potential — rung ANALOGY (no shared dynamics; only the 'before/after symmetry' shape matches).",
+        "PROCESS: Summing over all field configurations weighted by e^{−S} to yield Z; in physics this is the Euclidean path integral; no comparable theological process; rung: NONE (semantic overlap only, not asserted).",
+        "PROCESS: Definitional extension of the chain from A2.2 to D3.3 via a new term; in math this is an extension-by-definition, not a time process; theological analog: unpacking a doctrinal definition into refinements; rung ANALOGY (structural in form, not dynamical; could be tightened by a checkable subscription test — does D3.3 fail without D3.2?)."
+      ]
+    },
+    "review_status": "AI_ANALYSIS_FOR_REVIEW"
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "goal_id": "API-69.1",
+  "task": "axiom_operator_map",
+  "ok": true,
+  "error": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "tokens": 12740,
+  "reply": {
+    "node_id": "U1",
+    "node_title": "Coherence Universal",
+    "node_kind": "axiom",
+    "summary": "Asserts 'Coherence is the fundamental organizing principle of reality,' then surrounds that assertion with several distinct mathematical objects that share the word 'coherence': von Neumann entropy-negated C=-S, off-diagonal l1 coherence, IIT Phi, a variational extremization principle, a coherence 'beta function' under RG, and a category-theoretic 'Coh'. The node does not reconcile these into one operation; the physical extremization claim and the 'grace input' term are asserted, not derived.",
+    "lenses": {
+      "physics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Negentropy-as-coherence (C = -S)",
+            "symbol_or_equation": "C(ρ) = Tr(ρ ln ρ) = -S(ρ)",
+            "input": "Quantum state ρ on a Hilbert space",
+            "transformation": "Compute von Neumann entropy and negate",
+            "output": "Real number C(ρ) ≤ 0, zero iff pure",
+            "invariant_or_constraint": "Unitary invariance; additivity for product states",
+            "boundary_conditions": [
+              "Requires finite-dimensional or trace-class ρ",
+              "Sign convention is non-standard (coherence measures are usually ≥0 and zero on incoherent states)"
+            ],
+            "domain_and_scale": "Quantum states, single-system to bipartite",
+            "source_quote": "$$C(\\rho) = -S(\\rho) = \\text{Tr}(\\rho \\ln \\rho)$$"
+          },
+          {
+            "name": "CPTP monotonicity of -S",
+            "symbol_or_equation": "C(ℰ(ρ)) ≤ C(ρ)",
+            "input": "State ρ and CPTP map ℰ",
+            "transformation": "Apply quantum channel",
+            "output": "Coherence non-increasing",
+            "invariant_or_constraint": "Data processing inequality S(ℰ(ρ)) ≥ S(ρ)",
+            "boundary_conditions": [
+              "Valid for von Neumann entropy; not a distinct 'coherence' monotone",
+              "Does not establish physical state selection"
+            ],
+            "domain_and_scale": "Open quantum systems",
+            "source_quote": "Under CPTP maps $\\mathcal{E}$ (quantum channels), coherence is non-increasing:\n\n$$C(\\mathcal{E}(\\rho)) \\leq C(\\rho)$$"
+          },
+          {
+            "name": "Variational coherence extremization",
+            "symbol_or_equation": "ρ* = arg max_ρ C(ρ) s.t. Tr(ρH)=E, Tr(ρ)=1",
+            "input": "State space, Hamiltonian, energy constraint",
+            "transformation": "Constrained optimization of C",
+            "output": "Claimed preferred state ρ*",
+            "invariant_or_constraint": "Energy and normalization constraints",
+            "boundary_conditions": [
+              "Claim that 'initial conditions have low S (high C)' is asserted, not derived",
+              "Step 'with BC6, extremum can be max C (divine intervention)' is a theological bridge, not a physics step",
+              "Sign flip: standard maximum-entropy principle maximizes S, so 'extremizing C=-S' at fixed energy actually minimizes S and is not equivalent to Jaynes"
+            ],
+            "domain_and_scale": "Whole-of-reality claim; no identified system, no observable, no scale",
+            "source_quote": "By maximum entropy principle (Jaynes), states maximize $S$ subject to constraints"
+          }
+        ],
+        "why_this_status": "The entropy and CPTP operations are textbook valid, but they are applied to standard quantum information objects, whereas the node's physics claim ('reality extremizes coherence,' 'grace input 𝒢') lacks a specified state space, observable, scale, and testable prediction. One step is explicitly gated on a theological premise (BC6), so the physical extremization claim is a formal analogy with a smuggled premise, not a native physical law.",
+        "what_would_verify_it": [
+          "Derive the initial-conditions-low-entropy premise from a stated Hamiltonian and prior, not from BC6",
+          "Provide an explicit observable whose measurement distinguishes extremal-C states from extremal-S states",
+          "Supply a decoherence/grace rate equation with fitted units and a falsifiable prediction",
+          "Reconcile C=-S with standard resource-theory coherence C_l (which is zero on incoherent states, unlike -S)"
+        ],
+        "nearest_overclaim": "That the presented variational principle is a discovered physical law of reality, rather than a maximum-entropy restatement with an added theological boundary condition."
+      },
+      "mathematics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Coherence functional on state space",
+            "symbol_or_equation": "C: 𝒮 → ℝ, C(ρ) = Tr(ρ ln ρ)",
+            "input": "Density operator",
+            "transformation": "Trace of ρ ln ρ",
+            "output": "Real number ≤ 0",
+            "invariant_or_constraint": "Unitary invariance; product additivity",
+            "boundary_conditions": [
+              "Equality C=0 iff ρ pure",
+              "Sign convention conflicts with 'coherence as off-diagonal elements' defined later"
+            ],
+            "domain_and_scale": "Density-operator space",
+            "source_quote": "**Definition (Coherence Functional):** Let $\\mathcal{S}$ be the space of quantum states. The coherence functional is:\n\n$$C: \\mathcal{S} \\to \\mathbb{R}$$\n$$C(\\rho) = \\text{Tr}(\\rho \\ln \\rho)$$"
+          },
+          {
+            "name": "Resource-theoretic coherence (off-diagonal)",
+            "symbol_or_equation": "C_l(ρ) = Σ_{i≠j} |ρ_{ij}|",
+            "input": "ρ in a preferred basis",
+            "transformation": "Sum of off-diagonal magnitudes",
+            "output": "Non-negative coherence",
+            "invariant_or_constraint": "Zero iff incoherent; monotone under incoherent operations; convexity",
+            "boundary_conditions": [
+              "Basis-dependent",
+              "Semantics differ from C=-S (which is not zero on incoherent states)"
+            ],
+            "domain_and_scale": "Single-system states",
+            "source_quote": "$$C_l(\\rho) = \\sum_{i \\neq j} |\\rho_{ij}|$$"
+          },
+          {
+            "name": "IIT Phi as partition-min mutual information",
+            "symbol_or_equation": "Φ(ρ) = min_partition [I(A:B) − I(A:B|partition)]",
+            "input": "Bipartitioned system",
+            "transformation": "Minimum over partitions of integrated mutual information",
+            "output": "Scalar integration measure",
+            "invariant_or_constraint": "Partition-minimality",
+            "boundary_conditions": [
+              "Claimed theorem 'Φ>0 ⟹ C(ρ) > C(ρ_A)+C(ρ_B)' is not established and is dimensionally/categorically suspect",
+              "Φ is a consciousness measure in IIT, here silently redeployed as physical coherence"
+            ],
+            "domain_and_scale": "Integrated systems",
+            "source_quote": "**Theorem:** High Φ implies high coherence.\n\n$$\\Phi > 0 \\implies C(\\rho) > C(\\rho_A) + C(\\rho_B)$$"
+          },
+          {
+            "name": "Category of coherent states with projection functor",
+            "symbol_or_equation": "𝒞: QState → Coh, left-adjoint to inclusion",
+            "input": "Mixed states",
+            "transformation": "Purification",
+            "output": "Coherent states",
+            "invariant_or_constraint": "Preserves entanglement structure",
+            "boundary_conditions": [
+              "Objects defined by C > C_threshold, but threshold unspecified",
+              "Left-adjointness claim is stated without proof or reference"
+            ],
+            "domain_and_scale": "Category-theoretic",
+            "source_quote": "**Theorem:** There exists a functor $\\mathcal{C}: \\mathbf{QState} \\to \\mathbf{Coh}$ (coherence projection) that:\n1. Maps mixed states to their purifications\n2. Preserves entanglement structure\n3. Is left-adjoint to the inclusion $\\mathbf{Coh} \\hookrightarrow \\mathbf{QState}$"
+          },
+          {
+            "name": "Coherence beta function under RG",
+            "symbol_or_equation": "C(μ) = C(μ_0) + β_C ln(μ/μ_0)",
+            "input": "Scale μ",
+            "transformation": "Logarithmic running",
+            "output": "Scale-dependent coherence",
+            "invariant_or_constraint": "β_C = 0 at fixed points",
+            "boundary_conditions": [
+              "No definition of C in a QFT/statistical field context is provided",
+              "The log-running form is asserted, not derived from a Lagrangian"
+            ],
+            "domain_and_scale": "RG flow",
+            "source_quote": "Under RG flow, coherence scales:\n$$C(\\mu) = C(\\mu_0) + \\beta_C \\ln(\\mu/\\mu_0)$$"
+          }
+        ],
+        "why_this_status": "Several genuine mathematical objects (von Neumann entropy, l1 coherence, CPTP monotonicity, IIT Φ, category-theoretic purification) are assembled in one node without reconciling incompatible sign/basis conventions. The formal verification route (Z3/Lean under ALGEBRAIC_OR_FINITE_MODEL) tests internal satisfiability of displayed conditionals, not physical instantiation. Hence formal_analogue, not native.",
+        "what_would_verify_it": [
+          "Uniform definition of C used consistently across all sub-expressions",
+          "Explicit statement of which C the 'extremization' theorem quantifies over",
+          "Proof or citation for the left-adjoint and RG-running claims",
+          "Refutation or proof of the 'Φ>0 ⟹ C superadditive' theorem"
+        ],
+        "nearest_overclaim": "Treating Lean/Z3 satisfiability of 'C = -S' and the conditional extremization as mathematical support for the node's core claim about reality."
+      },
+      "language": {
+        "mapping_status": "structural_correspondence",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Polysemy collapse: 'coherence'",
+            "symbol_or_equation": "—",
+            "input": "Term 'coherence' used in thermodynamics, QM, IIT, biology, sociology, theology",
+            "transformation": "Single label applied across domains",
+            "output": "Composite term whose referents differ across sections",
+            "invariant_or_constraint": "None specified; the node's own coherence table lists six distinct measures under one word",
+            "boundary_conditions": [
+              "Word is defined differently in the same node (C=-S vs C_l vs Φ vs negentropy)"
+            ],
+            "domain_and_scale": "Lexical",
+            "source_quote": "| Domain | [[017_A3.2_Coherence-Measure|Coherence Measure]] | Physical Meaning |\n|--------|------------------|------------------|\n| Thermodynamics | Negentropy $-S$ | Order vs. disorder |\n| Quantum | Off-diagonal $\\sum|\\rho_{ij}|$ | Superposition maintenance |"
+          }
+        ],
+        "why_this_status": "The load-bearing linguistic operation is a polysemy-conflation: one word carries at least four distinct technical senses. This is a real lexical structure, but the invariant (the word 'coherence') is preserved while meaning shifts, which is the opposite of a controlled mapping.",
+        "what_would_verify_it": [
+          "A glossary entry numbering each distinct sense (C1..Cn) and showing which equations use which",
+          "Explicit disambiguation where a downstream node imports 'coherence'"
+        ],
+        "nearest_overclaim": "That a single term across six technical senses constitutes one unified principle of reality."
+      },
+      "consciousness": {
+        "mapping_status": "interpretive_bridge",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Φ-as-consciousness (IIT imported)",
+            "symbol_or_equation": "Φ(ρ) = min_partition [I(A:B) − I(A:B|partition)]",
+            "input": "Integrated neural system",
+            "transformation": "Partition minimum",
+            "output": "Integrated information",
+            "invariant_or_constraint": "Partition invariant",
+            "boundary_conditions": [
+              "IIT identity between Φ and experience is contested in neuroscience",
+              "Node does not argue for identity; it cites Φ as 'consciousness measure'",
+              "Brain example ('Brain: Integrated neural activity—conscious experience') is illustrative, not evidentiary"
+            ],
+            "domain_and_scale": "Neural systems",
+            "source_quote": "**Brain:** Integrated neural activity—conscious experience."
+          }
+        ],
+        "why_this_status": "The node uses IIT's Φ and asserts 'High Φ implies high coherence,' but the consciousness-phenomenology identity is imported from IIT (an external, contested premise) rather than derived here. That is an interpretive bridge, and the bridge premise is IIT's own identity thesis.",
+        "what_would_verify_it": [
+          "Independent empirical Φ measurements correlating with reported experience",
+          "Explicit statement that the consciousness mapping rides on IIT's contested identity assumption"
+        ],
+        "nearest_overclaim": "Reading the coherence functional as a theory of consciousness rather than a borrowed metric."
+      },
+      "emotion": {
+        "mapping_status": "no_mapping",
+        "confidence": "high",
+        "operations": [],
+        "why_this_status": "The node makes no operation on affective states. 'Good' is mentioned only as a downstream consequence (S26) and 'grace input' is a theological term, not an emotional one. Inventing an affect operation here would violate the no-manufacture rule.",
+        "what_would_verify_it": [],
+        "nearest_overclaim": "None warranted; the nearest risk is reading 'coherence' as psychological well-being, which the node does not do."
+      },
+      "logic": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Contrapositive/monotonicity reasoning on C",
+            "symbol_or_equation": "C(ℰ(ρ)) ≤ C(ρ)",
+            "input": "Two claims: DPI S(ℰρ)≥S(ρ) and definition C=-S",
+            "transformation": "Substitution and sign flip",
+            "output": "Monotonicity under CPTP",
+            "invariant_or_constraint": "Consistency of defined sign",
+            "boundary_conditions": [
+              "Proof is valid only under the stated sign convention; conflicts with the resource-theory C_l sign convention where coherence is non-negative and zero on free states"
+            ],
+            "domain_and_scale": "Propositional derivation",
+            "source_quote": "1. CPTP maps are contractive for von Neumann entropy\n2. $S(\\mathcal{E}(\\rho)) \\geq S(\\rho)$ (data processing inequality)\n3. $C = -S \\implies C(\\mathcal{E}(\\rho)) \\leq C(\\rho)$ $\\square$"
+          },
+          {
+            "name": "Extremization syllogism (invalid as stated)",
+            "symbol_or_equation": "—",
+            "input": "Premises: Jaynes max-entropy; initial low S; preferred state = extremum of C; without BC6 extremum=max S; with BC6 extremum=max C",
+            "transformation": "Inference to 'reality extremizes coherence'",
+            "output": "Claimed theorem",
+            "invariant_or_constraint": "None; premises inconsistent (max S and max C=-S cannot both be 'the' extremum)",
+            "boundary_conditions": [
+              "Step 3 does not follow from steps 1–2",
+              "Step 5 is a theological conditional (BC6), not a logical premise inside physics"
+            ],
+            "domain_and_scale": "Inference",
+            "source_quote": "1. By maximum entropy principle (Jaynes), states maximize $S$ subject to constraints\n...\n5. With [[063_BC6_Infinite-Energy-Source|BC6]], extremum can be $\\max C$ (divine intervention)\n6. Therefore: reality extremizes coherence $\\square$"
+          }
+        ],
+        "why_this_status": "One proof (CPTP monotonicity) is logically valid given the definition. The headline 'Theorem' is a non-sequitur: step 6 does not follow from steps 1–5, and step 5 injects a theological conditional that changes the subject from entropy-max to coherence-max. That is a formal analogue in the proof, but an invalid implication in the theorem.",
+        "what_would_verify_it": [
+          "Restate the extremization claim as an implication with explicit premises and show it is satisfiable",
+          "Separate physical, theological, and definitional premises into labeled tiers",
+          "Test with a Z3 model whether steps 1–4 alone entail step 6"
+        ],
+        "nearest_overclaim": "Presenting a theological conditional (BC6) as if it were a logical step in a derivation, giving 'reality extremizes coherence' the appearance of a theorem."
+      }
+    },
+    "cross_lens": {
+      "direct_mappings": [
+        "Source quote '$$C(\\rho) = -S(\\rho) = \\text{Tr}(\\rho \\ln \\rho)$$' — physics and mathematics lenses share the same object (negated von Neumann entropy).",
+        "Source quote '$$C_l(\\rho) = \\sum_{i \\neq j} |\\rho_{ij}|$$' — mathematics lens only; the physics lens and the C=-S definition do not use this object.",
+        "Source quote 'Φ > 0 ⟹ C(ρ) > C(ρ_A)+C(ρ_B)' — used to bridge mathematics (IIT) to consciousness lens."
+      ],
+      "proposed_bridges": [
+        "Physics ⇄ theology via BC6: 'With BC6, extremum can be max C (divine intervention)' — requires the theological premise that a sustaining agency injects coherence, which is not a physics operation.",
+        "Consciousness ⇄ mathematics via IIT's Φ-as-experience identity — requires the philosophical premise of IIT identity between integration and experience.",
+        "Emotion: no bridge proposed; none should be manufactured."
+      ],
+      "conflicts": [
+        "Sign/basis conflict: 'C=-S' is maximal (0) on pure states and negative on mixed states; 'C_l = Σ|ρ_ij|' is zero on incoherent states and positive otherwise. These are different measures with opposite behaviors, both called 'coherence', and no unification is given.",
+        "Thermodynamic conflict: the node claims 'initial conditions have low S (high C)'; if C=-S, low S means C is near 0 (near-pure, 'high' in that sense) but then 'reality extremizes C' (max C) would maximize -S, i.e. minimize entropy — this contradicts the standard second-law arrow the node also affirms ('C(t) ≤ C(0) ... closed system').",
+        "Theorem 'Φ>0 ⟹ C(ρ)>C(ρ_A)+C(ρ_B)' conflicts with additivity 'C(ρ⊗σ)=C(ρ)+C(σ)' for product states: for product states Φ=0, so the antecedent excludes exactly the cases where additivity could be tested; but the consequent uses C(ρ)>C(ρ_A)+C(ρ_B), which for product states would be false. The theorem is at least misstated.",
+        "Category-theoretic 'purification' claim vs. C=-S: purification raises purity toward C=0 for reduced states; the node's 'coherence measure is zero on incoherent' resource flavor is different again."
+      ],
+      "missing_definitions": [
+        "What 'coherence' means in the headline claim 'Coherence is the fundamental organizing principle of reality' — which of the six listed measures carries the claim?",
+        "Quantitative definition of C_threshold in 'Objects: States ρ with C(ρ) > C_threshold'.",
+        "Explicit specification of the coherence Lagrangian ℒ_coh beyond 'C(ρ) + λ_E(E-E_0) + ...' — what is the field content and action integral domain?",
+        "Definition of 𝒢 (grace input) and 𝒟 (decoherence) rates with units and measurements.",
+        "What 'preferred basis' is invoked for the resource-theory C_l.",
+        "What 'coherence beta function' β_C is in a QFT with renormalization scale μ.",
+        "Which C the extremization theorem actually maximizes."
+      ],
+      "priority_tests": [
+        "Disambiguate C: pick one definition, restate every displayed equation in terms of it, and check consistency of the monotonicity proof.",
+        "Z3-test the extremization 'proof' steps 1–6 separately; report whether 1–4 entail 6.",
+        "Numerically evaluate the asserted 'Φ>0 ⟹ C superadditive' on a two-qubit product state and a Bell state; report counterexample if any.",
+        "State and (attempt to) prove the left-adjointness claim for QState → Coh; if it is just purification, state that.",
+        "Empirically: does any measured system extremize C=-S at fixed energy more sharply than it maximizes S? If not, the physics claim is analogy only."
+      ]
+    },
+    "axiom_black": {
+      "primary_operation": "Definition/assertion of 'Coherence' as fundamental organizing principle, with a mixed kit of standard quantum-information measures attached, plus an asserted variational extremization principle gated on a theological premise (BC6).",
+      "operation_badges": [
+        "DEFINITION",
+        "FORMAL_ANALOGUE",
+        "THEOLOGICAL_PREMISE_GATED",
+        "VALID_LEMMA_CPTP_MONOTONICITY",
+        "MISMATCHED_SIGN_CONVENTIONS",
+        "HEADLINE_THEOREM_NON_SEQUITUR",
+        "NO_EMOTION_OPERATION"
+      ],
+      "warning_badges": [
+        "POLYSEMY_COLLAPSE",
+        "LEAN_SATISFIABILITY_NOT_EVIDENCE",
+        "IIT_IDENTITY_IMPORTED",
+        "GRACE_TERM_UNDEFINED",
+        "DOWNSTREAM_DEPENDENCY_STATED_NOT_VERIFIED"
+      ],
+      "one_sentence_boundary": "U1 may assert that 'coherence is the fundamental organizing principle of reality' inside this framework, but it does not derive that claim from quantum information, does not unify its own competing definitions of coherence, and its extremization 'theorem' depends on a theological premise (BC6) that is not a physics operation."
+    },
+    "focus_findings": {
+      "distinction_preservation": "Native science: only the CPTP monotonicity of von Neumann entropy and the definition C=Tr(ρ ln ρ) are native operations; everything else is formal analogue, structural correspondence, or theological gate. Mathematics: several valid objects, unreconciled. Interpretive bridge: IIT Φ→consciousness, BC6→physics. Theology: the 'grace input 𝒢' and 'divine intervention' step.",
+      "no_manufactured_operations": "Emotion lens returned no_mapping with high confidence. No operation was invented for any lens lacking textual support.",
+      "equations_as_claims": "C=-S, C_l, Φ, ρ*=arg max C, the RG-running form, and the category-theoretic adjunct are all treated as claims classified by lens, not accepted physics.",
+      "interface_fields": "All required Axiom Black fields populated; source quotes are verbatim from the node.",
+      "five_most_important_unasked_things": [
+        "1. The node lists six senses of 'coherence' in its own domain table ('| Thermodynamics | Negentropy $-S$ | ... | Quantum | Off-diagonal $\\sum|\\rho_{ij}|$ | ...'), which is an internal admission that the headline term is polysemous — that undermines any single 'principle of reality' claim.",
+        "2. The category-theoretic section asserts a left-adjoint functor ('Is left-adjoint to the inclusion $\\mathbf{Coh} \\hookrightarrow \\mathbf{QState}$') without proof or reference — a strong structural claim wearing a theorem label.",
+        "3. The node invokes BC6 ('With BC6, extremum can be max C (divine intervention)') inside a numbered proof step — a dependency that downstream nodes will inherit and that should be tracked as a cross-paper premise.",
+        "4. The 'Coherence and Gravity' section quietly confesses ('The \"coherence\" of a galaxy is different from thermodynamic coherence') that the term is already being split inside the node — a disagreement the node does not resolve.",
+        "5. The seal/metadata shows 'Source SHA-256 | ``' and 'Canonical source filename | `0130_U1_U1_Coherence_Universal.md`' with the header SHA256 f9c2... differing from an empty field — a provenance inconsistency worth flagging for the registry."
+      ],
+      "notes": [
+        "NOTE: The synonym string 'neg coherence'/'high coherence' flips sense across sections: in the entropy section 'pure = C max', but the source_quote 'For pure states: S = 0, C = 0 (maximum coherence in different sense)' literally says C=0 is 'maximum coherence in a different sense' — that parenthetical is the tell that the author knows they are conflating two things.",
+        "NOTE: Compare with the resource-theory literature (Baumgratz–Cramer–Plenio 2014), where C is non-negative and zero on incoherent states. U1's 'C=-S' is that measure's sign/definitional opposite; a downstream node importing 'coherence monotone' should specify which convention.",
+        "NOTE: 'Grace input 𝒢' and 'decoherence 𝒟' in C(t)=C(0)+∫𝒢−∫𝒟 mirror the Lindblad-form open-system master equation (dρ/dt = -i[H,ρ] + Σγ(LρL† − ½{L†L,ρ})); this is the most promising bridge to tighten or kill, since Lindblad generators are standard.",
+        "NOTE: 'The Logos concept has no physics counterpart' listed among 'What breaks if this atom is false' is itself a notable concession — it says the Logos↔physics bridge is a hope, not a result.",
+        "NOTE: The node's 'Screening lane: ALGEBRAIC_OR_FINITE_MODEL / test route Z3_AND_LEAN' is the same screening classification flagged elsewhere in the corpus — worth a cross-paper audit of which nodes wear this label while making physical claims."
+      ],
+      "processes": [
+        "PROCESS: Coherence decay in closed systems — printed as 'C(t) ≤ C(0) (closed system)'; closest physics: second law as entropy monotonicity dS/dt ≥ 0 (or von Neumann under CPTP); closest theological: fall/decay from a created good state; rung: ANALOGY (sounds alike; signs differ because C=-S means monotone decrease of C is monotone increase of S — which is a real but sign-flipped restatement, not an isomorphism).",
+        "PROCESS: Open-system coherence growth 'C(t) = C(0) + ∫𝒢 − ∫𝒟'; closest physics: Lindblad master equation for a driven-dissipative open system; closest theological: sustaining grace offsetting decay; rung: PARALLEL (same steps — input rate minus dissipation rate integrated over time — but 𝒢 is not operationalized; no prediction on both sides yet).",
+        "PROCESS: Purification via 𝒞: QState → Coh ('maps mixed states to their purifications'); closest physics: Stinespring dilation / unitary purification of a mixed state; closest theological: renewal/redemption of a degraded state; rung: ANALOGY (mapping is a real math object; the theological parallel sounds similar but has no checkable correspondence)."
+      ],
+      "scan_note": "Ignoring sentence 'Item: F9C2885DD547' — the node id is U1 per rule 0."
+    },
+    "review_status": "AI_ANALYSIS_FOR_REVIEW"
+  }
+}

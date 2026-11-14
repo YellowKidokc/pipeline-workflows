@@ -1,0 +1,29 @@
+{
+  "number": "70",
+  "name": "STORY_GRADE",
+  "label": "043_STORY_GRADE",
+  "kind": "native",
+  "description": "Grade a paper for narrative quality: 8 sections x /5, total /40, verdict, fixes (Story Station v2 rubric).",
+  "items": "papers",
+  "options": [
+    "limit",
+    "workers",
+    "provider",
+    "model",
+    "focus",
+    "redo",
+    "outbox"
+  ],
+  "uses_api": true,
+  "goals": [
+    {
+      "id": "API-70.1",
+      "title": "STORY_GRADE_V2",
+      "task": "story_grade",
+      "asks": "hook, flow/seams, soundbites, author position, cuttability, turn, close, trust moves; /40 verdict with one-sentence fixes"
+    }
+  ],
+  "prompt_files": [
+    "PROMPT.md"
+  ]
+}

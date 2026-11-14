@@ -93,6 +93,9 @@ class Orchestrator:
     def run(self, workflow_file: Path | str, packet_dir: Path | str, resume: bool = True) -> dict[str, Any]:
         workflow_path = self._workflow_path(workflow_file)
         workflow = load_json(workflow_path)
+        if workflow.get('execution') == 'local-service':
+            return {'status': 'hold', 'workflow': workflow['name'], 'launcher': workflow.get('launcher'),
+                    'reason': 'Persistent local service; use its launcher. No DAG stations or packet writes executed.'}
         packet = Path(packet_dir)
         self._ensure_packet_contract(packet)
         self._configure_logging(packet)

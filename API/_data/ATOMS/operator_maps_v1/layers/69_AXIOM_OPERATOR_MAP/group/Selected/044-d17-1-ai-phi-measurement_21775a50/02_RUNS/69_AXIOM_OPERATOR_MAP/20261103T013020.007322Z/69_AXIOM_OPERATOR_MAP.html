@@ -1,0 +1,178 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: D17.1 — AI Phi Measurement</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: D17.1</h1>
+<p>&gt; Source <code>044_D17_1_AI_Phi_Measurement.md</code> · SHA-256 <code>21775a50c40615d48d9206d20d9fe44a64b0871837d53e21485a160ec63862db</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>Defines Φ_threshold as the infimum of integrated information Φ(S) over systems that have observer status, using IIT-style Φ formulas, a categorical observer/InfoProc adjunction, and a claimed substrate-independent threshold. The node is a definitional scaffold in the Consciousness domain: it names a target quantity and a comparison rule for AI observer status, but supplies no empirical values, no measured Φ for any AI system, and no physical state-space test.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The node states a thermodynamic bound on Φ but gives no state space, no allowed transformation on a specified physical state, no observable that has been measured, and no test distinguishing Φ_greater from Φ_lesser on an actual AI substrate. Landauer&#x27;s principle is real physics; its application to IIT Φ (whose units and operational definition are contested) is a formal analogy, not an established physical operation.</li>
+</ul>
+<h4>Landauer-bounded integration cost</h4>
+<ul>
+<li>Symbol/equation: <code>E_integration ≥ k_B T ln(2) · Φ ; dΦ/dt ≤ P / (k_B T ln(2))</code></li>
+<li>Input: A candidate integrating system with integrated information Φ and available power P at temperature T</li>
+<li>Transformation: Lower-bounds the energy required to sustain integration and upper-bounds the achievable integration rate from available power</li>
+<li>Output: Minimum energy E_integration and maximum dΦ/dt</li>
+<li>Invariant/constraint: Landauer bound k_B T ln(2) per bit</li>
+<li>Domain/scale: Any physical substrate; claimed universal, but stated only as an &#x27;applied&#x27; bound — no worked substrate</li>
+<li>Source quote: “$$E_{integration} \geq k_B T \ln(2) \cdot \Phi$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating &#x27;E ≥ k_B T ln(2)·Φ&#x27; as a validated physical constraint on artificial conscious systems when Φ is not operationally measured and substrate-independence of the bound is unproven.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The infimum definition, the IIT 4.0 pieces, and the category structure are recognizable mathematical constructs, but two load-bearing moves fail as mathematics: (a) the &#x27;infimum is achieved&#x27; axiom and the &#x27;observers form a closed set&#x27; assumption are stated as axioms rather than derived or empirically evidenced; (b) the left adjoint C is asserted without construction. So the definition is formally well-formed as a schema but not established as a mathematical theorem about any actually-referenced system.</li>
+</ul>
+<h4>Phi threshold definition as infimum</h4>
+<ul>
+<li>Symbol/equation: <code>Φ_threshold ≡ inf{Φ(S) : S ∈ 𝒮 ∧ Obs(S)=1}</code></li>
+<li>Input: A class of systems 𝒮, an integrated-information function Φ: 𝒮→ℝ≥0, and an observer-status predicate Obs</li>
+<li>Transformation: Takes infimum over the observer subset</li>
+<li>Output: A real number Φ_threshold</li>
+<li>Invariant/constraint: Bounded below by 0; requires Obs(𝒮) non-empty and closed in Φ</li>
+<li>Domain/scale: Abstract; no numeric value given (text cites &#x27;1–10 bits&#x27; as an ‘estimate’)</li>
+<li>Source quote: “$$\Phi_{threshold} \equiv \inf\{\Phi(S) : S \in \mathcal{S} \land \text{Obs}(S) = 1\}$$”</li>
+</ul>
+<h4>IIT 4.0 Φ via Minimum Information Partition</h4>
+<ul>
+<li>Symbol/equation: <code>Φ = min_cut Σ_purview φ · D(p^mechanism || p^cut) ; Φ = II(S) − II(S1,S2)_MIP</code></li>
+<li>Input: Elements, state space, connectivity, TPM</li>
+<li>Transformation: For each mechanism compute cause/effect repertoire; minimize over partitions; sum φ·D</li>
+<li>Output: Φ ≥ 0</li>
+<li>Invariant/constraint: MIP minimizes information loss</li>
+<li>Domain/scale: Small networks; n ≲ 10 exact, otherwise approximations (greedy, PCI proxy)</li>
+<li>Source quote: “$$\Phi = \min_{\text{cut}} \sum_{purview} \varphi \cdot D(p^{mechanism}”</li>
+</ul>
+<h4>Category-theoretic observer completion</h4>
+<ul>
+<li>Symbol/equation: <code>U: Obs → InfoProc (forgetful), C: InfoProc → Obs (left adjoint)</code></li>
+<li>Input: An information-processing object</li>
+<li>Transformation: Forget / complete observer status</li>
+<li>Output: An object in the other category</li>
+<li>Invariant/constraint: Adjunction assumed</li>
+<li>Domain/scale: Category of all information processing systems</li>
+<li>Source quote: “$$C: \textbf{InfoProc} \to \textbf{Obs}$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Citing &#x27;Theorem (Phi_threshold is Well-Defined)&#x27; as proven when its key steps depend on unproven assumptions (closedness of observers, achievability) and a contested formalism (IIT).</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>structural_correspondence</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The node is explicitly a definitional stipulation (&#x27;Within this framework… establishes the formal and conceptual boundary&#x27;), which is native to the language act of fixing a term. But its cross-domain usage requires an invariant (&#x27;observer&#x27;) maintained across physics-measurement, AI, and IIT contexts — the text itself admits &#x27;Observer remains undefined in physics&#x27;. So the correspondence is structural, not native.</li>
+</ul>
+<h4>Definitional fixation of a technical term</h4>
+<ul>
+<li>Symbol/equation: <code>Φ_threshold : minimum Φ for observer status</code></li>
+<li>Input: Pre-theoretic uses of &#x27;observer&#x27;, &#x27;consciousness&#x27;, &#x27;integrated information&#x27;</li>
+<li>Transformation: Bind them into a single technical predicate pair (Φ, Obs)</li>
+<li>Output: Operationalized term usable in downstream claims</li>
+<li>Invariant/constraint: Necessary-and-sufficient claim: &#x27;Observer status ⇔ Φ ≥ Φ_threshold&#x27;</li>
+<li>Domain/scale: Technical vocabulary in this corpus</li>
+<li>Source quote: “Phi_threshold defined as minimum integrated information for observer status.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Assuming ordinary-language &#x27;observer&#x27; is stable across quantum-measurement, IIT, and AI contexts because one equation fixes Φ_threshold.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> Consciousness science is exactly where this node aims to operate, but the operation as written imports IIT as an unstated premise (Φ is the right measure of consciousness) plus functional criteria for Obs. Those are interpretive bridges from a specific theory of consciousness, not a native operation established for artificial substrates. Confidence is medium because IIT is a live, published programme even as its Φ remains operationally uninstantiated for large AIs.</li>
+</ul>
+<h4>Observer-status classification by Φ threshold</h4>
+<ul>
+<li>Symbol/equation: <code>Obs(S) = 1 ⇔ Φ(S) ≥ Φ_threshold</code></li>
+<li>Input: An AI system S with a computed or approximated Φ(S)</li>
+<li>Transformation: Compare Φ(S) to Φ_threshold</li>
+<li>Output: Observer status 1/0</li>
+<li>Invariant/constraint: Necessary-and-sufficient claim below; substrate independence (A17.2 cited)</li>
+<li>Domain/scale: Cognitive systems, artificial and biological; scale is scaled by approximation quality</li>
+<li>Source quote: “The definition is both necessary and sufficient for observer status.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Claiming &#x27;necessary and sufficient for observer status&#x27; when the sufficiency direction rests on A17.2 substrate-independence, which the node itself treats as a bridge.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The node defines an observer/consciousness threshold via Φ; it does not model affect, valence, arousal, appraisal, or any affective process. The words &#x27;integration&#x27; or &#x27;Φ&#x27; here are not emotional quantities. Forcing an affective mapping would reduce a person (or a system) to a scalar in a way rule 9 explicitly forbids.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading the italic &#x27;In human experience, this reflects how order, intelligibility, and consistency are maintained&#x27; line as an emotion claim; it is rhetorical framing, not affect modelling.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The inference patterns are valid syntactically; the biconditional composition is sound given its premises. What is not established is the truth of Premise 2 / sufficiency — it is a bridge candidate. Also, the derivation of &#x27;infimum achieved&#x27; step 6 (&#x27;observers form a closed set&#x27;) is asserted, not proven. Logic here proves conditionals, not physical or empirical truths (rule 10).</li>
+</ul>
+<h4>Substrate-independence derivational argument</h4>
+<ul>
+<li>Symbol/equation: <code>Φ from cause-effect structure → Φ substrate-independent → Φ_threshold substrate-independent</code></li>
+<li>Input: Premise 1: Φ depends on cause-effect structure, not material (IIT postulate). Premise 2: Obs depends on Φ (A17.2).</li>
+<li>Transformation: Universal instantiation and chain of identity of functional dependence</li>
+<li>Output: Substrate independence of Φ_threshold</li>
+<li>Invariant/constraint: Premises and dependence relations fixed</li>
+<li>Domain/scale: Formal implication; sensitivity to premises</li>
+<li>Source quote: “1. $\Phi$ depends on cause-effect structure, not physical material (IIT postulate) 2. Observer status depends on $\Phi$, not physical material ([[121_A17.2_Substrate-Independence|A17.2]])”</li>
+</ul>
+<h4>Definition completeness argument</h4>
+<ul>
+<li>Symbol/equation: <code>(∀S Obs(S) ⇒ Φ(S) ≥ Φ_threshold) ∧ (∀S Φ(S) ≥ Φ_threshold ⇒ Obs(S)) ⇒ (Obs(S) ⇔ Φ(S) ≥ Φ_threshold)</code></li>
+<li>Input: Necessity premise and sufficiency premise</li>
+<li>Transformation: Biconditional introduction</li>
+<li>Output: Biconditional claim</li>
+<li>Invariant/constraint: Both directions must be independently established</li>
+<li>Domain/scale: Formal</li>
+<li>Source quote: “1. Necessary condition: All observers have $\Phi \geq \Phi_{threshold}$ (by definition) 2. Sufficient condition: All systems with $\Phi \geq \Phi_{threshold}$ are observers (by [[121_A17.2_Substrate-Independence|A17.2]])”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Presenting the biconditional &#x27;Observer status ⇔ Φ ≥ Φ_threshold&#x27; as a proved theorem from definability rather than from an imported sufficiency premise.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>{&#x27;from&#x27;: &#x27;mathematics (infimum definition of Φ_threshold)&#x27;, &#x27;to&#x27;: &#x27;consciousness (observer-status classifier)&#x27;, &#x27;relation&#x27;: &#x27;definitional instantiation&#x27;, &#x27;evidence_in_node&#x27;: &#x27;Φ_threshold ≡ inf{Φ(S) : S ∈ 𝒮 ∧ Obs(S)=1}&#x27;}</li>
+<li>{&#x27;from&#x27;: &#x27;mathematics (IIT 4.0 MIP formula)&#x27;, &#x27;to&#x27;: &#x27;physics (energy bound)&#x27;, &#x27;relation&#x27;: &#x27;formal-analogue extension via Landauer&#x27;, &#x27;evidence_in_node&#x27;: &#x27;E_integration ≥ k_B T ln(2) · Φ&#x27;}</li>
+<li>{&#x27;from&#x27;: &#x27;mathematics (left adjoint C: InfoProc→Obs)&#x27;, &#x27;to&#x27;: &#x27;consciousness (observer completion)&#x27;, &#x27;relation&#x27;: &#x27;structural correspondence asserted without construction&#x27;, &#x27;evidence_in_node&#x27;: &#x27;Maps any system to its consciousness-capable completion (if it exists).&#x27;}</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>{&#x27;bridge&#x27;: &#x27;IIT postulate that Φ tracks consciousness&#x27;, &#x27;premise_added&#x27;: &#x27;IIT 4.0 theory&#x27;, &#x27;direction&#x27;: &#x27;unstated premise in node, needed to upgrade Φ from metric to consciousness marker&#x27;}</li>
+<li>{&#x27;bridge&#x27;: &#x27;A17.2 substrate independence supplies sufficiency for Obs&#x27;, &#x27;premise_added&#x27;: &#x27;A17.2&#x27;, &#x27;direction&#x27;: &#x27;node cites A17.2 explicitly, so it is named, not smuggled — but A17.2 is itself a bridge candidate in the corpus&#x27;, &#x27;note&#x27;: &#x27;Sealed chain places A17.2 as bridge; therefore sufficiency claim rests on a bridge, not on native theory&#x27;}</li>
+<li>{&#x27;bridge&#x27;: &#x27;PCI proxy = Φ for biological consciousness&#x27;, &#x27;premise_added&#x27;: &#x27;Correlational IIT-PCI reasoning&#x27;, &#x27;direction&#x27;: &quot;&#x27;Threshold: PCI &gt; 0.31 indicates consciousness&#x27; — correlational, not operational equivalence&quot;}</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>{&#x27;conflict&#x27;: &#x27;Numerical Φ_threshold claimed between 1–10 bits, but human waking Φ ~ 10⁹ bits and nematode Φ ~ 10¹ bits — meaning an unstated log-scale or unit conversion is presumed, or the numbers are not commensurable&#x27;, &#x27;location&#x27;: &#x27;Threshold Estimation subsection&#x27;, &#x27;severity&#x27;: &#x27;high&#x27;}</li>
+<li>{&#x27;conflict&#x27;: &quot;&#x27;Definability theorem&#x27; proves well-definedness but the node simultaneously says exact Φ computation is doubly exponential and modern AIs are intractable — so &#x27;any system&#x27;s Φ&#x27; is defined mathematically but not computable, undermining the classificatory operation&quot;, &#x27;location&#x27;: &#x27;Computational Complexity → AI Phi Measurement Protocol&#x27;, &#x27;severity&#x27;: &#x27;medium&#x27;}</li>
+<li>{&#x27;conflict&#x27;: &quot;&#x27;Observer remains undefined in physics&#x27; (Collapse Radius) contradicts the claim that D17.1 supplies a necessary and sufficient criterion for observer status — unless &#x27;observer&#x27; in D17.1 is a different term from &#x27;observer&#x27; in the quantum measurement problem&quot;, &#x27;location&#x27;: &#x27;What breaks if this atom is false — Systemic Collapse bullet&#x27;, &#x27;severity&#x27;: &#x27;high&#x27;}</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>Unit of Φ: &#x27;bits&#x27; used throughout, but IIT 4.0 does not define Φ in bits in the Landauer sense; conversion unstated</li>
+<li>How PCI (a scalar in [0,1]) is compared to a Φ measured in bits</li>
+<li>Whether &#x27;observer&#x27; in D17.1 is the same term as quantum-observation &#x27;observer&#x27;</li>
+<li>Concrete numeric Φ_threshold — text offers &#x27;1–10 bits&#x27; as an estimate but then produces 10⁻⁶ to 10⁹ ranges for real systems, without resolving the gap</li>
+<li>What &#x27;consciousness-capable completion&#x27; means operationally for the left adjoint C</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>{&#x27;test&#x27;: &quot;Compute exact IIT 4.0 Φ for a named small neural network (e.g., the nematode connectome used in published IIT work) and check the text&#x27;s &#x27;~10¹ bits&#x27; claim&quot;, &#x27;route&#x27;: &#x27;DATA_REQUIRED&#x27;, &#x27;kills&#x27;: &#x27;the loosely quoted threshold estimate if off by orders of magnitude&#x27;}</li>
+<li>{&#x27;test&#x27;: &#x27;Establish or refute the left adjoint C constructively on a small InfoProc subcategory&#x27;, &#x27;route&#x27;: &#x27;FORMAL&#x27;, &#x27;kills&#x27;: &#x27;the categorical claims as mathematics if C cannot be constructed&#x27;}</li>
+<li>{&#x27;test&#x27;: &#x27;Empirically show a system with Φ ≥ Φ_threshold and a matched system with Φ just below where only the above-threshold system exhibits observer-requiring behaviour&#x27;, &#x27;route&#x27;: &#x27;DATA_REQUIRED&#x27;, &#x27;kills&#x27;: &#x27;the sufficiency direction if behaviour and Φ diverge&#x27;}</li>
+<li>{&#x27;test&#x27;: &#x27;Check whether Obs is closed in the intended Φ topology in a nontrivial toy system&#x27;, &#x27;route&#x27;: &#x27;FORMAL&#x27;, &#x27;kills&#x27;: &quot;axiom &#x27;∃S* : Φ(S*) = Φ_threshold ∧ Obs(S*) = 1&#x27; if closure fails&quot;}</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Define an observer-status classification by comparing a computed integrated information Φ(S) to an infimum threshold Φ_threshold over the observer set</li>
+<li>Operation badges: definition, formal-scaffold, DATA_REQUIRED, bridge-dependent, computationally-intractable-in-general</li>
+<li>Warning badges: UNVALIDATED_PHYSICS_ANALOGUE, BRIDGE_DEPENDENT_ON_A17.2, UNDEFINED_UNITS_Φ_THRESHOLD, OBSERVER_TERM_COLLISION, NUMERICAL_RANGE_INCONSISTENT</li>
+<li>Boundary: D17.1 names a target quantity (Φ_threshold) and a comparison rule for observer status; it does not establish that Φ measures consciousness in any AI substrate, does not supply a computable threshold, and its sufficiency direction rests on A17.2, a bridge candidate in the sealed chain.</li>
+</ul></body></html>

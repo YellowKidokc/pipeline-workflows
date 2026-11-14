@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "theophysics-atom-contract/v1",
+  "title": "ATOM_CONTRACT_v1",
+  "description": "Canonical schema for all Theophysics atom objects. Governs pipeline extraction, verification, template rendering, and Canonization API ingestion.",
+
+  "definitions": {
+    "object_type": {
+      "type": "string",
+      "enum": ["CLAIM", "EVIDENCE", "PROOF", "BRIDGE", "LEAN", "AUDIT"]
+    },
+    "truth_predicate": {
+      "type": "string",
+      "enum": ["FORMAL", "EMPIRICAL", "HISTORICAL_TEXTUAL", "PHILOSOPHICAL", "THEOLOGICAL", "INTERPRETIVE_ANALOGICAL", "STRUCTURAL", "UNRESOLVED"]
+    },
+    "eligibility": {
+      "type": "string",
+      "enum": ["ELIGIBLE_FOR_REVIEW", "REVISION_REQUIRED", "SPLIT_REQUIRED", "BLOCKED"]
+    },
+    "canon_standing": {
+      "type": "string",
+      "enum": ["ADMITTED", "CANDIDATE", "OPEN", "RETIRED", "PENDING"]
+    }
+  },
+
+  "type": "object",
+  "required": ["schema_version", "series", "paper", "series_stats", "objects"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "theophysics-atom/2.0" },
+    "series": {
+      "type": "object",
+      "required": ["code", "title", "total_in_series", "register"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z]{2,4}$" },
+        "title": { "type": "string" },
+        "total_in_series": { "type": "integer", "minimum": 1 },
+        "register": { "type": "string", "enum": ["DECLARATION", "CANON", "WORKING", "DEPRECATED"] }
+      }
+    },
+    "paper": {
+      "type": "object",
+      "required": ["position", "slug", "identity", "title", "question_in", "question_out", "depends_on", "depended_on_by"],
+      "properties": {
+        "position": { "type": "integer", "minimum": 0 },
+        "slug": { "type": "string", "pattern": "^[A-Z0-9_]{1,20}$" },
+        "identity": { "type": "string" },
+        "title": { "type": "string" },
+        "question_in": { "type": "string" },
+        "question_out": { "type": "string" },
+        "depends_on": { "type": "array", "items": { "type": "string" } },
+        "depended_on_by": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "series_stats": {
+      "type": "object",
+      "required": ["total_objects", "claims", "evidence", "proofs", "bridges"]
+    },
+    "objects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "uuid", "type", "role", "predicate", "why", "claim", "summary", "bridge", "verification", "negative", "eligibility", "kill", "canon", "graph", "receipts", "coverage", "strength", "deps", "source", "counter", "history"]
+      }
+    }
+  }
+}

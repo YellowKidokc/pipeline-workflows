@@ -1,0 +1,316 @@
+{
+  "node_id": "T16.4",
+  "node_title": "Buddhism Fails BC1",
+  "node_kind": "theorem",
+  "summary": "A framework-internal negative-identification theorem: because Buddhism affirms anātman (no permanent self), it cannot supply the permanence/aseity/infinite-Φ observer that BC1 demands, so BC1(B)=0. The note's formal apparatus is a set of conditional encodings (Z3_CONDITIONAL_ONLY) over stipulative predicates (Permanent, Self, Phi=∞, Sunyata, Svabhava); it does not establish IIT, quantum measurement ontology, or the truth of either Buddhist or Christian metaphysics.",
+  "lenses": {
+    "physics": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Von Neumann measurement chain (invoked, not modeled)",
+          "symbol_or_equation": "System →(measured by) Observer_1 →(measured by) Observer_2 → ?",
+          "input": "a quantum system plus a sequence of observers",
+          "transformation": "each measurement deferred to a further observer",
+          "output": "an unterminated regress",
+          "invariant_or_constraint": "none stated; termination is asserted as a requirement, not derived",
+          "boundary_conditions": [
+            "no state space given",
+            "no Hamiltonian or dynamical law",
+            "no decoherence or collapse mechanism",
+            "no scale stated"
+          ],
+          "domain_and_scale": "quantum measurement, scale unspecified",
+          "source_quote": "$$System \\xrightarrow{measured by} Observer_1 \\xrightarrow{measured by} Observer_2 \\xrightarrow{?} ...$$"
+        },
+        {
+          "name": "Integrated information as observer criterion (invoked)",
+          "symbol_or_equation": "\\Phi(O_T) = \\infty",
+          "input": "a system O_T",
+          "transformation": "assign integrated information Φ",
+          "output": "a scalar compared to infinity",
+          "invariant_or_constraint": "Φ=∞ required for terminality",
+          "boundary_conditions": [
+            "Φ is not computed for any physical system",
+            "IIT's own axioms are not cited",
+            "infinite Φ is not a defined IIT quantity"
+          ],
+          "domain_and_scale": "consciousness science, not physics proper",
+          "source_quote": "[[058_BC1_Terminal-Observer-Exists|BC1]] requires $\\Phi = \\infty$ for Terminal Observer."
+        }
+      ],
+      "why_this_status": "The node borrows quantum-measurement and IIT vocabulary but supplies no state space, dynamical law, observable, scale, or test; Φ=∞ is asserted, not derived, and infinite integrated information is not part of standard IIT. The physics is decorative framing for a theological argument.",
+      "what_would_verify_it": [
+        "A precise operational definition of Φ with units and a finite-valued extension",
+        "An explicit measurement-chain model with a termination criterion and decoherence dynamics",
+        "A stated empirical signature distinguishing terminated from unterminated chains"
+      ],
+      "nearest_overclaim": "That the measurement problem in quantum mechanics requires a Terminal Observer, and that Buddhism's denial constitutes a physics failure rather than a metaphysical disagreement."
+    },
+    "mathematics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Universal-negation vs existential incompatibility",
+          "symbol_or_equation": "A \\equiv \\forall x: \\neg\\exists y(y = Self(x) \\land Permanent(y));\\ BC1 \\equiv \\exists O(Terminal(O) \\land \\Phi(O)=\\infty \\land Permanent(O));\\ A \\land BC1 \\vdash \\bot",
+          "input": "two first-order formulas with stipulative predicates",
+          "transformation": "conjunction and instantiation",
+          "output": "contradiction",
+          "invariant_or_constraint": "consistency of the premise set",
+          "boundary_conditions": [
+            "predicates Permanent, Self, Terminal, Phi undefined except by stipulation",
+            "valid only relative to those definitions"
+          ],
+          "domain_and_scale": "symbolic logic, no physical scale",
+          "source_quote": "$$A \\land [[058_BC1_Terminal-Observer-Exists|BC1]] \\vdash \\bot$$"
+        },
+        {
+          "name": "Category-theoretic terminal-object argument",
+          "symbol_or_equation": "\\forall X: \\exists! f: X \\to T",
+          "input": "a category Obs_Buddhist",
+          "transformation": "inspect for a terminal object",
+          "output": "absence of a terminal object",
+          "invariant_or_constraint": "unique morphism for every object",
+          "boundary_conditions": [
+            "Obs_Buddhist is asserted empty at ultimate level",
+            "unique-morphism condition not verified for the conventional category"
+          ],
+          "domain_and_scale": "category theory, abstract",
+          "source_quote": "A terminal object $T$ in a category satisfies: $\\forall X: \\exists! f: X \\to T$"
+        },
+        {
+          "name": "Limiting-Φ argument",
+          "symbol_or_equation": "\\lim_{t \\to \\infty} \\Phi_{persistent} = 0",
+          "input": "a sequence of momentary configurations",
+          "transformation": "take a limit over time",
+          "output": "zero persistent Φ",
+          "invariant_or_constraint": "no persistent substrate",
+          "boundary_conditions": [
+            "Φ_persistent is not independently defined",
+            "limit not shown to exist"
+          ],
+          "domain_and_scale": "information theory formalism, scale unspecified",
+          "source_quote": "$$\\lim_{t \\to \\infty} \\Phi_{persistent} = 0 \\text{ (no persistent self)}$$"
+        },
+        {
+          "name": "Modal necessity/possibility split",
+          "symbol_or_equation": "\\Box(Buddhism_{orthodox} \\to \\neg BC1);\\ \\Diamond(Buddhist_{revisionist} \\land BC1)",
+          "input": "possible worlds with an orthodoxy predicate",
+          "transformation": "modal qualification",
+          "output": "necessity of failure, possibility of revision",
+          "invariant_or_constraint": "orthodoxy fixed by definition",
+          "boundary_conditions": [
+            "orthodoxy boundary is stipulated, not derived"
+          ],
+          "domain_and_scale": "modal logic, formal",
+          "source_quote": "$$\\Box(Buddhism_{orthodox} \\to \\neg [[058_BC1_Terminal-Observer-Exists|BC1]])$$"
+        }
+      ],
+      "why_this_status": "The derivations are syntactically valid conditionals over stipulated predicates and would pass a consistency check, but nothing here is a mathematical discovery: the axioms are chosen so the conclusion follows, and no theorem about mathematics (as opposed to about the labeling scheme) is proved.",
+      "what_would_verify_it": [
+        "A machine-checked proof with the predicate definitions made explicit rather than stipulated",
+        "A proof that the conventional-level observer category genuinely lacks a terminal object",
+        "Independent definition of Φ_persistent and proof the limit exists"
+      ],
+      "nearest_overclaim": "Treating Z3 satisfiability or the ⊢ ⊥ derivation as evidence for the theological or physical conclusion rather than for the internal consistency of a defined conditional."
+    },
+    "language": {
+      "mapping_status": "structural_correspondence",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Term redefinition across traditions",
+          "symbol_or_equation": "anatman ⇒ ¬Permanent(Self(x))",
+          "input": "Buddhist doctrinal term anātman",
+          "transformation": "render as a universal negation over a predicate Self",
+          "output": "a formal schema comparable to a Christian schema",
+          "invariant_or_constraint": "the pairing Permanent/Self is preserved",
+          "boundary_conditions": [
+            "translation from Sanskrit/Pāli doctrinal idiom to first-order logic is not argued"
+          ],
+          "domain_and_scale": "doctrinal terminology, cross-tradition",
+          "source_quote": "Buddhism affirms anatman: $\\forall x: \\neg Permanent(Self(x))$ [Anatmalakkhana Sutta]"
+        },
+        {
+          "name": "Comparison-table alignment",
+          "symbol_or_equation": "Permanence / Self-existence / Infinite Phi / Inherent existence / Observer existence → NO ×5",
+          "input": "five property labels",
+          "transformation": "binary match/no-match against BC1",
+          "output": "a five-row verdict",
+          "invariant_or_constraint": "the property list is fixed by BC1",
+          "boundary_conditions": [
+            "rows are stipulated, not derived from primary Buddhist sources"
+          ],
+          "domain_and_scale": "terminology comparison",
+          "source_quote": "Buddhism fails [[058_BC1_Terminal-Observer-Exists|BC1]] on every dimension."
+        }
+      ],
+      "why_this_status": "There is a real term-by-term mapping (anātman↔no permanent self, śūnyatā↔no inherent existence, pratītyasamutpāda↔no aseity), and the invariant 'no permanent self-identical observer' is preserved across the mapping. That is structural correspondence at the level of doctrinal vocabulary, not a demonstration about Buddhist thought as practiced.",
+      "what_would_verify_it": [
+        "Citation of primary Pāli/Sanskrit texts for each of the five property rows",
+        "Treatment of Mahāyāna Buddha-nature and Pure Land, which the note flags but does not analyze",
+        "A linguist's or Buddhologist's review of the anātman→¬Permanent∘Self translation"
+      ],
+      "nearest_overclaim": "That the five-property table exhausts Buddhism, or that asserted 'NO' rows are findings rather than restatements of the definitions."
+    },
+    "consciousness": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Momentary-consciousness model",
+          "symbol_or_equation": "\\mathbf{Obs}_{conventional} = \\{momentary consciousnesses\\};\\ \\Phi_{moment} = \\text{finite}",
+          "input": "a stream of momentary conscious events",
+          "transformation": "none specified beyond assignment of finitude",
+          "output": "no persistent substrate",
+          "invariant_or_constraint": "impermanence",
+          "boundary_conditions": [
+            "no theory of consciousness offered beyond IIT vocabulary",
+            "first-person/phenomenal character unaddressed"
+          ],
+          "domain_and_scale": "philosophy of mind, contemplative tradition",
+          "source_quote": "$$\\mathbf{Obs}_{conventional} = \\{momentary consciousnesses\\}$$"
+        }
+      ],
+      "why_this_status": "The node maps Buddhist accounts of mind onto IIT-flavored terms, but the bridge depends on unstated premises: that Φ is the right measure of consciousness, that a terminal observer is required for consciousness, and that Buddhist momentariness reduces to finite Φ. None is argued; the philosophical premise doing the work is a prior commitment to BC1's observer requirement.",
+      "what_would_verify_it": [
+        "An independent argument that consciousness requires infinite integrated information",
+        "Empirical measures of Φ in any actual system",
+        "Textual analysis of whether Buddhist momentariness is a claim about consciousness or about selfhood"
+      ],
+      "nearest_overclaim": "That Buddhism 'denies consciousness' or 'has no observer'—a scalar-and-predicate reduction of a person-level tradition, which rule 9 says must not be made merely because the node uses Φ."
+    },
+    "emotion": {
+      "mapping_status": "no_mapping",
+      "confidence": "high",
+      "operations": [],
+      "why_this_status": "The node contains no operation on affect, feeling, valence, or emotion. Its only person-level content is soteriological (the Eightfold Path, self-effort vs. grace), which is not an emotion operation and is not to be reduced to one.",
+      "what_would_verify_it": [
+        "A separate treatment of Buddhist affective states (e.g., upekkhā, karuṇā) if the corpus wants one"
+      ],
+      "nearest_overclaim": "That 'liberation by self-effort' is an emotional or motivational claim, when it is a soteriological one."
+    },
+    "logic": {
+      "mapping_status": "native_operation",
+      "confidence": "high",
+      "operations": [
+        {
+          "name": "Reductio on conjoined premises",
+          "symbol_or_equation": "A \\land BC1 \\vdash \\bot, therefore \\neg(A \\land BC1)",
+          "input": "anātman as universal negation; BC1 as existential claim",
+          "transformation": "instantiate the universal at O, contradict the existential",
+          "output": "negation of the conjunction",
+          "invariant_or_constraint": "classical logic, non-empty domain",
+          "boundary_conditions": [
+            "requires that a Terminal Observer be a Self (premise 2 of the proof)",
+            "requires BC1 to include Permanent(O)"
+          ],
+          "domain_and_scale": "propositional/predicate logic, formal",
+          "source_quote": "From [[058_BC1_Terminal-Observer-Exists|BC1]]: $\\exists O: Permanent(O) \\land Self(O)$ (Terminal Observer is a self)"
+        },
+        {
+          "name": "Consistency-of-conditional test",
+          "symbol_or_equation": "Z3_CONDITIONAL_ONLY",
+          "input": "the displayed formulas plus stipulated premises",
+          "transformation": "satisfiability check",
+          "output": "sat/unsat of the conditional",
+          "invariant_or_constraint": "only the encoded premises",
+          "boundary_conditions": [
+            "does not verify premise truth",
+            "does not verify the physics or theology behind BC1"
+          ],
+          "domain_and_scale": "automated theorem proving",
+          "source_quote": "Automated formal verification tests consistency of the displayed formal conditional under specified premises."
+        }
+      ],
+      "why_this_status": "Implication-checking is genuinely what logic does here, and the reductio is valid given its premises. But logic delivers only conditional results: the proof shows anātman as formalized is incompatible with BC1 as formalized; it does not show either is true.",
+      "what_would_verify_it": [
+        "Explicit listing of every premise in the Z3 encoding",
+        "Check that 'Terminal Observer is a self' is not smuggled in as a definition",
+        "Test whether Pure Land or Buddha-nature formalizations satisfy a weakened BC1"
+      ],
+      "nearest_overclaim": "That 'Buddhism fails BC1' is a logical fact rather than the conclusion of a conditional whose second premise (a Terminal Observer must be a permanent self) is itself a framework assumption."
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      "anātman ↔ ∀x ¬Permanent(Self(x)) ↔ BC1 incompatibility (logic ↔ language)",
+      "emptiness (śūnyatā) ↔ InherentExistence(O)=0 ↔ contradiction with aseity requirement (language ↔ mathematics)",
+      "pratītyasamutpāda ↔ conditional arising ∀x∃{c_i}(x=f(c_1..c_n)) ↔ denial of O_T=f() (language ↔ mathematics)",
+      "measurement-chain regress ↔ lim_{n→∞} G^n(m) unresolved ↔ no terminal object (physics ↔ mathematics)"
+    ],
+    "proposed_bridges": [
+      "IIT Φ ↔ Buddhist momentary consciousness: requires the premise that Φ is the correct consciousness measure and that persistence is required for observerhood",
+      "Quantum measurement observer requirement ↔ theology: requires the premise that the measurement problem is metaphysical rather than decoherence-theoretic",
+      "Category-theoretic terminal object ↔ God: requires the premise that 'being observed/known by' is a unique morphism"
+    ],
+    "conflicts": [
+      "The node asserts a Buddhist failure of Information Conservation (BC7) but also describes causal continuity without substrate; whether 'no conserved I is a failure of BC7' or 'BC7 was formulated with the wrong conservation law' is not adjudicated.",
+      "Pure Land is raised and then set aside; the note's orthodoxy boundary is asserted, not derived, which weakens the modal 'necessity' claim.",
+      "The note uses Φ both as a technical IIT quantity (finite, system-level) and as an unbounded 'infinite consciousness' requirement for BC1—two senses in one argument."
+    ],
+    "missing_definitions": [
+      "Permanent",
+      "Self",
+      "Terminal Observer",
+      "Φ (and Φ=∞)",
+      "Svabhava",
+      "Sunyata as a formal predicate",
+      "'orthodox Buddhism' boundary"
+    ],
+    "priority_tests": [
+      "State the premise 'Terminal Observer is a Self (Permanent(O) ∧ Self(O))' explicitly and test whether a self-less permanent ground could satisfy BC1",
+      "Formalize Buddha-nature and Pure Land other-power under BC1 to test the orthodoxy boundary",
+      "Replace Φ=∞ with a finite, defined quantity and see if the argument survives"
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "Cross-tradition negative identification: show that anātman (as formalized) is inconsistent with the BC1 requirement for a permanent, self-grounding, infinite-Φ observer.",
+    "operation_badges": [
+      "negative_identification",
+      "conditional_derivation",
+      "cross_tradition_mapping",
+      "doctrinal_formalization"
+    ],
+    "warning_badges": [
+      "theology_in_physics_clothing",
+      "stipulated_predicates",
+      "Φ_used_in_two_senses",
+      "orthodoxy_boundary_asserted",
+      "Z3_is_not_evidence"
+    ],
+    "one_sentence_boundary": "This node shows only that Buddhism-as-formalized (anātman ⇒ ¬Permanent∘Self) is incompatible with BC1-as-formalized (∃O_T with Permanent, Self, Φ=∞); it does not establish IIT, the measurement problem's metaphysical nature, the full scope of Buddhist doctrine, or that any non-Buddhist tradition satisfies BC1."
+  },
+  "focus_findings": {
+    "distinction_audit": "Kept separate: physics = interpretive_bridge (no state space, no test); mathematics = formal_analogue (valid conditional over stipulated predicates); logic = native_operation (the reductio is real logic); language = structural_correspondence (term-by-term with a named invariant, but not Buddhologically audited); consciousness = interpretive_bridge (depends on IIT-as-truth and BC1-as-requirement); emotion = no_mapping (the soteriology is not an emotion operation).",
+    "not_manufactured": "Emotion is returned as no_mapping with an empty operations array; physics and consciousness operations are labeled interpretive_bridge rather than native, because none of the rule-8 requirements (state space, transformation, observable, scale, test) are met.",
+    "equations_as_claims": "Every displayed equation (Φ=∞, the terminal-object condition, lim Φ_persistent=0, the ⊢⊥ derivation, the modal formulas) was treated as a claim to classify, not as established physics or mathematics. Φ=∞ is not a defined IIT quantity; the category-theoretic 'terminal object' claim asserts but does not verify the unique-morphism condition at the conventional level.",
+    "concrete_interface_fields": "node_id T16.4; node_kind theorem; six lens mapping_status values; axiom_black operation and warning badges; one_sentence_boundary—all populated with source quotes and explicit confidence.",
+    "five_most_important_unasked_things": [
+      "The proof's hidden premise 2 — 'BC1: ∃O: Permanent(O) ∧ Self(O) (Terminal Observer is a self)' — is doing all the work, and it is a framework definition, not a logical consequence (Proof section, step 2).",
+      "The note internally flags the Pure Land exception as the strongest countercase and then dismisses it in three lines — 'Amitabha is not a creator God... His grace is itself empty' — this is the live doctrinal fault line and deserves its own atom (Section 2.4, Pure Land Exception).",
+      "The 'river' analogy — 'water flows through, but there's no persistent \"thing\" that is the river' — is the note's best intuition pump and also its weakest: it begs the question of whether a river IS a persistent pattern, which is exactly what a Buddhist could argue (Information Flow Without Container).",
+      "The orthodoxy boundary in the modal claim — 'Any Buddhism satisfying BC1 would not be Buddhism' — is stipulated, not derived, which makes the □(necessity) formula circular against the revisionist possibility it admits (Modal Analysis).",
+      "The framework itself already concedes the structural gap: 'This is a metaphysical gap' — acknowledging that quantum measurement happens practically while Buddhism gives it 'no ultimate ground'; this concession is the honest boundary and should prevent any 'Buddhism fails physics' reading (The Measurement Problem in Buddhism)."
+    ]
+  },
+  "notes": [
+    "NOTE: The note uses Φ in two incompatible senses — IIT's finite integrated-information measure and an unbounded 'infinite consciousness' terminal requirement. Other corpus nodes citing IIT should be checked for the same drift.",
+    "NOTE: 'Buddhism fails BC1' is structurally the same move as 'Hinduism fails BC uniqueness' (next node T16.5) — the series is running a consistent negative-identification template; the template and its hidden premise (Terminal Observer is a permanent self) should be audited once, not per traditio.",
+    "NOTE: 'Self-grounding / aseity' (O_T = f()) and 'dependent origination' are being formalized with the same functional notation f(c_1..c_n); whether that notation can bear the causal weight is a question for the math ledger.",
+    "NOTE: The Anatmalakkhana Sutta is cited for a universal negation; a source-worth-checking item is whether the sutta's anattā-lakkhaṇa is a claim about the five aggregates rather than a universal predicate over all x.",
+    "NOTE: 'Z3_CONDITIONAL_ONLY' appears as the test route and the note itself warns it 'does not certify unstated physical or theological bridges' — this should be a corpus-wide label wherever Z3 appears."
+  ],
+  "processes": [
+    "PROCESS: The measurement regress — each observer deferred to a further observer without a terminus. Closest physics/math: infinite regress under iteration (lim_{n→∞} G^n(m) undefined). Closest theological: the ontological argument's regress requiring a self-grounding terminus. Rung: PARALLEL (same deferral steps; no checkable prediction).",
+    "PROCESS: Conditioned arising — every entity arises from prior conditions and passes. Closest physics/math: a Markov chain / recurrence x_n = f(x_{n-1}). Closest theological: creation ex nihilo vs. emanation from a first cause. Rung: ANALOGY (sounds alike; no shared invariant).",
+    "PROCESS: Self-effort soteriology — liberation by the Eightfold Path over time. Closest physics/math: monotone approach to a fixed point driven by internal dynamics. Closest theological: sanctification by works vs. grace (BC2). Rung: ANALOGY."
+  ],
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "123_T16_4_Buddhism_Fails_BC1.md",
+  "source_hash": "4f87c957d0a903d0da469f96271ca096cdee29ec3388aa6d7b05260c99284944",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}

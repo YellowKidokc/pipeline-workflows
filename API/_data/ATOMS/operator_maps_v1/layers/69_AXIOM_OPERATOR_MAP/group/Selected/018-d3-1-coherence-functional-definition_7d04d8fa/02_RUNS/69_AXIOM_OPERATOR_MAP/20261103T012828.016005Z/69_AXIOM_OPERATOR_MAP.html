@@ -1,0 +1,171 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: D3.1 — Coherence Functional Definition</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: D3.1</h1>
+<p>&gt; Source <code>018_D3_1_Coherence_Functional_Definition.md</code> · SHA-256 <code>7d04d8fa047f851fc01bd927d8bb4d816619b3ab187aade6f9575fa635c8a024</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>A scaffold definition introducing C[χ] as a normalized gradient measure of a field χ. The node&#x27;s own formal expression is a Rayleigh-quotient style ratio; the audited ledger lists several incompatible alternate expressions (KL-divergence integral, Tononi Φ, power-law spectrum). No state space, observable, or empirical test is supplied, so no native physical operation is warranted. The definition functions as a formal placeholder whose downstream use is a separate bridge claim.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The expression is a legitimate mathematical object (Dirichlet-energy ratio, used in physics as a Rayleigh quotient for effective mass/gap estimation and in image processing as a smoothness measure). But no state space, Hamiltonian, observable, or experimental protocol is provided, so it is not a native physics operation. Rule 8 is not satisfied.</li>
+</ul>
+<h4>Normalized gradient energy functional (Rayleigh-quotient form)</h4>
+<ul>
+<li>Symbol/equation: <code>C[χ] = ∫|∇χ|²dV / ∫|χ|²dV</code></li>
+<li>Input: A scalar field χ defined on a domain V</li>
+<li>Transformation: Take squared gradient norm integrated over V, divide by integrated squared field norm</li>
+<li>Output: A non-negative real scalar C[χ]</li>
+<li>Invariant/constraint: Scale-invariant under χ → λχ (homogeneous degree-0 functional); non-negative; finite only when ∫|χ|²dV ≠ 0 and gradients are L²</li>
+<li>Domain/scale: Not specified. No length scale, no units, no physical identification of χ, no units of C[χ] provided.</li>
+<li>Source quote: “C[χ] = ∫|∇χ|²dV / ∫|χ|²dV — gradient coherence functional”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating C[χ] as a measured physical coherence quantity because it appears in a sealed-chain ontology node.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The primary expression is a well-defined functional in functional analysis (Rayleigh quotient / Dirichlet energy). Only that expression warrants native mathematical status. The three alternates listed in the audited ledger are different formulas on different domains with incompatible units and are not shown to be equivalent to the primary expression; they should be treated as competing definitions requiring reconciliation, not simultaneous definitions of the same object.</li>
+</ul>
+<h4>Rayleigh-quotient coherence functional</h4>
+<ul>
+<li>Symbol/equation: <code>C[χ] = ∫_V |∇χ|² dV / ∫_V |χ|² dV</code></li>
+<li>Input: χ in H¹(V) with χ not identically zero</li>
+<li>Transformation: Dirichlet-form numerator divided by L²-norm-squared denominator</li>
+<li>Output: Real non-negative scalar; equals the Rayleigh quotient whose infimum over H¹_0(V) is the first Dirichlet eigenvalue λ₁</li>
+<li>Invariant/constraint: Scale invariance C[λχ]=C[χ]; if χ is an eigenfunction of −Δ, C[χ]=λ (Lambert–Rayleigh); bound λ₁ ≤ C[χ] on bounded domains</li>
+<li>Domain/scale: Sobolev / functional-analytic. Scale-free in χ; scales as L^{-2} under dilation if χ rescaled canonically.</li>
+<li>Source quote: “C[χ] = ∫|∇χ|²dV / ∫|χ|²dV — gradient coherence functional”</li>
+</ul>
+<h4>Alternate audited formula: KL-divergence integral</h4>
+<ul>
+<li>Symbol/equation: <code>C[χ] = ∫_V χ(x) · D_KL[χ(x)‖χ_0] d³x</code></li>
+<li>Input: A family χ(x) and reference χ_0 over V ⊂ ℝ³</li>
+<li>Transformation: Pointwise KL divergence weighted by χ(x), integrated</li>
+<li>Output: Real scalar (nonnegative if χ(x) ≥ 0 acts as weight and D_KL ≥ 0)</li>
+<li>Invariant/constraint: Requires χ, χ_0 to be probability-densities (or normalized) — not stated</li>
+<li>Domain/scale: Probability on ℝ³; incompatible units with the gradient formula (χ appears with degree 1 here, degree 0 there).</li>
+<li>Source quote: “C[\chi] = \int_V \chi(x) \cdot D_{\text{KL}}[\chi(x)”</li>
+</ul>
+<h4>Alternate audited formula: Tononi Φ (informational)</h4>
+<ul>
+<li>Symbol/equation: <code>C[χ] = Φ_Tononi(χ) = min_π I(X₁;X₂ | π)</code></li>
+<li>Input: A bipartition π and random variables X₁, X₂ at the two sides</li>
+<li>Transformation: Minimum mutual information over partitions</li>
+<li>Output: Non-negative real (in bits)</li>
+<li>Invariant/constraint: Depends on choice of partition set — scheme-dependent</li>
+<li>Domain/scale: Information-theoretic; units of bits, incompatible with the gradient functional&#x27;s dimensional analysis.</li>
+<li>Source quote: “$$C[\chi] = \Phi_{\text{Tononi}}(\chi) = \min_{\pi} I(X_1; X_2 | \pi)$$”</li>
+</ul>
+<h4>Alternate audited formula: power-law spectrum</h4>
+<ul>
+<li>Symbol/equation: <code>C[χ] = Σ_k c_k λ_k^α</code></li>
+<li>Input: Spectral coefficients c_k and eigenvalues λ_k of an operator (unspecified)</li>
+<li>Transformation: Weighted spectral sum</li>
+<li>Output: Real scalar dependent on α and truncation</li>
+<li>Invariant/constraint: Convergence requires decay condition on c_k</li>
+<li>Domain/scale: Spectral theory; no scale given.</li>
+<li>Source quote: “$$C[\chi] = \sum_{k} c_k \lambda_k^{\alpha}$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Presenting four distinct formulas as one definition of a single object C[χ] with no equivalence proof or domain restriction.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The node defines a mathematical functional; it does not articulate any linguistic operation (syntax, semantics, translation, pragmatics). The phrase &#x27;intelligibility&#x27; is used theologically, not linguistically.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading the node&#x27;s &#x27;ontological intelligibility&#x27; language as a claim about language rather than about ontological order.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The audited ledger lists the Tononi Φ formula as one of several, which functions as an interpretive bridge from the gradient functional to a consciousness-theoretic quantity. No derivation, no substrate, and no identification of χ with neural states is given. Rule 9 also flags risk: reducing consciousness to a scalar is exactly what IIT&#x27;s critics contest, and the node inherits that contested status.</li>
+</ul>
+<h4>IIT-integration form (imported, not derived)</h4>
+<ul>
+<li>Symbol/equation: <code>C[χ] = Φ_Tononi(χ) = min_π I(X₁;X₂ | π)</code></li>
+<li>Input: None specified at a psychological level; the formula requires a stochastic model not supplied</li>
+<li>Transformation: Min over partitions of mutual information</li>
+<li>Output: A scalar in bits interpreted as integrated information</li>
+<li>Invariant/constraint: Partition set must be specified; IIT&#x27;s own framework conditions are not referenced</li>
+<li>Domain/scale: Would be network-level if instantiated; the node merely cites the formula.</li>
+<li>Source quote: “”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating &#x27;C[χ] = Φ_Tononi&#x27; as established rather than as one candidate formula among four in the audited ledger.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The node contains no affective, motivational, or valence-bearing content. &#x27;Coherence&#x27; here is a mathematical/ontological term, not an emotional one. Mapping to emotion would require an unstated bridge.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading &#x27;coherence&#x27; aesthetically or affectively because the word also appears in wellbeing literature.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The node&#x27;s own screening note acknowledges that type-checking ≠ interpretation. Logic can confirm that the gradient formula is well-formed, but it cannot adjudicate which of the four formulas is &#x27;the&#x27; definition, and it cannot establish that downstream uses track the intended one. The dependency chain (A2.2 → D3.1 → D3.2) is valid only if the definition is unique; that condition is unmet in the source.</li>
+</ul>
+<h4>Consistency check of the definitional package</h4>
+<ul>
+<li>Symbol/equation: <code>The four audited formulas are asserted as definitions of the same symbol C</code></li>
+<li>Input: The four displayed formulas</li>
+<li>Transformation: Test for mutual consistency: can a single χ satisfy all four with the same output?</li>
+<li>Output: Inconsistency flag: the four expressions have different domains (H¹ vs probability vs partition vs spectrum), different units (dimensionless λ vs bits vs weighted spectral sum), and no stated equivalence</li>
+<li>Invariant/constraint: Uniqueness of definitional reference (extensional identity) across the four formulas</li>
+<li>Domain/scale: Meta-logical / consistency audit of the definition.</li>
+<li>Source quote: “<strong>Screening Note:</strong> Definition may type-check, but correctness of the interpretation is a separate bridge claim.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Assuming that because the Lean route passes type-checking, the definition is consistent across all four listed formulas.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>Mathematics ↔ Physics: The gradient formula is a Rayleigh quotient; in physics it computes variational approximations to eigenvalues (effective mass, gap estimates). This is a real bridge but does not by itself give the node an observable.</li>
+<li>Mathematics ↔ Consciousness: The Φ_Tononi formula is a legitimate IIT-derived quantity; its presence in the node is a citation, not a derivation.</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>Bridge 1: χ as an order parameter or wavefunction amplitude — then C[χ] measures field roughness relative to amplitude. This would be analytic, not empirical.</li>
+<li>Bridge 2: χ as a probability amplitude — then |χ|² is a density and C[χ] is a mean-squared gradient of the amplitude over density. This gives units (inverse-length-squared).</li>
+<li>Bridge 3: χ as a metric perturbation on a manifold with measure √g d³x, with V a spatial slice. This would require rewriting the volume element, which the node does not do.</li>
+<li>Bridge 4: Tononi identification — would require an explicit stochastic model and a derivation, plus a resolution of the fact that the audited ledger itself lists this as a separate formula, not an equivalence.</li>
+<li>Bridge 5: Theological — the node&#x27;s metaphysical/theological layers describe coherence as reflecting divine wisdom/Logos. This requires an explicit theological premise to bridge and stays labeled interpretive_bridge.</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>Four formulas are presented as the definition of one symbol; they are on different domains with incompatible units.</li>
+<li>The dashboard says &#x27;Math ledger audited&#x27; without reconciling the four formulas; &#x27;audited&#x27; refers to screening lane, not to equivalence proof.</li>
+<li>The narrative says the expression is a &#x27;normalized gradient measure&#x27;; the KL formula has χ of degree 1 (not normalized) and the Tononi formula is in bits — inconsistent with that narrative.</li>
+<li>Dependency spine (A2.2 → D3.1 → D3.2) presupposes a unique definition; four definitions breach that assumption.</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>Domain V, measure, and boundary conditions</li>
+<li>What χ is (field, amplitude, density, state) and its units</li>
+<li>Which of the four formulas is authoritative</li>
+<li>Whether &#x27;normalized&#x27; means denominator-normalized (as written) or probability-normalized (as required by the KL form)</li>
+<li>How C[χ] changes under symmetry operations of the ontology&#x27;s field</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>Lean formalization of the gradient formula with explicit H¹ domain, boundary conditions, and the eigenvalue bound — and a separate record for each of the three alternates.</li>
+<li>A proof or counterexample showing whether the gradient form, KL form, Φ form, and spectral form can coincide on any non-trivial class of χ.</li>
+<li>Dimensional analysis of each formula to expose incompatible units.</li>
+<li>Symmetry test: is C[χ] invariant under the transformation D3.1&#x27;s downstream nodes assume (e.g., self-interaction in D3.2)? This must hold for D3.2&#x27;s derivation to be sound.</li>
+<li>Explicit statement of what changes if the four formulas are kept distinct and only one is authoritative.</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Define a normalized gradient functional C[χ] on a field over a volume, with an audited ledger containing three additional incompatible candidate formulas for the same symbol.</li>
+<li>Operation badges: definition, AX_SCAFFOLD, formal_mathematics, gradient_functional, rayleigh_quotient, multi_formula_ledger</li>
+<li>Warning badges: no_empirical_observable, four_incompatible_formulas, no_equivalence_proof, χ_undefined, scale_units_missing, physical_instantiation_pending, type_check_is_not_truth, downstream_depends_on_this_definition</li>
+<li>Boundary: D3.1 is a well-typed mathematical definition of a normalized gradient functional (plus three audited alternates on different domains); it does not establish physical instantiation, particle identification, consciousness correspondence, or theological identity, and downstream nodes that presuppose &#x27;the&#x27; coherence functional inherit an unresolved definiteness problem.</li>
+</ul></body></html>

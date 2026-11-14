@@ -1,0 +1,373 @@
+{
+  "node_id": "A17.1",
+  "node_title": "Phi Threshold For Consciousness",
+  "node_kind": "axiom",
+  "summary": "A hypothesis-status axiom asserting that consciousness supervenes on information processing and that a Φ threshold separates non-observer from observer systems. The note supplies an IIT-style Φ definition, a supervenience conditional, a category-theoretic functor sketch, Hilbert-space and free-energy decorations, and a claimed but non-rigorous 'threshold existence' proof; the formal core is a definitional conditional, not an empirical result.",
+  "lenses": {
+    "physics": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Integrated-information partition measure",
+          "symbol_or_equation": "Φ = min_partition [ D_KL( p(X^{t+1}|X^t) || Π_i p(X_i^{t+1}|X_i^t) ) ]",
+          "input": "Empirically measured transition probability matrix p(X^{t+1}|X^t) over system state variables X",
+          "transformation": "Enumerate bipartitions; compute KL divergence between whole-system and factorized transition; take minimum over partitions (MIP)",
+          "output": "Scalar Φ ≥ 0 for a system at a grain and timescale",
+          "invariant_or_constraint": "Non-negativity of KL divergence; minimum over partitions",
+          "boundary_conditions": [
+            "Requires specified state space and time grain",
+            "Requires complete TPM",
+            "Value is grain-relative, not absolute"
+          ],
+          "domain_and_scale": "Neural or artificial systems with tractable state spaces; toy networks, small circuits",
+          "source_quote": "$$\\Phi = \\min_{\\text{partition}} \\left[ D_{KL}\\left( p(X^{t+1}|X^t) \\,||\\, \\prod_i p(X_i^{t+1}|X_i^t) \\right) \\right]$$"
+        },
+        {
+          "name": "Threshold gating of observer status (proposed)",
+          "symbol_or_equation": "Φ > Φ_threshold → observer status",
+          "input": "System Φ value",
+          "transformation": "Comparison against a critical threshold",
+          "output": "Binary observer-status classification",
+          "invariant_or_constraint": "Monotone ordering in Φ",
+          "boundary_conditions": [
+            "Φ_threshold value is admitted to be empirical, not a priori",
+            "No operational measurement protocol for observer status itself"
+          ],
+          "domain_and_scale": "Hypothesized across biological and artificial substrates",
+          "source_quote": "√ƒΦ_threshold: Φ > Φ_threshold → observer status"
+        }
+      ],
+      "why_this_status": "The Φ formula is a genuine IIT-domain construct, but the note gives no dynamical law, state-space specification for any actual system, observable independent of Φ, or possible falsifying measurement of 'observer status.' The threshold is asserted, not derived; the 'proof' in Section 1 is a verbal chain, not a physical derivation. Equation presence is not empirical evidence.",
+      "what_would_verify_it": [
+        "Independent TPM-based Φ computed on a real system correlating with PCI or reportability",
+        "A pre-registered test showing systems below a claimed Φ_threshold lack any accepted consciousness marker",
+        "Reproduction of Φ values on benchmark circuits with published code"
+      ],
+      "nearest_overclaim": "Treating 'Φ > Φ_threshold → observer status' as an established physical law rather than a hypothesis; treating PCI ≈ 0.31 as if it were a measurement of Φ_threshold."
+    },
+    "mathematics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Supervenience conditional",
+          "symbol_or_equation": "∀x,y: (P(x)=P(y)) ⇒ (M(x)=M(y))",
+          "input": "Pairs of systems or states with equal subvening property",
+          "transformation": "Implication check",
+          "output": "Constraint on mental-property assignment",
+          "invariant_or_constraint": "Functional dependence of M on P",
+          "boundary_conditions": [
+            "Requires P and M to be precisely defined predicates",
+            "Many-to-one permitted, one-to-many forbidden"
+          ],
+          "domain_and_scale": "Formal; any substrate",
+          "source_quote": "$$\\forall x, y: \\left( P(x) = P(y) \\right) \\Rightarrow \\left( M(x) = M(y) \\right)$$"
+        },
+        {
+          "name": "Consciousness as function of Φ",
+          "symbol_or_equation": "Φ(S_1)=Φ(S_2) ⇒ C(S_1)=C(S_2)",
+          "input": "Φ values of two systems",
+          "transformation": "Equality-preserving implication",
+          "output": "Equality of conscious states",
+          "invariant_or_constraint": "Functionality of C composed with inverse of Φ",
+          "boundary_conditions": [
+            "Only establishes supervenience, not identity",
+            "Silent on which function"
+          ],
+          "domain_and_scale": "Formal schema",
+          "source_quote": "$$\\Phi(S_1) = \\Phi(S_2) \\Rightarrow C(S_1) = C(S_2)$$"
+        },
+        {
+          "name": "Supervenience functor (proposed)",
+          "symbol_or_equation": "𝒞: InfoProc → Consc",
+          "input": "Objects (S, Φ(S)) and Φ-nondecreasing morphisms",
+          "transformation": "Functorial assignment to conscious states",
+          "output": "Order-preserving map on Consc",
+          "invariant_or_constraint": "Preserves identity and composition",
+          "boundary_conditions": [
+            "Consc must be a category with stated ordering",
+            "Φ-nondecreasing morphisms must actually be closed under composition"
+          ],
+          "domain_and_scale": "Formal sketch",
+          "source_quote": "$$\\mathcal{C}: \\textbf{InfoProc} \\to \\textbf{Consc}$$"
+        }
+      ],
+      "why_this_status": "The supervenience conditional and the functor sketch are internally coherent mathematical forms, and Z3/Lean can check consistency of the conditional. But the 'Theorem (Phi Threshold)' proof is not a proof: step 6 ('there exists minimum Φ for meaningful distinction') is asserted, and step 3 appeals to A10.1. No theorem about Φ_threshold is actually derived.",
+      "what_would_verify_it": [
+        "A machine-checked derivation or explicit countermodel of the threshold-existence claim from stated axioms",
+        "Proof that InfoProc with Φ-nondecreasing morphisms satisfies functor laws",
+        "Separation of definitional supervenience from the substantive identity claim C = f(Φ)"
+      ],
+      "nearest_overclaim": "Presenting 'Theorem (Phi Threshold)' and 'Theorem (Supervenience Necessity)' as proved when both are informal arguments with unstated premises (causal closure, 'meaningful distinction' undefined)."
+    },
+    "language": {
+      "mapping_status": "structural_correspondence",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Boundary-reminder distinction discipline",
+          "symbol_or_equation": "",
+          "input": "Claims labeled canon, hypothesis, bridge, analogy",
+          "transformation": "Re-labeling and separation of warrant types",
+          "output": "A text that flags what is admitted versus explained",
+          "invariant_or_constraint": "No promotion across the canon boundary by the companion page",
+          "boundary_conditions": [
+            "Applies only to this document's own register"
+          ],
+          "domain_and_scale": "Document-level discourse",
+          "source_quote": "This page renders meaning, support, and provenance for a human reader. It does not classify, grade, admit, or promote anything by itself."
+        }
+      ],
+      "why_this_status": "The note uses explicit register markers ('Canon Boundary', 'Warrant Control', 'Bridge Discipline', 'hypothesis'), giving a term-by-term mapping between labels and epistemic slots. But it is discourse structure, not a formal linguistic operation; 'consciousness', 'observer', 'witness' are used in overlapping senses across Section 1 and Section 2.2 without a fixed definition.",
+      "what_would_verify_it": [
+        "A controlled glossary fixing 'observer', 'witness', 'consciousness', 'ensoulment'",
+        "A test that the same term carries the same referent across Section 1 and Section 2.2"
+      ],
+      "nearest_overclaim": "Equating 'observer status' (A5.1 wavefunction-collapse usage), 'witness status' (theological), and 'consciousness' (IIT) as one term across three registers."
+    },
+    "consciousness": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "PCI as empirical proxy for consciousness level",
+          "symbol_or_equation": "PCI = (Lempel-Ziv complexity of TMS-EEG response) / (maximum possible complexity)",
+          "input": "TMS-EEG response signal",
+          "transformation": "Lempel-Ziv compression ratio, normalized",
+          "output": "Scalar PCI, with a claimed ~0.31 discriminator",
+          "invariant_or_constraint": "Normalization by maximum possible complexity",
+          "boundary_conditions": [
+            "Validated only for TMS-EEG in human subjects",
+            "Confounded by recording and state artifacts"
+          ],
+          "domain_and_scale": "Human cortical dynamics, millisecond-to-second scale",
+          "source_quote": "Threshold Evidence: PCI > 0.31 reliably distinguishes conscious from unconscious states (Casali et al., 2013)."
+        },
+        {
+          "name": "Theological re-reading as 'Axiom of Ensoulment' (proposed)",
+          "symbol_or_equation": "",
+          "input": "Φ-threshold framework",
+          "transformation": "Reinterpretation as criterion for entry into the moral universe",
+          "output": "Theological claim about ensoulment timing",
+          "invariant_or_constraint": "Not derivable from Φ itself",
+          "boundary_conditions": [
+            "Requires an unstated theological premise"
+          ],
+          "domain_and_scale": "Persons, not systems",
+          "source_quote": "This identifies A17.1 as the Axiom of Ensoulment. It provides a measurable, physical criterion for when a system enters the \"Moral Universe.\""
+        }
+      ],
+      "why_this_status": "Φ-as-consciousness and PCI as proxy are genuine consciousness-science proposals, but the note admits the threshold value is empirical and unestablished, and the 'ensoulment' move requires an additional theological premise the note itself does not supply in canon. The bridge is allowed but must be labeled, and the note does not fully label the ensoulment step as requiring a premise.",
+      "what_would_verify_it": [
+        "Replication of PCI-threshold dissociation in independent cohorts",
+        "A demonstration that Φ from TPM predicts reportability beyond PCI",
+        "Explicit statement of the theological premise needed to move from Φ-crossing to ensoulment"
+      ],
+      "nearest_overclaim": "'Measurable, physical criterion for when a system enters the moral universe' — a moral status claim is not entailed by an information measure and telescopes a theological premise into an empirical one."
+    },
+    "emotion": {
+      "mapping_status": "no_mapping",
+      "confidence": "high",
+      "operations": [],
+      "why_this_status": "The node never addresses affect, valence, arousal, appraisal, or any emotional variable. Φ is an information-integration scalar and is explicitly not a valence measure. Manufacturing an emotion operation would violate the no-fabrication rule; a scalar Φ does not become an emotion merely because it is a number.",
+      "what_would_verify_it": [
+        "Evidence that Φ-threshold crossing predicts specific affective states rather than mere reportability",
+        "An explicit valence model not present in this node"
+      ],
+      "nearest_overclaim": "Silently assuming morally-relevant personhood from A17.1 implies emotional states; the note infers moral status, not emotion."
+    },
+    "logic": {
+      "mapping_status": "native_operation",
+      "confidence": "high",
+      "operations": [
+        {
+          "name": "Consistency check of the displayed conditional",
+          "symbol_or_equation": "(Φ > Φ_threshold) → observer_status",
+          "input": "Formalization of the conditional and premises",
+          "transformation": "SMT/Z3 satisfiability or Lean proof of the fragment",
+          "output": "Consistent / inconsistent / countermodel",
+          "invariant_or_constraint": "Classical implication semantics",
+          "boundary_conditions": [
+            "Does not evaluate physical truth of premises",
+            "Does not establish Φ_threshold value"
+          ],
+          "domain_and_scale": "Propositional or first-order fragment",
+          "source_quote": "Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges."
+        },
+        {
+          "name": "Modus-ponens chain in the claimed proof",
+          "symbol_or_equation": "Premises 1 through 8, therefore threshold exists",
+          "input": "Premise list from Section 1 'Proof of Threshold Existence'",
+          "transformation": "Check each inference step",
+          "output": "Validity verdict on the argument form",
+          "invariant_or_constraint": "Each step must follow from prior steps",
+          "boundary_conditions": [
+            "Step 6 is an existence assertion, not an inference",
+            "Step 3 imports A10.1"
+          ],
+          "domain_and_scale": "Natural-language argument",
+          "source_quote": "6. There exists minimum $\\Phi$ for meaningful distinction"
+        }
+      ],
+      "why_this_status": "The note itself defines logic as checking implication and consistency, and it correctly discloses that Z3/Lean does not certify the physical or theological bridges. That is a genuine logic operation with an explicit scope. Separately, the node's own threshold 'proof' fails as a logical derivation because 'meaningful distinction' is undefined and existence is assumed rather than derived.",
+      "what_would_verify_it": [
+        "Explicit formalization of 'meaningful distinction' and 'observer status' as predicates",
+        "A check that the InfoProc category satisfies functor composition",
+        "A countermodel search on the claimed supervenience-necessity proof"
+      ],
+      "nearest_overclaim": "The phrase 'Theorem (Phi Threshold)' as if a valid derivation exists, when the argument contains an existence assumption and an imported premise."
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      {
+        "lens_pair": [
+          "mathematics",
+          "logic"
+        ],
+        "mapping": "Supervenience conditional is the functional-dependence form that the Z3 route can check for consistency."
+      },
+      {
+        "lens_pair": [
+          "physics",
+          "consciousness"
+        ],
+        "mapping": "Φ from TPM to PCI as claimed empirical proxy, with PCI > 0.31 as the only stated empirical number."
+      },
+      {
+        "lens_pair": [
+          "language",
+          "logic"
+        ],
+        "mapping": "Canon Boundary and Warrant Control sections constitute an explicit label-to-warrant mapping, consistent with the note's own logic-disclosure discipline."
+      }
+    ],
+    "proposed_bridges": [
+      {
+        "bridge": "Φ threshold to ensoulment / moral status (A17.2)",
+        "premise_required": "A theological or moral premise that moral standing tracks the presence of integrated awareness, plus a defined relation between observer status and personhood.",
+        "status": "interpretive_bridge"
+      },
+      {
+        "bridge": "InfoProc to Consc category functor",
+        "premise_required": "Consc must be defined as a category with an order and identities; must be shown that Φ-nondecreasing morphisms compose.",
+        "status": "formal_analogue"
+      },
+      {
+        "bridge": "Free-energy minimization and high Φ",
+        "premise_required": "An argument that variational free-energy minimizers necessarily achieve high Φ; the note asserts only that 'high-Phi systems are good free energy minimizers,' which is direction-unspecified.",
+        "status": "interpretive_bridge"
+      },
+      {
+        "bridge": "Kolmogorov complexity K(C) approximately equals Φ",
+        "premise_required": "A proof or empirical support; currently an asserted approximate identity between two very different quantities.",
+        "status": "structural_correspondence"
+      }
+    ],
+    "conflicts": [
+      "'Φ → ∞: Maximally integrated system (divine consciousness?)' contradicts the note's own boundary that the Created order is not reducible to a creaturely physical field; the parenthetical risks equating God with a physical Φ maximum.",
+      "C(S) = f(Φ(S)) (claimed 'identity') conflicts with the weaker supervenience statement the note elsewhere defends; supervenience does not imply identity.",
+      "The 'Theorem (Supervenience Necessity)' relies on causal closure, which is not a stated premise of the framework and is itself contested in the metaphysics the note elsewhere invokes.",
+      "Hilbert-space consciousness operator is presented as formalism but the domain of the integral and the meaning of |φ⟩ are undefined; it does not connect to the TPM-based Φ definition."
+    ],
+    "missing_definitions": [
+      "'observer status' — operationally undefined and used interchangeably with 'witness status' and 'consciousness'",
+      "'meaningful distinction' — undefined; bears step 6 of the threshold proof",
+      "Φ_threshold — value and units unspecified (admitted empirical, but no protocol)",
+      "'Consc' category — objects, morphisms, and ordering not specified",
+      "'ensoulment' — never defined in this node, yet treated as the payoff",
+      "'Logos Field (χ)' — invoked in Section 2.2 without definition in this node"
+    ],
+    "priority_tests": [
+      "Formalize 'observer status' as a predicate and run Z3 countermodel search on the threshold conditional with and without the empirical premise.",
+      "Test whether InfoProc with Φ-nondecreasing morphisms satisfies functor laws under composition; if not, demote the functor to a mere map.",
+      "Independently recompute Φ on a published benchmark circuit and compare to reported values; verify the MIP minimization is numerically stable.",
+      "Pre-register a PCI replication and test whether the 0.31 cutoff generalizes across cohorts and recording conditions.",
+      "Operationally separate A5.1 'observer' from IIT 'conscious system' and from theological 'witness'; test whether any two of the three coincide in a defined setting."
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "Φ-threshold gating: Φ > Φ_threshold → observer status, with Φ defined by minimum-partition KL divergence over a transition probability matrix.",
+    "operation_badges": [
+      "IIT_Phi_formula",
+      "supervenience_conditional",
+      "category_functor_sketch",
+      "threshold_conditional",
+      "hypothesis_status"
+    ],
+    "warning_badges": [
+      "threshold_value_unestablished",
+      "proof_informal",
+      "identity_vs_supervenience_conflation",
+      "ensoulment_bridge_unlabeled",
+      "Hilbert_formalism_undomained",
+      "PCI_not_a_Phi_measurement",
+      "no_emotion_mapping"
+    ],
+    "one_sentence_boundary": "A17.1 defines a hypothesized formal threshold on integrated information that would mark observer status; it does not establish the threshold value, prove ensoulment or moral status, or supply an empirical measurement of 'observer status' outside the IIT/PCI proxies."
+  },
+  "focus_findings": {
+    "distinction_preservation": "Physics mapping is interpretive_bridge/low because the Φ formula is a formal model without a specified state space, dynamical law, or independent observable; consciousness mapping is interpretive_bridge because the ensoulment step needs an unstated theological premise; mathematics and logic are the only lenses mapped at formal_analogue and native_operation respectively, consistent with the note's own disclosure that Z3/Lean does not certify physical or theological bridges.",
+    "no_manufactured_operations": "Emotion is returned as no_mapping/high. The node contains no affect, valence, or appraisal term; Φ is an information-integration scalar and the note never claims otherwise.",
+    "equations_classified": "The Φ partition formula is classified as a genuine IIT construct (physics) but not as established empirical evidence; PCI approximately 0.31 is flagged as a proxy, not a Φ_threshold measurement; the Hilbert-space consciousness operator and K(C) approximately equals Φ are flagged as undomained or unsupported formal decorations.",
+    "concrete_axiom_black_payload": "node_kind=axiom, operation=Φ-threshold gating, warning badges list seven specific weaknesses, boundary sentence supplied.",
+    "top_five_unasked": [
+      {
+        "item": "The 'Theorem (Supervenience Necessity)' argument imports causal closure as an unstated premise, which is itself part of the contested metaphysics the framework elsewhere invokes — appears in Section 1 'Information-Theoretic Proof' step 2 ('Physical outcomes are determined by physical states (causal closure)') and matters because it is the load-bearing move of the entire node and is not in the stated dependency spine (D5.2, P5.1).",
+        "why_it_matters": "If causal closure is denied, the necessity claim collapses to a mere conditional preference."
+      },
+      {
+        "item": "The recovery table splits 'earlier chain position 166 of 188/191' from 'production position 166 of 191,' with the crosswalk fields marked 'Pending crosswalk' — appears in Section 0C and matters because downstream sequencing in the 191-node registry is being cited without confirmation.",
+        "why_it_matters": "Downstream citations (A17.2, OPEN17.1) may be pointing at an unconfirmed topology."
+      },
+      {
+        "item": "The category-theoretic functor is given only three 'properties' and no proof of closure under composition — appears in Section 1 'Category-Theoretic Framework' and matters because a claimed functor that fails the composition law is a false mathematical claim, not a model.",
+        "why_it_matters": "The most checkable mathematical claim in the node is left unverified despite being checkable in ten minutes."
+      },
+      {
+        "item": "The note cites Casali et al. 2013 for the 0.31 PCI figure but supplies no citation for the Renyi/IIT Φ formula or its Tononi et al. attribution — appears in Section 1 'Neural Implementation' and 'Integrated Information Theory (IIT) Formalism' and matters because the note is doing citation work without direct bibliographic anchors.",
+        "why_it_matters": "Provenance for the load-bearing Φ definition is weaker than for the illustrative PCI number."
+      },
+      {
+        "item": "The note's own 'Comparative Explanatory Assessment' labels the competing positions (theist unification, structural realism, instrumentalism) and then synthesizes without opting between them — appears in Section 2.2 and matters because the synthesis sentence ('IIT is the correct formal language for describing the Image of God in the physical domain') is a bridge claim stated without a bridge label, contradicting the note's own Bridge Discipline rule.",
+        "why_it_matters": "Violates the boundary discipline that the rest of the document enforces."
+      }
+    ],
+    "notes": [
+      "NOTE: 'Φ → ∞: Maximally integrated system (divine consciousness?)' in Section 1 directly tensions with Section 2.3's statement that the Creator is 'not reduced to a creaturely physical field'; the parenthetical should be checked against every other node in Series A17.x for the same slide between Φ-maximality and divinity.",
+      "NOTE: 'Observer' is used in three distinct senses across this node — A5.1 wavefunction observer, IIT conscious system, and theological 'Witness' (Section 2.2 Perspective 3); any downstream node citing A17.1 for 'observer' needs to say which sense.",
+      "NOTE: The 'Free Energy Principle' section asserts the correlation in one direction in one sentence and the opposite direction in the next; this is a term-direction ambiguity worth flagging against any other node in this corpus that cites Friston.",
+      "NOTE: The screening lane LOGICAL_OR_MODAL_CLAIM with test route Z3_FRAGMENT_OR_COUNTERMODEL is stated twice (Section 0C and Section 9), which is the pattern for nodes the framework knows are informal-argument-only; other nodes with this exact pairing should be reviewed as the same class.",
+      "NOTE: 'Axiom of Ensoulment' (Section 2.2 Perspective 3) is a term of art that does not appear in the sealed v2.3 authority or the canon boundary sections; worth checking whether any other node uses it as if it were canon."
+    ],
+    "processes": [
+      {
+        "process": "System integration crossing a critical level, converting an assembly of parts into a single observer.",
+        "closest_physics_or_math": "Second-order phase transition: control parameter crosses a critical value, order parameter becomes nonzero below T_c (Landau / mean-field).",
+        "closest_theological": "Regeneration / new creation: a threshold event in which dead parts become a living whole.",
+        "rung": "ANALOGY",
+        "reason": "Both describe a sharp transition at a critical parameter, but the note provides no order parameter coupled to Φ, no universal exponent, and no continuity argument; the threshold is a binary conditional, not a thermodynamic transition."
+      },
+      {
+        "process": "Iterative information integration settling into a stable conscious state.",
+        "closest_physics_or_math": "Fixed-point iteration of a continuous map on a compact set (Brouwer fixed-point theorem).",
+        "closest_theological": "Perseverance / sustained abiding in a state of union.",
+        "rung": "ANALOGY",
+        "reason": "The note invokes Brouwer to justify fixed points but never shows the integration operator is continuous on any specific compact state space; the mapping stops at the theorem name."
+      },
+      {
+        "process": "Brain maintaining high integration at metabolic cost, with unconscious routine processing and conscious costly integration.",
+        "closest_physics_or_math": "Thermodynamic cost of information erasure, E at least k_B T ln 2 per bit (Landauer).",
+        "closest_theological": "Costly grace / sacrifice as the price of a higher state.",
+        "rung": "ANALOGY",
+        "reason": "The note asserts E_integration proportional to Φ times k_B T ln 2 without derivation and without a bit-counting argument linking the passage count to Φ; the proportionality is stipulated, not derived from Landauer."
+      }
+    ]
+  },
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "166_A17_1_Phi_Threshold_For_Consciousness.md",
+  "source_hash": "ce57c562e995de8fab65201ef2fecbce45200ce70a049e872248197db2b3b4e6",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}

@@ -1,0 +1,242 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: PROT18.5 — Phi-Virtue Correlation Study</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: PROT18.5</h1>
+<p>&gt; Source <code>172_PROT18_5_Phi-Virtue_Correlation_Study.md</code> · SHA-256 <code>95e4e99c6c1fa7f96c4105dbbb85e09fdd87afaa99e7d3548b73237902edef0c</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>A pre-registration-style experimental protocol proposing to correlate a Φ proxy (PCI from TMS-EEG, plus spectral coherence) with virtue/coherence indicators, testing H0: ρ(Φ,V)=0 against H1: ρ(Φ,V)&gt;0, with power/ sample-size targets (N≥200), partial correlation against confounds, SEM latent-variable form, Bayesian Bayes factor, cross-cultural invariance, and cross-lagged longitudinal extension. No data are reported; the node is a measurement design plus asserted theological/philosophical framing (God as admitted root).</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> PCI is a recognized measurable neural observable, so the physics-adjacent measurement operation exists; but the node&#x27;s claims (Φ↔V, virtue as negentropy) are not physical laws, and no state-space dynamics, Hamiltonian, or physical law is asserted. The thermodynamic &#x27;negentropy&#x27; sentence is a labeling heuristic, not a thermodynamic derivation.</li>
+</ul>
+<h4>TMS-EEG perturbational complexity index (PCI)</h4>
+<ul>
+<li>Symbol/equation: <code>Φ ≈ min_partition D(p_whole || p_parts); PCI ≈ Lempel-Ziv complexity of binarized response matrix</code></li>
+<li>Input: Single TMS pulse to prefrontal/parietal cortex; 300 ms EEG response</li>
+<li>Transformation: Binarize spatiotemporal response matrix; compute Lempel-Ziv complexity; normalize by theoretical maximum</li>
+<li>Output: Scalar PCI value per subject</li>
+<li>Invariant/constraint: PCI is bounded and normalized by a theoretical maximum</li>
+<li>Domain/scale: Human neural systems, single-subject scalar, ~300 ms window</li>
+<li>Source quote: “1. Apply TMS pulse to prefrontal/parietal cortex 2. Record EEG response (300ms window) 3. Binarize spatial-temporal matrix 4. Compute Lempel-Ziv complexity 5. Normalize by theoretical maximum”</li>
+</ul>
+<h4>Global spectral coherence</h4>
+<ul>
+<li>Symbol/equation: <code>C_global = (1/N_pairs) Σ_{i&lt;j} |S_ij(ω)|^2 / (S_ii(ω) S_jj(ω))</code></li>
+<li>Input: EEG channel autospectra and cross-spectra</li>
+<li>Transformation: Average squared magnitude coherence across channel pairs</li>
+<li>Output: Scalar coherence index per frequency band</li>
+<li>Invariant/constraint: Coherence ∈ [0,1]</li>
+<li>Domain/scale: EEG, theta (4–8 Hz) and gamma (30–100 Hz) bands</li>
+<li>Source quote: “$$C_{global} = \frac{1}{N_{pairs}} \sum_{i&lt;j} \frac{|S_{ij}(\omega)|^2}{S_{ii}(\omega) S_{jj}(\omega)}$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating Φ ≡ physical integration measure as established cannot imply &#x27;consciousness is intrinsically moral&#x27;.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The displayed statistical machinery is standard, correct, and independently verifiable. It is a valid formal model; nothing in it establishes that Φ or V exists or that they covary.</li>
+</ul>
+<h4>Pearson correlation</h4>
+<ul>
+<li>Symbol/equation: <code>r = Σ(X−X̄)(Y−Ȳ)/√(Σ(X−X̄)² Σ(Y−Ȳ)²)</code></li>
+<li>Input: Paired vectors X=Phi, Y=Virtue</li>
+<li>Transformation: Standardized covariance</li>
+<li>Output: r ∈ [−1,1]</li>
+<li>Invariant/constraint: |r| ≤ 1</li>
+<li>Domain/scale: Sample-level statistic</li>
+<li>Source quote: “<strong>Pearson Correlation:</strong> $$r = \frac{\sum_i (X_i - \bar{X})(Y_i - \bar{Y})}{\sqrt{\sum_i (X_i - \bar{X})^2 \sum_i (Y_i - \bar{Y})^2}}$$”</li>
+</ul>
+<h4>Hypothesis test statistic</h4>
+<ul>
+<li>Symbol/equation: <code>t = r√(n−2)/√(1−r²), df = n−2</code></li>
+<li>Input: r, n</li>
+<li>Transformation: t-transformation under H0: ρ=0</li>
+<li>Output: t statistic and p-value</li>
+<li>Invariant/constraint: t-distribution under H0</li>
+<li>Domain/scale: Sample-level</li>
+<li>Source quote: “<strong>Test Statistic:</strong> $$t = \frac{r\sqrt{n-2}}{\sqrt{1-r^2}}$$”</li>
+</ul>
+<h4>Partial correlation</h4>
+<ul>
+<li>Symbol/equation: <code>ρ(Φ,V|Z) = [ρ(Φ,V) − ρ(Φ,Z)ρ(V,Z)] / [√(1−ρ(Φ,Z)²)√(1−ρ(V,Z)²)]</code></li>
+<li>Input: Three-way correlations with confounds Z</li>
+<li>Transformation: Residual correlation</li>
+<li>Output: Conditional correlation</li>
+<li>Invariant/constraint: |ρ(Φ,V|Z)| ≤ 1</li>
+<li>Domain/scale: Sample-level</li>
+<li>Source quote: “$$\rho(\Phi, V | Z) = \frac{\rho(\Phi, V) - \rho(\Phi, Z)\rho(V, Z)}{\sqrt{1-\rho(\Phi, Z)^2}\sqrt{1-\rho(V, Z)^2}}$$”</li>
+</ul>
+<h4>SEM latent covariance test</h4>
+<ul>
+<li>Symbol/equation: <code>Φ_obs = λ_Φ Φ_latent + ε_Φ; V_obs = λ_V V_latent + ε_V; H0: ψ=0</code></li>
+<li>Input: Indicator sets for Φ and V</li>
+<li>Transformation: Measurement model estimation</li>
+<li>Output: ψ (latent covariance) and fit stat</li>
+<li>Invariant/constraint: Model identification constraints</li>
+<li>Domain/scale: Sample-level</li>
+<li>Source quote: “$$\text{Cov}(\Phi_{latent}, V_{latent}) = \psi$$”</li>
+</ul>
+<h4>Bayes factor for correlation</h4>
+<ul>
+<li>Symbol/equation: <code>BF_10 = P(data|H1)/P(data|H0) with ρ ~ Uniform(−1,1)</code></li>
+<li>Input: Data under bivariate normal likelihood</li>
+<li>Transformation: Marginal likelihood ratio</li>
+<li>Output: BF_10</li>
+<li>Invariant/constraint: Prior choice parametrization</li>
+<li>Domain/scale: Sample-level</li>
+<li>Source quote: “<strong>Bayes Factor:</strong> $$BF_{10} = \frac{P(data | H_1)}{P(data | H_0)}$$”</li>
+</ul>
+<h4>Mutual information / NMI</h4>
+<ul>
+<li>Symbol/equation: <code>I(Φ;V) = H(Φ)+H(V)−H(Φ,V); NMI = 2I/(H(Φ)+H(V))</code></li>
+<li>Input: Joint vs marginal distributions</li>
+<li>Transformation: Entropy combination</li>
+<li>Output: I, NMI ∈ [0,1]</li>
+<li>Invariant/constraint: NMI ∈ [0,1]</li>
+<li>Domain/scale: Sample-level</li>
+<li>Source quote: “$$NMI = \frac{2 \cdot I(\Phi; V)}{H(\Phi) + H(V)}$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> &#x27;Proof of Testability&#x27; is treated as proof of the thesis; testability ≠ truth. Also N≈85 vs N≥200 inconsistently quoted as power.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>structural_correspondence</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> There is a term-by-term mapping (virtue := coherence; Phi := integration) with a named invariant (boundedness / coherence score), but the redefinition changes the ordinary-language sense of &#x27;virtue&#x27; from an ethical disposition to a geometric/statistical alignment. No empirical validation of the relabeling.</li>
+</ul>
+<h4>Operational reconception of &#x27;virtue&#x27; as coherence</h4>
+<ul>
+<li>Symbol/equation: <code>V_coherence = ⟨values·actions⟩ / (|values| |actions|)</code></li>
+<li>Input: Value vector and action vector</li>
+<li>Transformation: Cosine-similarity style alignment</li>
+<li>Output: Scalar in [−1,1]</li>
+<li>Invariant/constraint: Bounded by Cauchy-Schwarz</li>
+<li>Domain/scale: Individual, state-level</li>
+<li>Source quote: “High virtue = values and actions point in the same direction.”</li>
+</ul>
+<h4>Relabeling: &#x27;virtue&#x27; → &#x27;value-action alignment&#x27;</h4>
+<ul>
+<li>Symbol/equation: <code>V_info = I(values; actions) − H(actions | values)</code></li>
+<li>Input: Distributional values and action data</li>
+<li>Transformation: Information subtraction</li>
+<li>Output: Scalar V_info</li>
+<li>Invariant/constraint: None specified; may be negative</li>
+<li>Domain/scale: Individual</li>
+<li>Source quote: “$$V_{info} = I(values; actions) - H(actions | values)$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Calling V_info = I(values;actions) − H(actions|values) &#x27;virtue&#x27; overclaims; standard ethical virtue is dispositional and normative, not an information-difference.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> IIT is a real theory and Φ is a mathematically defined quantity, but the node does not specify the partitions, the probability distributions, or how Φ &#x27;being high&#x27; corresponds to conscious experience. The step from PCI (a perturbational complexity proxy) to IIT-Φ to &#x27;consciousness is intrinsically moral&#x27; requires a philosophical premise not present.</li>
+</ul>
+<h4>IIT-style integration Φ (as proxy)</h4>
+<ul>
+<li>Symbol/equation: <code>Φ = min_partition D(p_whole || p_parts)</code></li>
+<li>Input: Joint distribution of neural subsystems</li>
+<li>Transformation: Minimum information distance over partitions</li>
+<li>Output: Φ</li>
+<li>Invariant/constraint: Φ ≥ 0</li>
+<li>Domain/scale: Neural system, contested scale</li>
+<li>Source quote: “$$\Phi = \min_{partition} D(p_{whole} || p_{parts})$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> &#x27;Consciousness is intrinsically moral (not morally neutral)&#x27; is asserted as an implication of a positive r(Φ,V); a correlation does not establish intrinsic moral constitution.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The node uses no emotion operations. Virtue is treated solely as value-action coherence; affective states, valence, and appraisal dynamics are absent from the definition. Naming a scalar &#x27;virtue&#x27; does not constitute an emotion-theoretic operation.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Equating &#x27;virtue coherence&#x27; with moral emotion would be an unearned substitution.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The logical skeleton is coherent: H0/H1 are properly exclusive; falsifiability claim is standard. The category-theoretic framing is under-specified — morphisms, identity, composition, and the commutativity claim are asserted without proof or instantiation.</li>
+</ul>
+<h4>Falsifiability/consistency check</h4>
+<ul>
+<li>Symbol/equation: <code>H0: ρ=0 vs H1: ρ&gt;0 (exclusive, exhaustive over r&gt;0 vs r≤0 region)</code></li>
+<li>Input: Displayed hypotheses and estimators</li>
+<li>Transformation: Check that H0 and H1 partition the parameter space</li>
+<li>Output: A testable implication set</li>
+<li>Invariant/constraint: Non-overlapping hypotheses</li>
+<li>Domain/scale: Formal logic over statistical hypotheses</li>
+<li>Source quote: “6. Null and alternative are distinct and exclusive 7. Therefore, empirical testing can distinguish H0 and H1 ∎”</li>
+</ul>
+<h4>Category-theoretic functor claim</h4>
+<ul>
+<li>Symbol/equation: <code>𝓒: (Φ,V) ↦ C; commutativity claim</code></li>
+<li>Input: Objects (Φ,V), morphisms as development paths</li>
+<li>Transformation: Functor to &#x27;coherence&#x27; object</li>
+<li>Output: Coherence C</li>
+<li>Invariant/constraint: Commutativity promised but not proved</li>
+<li>Domain/scale: Abstract, uninstantiated</li>
+<li>Source quote: “### Category-Theoretic Structure <strong>Phi-Virtue Category:</strong> - <strong>Objects:</strong> (Phi, Virtue) pairs for individuals - <strong>Morphisms:</strong> Development paths”</li>
+</ul>
+<h4>Lean/Z3 consistency note</h4>
+<ul>
+<li>Symbol/equation: <code>N/A (no formal proof present in node)</code></li>
+<li>Input: Displayed conditionals</li>
+<li>Transformation: Prover checks consistency</li>
+<li>Output: Consistency flag</li>
+<li>Invariant/constraint: Compilation ≠ empirical premise</li>
+<li>Domain/scale: Formal verification</li>
+<li>Source quote: “Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> A category diagram does not by itself make &#x27;shared coherence mapping&#x27; true; without functor axioms and an explicit invariant, it is metaphor.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>Φ (physics/math) → correlation partner of V (cognitive/moral) — but only via a measurement proxy (PCI) and a semantic redefinition of virtue</li>
+<li>H0/H1 pair is a clean falsifiability structure shared between math and logic lenses</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>{&#x27;bridge&#x27;: &#x27;PCI-based Φ ↔ IIT Φ&#x27;, &#x27;requires&#x27;: &#x27;equating perturbational complexity with integrated information; this is a contested empirical claim&#x27;}</li>
+<li>{&#x27;bridge&#x27;: &#x27;V_coherence ↔ standard virtue ethics dispositions&#x27;, &#x27;requires&#x27;: &#x27;moral-psychology construct validation&#x27;}</li>
+<li>{&#x27;bridge&#x27;: &quot;Both Φ and V &#x27;measure coherence&#x27;&quot;, &#x27;requires&#x27;: &#x27;a proved common factor model — not asserted by the functor diagram&#x27;}</li>
+<li>{&#x27;bridge&#x27;: &quot;Theophysics&#x27; moral reading of coherence&quot;, &#x27;requires&#x27;: &#x27;the theological premise that God is root and created coherence reflects divine wisdom; explicitly flagged as bridge candidate, not admitted&#x27;}</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>Power analysis says n≈85 for r=0.3, but protocol &#x27;specifies N ≥ 200&#x27; — inconsistent thresholds.</li>
+<li>N ≈ 200 quoted for r=0.2, but same passage says N ≥ 200 &#x27;to detect small-medium effects&#x27;; the effect-size labeling drifts.</li>
+<li>Category-theoretic section claims a &#x27;functor to coherence&#x27; but provides no definition of coherence object; not even a pseudoproof.</li>
+<li>V_info = I(values;actions) − H(actions|values) is not obviously bounded and may be negative — inconsistent with calling it a virtue score in [0,1]-like use elsewhere.</li>
+<li>Thermodynamic &#x27;Virtue as Negentropy&#x27; equation V = J_moral = S_max^moral − S_actual^moral is a borrowed vocabulary, not a thermodynamic derivation; J_moral is not defined as a flux.</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>Operationalization of &#x27;virtue&#x27; chosen for the actual study (VIA? CRIT? specific scale?)</li>
+<li>Which Φ proxy is primary: PCI alone, or PCI + C_global composite?</li>
+<li>Partition structure for IIT Φ</li>
+<li>Definition of &#x27;coherence&#x27; as the functor target object</li>
+<li>Statistical multiplicity policy across the many sub-analyses (Pearson, SEM, Bayesian, MI, cross-cultural, longitudinal)</li>
+<li>Definition of J_moral (moral flux)</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>Pre-register a single primary outcome: r(PCI, V_score) with a named virtue instrument</li>
+<li>Pilot K = N with confound control (IQ, education, SES, personality) to test partial correlation survival</li>
+<li>Test-retest reliability of both Φ proxy and V instrument before correlating</li>
+<li>Equation-level audit: show the &#x27;functor to coherence&#x27; commutes or drop the section</li>
+<li>Stop calling V_info &#x27;virtue&#x27; until construct-validated</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Correlate a neural-complexity proxy for Φ with a redefined &#x27;virtue/coherence&#x27; score and test H1: ρ&gt;0.</li>
+<li>Operation badges: PROTOCOL, DATA_REQUIRED, CORRELATIONAL, PRE-REGISTRATION-CANDIDATE, MEASUREMENT-AUDIT-NEEDED</li>
+<li>Warning badges: BRIDGE-CANDIDATE-NOT-ADMITTED, VIRTUE-REDEFINED, CATEGORY-THEORY-METAPHOR, POWER-NUMBER-DRIFT, NEGENTROPY-BORROWED-VOCABULARY</li>
+<li>Boundary: A statistical correlation protocol between a neural-complexity proxy and a coherence-based virtue score does not establish consciousness-morality coupling, IIT identity, theological linkage, or that virtue is negentropy.</li>
+</ul></body></html>

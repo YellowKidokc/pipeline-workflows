@@ -1,0 +1,23 @@
+Red-team the attached audit. Do not praise or summarize it. Locate mathematical errors, internal contradictions, overstatements, and type mistakes, then give corrected statements.
+
+You must explicitly adjudicate these suspected defects:
+
+1. The audit says factoring H = H_consent tensor H_moral and taking G = I_consent tensor G_moral makes consent expectation invariant "trivially." But its G_moral is non-unitary and G-dagger G != I. For unnormalized vectors, check the expectation algebra. For normalized post-operation states, check product and entangled inputs. State the conditions under which a local map on H_moral really leaves the reduced consent state invariant. Compare a single non-trace-preserving Kraus/filter operator with a complete CPTP trace-preserving channel.
+
+2. The audit labels the multi-soul formula type-inconsistent or missing identity factors, but its own source inventory quotes G_total = G_1 tensor I_2 tensor ... + I_1 tensor G_2 tensor ... . Determine whether that displayed many-body sum is actually type-correct. Retract any unsupported error.
+
+3. The audit says the matrix is idempotent but not a projector because it is non-Hermitian. Distinguish algebraic projection/idempotent from orthogonal projection. State which terminology is correct.
+
+4. Check the claim that one operator cannot represent both release and progressive repair. A single block-diagonal operator can have an idempotent block and a non-idempotent block, but the whole operator is then non-idempotent. Clarify exactly what is impossible and what is possible without contradiction.
+
+5. Recheck the two-state consent counterexample and the norm counterexample independently.
+
+Return only:
+- Corrections table: original claim, verdict, corrected statement.
+- Minimal valid consent-preservation theorem, with precise state representation and channel assumptions.
+- Claims that still survive the red-team pass.
+- Revised node-splitting recommendation.
+- Lean 4/Z3 targets that are actually type-correct.
+- No-overreach boundary.
+
+This is analysis for human review. Do not edit or canonize source nodes.

@@ -1,0 +1,191 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: A9.2 — Non-Unitarity Of Grace</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: A9.2</h1>
+<p>&gt; Source <code>097_A9_2_Non-Unitarity_Of_Grace.md</code> · SHA-256 <code>b301dde9a4492b6ccfec05b5102582e19c73384345508459bd75f5162e6109a2</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>A framework-commitment axiom asserting that grace is a non-unitary operator that adds information to a soul-system, modeled as an idempotent projection onto the +1 (saved/coherent) state, with Lindblad/Open-Quantum-System and category-theoretic analogies. Home domain listed as Moral; native domains claimed as Physics, Mathematics, Theology, Information Theory, but no empirical bridge is admitted.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The Lindblad and projection math is standard open-quantum-systems formalism, but no state space, Hamiltonian, environment, observable, or measured spectrum is supplied, and Ĝ as written is not trace-preserving. It is a formal model, not an instantiated physical process.</li>
+</ul>
+<h4>Open-system (Lindblad) evolution</h4>
+<ul>
+<li>Symbol/equation: <code>dρ/dt = -i/ℏ[H,ρ] + Σ_k (L_k ρ L_k† - ½{L_k†L_k, ρ})</code></li>
+<li>Input: Density matrix ρ of the &#x27;soul&#x27; subsystem</li>
+<li>Transformation: Trace-preserving but non-unitary CP map; L_k = Ĝ treated as coupling to a divine environment</li>
+<li>Output: ρ(t) with coherence injected</li>
+<li>Invariant/constraint: Trace preservation (Tr ρ = 1); CPTP requirement</li>
+<li>Domain/scale: Undefined; no energy, time, or length scale given</li>
+<li>Source quote: “<strong>Grace as Lindblad operator:</strong> Ĝ enters as an L_k term. It couples the soul to the divine environment.”</li>
+</ul>
+<h4>Idempotent non-unitary projection</h4>
+<ul>
+<li>Symbol/equation: <code>Ĝ = [[1,0],[1,0]]; Ĝ² = Ĝ; Ĝ†Ĝ = [[2,0],[0,0]] ≠ I</code></li>
+<li>Input: Basis states |+1⟩, |-1⟩</li>
+<li>Transformation: Maps both basis states to |+1⟩</li>
+<li>Output: |+1⟩</li>
+<li>Invariant/constraint: None physical; algebraic non-unitarity is exact</li>
+<li>Domain/scale: Finite 2-state model; scale-free</li>
+<li>Source quote: “$$\hat{G} = \begin{pmatrix} 1 &amp; 0 \\ 1 &amp; 0 \end{pmatrix}$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> That Lindblad dynamics plus a matrix justifies &#x27;grace flows physically into the soul&#x27; rather than modeling an abstract open system.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The stated algebraic facts (non-unitarity, idempotence, unique fixed point) are correct finite-dimensional linear-algebra propositions on the given Ĝ and can be machine-checked. The &#x27;theorem&#x27; is stated in a slightly over-general phrasing but reduces to the displayed case.</li>
+</ul>
+<h4>Non-unitarity proof via non-bijectivity</h4>
+<ul>
+<li>Symbol/equation: <code>Ĝ|-1⟩ = Ĝ|+1⟩ = |+1⟩ ⇒ Ĝ not bijective ⇒ Ĝ not unitary</code></li>
+<li>Input: Operator Ĝ on two-element state set</li>
+<li>Transformation: Show two distinct inputs collapse to one output</li>
+<li>Output: Conclusion: Ĝ is non-unitary and non-invertible</li>
+<li>Invariant/constraint: Unitary ⇒ bijective (necessary condition)</li>
+<li>Domain/scale: Finite-dimensional linear algebra</li>
+<li>Source quote: “<strong>Theorem:</strong> Any operator that maps multiple states to a single state is non-unitary.”</li>
+</ul>
+<h4>Idempotence verification</h4>
+<ul>
+<li>Symbol/equation: <code>Ĝ² = Ĝ</code></li>
+<li>Input: Matrix Ĝ</li>
+<li>Transformation: Matrix multiplication</li>
+<li>Output: Ĝ² equals Ĝ</li>
+<li>Invariant/constraint: Projection-like structure</li>
+<li>Domain/scale: 2×2 linear algebra</li>
+<li>Source quote: “$$\hat{G}^2 = \begin{pmatrix} 1 &amp; 0 \\ 1 &amp; 0 \end{pmatrix}\begin{pmatrix} 1 &amp; 0 \\ 1 &amp; 0 \end{pmatrix} = \begin{pmatrix} 1 &amp; 0 \\ 1 &amp; 0 \end{pmatrix} = \hat{G}$$”</li>
+</ul>
+<h4>Fixed-point / attractor claim</h4>
+<ul>
+<li>Symbol/equation: <code>Ĝ|ψ⟩ = |+1⟩ for all |ψ⟩ ≠ 0</code></li>
+<li>Input: Any non-zero state</li>
+<li>Transformation: Apply Ĝ</li>
+<li>Output: |+1⟩ (unique fixed point)</li>
+<li>Invariant/constraint: Fixed-point uniqueness on the 2D model</li>
+<li>Domain/scale: 2D state space</li>
+<li>Source quote: “<strong>Ĝ has one fixed point:</strong> |+1⟩.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating algebraic non-unitarity of the matrix as evidence that grace is non-unitary in reality.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The node uses physical vocabulary as a theological metaphor. This is an intentional lexical repurposing, not a linguistic operation native to the note.</li>
+</ul>
+<h4>Metaphor transfer: &#x27;unitary&#x27; → &#x27;self-help&#x27;</h4>
+<ul>
+<li>Symbol/equation: ``</li>
+<li>Input: Physics term &#x27;unitary&#x27;</li>
+<li>Transformation: Re-purposed to moral-theological register</li>
+<li>Output: Contrast pair: unitary=salvation-by-self / non-unitary=grace</li>
+<li>Invariant/constraint: None syntactic; relies on reader-scholar bridge</li>
+<li>Domain/scale: Rhetorical / homiletic</li>
+<li>Source quote: “Salvation becomes a &quot;Unitary&quot; process (Self-help).”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating &#x27;unitary = self-help&#x27; as an established equivalence rather than a coined metaphor.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The note borrows IIT&#x27;s Φ as a receptivity parameter, but supplies no functional, no measurement, and no consciousness theory. It is a bridge candidate, not a native consciousness operation.</li>
+</ul>
+<h4>Φ as reception-capacity for grace</h4>
+<ul>
+<li>Symbol/equation: <code>G = χ/(e^{χ/Φ} - 1)</code></li>
+<li>Input: Observer&#x27;s integrated information Φ</li>
+<li>Transformation: Φ enters as a thermal-scale parameter controlling G</li>
+<li>Output: Grace flux G</li>
+<li>Invariant/constraint: None specified; Φ is IIT&#x27;s scalar, not a channel capacity</li>
+<li>Domain/scale: Unspecified; Φ is dimensionless but typically bounded</li>
+<li>Source quote: “At low Φ: G → 0 (weak coupling, little grace received); At high Φ: G → large (strong coupling, abundant grace).”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> That Φ &#x27;limits reception of grace&#x27; has been established rather than defined into the model.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The node has no treatment of affect, valence, arousal, appraisal, or emotional state. Moral sign states |±1⟩ are not emotions. Mapping emotion would reduce persons to a scalar.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading |+1⟩ as &#x27;felt peace&#x27; or &#x27;joy&#x27; — the node does not make this claim.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The internal proofs and counterfactual implications are correct as logic; the truth of the framework premises remains a separate matter for physics or theology, not logic.</li>
+</ul>
+<h4>Modus ponens within the mathematical core</h4>
+<ul>
+<li>Symbol/equation: <code>Ĝ non-bijective ⇒ Ĝ non-unitary</code></li>
+<li>Input: Premise: any non-bijective linear operator is non-unitary</li>
+<li>Transformation: Apply to Ĝ</li>
+<li>Output: Ĝ is non-unitary</li>
+<li>Invariant/constraint: Classical logic</li>
+<li>Domain/scale: Propositional/linear-algebra logic</li>
+<li>Source quote: “1. Ĝ|-1⟩ = |+1⟩ and Ĝ|+1⟩ = |+1⟩ ... 5. Therefore, Ĝ is not unitary”</li>
+</ul>
+<h4>Conditional entailment of downstream failure</h4>
+<ul>
+<li>Symbol/equation: <code>¬A9.2 ⇒ unitary salvation ∧ ¬Nature/Grace distinction</code></li>
+<li>Input: Negation of A9.2</li>
+<li>Transformation: Counterfactual consequence chain</li>
+<li>Output: Stated downstream collapses</li>
+<li>Invariant/constraint: Logical implication only; premises are framework commitments</li>
+<li>Domain/scale: Framework logic</li>
+<li>Source quote: “<strong>If [[074_A9.2_Non-Unitarity-Of-Grace|A9.2]] fails:</strong>*   Salvation becomes a &quot;Unitary&quot; process (Self-help).”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading &#x27;Ĝ is non-unitary&#x27; as establishing &#x27;grace is real&#x27; — the implication runs only one direction.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>Ĝ non-bijective → non-unitary → non-invertible (math ↔ logic)</li>
+<li>Idempotence Ĝ² = Ĝ (math) corresponds to &#x27;salvation complete in one application&#x27; (theological language only)</li>
+<li>Lindblad L_k term (physics formalism) ↔ &#x27;grace as divine-environment coupling&#x27; (interpretive bridge)</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>Soul as open quantum system (needs explicit Hilbert space)</li>
+<li>Φ as channel capacity for grace (needs IIT-consistent definition; currently only a parameter substitution)</li>
+<li>G = χ/(e^{χ/Φ}-1) as Planck-analog grace spectrum (needs justification that Bose-Einstein statistics apply to &#x27;grace quanta&#x27;)</li>
+<li>Terminal-object morphism in moral category (needs a stated category with objects/morphisms proven to exist)</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>Ĝ†Ĝ = diag(2,0) ≠ I means Ĝ is not a CPTP quantum channel; it cannot be a Lindblad L_k in the standard formalism without rescaling or reinterpretation</li>
+<li>The &#x27;fixed-point attractor&#x27; language implies dynamical convergence, but Ĝ is a single discrete map, not a flow</li>
+<li>Claimed native domains (Physics, Mathematics, Theology, Information Theory) exceed the evidence grade (FW_EXTENDED / framework_commitment)</li>
+<li>Category-theoretic claim &#x27;unique morphism from terminal object&#x27; requires a terminal object in the moral category — not constructed</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>Soul state space and basis (is |±1⟩ binary morality, spiritual state, coherence?)</li>
+<li>Logos field χ — units, dynamics, coupling to Ĝ</li>
+<li>Φ — how measured, for what entity, in what range</li>
+<li>Terminal object of the moral category</li>
+<li>Meaning of &#x27;information&#x27; being added (Shannon? algorithmic? semantic?)</li>
+<li>BC6 upstream content — the dependency is named but not summarized</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>Prove or refute CPTP of Ĝ under a plausible environment model</li>
+<li>Formalize the non-unitarity theorem in Lean and check the &#x27;any many-to-one operator&#x27; generalization</li>
+<li>Test whether Φ→G relation has any measurable correlate before treating it as a channel capacity</li>
+<li>Build the moral category explicitly to verify the &#x27;unique morphism from terminal object&#x27; claim</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Framework-commitment assertion that grace acts as a non-unitary, idempotent projection onto a coherence-fixed-point, informed by (but not equivalent to) Lindblad open-system dynamics.</li>
+<li>Operation badges: formal-algebra: verified, info-injection: asserted, open-system: analog, idempotent: proven-in-model, theological-bridge: labeled</li>
+<li>Warning badges: no-physical-instantiation, CPTP-violation (Ĝ†Ĝ ≠ I), FW_EXTENDED / framework_commitment, not-canon-admitted, native-domain-claim-exceeds-evidence</li>
+<li>Boundary: A9.2 asserts non-unitarity of grace as a framework commitment; its algebra is checkable but its physical and theological instantiations are unestablished bridges.</li>
+</ul></body></html>

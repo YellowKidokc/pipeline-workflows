@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paper Information Matrix</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -105,6 +110,8 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:4px}
 @media (prefers-reduced-motion:no-preference){ .fade{animation:fade .5s ease-out both} @keyframes fade{from{opacity:.4}to{opacity:1}} }
 </style>
 
+</head>
+<body>
 <div class="wrap">
   <header class="top">
     <div class="eyebrow">Paper statistics · information matrix · prototype</div>
@@ -177,10 +184,19 @@ footer{font-size:12px;color:var(--muted);display:grid;gap:4px}
 </div>
 <div id="tip" hidden></div>
 
+
+<script id="matrix-data" type="application/json"></script>
 <script>
 (function(){
 "use strict";
-/* ---------- deterministic demo data ---------- */
+/* ---------- real data injection hook ---------- */
+  var INJECTED = null;
+  var dataEl = document.getElementById("matrix-data");
+  if (dataEl && dataEl.textContent.trim()) {
+    try { INJECTED = JSON.parse(dataEl.textContent); } catch(e) { console.error("Error parsing injected matrix data", e); }
+  }
+
+  /* ---------- deterministic demo data ---------- */
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 var R=rng(20260925);
 function nrm(){var u=R()||1e-9,v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
@@ -250,7 +266,60 @@ function metricTip(m){var f=FAM[m.fam];return '<div class="t1">'+m.name+'</div><
 
 /* ---------- counts ---------- */
 var numbers=N*5;
-document.getElementById("counts").innerHTML='<span><b>'+N.toLocaleString()+'</b> statistics</span><span><b>'+FAM.length+'</b> families</span><span><b>9</b> scopes (whole paper + 8 sections)</span><span><b>'+numbers.toLocaleString()+'</b> numbers incl. percentiles and deltas</span><span><b>'+METRICS.filter(function(m){return m.src==="A";}).length+'</b> AI-judged</span>';
+document.getElementById("counts").innerHTML='<span><b>'+N.toLocaleString()+'</b> statistics</span><span><b>'+FAM.length+'</b> families</span><span><b>9</b> scopes (whole paper + 8 sections)</span><span><b>'+numbers.toLocaleString()+'</b> numbers incl. percentiles and deltas</span><span><b>'+METRICS.filter(function(m){return m.src==="A";
+  function switchPaper(p) {
+    document.getElementById("paperTitle").textContent = p.title;
+    if (p.metrics && p.metrics.length) {
+      METRICS = p.metrics;
+      N = METRICS.length;
+    }
+    if (p.fams && p.fams.length) {
+      FAM = p.fams;
+    }
+    if (p.counts_html) {
+      document.getElementById("counts").innerHTML = p.counts_html;
+    }
+    all();
+  }
+
+  if (INJECTED) {
+    if (INJECTED.title) {
+      document.getElementById("paperTitle").textContent = INJECTED.title;
+    }
+    var demoSpan = document.querySelector(".demo");
+    if (demoSpan) {
+      demoSpan.textContent = INJECTED.status_badge || "REAL RUN · Statistics computed from corpus";
+      demoSpan.style.borderColor = "var(--s1)";
+      demoSpan.style.color = "var(--s1)";
+      demoSpan.style.borderStyle = "solid";
+    }
+    if (INJECTED.sub) {
+      var subP = document.querySelector("header.top p.sub");
+      if (subP) subP.textContent = INJECTED.sub;
+    }
+    // If multiple papers provided, add selector
+    if (INJECTED.papers && INJECTED.papers.length > 1) {
+      var headerTop = document.querySelector("header.top");
+      var selWrap = document.createElement("div");
+      selWrap.style.cssText = "display:flex;align-items:center;gap:10px;margin-top:6px;";
+      selWrap.innerHTML = '<span class="ctl-label">Select Paper:</span><select id="paperSelector" style="padding:5px 9px;border:1px solid var(--axis);border-radius:4px;background:var(--surface);color:var(--ink);font-size:13px;max-width:100%"></select>';
+      headerTop.appendChild(selWrap);
+      var pSel = selWrap.querySelector("#paperSelector");
+      INJECTED.papers.forEach(function(p, idx) {
+        var opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = p.title + " (" + (p.word_count || 0).toLocaleString() + " words)";
+        pSel.appendChild(opt);
+      });
+      pSel.addEventListener("change", function(e) {
+        var chosen = INJECTED.papers[parseInt(e.target.value, 10)];
+        if (chosen) {
+          switchPaper(chosen);
+        }
+      });
+    }
+  }
+}).length+'</b> AI-judged</span>';
 
 /* ---------- state ---------- */
 var state={frame:"co",sort:"good",q:""};
@@ -612,3 +681,5 @@ try{window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",
 new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 })();
 </script>
+</body>
+</html>

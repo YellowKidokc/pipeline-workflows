@@ -1,10 +1,9 @@
-"""042_KAIT_STORIES: map a paper to Kait Willett moves.
+"""042_KAIT_STORIES: compare distinct storytelling engines on one paper.
 
 ONE_MENU.bat 69
 
-For each input paper, make one API call that returns three alternative spines,
-each beat tagged with Kait move IDs, canonical-point carry, and a structural why.
-Outputs a human-readable .md and a structured .json including an OpenWriter outline.
+For each input paper, run separately receipted Kait and Joe story analyses.
+The Joe engine extracts transferable mechanics; it does not imitate a creator's voice.
 """
 import json
 import re
@@ -17,7 +16,11 @@ from engine.station import Context, ItemResult, Station  # noqa: E402
 
 LABEL = "042_KAIT_STORIES"
 HERE = Path(__file__).resolve().parent
-DEFAULT_MOVES_PATH = Path("C:/Users/David/Documents/faiththruphysics.com/Canon/WRITING_METHOD/KAIT_MOVES_LIBRARY.md")
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / "docs").is_dir())
+DEFAULT_MOVES_PATH = REPO_ROOT / "docs" / "KAIT_MOVES_LIBRARY.md"
+DEFAULT_ARCHITECTURES_PATH = HERE / "KAIT_STORY_ARCHITECTURES.md"
+DEFAULT_ENGINE_REGISTRY_PATH = HERE / "STORY_ENGINE_REGISTRY.json"
+DEFAULT_VERITASIUM_ENGINE_PATH = HERE / "VERITASIUM_DISCOVERY_ENGINE.md"
 
 
 def norm_loop_id(move_id: str) -> str:
@@ -40,6 +43,24 @@ def load_moves(path: Path | None) -> str:
     if local.is_file():
         return local.read_text(encoding="utf-8")
     return "# Kait moves library not found. The model should use the moves described in the prompt."
+
+
+def load_architectures() -> str:
+    if DEFAULT_ARCHITECTURES_PATH.is_file():
+        return DEFAULT_ARCHITECTURES_PATH.read_text(encoding="utf-8")
+    return "# Story architecture library not found. Build distinct evidence-led alternatives."
+
+
+def load_engine_registry() -> str:
+    if DEFAULT_ENGINE_REGISTRY_PATH.is_file():
+        return DEFAULT_ENGINE_REGISTRY_PATH.read_text(encoding="utf-8")
+    return '{"engines": [], "note": "No secondary story engines configured."}'
+
+
+def load_veritasium_engine() -> str:
+    if DEFAULT_VERITASIUM_ENGINE_PATH.is_file():
+        return DEFAULT_VERITASIUM_ENGINE_PATH.read_text(encoding="utf-8")
+    return "# Veritasium-derived discovery engine not configured."
 
 
 def render(item, data: dict) -> str:
@@ -74,17 +95,37 @@ def render(item, data: dict) -> str:
             out += [f"| {row.get('id', '')} | {row.get('label', '')} | {loops} | {row.get('canonical_point', '')} |"]
         out += [""]
 
+    joe = data.get("joe_story_engine", {})
+    if joe:
+        out += ["---", "", "# Joe story engine", ""]
+        out += [f"**Source diagnosis:** {joe.get('source_diagnosis', '')}", ""]
+        out += [f"**Audience promise:** {joe.get('audience_promise', '')}", ""]
+        out += [f"**Central question:** {joe.get('central_question', '')}", ""]
+        for heading, key in (("Cold-open options", "cold_open_options"), ("Explanation bridges", "explanation_bridges"), ("Human stakes", "human_stakes"), ("Tonal relief", "tonal_relief"), ("Callbacks and payoff", "callbacks_and_payoff"), ("Risks and rejections", "risks_and_rejections")):
+            values = joe.get(key, [])
+            if values:
+                out += [f"## {heading}", ""] + [f"- {value}" for value in values] + [""]
+        if joe.get("recommended_spine"):
+            out += ["## Recommended Joe spine", ""]
+            for beat in joe["recommended_spine"]:
+                out += [f"### {beat.get('beat_id', '')}: {beat.get('function', '')}", "", f"- Source material: {beat.get('source_material', '')}", f"- Treatment: {beat.get('treatment', '')}", f"- Why here: {beat.get('why_here', '')}", f"- Evidence boundary: {beat.get('evidence_boundary', '')}", ""]
+
     return "\n".join(out)
 
 
 def main() -> int:
-    station = Station(LABEL, prompt_files=["PROMPT.md"])
+    station = Station(LABEL, prompt_files=["PROMPT.md", "JOE_PROMPT.md", "JOE_STORY_MOVES.md"])
     items = station.items()
     if station.args.dry_run or not items:
         return station.run(lambda ctx: None, items)
 
     moves_library = load_moves(getattr(station.args, "kait_moves", None))
+    architecture_library = load_architectures()
+    engine_registry = load_engine_registry()
+    veritasium_engine = load_veritasium_engine()
     prompt_template = (HERE / "PROMPT.md").read_text(encoding="utf-8")
+    joe_prompt_template = (HERE / "JOE_PROMPT.md").read_text(encoding="utf-8")
+    joe_moves = (HERE / "JOE_STORY_MOVES.md").read_text(encoding="utf-8")
 
     def _normalize(data: dict) -> dict:
         used: set[str] = set()
@@ -104,13 +145,28 @@ def main() -> int:
     def process(ctx: Context):
         text = ctx.text
         ctx.step(f"paper: {len(text):,} characters")
-        prompt = prompt_template.replace("{KAIT_MOVES_LIBRARY}", moves_library).replace("{SOURCE_PAPER}", text)
+        prompt = (
+            prompt_template
+            .replace("{KAIT_MOVES_LIBRARY}", moves_library)
+            .replace("{KAIT_STORY_ARCHITECTURES}", architecture_library)
+            .replace("{STORY_ENGINE_REGISTRY}", engine_registry)
+            .replace("{VERITASIUM_DISCOVERY_ENGINE}", veritasium_engine)
+            .replace("{SOURCE_PAPER}", text)
+        )
         data = ctx.cached("kait_spine", lambda: ctx.call_json("kait_spine", prompt))
         if not isinstance(data, dict):
             ctx.errors.append("kait_spine returned no JSON")
             return None
         data = _normalize(data)
         ctx.step(f"returned {len(data.get('variants', []))} variant(s)")
+        joe_prompt = joe_prompt_template.replace("{JOE_STORY_MOVES}", joe_moves).replace("{SOURCE_PAPER}", text)
+        joe = ctx.cached("joe_story_engine", lambda: ctx.call_json("joe_story_engine", joe_prompt))
+        if isinstance(joe, dict):
+            data["joe_story_engine"] = joe
+            ctx.step(f"returned {len(joe.get('recommended_spine', []))} Joe beat(s)")
+        else:
+            data["joe_story_engine"] = {}
+            ctx.errors.append("joe_story_engine returned no JSON")
         md = render(ctx.item, data)
         html = page(f"Kait spines: {ctx.item.title}", markdown_to_html(md))
         return ItemResult(data, html, None, md)

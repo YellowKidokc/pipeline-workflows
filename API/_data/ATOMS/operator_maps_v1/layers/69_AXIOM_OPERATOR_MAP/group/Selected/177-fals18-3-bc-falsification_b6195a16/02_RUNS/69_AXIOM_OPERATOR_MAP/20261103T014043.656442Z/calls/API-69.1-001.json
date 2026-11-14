@@ -1,0 +1,382 @@
+{
+  "goal_id": "API-69.1",
+  "task": "axiom_operator_map",
+  "ok": true,
+  "error": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "tokens": 15271,
+  "reply": {
+    "node_id": "FALS18.3",
+    "node_title": "BC Falsification",
+    "node_kind": "prediction",
+    "summary": "A falsification criterion for the framework's uniqueness claim: if some religion R distinct from Christianity satisfies all eight boundary conditions BC1–BC8, the claim that Christianity uniquely satisfies chi-field compatibility is falsified. The node supplies Boolean satisfaction functions, full-satisfaction conjunction, categorical and information-theoretic restatements, and a comparative survey the author treats as evidence that no other religion satisfies all eight. Nothing in the node defines an empirical test procedure, measurement protocol, or operational criterion for BC_i(R)=True beyond theological reading.",
+    "lenses": {
+      "physics": {
+        "mapping_status": "interpretive_bridge",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Incarnation-operator grace coupling (declared, not instantiated)",
+            "symbol_or_equation": "G_ext = κ · ⟨χ_Divine|Î|χ_human⟩",
+            "input": "Divine chi-state |χ_Divine⟩ and human chi-state |χ_human⟩",
+            "transformation": "Application of an 'incarnation operator' Î and inner product, scaled by κ",
+            "output": "G_ext, an 'external grace' quantity",
+            "invariant_or_constraint": "None stated; χ-space, Î, and κ are undefined",
+            "boundary_conditions": [
+              "G_Creator ∉ {χ} (transcendence of source)",
+              "Requires bridge between transcendent and immanent realms"
+            ],
+            "domain_and_scale": "Unspecified; no units, no scale, no Hilbert space defined",
+            "source_quote": "G_{\\text{ext}} = \\kappa \\cdot \\langle\\chi_{\\text{Divine}}|\\hat{I}|\\chi_{\\text{human}}\\rangle"
+          },
+          {
+            "name": "Atonement potential-barrier reduction (declared, not instantiated)",
+            "symbol_or_equation": "ΔV_barrier → 0 via atonement",
+            "input": "A barrier potential ΔV_barrier between ego and grace states",
+            "transformation": "Reduced or removed by an 'atonement' mechanism",
+            "output": "ΔV_barrier → 0",
+            "invariant_or_constraint": "None stated; potential, states, and operator undefined",
+            "boundary_conditions": [
+              "Must be a mechanism that reduces potential barrier"
+            ],
+            "domain_and_scale": "Unspecified",
+            "source_quote": "\\Delta V_{\\text{barrier}} \\to 0 \\text{ via atonement}"
+          }
+        ],
+        "why_this_status": "The node exhibits physically styled equations (Hilbert-bracket, potential barrier, de Sitter-like attractor) but supplies no state space, no operators, no units, no observable, no scale, and no test protocol. The 'Physical Requirement' lines are natural-language restatements, not operational criteria. The node itself concedes the test route is `Z3_CONDITIONAL_ONLY` and 'does not certify unstated physical or theological bridges.' Therefore none of these can be called native physics.",
+        "what_would_verify_it": [
+          "An explicit Hilbert (or other) state space for χ with defined inner product and units for κ",
+          "An operational definition of Î acting on that space",
+          "A measurable observable predicted from G_ext or ΔV_barrier that differs from null",
+          "A stated scale (quantum, neural, cosmological) and a possible experimental or observational test"
+        ],
+        "nearest_overclaim": "Treating G_ext = κ⟨χ_D|Î|χ_h⟩ as a physics equation rather than a notation-shaped claim; the symbol structure resembles a transition amplitude but no physical space, operator, or measurement is specified."
+      },
+      "mathematics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "high",
+        "operations": [
+          {
+            "name": "Boolean BC satisfaction conjunction",
+            "symbol_or_equation": "Full(R) ≡ ⋀_{i=1}^{8} BC_i(R), with BC_i : Religions → {True, False}",
+            "input": "A religion R and a satisfaction function BC_i",
+            "transformation": "Evaluate each BC_i and take logical conjunction over i=1..8",
+            "output": "Full(R) ∈ {True, False}",
+            "invariant_or_constraint": "Values restricted to the two-element Boolean algebra",
+            "boundary_conditions": [
+              "Requires that each BC_i be well-defined as a total function on the religion class"
+            ],
+            "domain_and_scale": "Abstract; class of religions treated as a set",
+            "source_quote": "\\text{Full}(R) \\equiv \\bigwedge_{i=1}^{8} BC_i(R)"
+          },
+          {
+            "name": "Uniqueness / falsification predicate",
+            "symbol_or_equation": "∃R ≠ Christianity: ∀i ∈ {1,...,8}: BC_i(R) = True ⟹ Uniqueness falsified",
+            "input": "A candidate R distinct from Christianity",
+            "transformation": "Universal satisfaction check over the 8-tuple",
+            "output": "Falsification of the universal uniqueness claim",
+            "invariant_or_constraint": "A single counterexample falsifies a universal claim",
+            "boundary_conditions": [
+              "R must be genuinely distinct from Christianity (not a denominational variant)"
+            ],
+            "domain_and_scale": "Abstract logic",
+            "source_quote": "If another religion satisfies all 8 BCs, uniqueness fails."
+          },
+          {
+            "name": "BC functor to Boolean 8-tuples",
+            "symbol_or_equation": "ℬ𝒞 : Rel → Bool^8",
+            "input": "Object R ∈ Rel (religion as structured collection of beliefs/practices)",
+            "transformation": "Map each religion to its 8-tuple of BC values",
+            "output": "An element of Bool^8",
+            "invariant_or_constraint": "Functorial (composition of influence morphisms preserved) — asserted but not proved",
+            "boundary_conditions": [
+              "Rel must actually be a category with well-defined morphisms"
+            ],
+            "domain_and_scale": "Abstract category theory",
+            "source_quote": "\\mathcal{BC}: \\mathbf{Rel} \\to \\mathbf{Bool}^8"
+          },
+          {
+            "name": "BC information content",
+            "symbol_or_equation": "I(BC_i) = −log_2 P(BC_i = T); I_total = Σ I(BC_i) + I_correlations",
+            "input": "Prior distribution P over random religions",
+            "transformation": "Shannon self-information, summed with correlation term",
+            "output": "Information in bits required to satisfy all BCs",
+            "invariant_or_constraint": "Requires an explicit prior on the religion space; independence assumption stated",
+            "boundary_conditions": [
+              "Correlations term is asserted but not computed",
+              "Prior probabilities P are asserted to be '≈0.1–0.5' without derivation"
+            ],
+            "domain_and_scale": "Abstract information theory",
+            "source_quote": "I_{\\text{total}} \\approx 8 \\cdot I_{\\text{avg}} \\approx 8-16 \\text{ bits}"
+          }
+        ],
+        "why_this_status": "The Boolean conjunction, falsification predicate, category formulation, and Shannon formula are each individually valid mathematics; the Z3 route can check consistency of the conditional. However the mathematical machinery is applied to predicates (BC_i) whose extension is not defined operationally, so the mathematics models a stipulated table rather than anything measured. This is a formal analogue, not a model with an external referent established.",
+        "what_would_verify_it": [
+          "An explicit, auditable decision procedure mapping real religious doctrine to BC_i(R) ∈ {True, False}",
+          "An explicit prior distribution over the religion class so that I(BC_i) is well-posed",
+          "Explicit proof that ℬ𝒞 is a functor (preserves composition and identities)",
+          "A check that the 'independence' Theorem 1 does not beg the question by choosing examples tailor-made to exclude one BC at a time"
+        ],
+        "nearest_overclaim": "Theorem 2 (Uniqueness) assumes 'the 8 BCs are jointly necessary and sufficient for chi-field physics compatibility' — this premise is not established and carries the entire uniqueness conclusion. Theorem 1's 'independence' proof uses hypothetical religions constructed ad hoc, which is not a demonstration of logical independence in the usual sense (no formal independence model is exhibited)."
+      },
+      "language": {
+        "mapping_status": "structural_correspondence",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Term substitution across lenses ('grace', 'atonement', 'sin-barrier', 'revelation')",
+            "symbol_or_equation": "G_ext ↔ 'grace'; ΔV_barrier ↔ 'sin-barrier'; I_revelation ↔ 'revelation record'",
+            "input": "Theological vocabulary",
+            "transformation": "Re-label into physics-flavored vocabulary and back",
+            "output": "Text that reads as cross-disciplinary",
+            "invariant_or_constraint": "Theological content is preserved, not derived; but the labels imply physical instantiation",
+            "boundary_conditions": [
+              "Bridge discipline is stated: 'A bridge does not become identity just because it is useful.'"
+            ],
+            "domain_and_scale": "Text / doctrinal statement",
+            "source_quote": "Bridges are allowed, but they must stay labeled. A bridge does not become identity just because it is useful."
+          },
+          {
+            "name": "Falsifiability framing (Popperian register)",
+            "symbol_or_equation": "'Kill condition', 'falsification', 'countermodel', 'burden of proof'",
+            "input": "A universal claim",
+            "transformation": "Assert one-counterexample-suffices structure",
+            "output": "The claim is formally falsifiable in the Popperian sense",
+            "invariant_or_constraint": "Formal falsifiability ≠ empirical falsifiability when predicates lack operational definitions",
+            "boundary_conditions": [
+              "The counterexample R must be constructible, not merely conceivable"
+            ],
+            "domain_and_scale": "Methodology of science register",
+            "source_quote": "The burden is on the falsifier to demonstrate such an R."
+          }
+        ],
+        "why_this_status": "The node performs a consistent re-labeling from theological into physics-flavored vocabulary, with an explicit invariant (each BC must retain the intent of its theological content) and an explicit constraint ('Bridges … must stay labeled'). Term-by-term mapping is real and stable. But it functions as a controlled vocabulary rather than a generative grammar; the 'operations' are translation rules, and the status is best captured as a labeled structural correspondence of vocabulary.",
+        "what_would_verify_it": [
+          "A glossary that pins each physics-flavored term to exactly one theological referent and vice versa, with no term doing double duty",
+          "A check that 'falsification' is used in the Popperian sense throughout (see conflicts: some 'fails' lines read as doctrinal assessment rather than test outcome)"
+        ],
+        "nearest_overclaim": "Calling the comparative table 'empirical' or 'falsification evidence' when the predicates are assigned by theological reading, not by test."
+      },
+      "consciousness": {
+        "mapping_status": "interpretive_bridge",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Observer-collapse implication (BC5 'superposition preserved until collapse')",
+            "symbol_or_equation": "None explicit in this node (BC5 referenced only by title)",
+            "input": "An observer/measurement situation",
+            "transformation": "Collapse of superposition",
+            "output": "A determinate moral fact",
+            "invariant_or_constraint": "Declared but not specified",
+            "boundary_conditions": [
+              "'Objective morality' is asserted as a physical fact (V(χ) = V_objective) without any model of observer"
+            ],
+            "domain_and_scale": "Unspecified",
+            "source_quote": "Not culturally constructed but rooted in physics."
+          }
+        ],
+        "why_this_status": "The node invokes observer language via BC4/BC5 titles, but supplies no model of consciousness, no phenomenology, no first-person operation, and no measurement apparatus. Any consciousness mapping would require the additional philosophical premise that 'observer' in the chi-field formalism denotes a conscious subject rather than a positive operator-valued measure. That premise is not stated here. This is interpretive_bridge at best.",
+        "what_would_verify_it": [
+          "An explicit statement of what 'observer' denotes in BC4/BC5 (physical preparation? conscious agent? both?)",
+          "A measurable consequence distinguishing conscious from non-conscious observers in the formalism"
+        ],
+        "nearest_overclaim": "Treating BC5 'superposition preserved until collapse' as evidence for a consciousness–physics link; nothing in the node specifies what collapses or who measures."
+      },
+      "emotion": {
+        "mapping_status": "no_mapping",
+        "confidence": "high",
+        "operations": [],
+        "why_this_status": "The node is a Boolean falsifiability structure over doctrinal predicates. No emotion construct (affect, valence, arousal, motivation) appears; no scalar is asserted to be an emotional quantity. Rule 9 forbids treating a scalar for score/bit-count as emotional reduction.",
+        "what_would_verify_it": [
+          "Not applicable at this node; an emotion mapping would have to be supplied by a downstream node and would need affect terms, not BC Boolean values"
+        ],
+        "nearest_overclaim": "Inferring 'psychological weight' from the 'significance' language in the collapse-radius discussion; that language is rhetorical, not psychometric."
+      },
+      "logic": {
+        "mapping_status": "native_operation",
+        "confidence": "high",
+        "operations": [
+          {
+            "name": "Universal-claim falsification by counterexample",
+            "symbol_or_equation": "∃R: R ≠ Christianity ∧ Full(R) ⟹ ¬(∀S ≠ Christianity: ¬Full(S))",
+            "input": "Universal uniqueness claim",
+            "transformation": "Existential counterexample check",
+            "output": "Falsification verdict",
+            "invariant_or_constraint": "One counterexample suffices; classical first-order logic",
+            "boundary_conditions": [
+              "R must be a genuine object in the domain (not a notional construction)"
+            ],
+            "domain_and_scale": "First-order logic",
+            "source_quote": "A single counterexample falsifies a universal claim."
+          },
+          {
+            "name": "Sufficiency-necessity condition for uniqueness",
+            "symbol_or_equation": "Full(Christianity) ∧ ∀R≠Christianity: ¬Full(R)",
+            "input": "Full-satisfaction predicate",
+            "transformation": "Conjunction of an existence and a universal-exclusion clause",
+            "output": "Uniqueness condition",
+            "invariant_or_constraint": "Both clauses must hold; the node's Theorem 2 derives the universal clause from a joint-necessity-and-sufficiency premise",
+            "boundary_conditions": [
+              "The premise 'the 8 BCs are jointly necessary and sufficient for chi-field physics compatibility' is assumed, not proved"
+            ],
+            "domain_and_scale": "First-order logic",
+            "source_quote": "\\text{Full}(\\text{Christianity}) \\land \\forall R \\neq \\text{Christianity}: \\neg\\text{Full}(R)"
+          },
+          {
+            "name": "Consistency check via SMT (Z3_CONDITIONAL_ONLY)",
+            "symbol_or_equation": "SMT satisfiability of the displayed conditional under specified premises",
+            "input": "Displayed formal conditional, premises",
+            "transformation": "SMT solver satisfiability check",
+            "output": "Consistent / inconsistent under the premises",
+            "invariant_or_constraint": "Conditional only — no empirical claim checked",
+            "boundary_conditions": [
+              "'It does not certify unstated physical or theological bridges.'"
+            ],
+            "domain_and_scale": "Formal verification",
+            "source_quote": "Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges."
+          }
+        ],
+        "why_this_status": "Logical implication and the counterexample rule are native formal logic and are correctly deployed (modus tollens via universal elimination). The Z3 route checks consistency only, as the node honestly notes. This lens can therefore be rated native_operation for the logical mechanics, while noting that no logical operation establishes the truth of the premises (Rule 10).",
+        "what_would_verify_it": [
+          "An explicit model (in the model-theoretic sense) in which all premises of Theorem 2 hold and no counterexample exists — currently not exhibited",
+          "A Z3 proof of Theorem 2's conclusion from its premises alone (as distinct from consistency of the conditional)"
+        ],
+        "nearest_overclaim": "Reading the Z3_CONDITIONAL_ONLY result as validating the uniqueness claim; the node itself warns against this, but downstream readers may not."
+      }
+    },
+    "cross_lens": {
+      "direct_mappings": [
+        {
+          "from": "mathematics (Boolean conjunction)",
+          "to": "logic (falsification predicate)",
+          "via": "Full(R) ≡ ⋀ BC_i(R) feeding the counterexample schema",
+          "invariant": "Two-valued satisfaction",
+          "status": "native (internal to the same formal system)"
+        },
+        {
+          "from": "language (grace/atonement/sin-barrier relabeling)",
+          "to": "physics (G_ext, ΔV_barrier)",
+          "via": "Controlled term substitution in §2.4 'The Eight Boundary Conditions'",
+          "invariant": "Theological intent is preserved under relabeling",
+          "status": "interpretive_bridge; requires the additional premise that χ-field physics is instantiated"
+        }
+      ],
+      "proposed_bridges": [
+        {
+          "bridge": "Category-theoretic formulation of religion as a category with a BC functor",
+          "premise_needed": "That influence relations between religions form a genuine category with the functor preserving composition — asserted, not proved",
+          "status": "proposed"
+        },
+        {
+          "bridge": "Shannon-information content of BC satisfaction as a measure of 'informativeness' of Christianity",
+          "premise_needed": "An explicit prior on the space of possible religions; currently probabilities are asserted as '≈0.1–0.5' without derivation",
+          "status": "proposed"
+        }
+      ],
+      "conflicts": [
+        {
+          "conflict": "Theorem 1 claims the BCs are 'logically independent' but the constructions are ad hoc hypothetical religions (Deistic Christianity, Moral-exemplar Christology, etc.) tailored to exclude each BC. This is not logical independence in the formal sense (no independence model is exhibited, and no proof that no subset implies another is given beyond enumerating alleged counterexamples).",
+          "where": "§1 'Theorem 1: BC Independence', proof body"
+        },
+        {
+          "conflict": "Theorem 2's uniqueness presupposes 'jointly necessary and sufficient for chi-field physics compatibility' as an explicit premise; the node's metadata labels the status 'falsification' and the test route 'Z3_CONDITIONAL_ONLY'. There is a tension between presenting a falsification result and presenting a conditional result.",
+          "where": "§1 Theorem 2, versus §0C test route and the Lean/Z3 note"
+        },
+        {
+          "conflict": "The 'Comparative Religion Analysis' assigns True/False verdicts to doctrines by theological reading, while Rule 8 (and the node's own 'Screening Note') holds that the procedure can test a declared constraint table but not the truth or fairness of the theological predicates. The survey body writes as if it were evidence.",
+          "where": "§2.4 Comparative Religion Analysis and Uniqueness Analysis"
+        },
+        {
+          "conflict": "The 'Mathematical Core' string `√ƒ religion R â‰  Christianity: R satisfies BC1-BC8 → fails` contains mojibake ('â‰' for '≠') and a stray '√ƒ' — the human-readable formal is garbled, and only the audited ledger version reads cleanly.",
+          "where": "§1 'Mathematical / Structural Form' quote box"
+        }
+      ],
+      "missing_definitions": [
+        "χ (chi-field): state space, units, and equation of motion not given",
+        "Î (incarnation operator): domain, codomain, and action not given",
+        "κ (coupling coefficient): value, units, and scale not given",
+        "G_Creator and G_ext: relation (is G_ext an instance of G_Creator's grace, a distinct field, a modulation?) not given",
+        "BC_i(R) application rule: no auditable procedure maps a religion's doctrines to {True, False}",
+        "Prior distribution over the religion class for the Shannon calculation",
+        "Defining criterion for 'distinct religion' vs 'denomination' (used in Theorem 2 step 7 without definition)"
+      ],
+      "priority_tests": [
+        {
+          "rank": 1,
+          "test": "Produce an auditable decision table specifying, for each of the 8 BCs, exactly which doctrinal features satisfy it. Without this the entire structure is a stipulated table (the node's own 'Screening Note' says so)."
+        },
+        {
+          "rank": 2,
+          "test": "Reorder Theorem 2 so the antecedent ('jointly necessary and sufficient for chi-field physics compatibility') is defended independently, not assumed. It is doing all the load-bearing work."
+        },
+        {
+          "rank": 3,
+          "test": "Replace the ad-hoc independence proof (Theorem 1) with an explicit independence model — a formal object that violates exactly one BC while holding the other seven fixed — and verify that no such model collapses to a 'denomination' rather than a 'religion'."
+        },
+        {
+          "rank": 4,
+          "test": "Satisfy Rule 8: give state space, operators, units, scale, observable, and a possible test for the G_ext and ΔV_barrier equations. Otherwise relabel them as formal analogues in the ledger."
+        },
+        {
+          "rank": 5,
+          "test": "Inspect the Z3 encoding to confirm what it actually checks. If it checks satisfiability of a conditional, that is not a uniqueness proof; report the check honestly as consistency-only."
+        }
+      ]
+    },
+    "axiom_black": {
+      "primary_operation": "Conditional falsification of a universal uniqueness claim: if a religion R ≠ Christianity satisfies every BC_i, the framework's uniqueness claim fails.",
+      "operation_badges": [
+        "falsification",
+        "conditional_logic",
+        "boolean-membership",
+        "counterexample_test",
+        "z3_conditional_only",
+        "theological_csp_or_identification"
+      ],
+      "warning_badges": [
+        "no_operational_BC_test",
+        "equations_declared_not_instantiated",
+        "theorem2_premise_assumed",
+        "theorem1_independence_ad_hoc",
+        "comparative_survey_not_evidence",
+        "mathematical_core_mojibake",
+        "prior_probabilities_asserted"
+      ],
+      "one_sentence_boundary": "The node correctly states what would falsify the uniqueness claim (one non-Christian religion satisfying all eight BCs); it does not show that any such test is executable, that any BC_i has an operational satisfaction criterion, or that the χ-field equations instantiate any physical state space — so the falsifiability on display is formal, not empirical."
+    },
+    "focus_findings": {
+      "distinction_preservation": [
+        "Native science: none. No native physics operation appears at this node.",
+        "Mathematics: formal_analogue (Boolean conjunction, counterexample schema, functor notation, Shannon formula) — each internally valid, none instantiated.",
+        "Structural correspondence: language lens — the grace/atonement/sin-barrier relabeling is a term-by-term map with the invariant 'theological intent preserved under relabeling'.",
+        "Interpretive bridge: physics and consciousness — require the additional premise that χ-field is a physical entity and that 'observer' denotes a conscious subject.",
+        "Theology: the node is explicitly within a theological framework ('God is the admitted root'), and the comparative survey is theological reading, not an empirical result."
+      ],
+      "no_manufactured_operations": "Emotion → no_mapping (high confidence). No affect construct appears; Rule 9 forbids treating a score or bit-count as an emotional reduction. Consciousness → interpretive_bridge (low), because 'observer' is undefined.",
+      "equations_as_claims_not_evidence": "Three equations appear: χ ← G_Creator, G_ext = κ⟨χ_D|Î|χ_h⟩, and ΔV_barrier → 0 via atonement. Each is best treated as a declaration of a claimed structural relation. None come with state space, operator definition, units, or observable; the node's own 'Screening Note' concedes it 'can test a declared constraint table, not the truth or fairness of the theological predicates.'",
+      "axiom_black_concrete_fields": "See axiom_black block. primary_operation, badges, and boundary sentence are supplied; warning_badges flag the most likely points of abuse (equations read as physics; Z3 read as proof; comparative table read as evidence).",
+      "top_five_things_not_asked": [
+        "1. The node labels its status as 'falsification' but its actual verification route is 'Z3_CONDITIONAL_ONLY' — a classic distinction between 'we could imagine a refuter' and 'we have a procedure that would detect one.' (§0C, Lean/Z3 note.) Matters because downstream readers may liquidate the gap.",
+        "2. The Mathematical Core string is garbled by mojibake ('â‰  ', '√ƒ') so the human-facing statement of the falsifier is unreadable as written. (§1 'Mathematical / Structural Form'.) Matters because the auditable statement is only visible in the ledger line, not the headline.",
+        "3. Theorem 1's 'independence' proof enumerates ad hoc hypothetical religions (Deistic Christianity, Moral-exemplar Christology, etc.) — these are rhetorical illustrations, not a formal independence model. (§1 Theorem 1.) Matters because 'jointly necessary and sufficient' is then used in Theorem 2, and if BCs are not truly independent that premise may be over-specified.",
+        "4. The information-theoretic section asserts priors '≈0.1–0.5' with no derivation, giving I_total '≈8–16 bits' and a pseudo-claim '~2^-16 probability.' (§1 Definition 7 & Theorem 5.) Matters because such figures propagate as if they were findings.",
+        "5. The Uniqueness Analysis singles out BC2 (incarnation) as 'the crucial BC that other monotheisms reject' — the whole argument leans on one BC. (§2.4 'Uniqueness Analysis' item 1.) Matters because it means the uniqueness claim substantially reduces to one doctrinal commitment, which should be stated explicitly rather than buried in a table."
+      ],
+      "notes": [
+        "NOTE: 'Falsification' is used in two senses in this corpus — Popperian (a test could, in principle, refute the claim) versus doctrinal-verdict (a religion 'fails' a BC because its doctrine differs). The two senses should be split explicitly in later nodes, especially FALS18.1–FALS18.2, or uniqueness will be claimed in one sense and defended in the other.",
+        "NOTE: The equation G_creator ∉ {χ} recurs as a claimed transcendence constraint; worth checking whether earlier nodes (BC1, A14.1) have already defined χ such that this constraint is either satisfied trivially or is doing hidden work.",
+        "NOTE: The 'Mathematical Core' string mojibake ('â‰', '√ƒ') is a common UTF-8/Latin-1 conversion artifact; the SHA256 and ledger reference are load-bearing, so the human-readable form should be regenerated, not hand-patched.",
+        "NOTE: The category-theoretic 'BC functor' aligns in style with other corpus nodes that use category-theoretic language (e.g. tag-propagation and identification nodes). If Rel is not shown to be a category, ℬ𝒞 is only a function; downstream categorical arguments should check that assumption.",
+        "NOTE: 'Distinct religion' vs 'denominational variant' is load-bearing in Theorem 2 step 7 but undefined. A definition here would stabilize several downstream uniqueness arguments.",
+        "NOTE: Downstream chain lists A19.1 (Master Equation Integration) as immediate next node; if FALS18.3 collapses, A19.1 'integration would have multiple valid solutions' per §2.4. Worth flagging as a blast radius for other papers."
+      ],
+      "processes": [
+        "PROCESS: (a) Test a religion for BC-satisfaction, then declare uniqueness or falsify it. Closest mathematical process: Boolean conjunction ⋀BC_i(R) followed by existential counterexample (∃R: Full(R)) — same steps, same order (evaluate each predicate → combine → test). Closest theological process: doctrinal discernment over a fixed creedal list (e.g. Trinitarian orthodoxy checks) with heterodox verdict. Rung: PARALLEL — same steps in the same order, but the BC predicates are doctrinally assigned rather than measured, so the mapping predicts no checkable result on the physical side.",
+        "PROCESS: (b) Information accrues as a religion satisfies an increasing number of BCs. Closest mathematical process: Shannon self-information sum I_total = Σ −log₂ P(BC_i=T) — same steps (assign prior → compute per-item information → total). Closest theological process: cumulative doctrinal confirmation from independent sources. Rung: ANALOGY — the formula holds formally, but the priors are asserted, not derived, so no checkable prediction on either side.",
+        "PROCESS: (c) An external source injects coupling into a system, lowering a barrier. Closest physics process: driven open-quantum-system coupling G = κ⟨φ|Î|ψ⟩ with a barrier-lowering potential. Closest theological process: grace/atonement. Rung: ANALOGY — the equation is notation-shaped; the physics side requires state space and operators that are not supplied, so no checkable result on either side."
+      ]
+    },
+    "review_status": "AI_ANALYSIS_FOR_REVIEW"
+  }
+}

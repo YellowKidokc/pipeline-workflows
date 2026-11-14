@@ -1,0 +1,106 @@
+{
+  "station": "41_STORY",
+  "item": "a84e10463f7",
+  "kind": "video",
+  "source_hash": "a84e10463f71bd603c11730968d66f9bcd8124812c616e22030d13a20b1bb019",
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "prompt_version": "09d28ea5dd2197df",
+  "focus_text": "## EXTRA FOCUS FROM DAVID:\n\nFocus adds attention; it never replaces or narrows the normal job. Return the full normal output, then add a `## Focus findings` section (or a \"focus_findings\" field when the reply is JSON) that answers each point below, citing sentence ids, paragraph ids or timestamps.\n\n- What questions am I not asking that would make it better; and help me to make this a Gray paper maybe you can add book lines into several parts of them to kind of make it more uniform make sure they rhyme\n- Name the five most important things in this material that the questions above did not ask about - each in one sentence, with the sentence, paragraph or timestamp where it shows up, and why it matters.\n- If you notice anything worth remembering for other papers in this series or the wider corpus, write it as its own line starting with \"NOTE:\" (a pattern, a contradiction with another paper, a term used two ways, a source worth checking).\n- Scan for PROCESSES (how something changes over time, not just what it is). Report at most THREE — the ones that carry the most weight in this material — one line each, starting with \"PROCESS:\" and kept under 60 words: the process in plain words; the closest physics or mathematical process with the same steps in the same order (name the equation or law if you can); the closest theological process with the same steps; and a rung — ANALOGY (sounds alike), PARALLEL (same steps), or ISOMORPHISM (same steps AND the mapping predicts something checkable on both sides; say what). If you find none, write \"PROCESS: NONE\". Never force a match: a wrong match is worse than none.",
+  "focus_hash": "93fa62da4499933d7c964d3bbf94281b4f66ea7b5be95eeeef8c3314d6d5f6ca",
+  "tokens": 139240,
+  "time_seconds": 0.03,
+  "errors": [
+    "story_series: truncated: finish_reason=length after 8000 output tokens"
+  ],
+  "warnings": [],
+  "depends": {},
+  "calls": [
+    {
+      "task": "story_paper",
+      "goal_id": "API-41.1",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "prompt_tokens": 13005,
+      "completion_tokens": 2626,
+      "attempts": 1,
+      "elapsed_seconds": 19.40410809998866,
+      "started_at": "2026-11-05T01:51:45.056024+00:00",
+      "error": null,
+      "extra": {
+        "finish_reason": "stop"
+      },
+      "tokens": 15631,
+      "finished_at": "2026-11-05T01:52:04.460981+00:00"
+    },
+    {
+      "task": "story_paper",
+      "goal_id": "API-41.1",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "prompt_tokens": 7772,
+      "completion_tokens": 6378,
+      "attempts": 1,
+      "elapsed_seconds": 29.450706599993282,
+      "started_at": "2026-11-05T01:52:04.469080+00:00",
+      "error": null,
+      "extra": {
+        "finish_reason": "stop"
+      },
+      "tokens": 14150,
+      "finished_at": "2026-11-05T01:52:33.921304+00:00"
+    },
+    {
+      "task": "story_paper",
+      "goal_id": "API-41.1",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "prompt_tokens": 5709,
+      "completion_tokens": 5915,
+      "attempts": 1,
+      "elapsed_seconds": 27.62141390000761,
+      "started_at": "2026-11-05T01:52:33.928507+00:00",
+      "error": null,
+      "extra": {
+        "finish_reason": "stop"
+      },
+      "tokens": 11624,
+      "finished_at": "2026-11-05T01:53:01.551180+00:00"
+    },
+    {
+      "task": "story_paper",
+      "goal_id": "API-41.1",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "prompt_tokens": 3516,
+      "completion_tokens": 3501,
+      "attempts": 1,
+      "elapsed_seconds": 18.3577501999971,
+      "started_at": "2026-11-05T01:53:01.558210+00:00",
+      "error": null,
+      "extra": {
+        "finish_reason": "stop"
+      },
+      "tokens": 7017,
+      "finished_at": "2026-11-05T01:53:19.917165+00:00"
+    },
+    {
+      "task": "story_series",
+      "goal_id": "API-41.2",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "prompt_tokens": 82818,
+      "completion_tokens": 8000,
+      "attempts": 1,
+      "elapsed_seconds": 49.79802239999117,
+      "started_at": "2026-11-05T01:56:39.735860+00:00",
+      "error": "truncated: finish_reason=length after 8000 output tokens",
+      "extra": {
+        "finish_reason": "length"
+      },
+      "tokens": 90818,
+      "finished_at": "2026-11-05T01:57:29.535048+00:00"
+    }
+  ],
+  "finished_at": "2026-11-05T01:57:29.575672+00:00"
+}

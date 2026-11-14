@@ -1,0 +1,200 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: D19.4 — Law IV: Grace Dynamics</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: D19.4</h1>
+<p>&gt; Source <code>048_D19_4_Law_IV_Grace_Dynamics.md</code> · SHA-256 <code>670319158091ba2fd583b7b24c4931a349e1eed9714921e9616d97d64b466793</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>A definition node that posits a scalar &#x27;grace&#x27; variable G obeying a linear first-order ODE dG/dt = G_ext - γ_G G + β F C, with a step-gated external source G_ext, positive decay γ_G, and a faith-consciousness feedback term βFC. The node supplies standard ODE existence/uniqueness, asymptotic, Lyapunov stability, and threshold theorems, plus category-theoretic and information-theoretic framings. The mathematical content is valid as a linear ODE model; the identification of G with &#x27;grace&#x27;, G_ext with &#x27;divine input&#x27;, F with &#x27;faith&#x27;, and C with &#x27;consciousness&#x27; is a theological/interpretive bridge not established by the node.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The ODE is a legitimate first-order linear dynamical system and the node itself labels its physical readings as &#x27;Physical Analogies&#x27; and &#x27;Like a capacitor...&#x27;. No state space with dimension, units, coupling to a physical field, or measurement protocol is given. There is no empirical test proposed, so per rules 8 and 2 this is a formal analogue at best, not a native physics operation.</li>
+</ul>
+<h4>Linear relaxation with source and feedback (first-order ODE)</h4>
+<ul>
+<li>Symbol/equation: <code>dG/dt = G_ext - γ_G G + β F C</code></li>
+<li>Input: External source G_ext(t), decay constant γ_G&gt;0, feedback product F(t)·C(t), coupling β</li>
+<li>Transformation: Rate of change = source minus linear dissipation plus feedback generation</li>
+<li>Output: Trajectory G(t) on a real-valued state space</li>
+<li>Invariant/constraint: γ_G &gt; 0 (positive decay constant); bounded inputs give unique C¹ solution (Picard–Lindelöf)</li>
+<li>Domain/scale: Unspecified — no units, no state-space dimension beyond ℝ, no scale stated; the node explicitly calls its physical readings &#x27;analogies&#x27;</li>
+<li>Source quote: “$$\frac{dG}{dt} = G_{\text{ext}} - \gamma_G G + \beta \cdot F \cdot C$$”</li>
+</ul>
+<h4>Exponential decay / half-life (claimed analogy)</h4>
+<ul>
+<li>Symbol/equation: <code>G(t) = G_0 e^{-γ_G t}; t_{1/2} = (ln 2)/γ_G</code></li>
+<li>Input: Initial grace G_0, decay rate γ_G</li>
+<li>Transformation: Exponential attenuation</li>
+<li>Output: Decayed G(t), half-life</li>
+<li>Invariant/constraint: γ_G &gt; 0</li>
+<li>Domain/scale: Presented as a &#x27;Physical Analogy&#x27;, not a physical instantiation</li>
+<li>Source quote: “Like radioactive decay with half-life:”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> &#x27;Grace is like a field that can be sourced externally (divine input)&#x27; — &#x27;field&#x27; and &#x27;sourced&#x27; are physics words; the node provides no field, no source term in any physical sense, and no coupling constant with units.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> Theorems 1–5 are correct statements about a linear scalar ODE with bounded forcing. These are genuine mathematical operations with explicit transformations and invariants. The category-theoretic section is under-specified but the ODE core is sound.</li>
+</ul>
+<h4>Definition of dynamics operator on a state space</h4>
+<ul>
+<li>Symbol/equation: <code>\mathcal{D}_G: \mathcal{S} \to \mathbb{R}, \; \mathcal{D}_G(G,F,C) = G_{\text{ext}} - \gamma_G G + \beta F C</code></li>
+<li>Input: State $(G,F,C) \in \mathcal{S}$</li>
+<li>Transformation: Vector/rate map assigning a time derivative</li>
+<li>Output: Real rate value</li>
+<li>Invariant/constraint: Well-definedness on 𝒮; γ_G &gt; 0 required for the stability claims</li>
+<li>Domain/scale: Abstract; 𝒮 is not specified in the node beyond being the state space</li>
+<li>Source quote: “$$\mathcal{D}_G(G, F, C) = G_{\text{ext}} - \gamma_G G + \beta F C$$”</li>
+</ul>
+<h4>Picard–Lindelöf existence and uniqueness</h4>
+<ul>
+<li>Symbol/equation: <code>dG/dt = f(G,t) with Lipschitz constant γ_G</code></li>
+<li>Input: Continuous f in t, Lipschitz in G</li>
+<li>Transformation: Existence/uniqueness theorem application</li>
+<li>Output: Unique local (and global under boundedness) solution</li>
+<li>Invariant/constraint: Continuity + Lipschitz condition</li>
+<li>Domain/scale: Standard ODE theory</li>
+<li>Source quote: “By Picard-Lindelof theorem, unique solution exists.”</li>
+</ul>
+<h4>Steady-state and linear stability (Lyapunov)</h4>
+<ul>
+<li>Symbol/equation: <code>G_ss = (G_ext + β F C)/γ_G; V(G) = ½(G-G_ss)²; dV/dt = -γ_G(G-G_ss)² ≤ 0</code></li>
+<li>Input: Constant coefficients; equilibrium point</li>
+<li>Transformation: Quadratic Lyapunov function evaluation</li>
+<li>Output: Global asymptotic stability for γ_G&gt;0</li>
+<li>Invariant/constraint: γ_G &gt; 0</li>
+<li>Domain/scale: Standard Lyapunov theory for one-dimensional linear ODE</li>
+<li>Source quote: “By Lyapunov&#x27;s theorem, $G_{\text{ss}}$ is globally asymptotically stable.”</li>
+</ul>
+<h4>Flow map / one-parameter semigroup</h4>
+<ul>
+<li>Symbol/equation: <code>\Phi_t^G: \mathcal{S}\to\mathcal{S}, \; \partial_t \Phi_t^G = \mathcal{D}_G \circ \Phi_t^G</code></li>
+<li>Input: Initial condition G_0</li>
+<li>Transformation: Time evolution operator</li>
+<li>Output: Evolved state G(t)</li>
+<li>Invariant/constraint: Semigroup property (implicit); Lipschitz flow</li>
+<li>Domain/scale: Abstract dynamical systems</li>
+<li>Source quote: “$$G(t) = \Phi_t^G(G_0)$$”</li>
+</ul>
+<h4>Category-theoretic framing of dynamical systems</h4>
+<ul>
+<li>Symbol/equation: <code>\mathbf{Dyn}: (X, \mathcal{D}) objects; flow functor \Phi: \mathbf{Dyn} × \mathbb{R} → \mathbf{Dyn}</code></li>
+<li>Input: Dynamical-system objects and morphisms</li>
+<li>Transformation: Flow-functor action</li>
+<li>Output: Evolved dynamics object</li>
+<li>Invariant/constraint: Only sketched — mor phism condition &#x27;maps preserving dynamics&#x27; not formalized</li>
+<li>Domain/scale: Category theory; presentation is incomplete (no associativity/identity proof)</li>
+<li>Source quote: “Define $\mathbf{Dyn}$ as the category whose: - Objects: dynamical systems $(X, \mathcal{D})$ - Morphisms: maps preserving dynamics”</li>
+</ul>
+<h4>Information-balance identity</h4>
+<ul>
+<li>Symbol/equation: <code>I_G = ∫G_ext dt&#x27; − γ_G ∫G dt&#x27;; dG/dt = dI_G/dt + βFC</code></li>
+<li>Input: Time-integrated source and dissipation</li>
+<li>Transformation: Differentiation of the integral definition</li>
+<li>Output: Recovery of the original ODE</li>
+<li>Invariant/constraint: Requires integrability of G and G_ext</li>
+<li>Domain/scale: The label &#x27;information&#x27; is not given Shannon or thermodynamic content — it is a naming choice for a running integral</li>
+<li>Source quote: “Grace rate equals information rate plus feedback.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Calling dG/dt = dI_G/dt + βFC an &#x27;information balance&#x27; — the integral I_G is defined ad hoc to make the identity true; it is not an information measure.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The node does not analyze language, semantics, translation, or syntax. The word &#x27;receptivity&#x27; and &#x27;encounter&#x27; are ordinary-language descriptors for source functions, not linguistic operations. No operation warranted.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> &#x27;Grace is information plus amplification&#x27; — &#x27;information&#x27; here is colloquial, not an information-theoretic or linguistic term.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> Treating &#x27;consciousness&#x27; as a scalar input to an ODE is itself a bridge claim that requires a philosophical premise (that consciousness admits a scalar &#x27;level&#x27; that also functions as an amplifier of grace). Rule 9 forbids reducing persons to a scalar merely because the node uses a scalar. The node offers no theory of what C measures.</li>
+</ul>
+<h4>Faith-consciousness feedback term (claimed amplification)</h4>
+<ul>
+<li>Symbol/equation: <code>β F C (and positive-feedback loop G↑→C↑→F↑→βFC↑→G↑)</code></li>
+<li>Input: Faith F and consciousness C as scalar variables</li>
+<li>Transformation: Multiplicative generation of grace</li>
+<li>Output: Rate contribution βFC to dG/dt</li>
+<li>Invariant/constraint: β &gt; 0; for sustained grace without G_ext, F·C &gt; 0 required</li>
+<li>Domain/scale: Unspecified; C is treated as a single real number with no phenomenology, no access report, no neural correlate</li>
+<li>Source quote: “Faith ($F$) orients consciousness toward grace attractor; Consciousness ($C$) provides the substrate for grace operation”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> &#x27;Consciousness (C) provides the substrate for grace operation&#x27; — substrate language implies a mechanism; none is specified.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> Emotion is not a variable or target in the node. &#x27;Receptivity&#x27; is a sigmoid of an unspecified input, not an affective state. No mapping warranted.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> &#x27;Gradual dimming of spiritual awareness&#x27; and &#x27;Backsliding&#x27; — affective descriptors used without an emotion construct.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The deductions (Theorems 1–5, threshold) are logically valid *given* the premises. The node repeatedly and correctly flags that premises are assumptions, not derived truths. Logic checks implication, not truth of premises — consistent with rule 10. The &#x27;definition&#x27; status (AX_SCAFFOLD) means the logical content is a stipulated conditional, not a derived theorem about reality.</li>
+</ul>
+<h4>Conditional threshold implication</h4>
+<ul>
+<li>Symbol/equation: <code>dG/dt = −γ_G G + βFC = 0 ∧ G&gt;0 ⟹ βFC &gt; 0 ⟹ (β&gt;0 ∧ F·C&gt;0)</code></li>
+<li>Input: Premise set {G_ext=0, equilibrium, G&gt;0, β&gt;0}</li>
+<li>Transformation: Algebraic implication chain</li>
+<li>Output: &#x27;Sustained grace (internal-only) requires positive faith and consciousness&#x27;</li>
+<li>Invariant/constraint: Only valid under the stated premises; empty case F·C&lt;0 excluded by hypothesis</li>
+<li>Domain/scale: Propositional/real-analysis algebra</li>
+<li>Source quote: “For $G &gt; 0$, need $\beta F C &gt; 0$. Since $\beta &gt; 0$, need $F \cdot C &gt; 0$.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> &#x27;Interpretation: Sustained grace without external input requires positive faith and consciousness.&#x27; — the logical consequence is about the model&#x27;s variables, not about persons or grace.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>{&#x27;from&#x27;: &#x27;mathematics&#x27;, &#x27;to&#x27;: &#x27;physics&#x27;, &#x27;mapping&#x27;: &#x27;Linear ODE dG/dt = source − γ·G + feedback ↔ generic relaxation/decay/generation equation&#x27;, &#x27;strength&#x27;: &#x27;formal only&#x27;, &#x27;note&#x27;: &#x27;The node itself offers the capacitor, heat, and population analogies; none supplies units, scale, or a measurement of G.&#x27;}</li>
+<li>{&#x27;from&#x27;: &#x27;mathematics&#x27;, &#x27;to&#x27;: &#x27;logic&#x27;, &#x27;mapping&#x27;: &quot;Threshold theorem ↔ implication &#x27;equilibrium ∧ G&gt;0 (with β&gt;0) ⟹ FC&gt;0&#x27;&quot;, &#x27;strength&#x27;: &#x27;structural&#x27;}</li>
+<li>{&#x27;from&#x27;: &#x27;consciousness&#x27;, &#x27;to&#x27;: &#x27;mathematics&#x27;, &#x27;mapping&#x27;: &#x27;C ↔ a scalar multiplier in βFC&#x27;, &#x27;strength&#x27;: &#x27;interpretive only; requires a philosophical premise that consciousness admits a scalar level&#x27;}</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>{&#x27;bridge&#x27;: &#x27;Theological premise: encounters (sacrament, prayer, scripture, charity, mystical experience) = the impulse events that set G_ext&#x27;, &#x27;from_quote&#x27;: &#x27;Each encounter provides $G_{\\text{ext}}$ pulse.&#x27;, &#x27;needed_premise&#x27;: &quot;An operational theory of what &#x27;grace&#x27; is and how encounters register on a measurable G — the note itself says &#x27;Admitted bridges: None.&quot;, &#x27;risk&#x27;: &quot;Circular: encounters are used to define G_ext, and G_ext is used to explain &#x27;grace&#x27; occurrences.&quot;}</li>
+<li>{&#x27;bridge&#x27;: &quot;Information-theoretic reading: G_ext = &#x27;Divine provides information&#x27;&quot;, &#x27;from_quote&#x27;: &#x27;The Divine provides information; faith-consciousness amplifies it.&#x27;, &#x27;needed_premise&#x27;: &quot;That &#x27;information&#x27; here is the Shannon/algorithmic quantity and not a decorative term.&quot;, &#x27;risk&#x27;: &#x27;The I_G integral is defined ad hoc; no entropy, channel, or mutual-information quantity is computed.&#x27;}</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>{&#x27;items&#x27;: &quot;dG/dt = G_ext − γ_G G + βFC vs. earlier &#x27;Ĝ: σ(-1) → σ(+1); non-unitary&#x27;&quot;, &#x27;issue&#x27;: &quot;The chart&#x27;s headline operator is a map between a two-valued state set σ(−1)→σ(+1). The recovered ODE is on a real variable G with a multiplicative feedback term. There is no derivation in the node connecting the σ‑degree operator to the real-valued ODE; these appear to be two different mathematical objects held together by the same label &#x27;Grace Dynamics&#x27;.&quot;, &#x27;severity&#x27;: &#x27;structural&#x27;}</li>
+<li>{&#x27;items&#x27;: &quot;Positive-feedback loop G↑→C↑→F↑→βFC↑→G↑ vs. Theorem 3 &#x27;globally asymptotically stable&#x27;&quot;, &#x27;issue&#x27;: &quot;As stated, Theorem 3&#x27;s Lyapunov proof treats G_ext, F, C as *constants* (exogenous). The narrative then posits a positive-feedback loop where C and F are functions of G. Once F and C depend on G, the effective ODE is dG/dt = G_ext − γ_G G + β F(G) C(G), and global asymptotic stability with γ_G&gt;0 is no longer automatic; runaway of G is possible if d(βFC)/dG ≥ γ_G. The node&#x27;s stability language (&#x27;stable fixed points when feedback balances decay&#x27;) undercuts its own theorem-level claim.&quot;, &#x27;severity&#x27;: &#x27;important&#x27;}</li>
+<li>{&#x27;items&#x27;: &quot;Decay interpretation (&#x27;without renewal, grace decays exponentially&#x27;) vs. feedback-only steady state G* = βFC/γ_G&quot;, &#x27;issue&#x27;: &quot;If feedback can generate grace, decay and generation are the same equation with opposite sign; the narrative sometimes reads decay as a physical law and sometimes as a theological metaphor (&#x27;entropy of the soul&#x27;). The two readings give different predictions but the node does not separate them.&quot;}</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>Definition and units of G (what physical/psychological observable is being claimed?)</li>
+<li>Definition and measurement of F (faith) — is it binary, ordinal, real?</li>
+<li>Definition and measurement of C (consciousness) — access? arousal? content?</li>
+<li>Definition of β (dimension of the coupling constant) and of γ_G (units of 1/time)</li>
+<li>Meaning of h(receptivity): what is &#x27;receptivity&#x27; numerically, and how is θ chosen?</li>
+<li>Explicit statement of whether F and C are exogenous (Theorem 3 regime) or endogenous functions F(G), C(G) (narrative regime)</li>
+<li>The σ(-1)→σ(+1) operator: what is its mathematical domain/codomain, and how it relates to the ODE</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>Declare exogenous vs. endogenous regime and re-derive Theorem 3 accordingly (Lyapunov with F(G), C(G))</li>
+<li>Produce a Lean/Coq/SMT formalization of Theorem 1 and the threshold implication with all hypotheses stated</li>
+<li>Specify units for (G, F, C, β, γ_G) and a candidate measurement protocol for at least G</li>
+<li>Attempt a falsifiable prediction with a pre-registered threshold — e.g., a specific γ_G half-life measurable as decay of a proxy metric after a controlled withdrawal of encounter events</li>
+<li>Test whether FC is an independent regressor or a proxy for G itself (regression collinearity)</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Stipulation of a linear first-order ODE as the formal definition of &#x27;grace dynamics&#x27; — a mathematical modeling choice, not an empirical law.</li>
+<li>Operation badges: DEFINITION, AX_SCAFFOLD, MODELLED_NOT_MEASURED, LEAN_SPECIFICATION_CLAIMED, BRIDGE_PENDING, FORMAL_ANALOGUE_ONLY_PHYSICS, SCALAR_REDUCTION_WARNING_C</li>
+<li>Warning badges: EXTERNAL_SOURCE_AS_HEAVISIDE_STEP_IS_THEOLOGICAL, FEEDBACK_REGIME_INCONSISTENT_WITH_LYAPUNOV_ASSUMPTIONS, INFORMATION_LABEL_IS_AD_HOC, OPERATOR_MISMATCH_SIGMA_vs_REAL, GRACE_FIELD_LANGUAGE_WITHOUT_A_FIELD</li>
+<li>Boundary: This node defines a mathematical model for how &#x27;grace&#x27; might evolve; it does not show that grace is a real dynamical quantity, that G_ext corresponds to divine action, or that F and C are measurable — every step from the equation to theology or psychology is an admitted bridge the node itself says is not admitted.</li>
+</ul></body></html>

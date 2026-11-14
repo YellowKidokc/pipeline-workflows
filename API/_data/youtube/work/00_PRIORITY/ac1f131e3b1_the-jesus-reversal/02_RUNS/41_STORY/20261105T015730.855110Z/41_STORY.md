@@ -1,0 +1,735 @@
+## Your questions
+
+- Questions not asked: (a) What is the *evidence bar* for 'restoration is justified' vs. 'removal is required'? The paper asserts the category but gives no criteria beyond 'truth, justice, protection.' (b) What happens when the *injured party* refuses to move first — is reconciliation then impossible, or does community carry it? (c) How does the pattern scale from dyad (Jesus–Peter) to institution (Mars), where there is no single 'wronged party'? (d) What are the failure modes of grace — cases where the paper's own logic would say *don't* restore. (e) How does this interact with a governing AI that cannot undergo a 'Peter-like' transformation (non-consciousness, no repentance in the human sense)?
+- Gray paper additions (rhyming 'book lines', 4-beat): after P33 — 'We know the rule; we miss the hour. / We trust the will; we lose the power. / The distance between the vow and deed / is where the honest learn to bleed.' After P56/P70 — 'Three times the fire, three times the word, / three times the crow before the Lord. / The promise made, the promise torn, / the bitter morning, cold and worn.' After P138/P159 — 'The same fire warms, the same fire tries, / the same three questions, the same three lies; / what failed beside the coals that night / is asked again in morning light.' After P350/P354 — 'The wronged One moves; the guilty waits; / the chain of debt unlinks its gates. / Not by the arm that strikes again, / but by the hand that holds the pen.' After P687/P693 — 'The record kept, the wrong confessed, / the wound named plain, the truth addressed; / and then — not chains, not shutting door — / a breakfast on the Galilean shore.'
+- Five most important things questions did not ask about:
+- 1. P135: the *anthrakia* Greek-word match is the paper's strongest piece of concrete evidence and should be foregrounded earlier as a hook, not buried at §5.
+- 2. P103: 'and Peter' in Mark 16:7 is a one-word textual hinge — the New Testament's own narrative signals restoration before John 21 does. It should be cited as the *first* restoration signal explicitly, though it currently is.
+- 3. P127: Peter throwing himself into the water with the outer garment on is a physical enactment of the reversal — dressing/plunging contrasts with the stripped, warming posture at John 18:18; this deserves one sentence of explicit comment.
+- 4. P449/P462: the three-question symmetry is presented as 'narrative structure, not mathematical proof' — that is a load-bearing humility; do not let a later paraphrase (e.g., P694) inflate it into a 'pattern' claim.
+- 5. P692: 'the one who was hurt goes looking for the one who failed' is the single sharpest one-line summary of the Jesus Reversal in the paper; promote it into the section headers or the abstract.
+- NOTE: 'The Jesus Reversal' is currently defined at least three ways — (i) forgiveness-without-erasure (P205-P223), (ii) authority-as-service (P240-P257), (iii) the wronged party initiating reconciliation (P358-P385). Future papers should cite *which* sense is meant, or the term will silently drift.
+- NOTE: The Mars civilization is used both as a fictional experiment (P175) and as a normatively recommended governance pattern (P513-P534). That is a category shift; flag it when citing this paper in later installments.
+- NOTE: 'The question with which we started' is invoked twice (P313, P602) and does not match P06-P07's actual opening. This is a cross-paper continuity bug, not just a nit — it will confuse readers starting at Paper VI.
+- NOTE: The Work Covenant is quoted at P535-P561 and tied to appendix; if the covenant is revised, this paper becomes out-of-date. Consider a stable canonical reference rather than paraphrase.
+- NOTE: The phrase 'truthful judgment and continued relationship need not be opposites' (P201, bolded) is the paper's cleanest thetic sentence; it is a candidate for the shared vocabulary of the whole series — worth registering as a term.
+- NOTE: Source to check — the claim at P310 ('traditional text records Him praying for forgiveness') is a well-known textual-criticism crux (Luke 23:34a omitted in some early manuscripts). One clause acknowledging the manuscript question would strengthen the paper's credibility given its own covenant's 'truth matters more' framing.
+- PROCESS: Restoration of trust after a threefold failure — repeated triadic acknowledgement (denial x3) is answered by repeated triadic affirmation (love x3) plus recommission (feed/feed/tend). Closest physics process: a hysteresis/annealing loop — three load reversals settle the system into a new stable state (like magnetic hysteresis where the loop area represents irreversibly absorbed work). Closest theological process: threefold penance/absolution (John 21 read as reconciliation). Rung: PARALLEL.
+- PROCESS: Institutional response to fallible authority — observe error → judge → legitimacy crisis → attempted control → relational repair-or-break. Closest physics process: a negative-feedback loop with a saturation regime (governor/integrator in control theory; uncontrolled escalation saturates, restoration reduces gain and resets setpoint). Closest theological process: law→judgment→grace→justification/sanctification. Rung: ANALOGY.
+- PROCESS: Reconciliation initiated by the wronged party — first move by injured party reduces system's debt-gradient, changing the trajectory of the offender-relationship. Closest maths process: lowering the activation energy barrier for a reaction that would otherwise be kinetically trapped in local minimum (Arrhenius/activation energy argument). Closest theological process: prevenient grace / God's initiative preceding repentance. Rung: PARALLEL.
+# Story: THE JESUS REVERSAL
+
+**Verdict:** FIXABLE   **Hook:** 4/5
+
+**Through-line:** A fallible authority's failure is confronted truthfully but does not end the relationship, because the wronged party moves first toward restoration and re-commission — and that pattern, not smarter control, is what a civilization needs.
+
+**Landing:** yes: P683-P695 closes the loop on Peter (the hooked scene), refreshes the governing question, and names the reversal explicitly; the 'Who answered for it?' beat at P693 lands the emotional payoff set up in P06-P07.
+
+## Fixes
+
+- 1. Tighten the middle: trim P270-P294 (Love Your Enemies) to its load-bearing core or add explicit Peter/Mars bridge sentences so the paper's spine does not go slack for ~5,000 words.
+- 2. Resolve the P198↔P203 tension: add a sentence distinguishing 'restoration of relationship' from 'restoration to office' so 'responsibility' is unambiguous.
+- 3. Fix the numbering/double-claim: P313 says 'returning to the question with which we started' but the actual opening was Peter's certainty; the tornado was the *series'* opener. Clarify 'the question with which *this series* started' once, and again at P602.
+- 4. Consolidate the triple-pass ending: P581-P601, P632-P654, P655-P687, and P694-P695 each restate the thesis. Keep one recap (P694) and one last beat (P685-P687); cut the other two to three sentences each.
+- 5. Add one paragraph explicitly naming the Jesus Reversal as a *structural pattern* parallel to the Mars governor pattern — the missing explicit mapping sentence after P204 (currently it is asserted but not mapped step-by-step).
+
+## Paragraphs
+
+| id | role | serves | reason |
+|---|---|---|---|
+| P01 | hook | yes |  |
+| P02 | setup | yes |  |
+| P03 | hook | yes |  |
+| P04 | aside | partly | Front-matter attribution; not part of the argument, institutional framing only. |
+| P05 | setup | yes |  |
+| P06 | hook | yes |  |
+| P07 | turn | yes |  |
+| P08 | turn | yes |  |
+| P09 | turn | yes |  |
+| P10 | turn | yes |  |
+| P11 | setup | yes |  |
+| P12 | setup | yes |  |
+| P13 | setup | yes |  |
+| P14 | evidence | yes |  |
+| P15 | evidence | yes |  |
+| P16 | evidence | yes |  |
+| P17 | setup | yes |  |
+| P18 | setup | yes |  |
+| P19 | tension | yes |  |
+| P20 | turn | yes |  |
+| P21 | turn | yes |  |
+| P22 | evidence | partly | Illustrative generalization of the certainty theme; supports the anthropology but is not itself evidence. |
+| P23 | evidence | partly | Same illustrative list. |
+| P24 | evidence | partly | Same illustrative list. |
+| P25 | evidence | partly | Same illustrative list; authority example edges toward the through-line's 'smarter control' foil. |
+| P26 | evidence | partly | Same illustrative list. |
+| P27 | turn | yes |  |
+| P28 | payoff | yes |  |
+| P29 | setup | yes |  |
+| P30 | setup | yes |  |
+| P31 | turn | yes |  |
+| P32 | setup | yes |  |
+| P33 | payoff | yes |  |
+| P34 | setup | yes |  |
+| P35 | evidence | yes |  |
+| P36 | evidence | yes |  |
+| P37 | evidence | yes |  |
+| P38 | evidence | yes |  |
+| P39 | evidence | yes |  |
+| P40 | evidence | yes |  |
+| P41 | evidence | yes |  |
+| P42 | evidence | yes |  |
+| P43 | evidence | yes |  |
+| P44 | evidence | yes |  |
+| P45 | evidence | yes |  |
+| P46 | setup | yes |  |
+| P47 | evidence | yes |  |
+| P48 | evidence | yes |  |
+| P49 | evidence | yes |  |
+| P50 | aside | partly | Narratorial aside on what the Gospels do not report; pedagogic, not load-bearing. |
+| P51 | aside | partly | Same. |
+| P52 | aside | partly | Same. |
+| P53 | setup | yes |  |
+| P54 | tension | yes |  |
+| P55 | tension | yes |  |
+| P56 | turn | yes |  |
+| P57 | evidence | yes |  |
+| P58 | evidence | yes |  |
+| P59 | evidence | yes |  |
+| P60 | evidence | yes |  |
+| P61 | evidence | yes |  |
+| P62 | evidence | yes |  |
+| P63 | tension | yes |  |
+| P64 | tension | yes |  |
+| P65 | tension | yes |  |
+| P66 | tension | yes |  |
+| P67 | tension | yes |  |
+| P68 | tension | yes |  |
+| P69 | tension | yes |  |
+| P70 | tension | yes |  |
+| P71 | setup | yes |  |
+| P72 | setup | yes |  |
+| P73 | evidence | yes |  |
+| P74 | setup | yes |  |
+| P75 | evidence | yes |  |
+| P76 | evidence | yes |  |
+| P77 | evidence | yes |  |
+| P78 | setup | yes |  |
+| P79 | turn | yes |  |
+| P80 | evidence | yes |  |
+| P81 | evidence | yes |  |
+| P82 | payoff | yes |  |
+| P83 | payoff | yes |  |
+| P84 | payoff | yes |  |
+| P85 | tension | yes |  |
+| P86 | aside | partly | Contrast with formal adjudication; reinforces 'truth confronted without process' but is peripheral. |
+| P87 | aside | partly | Same. |
+| P88 | aside | partly | Same. |
+| P89 | payoff | yes |  |
+| P90 | payoff | yes |  |
+| P91 | tension | yes |  |
+| P92 | turn | yes |  |
+| P93 | tension | yes |  |
+| P94 | callback | yes |  |
+| P95 | callback | yes |  |
+| P96 | tension | yes |  |
+| P97 | turn | yes |  |
+| P98 | payoff | yes |  |
+| P99 | setup | yes |  |
+| P100 | setup | yes |  |
+| P101 | evidence | yes |  |
+| P102 | turn | yes |  |
+| P103 | evidence | yes |  |
+| P104 | setup | yes |  |
+| P105 | evidence | yes |  |
+| P106 | evidence | yes |  |
+| P107 | evidence | yes |  |
+| P108 | aside | partly | Epistemic hedge; protects the claim's honesty without advancing the argument. |
+| P109 | payoff | yes |  |
+| P110 | payoff | yes |  |
+| P111 | payoff | yes |  |
+| P112 | payoff | yes |  |
+| P113 | payoff | yes |  |
+| P114 | turn | yes |  |
+| P115 | turn | yes |  |
+| P116 | payoff | yes |  |
+| P117 | setup | yes |  |
+| P118 | setup | yes |  |
+| P119 | evidence | yes |  |
+| P120 | evidence | yes |  |
+| P121 | hook | yes |  |
+| P122 | evidence | yes |  |
+| P123 | evidence | yes |  |
+| P124 | turn | yes |  |
+| P125 | payoff | yes |  |
+| P126 | setup | yes |  |
+| P127 | evidence | yes |  |
+| P128 | evidence | yes |  |
+| P129 | turn | yes |  |
+| P130 | evidence | yes |  |
+| P131 | evidence | yes |  |
+| P132 | evidence | yes |  |
+| P133 | evidence | yes |  |
+| P134 | setup | yes |  |
+| P135 | evidence | yes |  |
+| P136 | payoff | yes |  |
+| P137 | payoff | yes |  |
+| P138 | turn | yes |  |
+| P139 | setup | yes |  |
+| P140 | aside | partly | Tone-setting but not load-bearing for the argument. |
+| P141 | evidence | yes |  |
+| P142 | evidence | yes |  |
+| P143 | evidence | yes |  |
+| P144 | evidence | yes |  |
+| P145 | evidence | yes |  |
+| P146 | evidence | yes |  |
+| P147 | payoff | yes |  |
+| P148 | setup | yes |  |
+| P149 | setup | yes |  |
+| P150 | tension | yes |  |
+| P151 | evidence | yes |  |
+| P152 | evidence | yes |  |
+| P153 | evidence | yes |  |
+| P154 | evidence | yes |  |
+| P155 | evidence | yes |  |
+| P156 | evidence | yes |  |
+| P157 | evidence | yes |  |
+| P158 | evidence | yes |  |
+| P159 | payoff | yes |  |
+| P160 | payoff | yes |  |
+| P161 | turn | yes |  |
+| P162 | evidence | yes |  |
+| P163 | evidence | yes |  |
+| P164 | payoff | yes |  |
+| P165 | evidence | yes |  |
+| P166 | evidence | yes |  |
+| P167 | evidence | yes |  |
+| P168 | turn | yes |  |
+| P169 | payoff | yes |  |
+| P170 | evidence | yes |  |
+| P171 | evidence | yes |  |
+| P172 | evidence | yes |  |
+| P173 | payoff | yes |  |
+| P174 | setup | yes |  |
+| P175 | turn | yes |  |
+| P176 | setup | yes |  |
+| P177 | evidence | yes |  |
+| P178 | evidence | yes |  |
+| P179 | evidence | yes |  |
+| P180 | evidence | yes |  |
+| P181 | evidence | yes |  |
+| P182 | tension | yes |  |
+| P183 | evidence | yes |  |
+| P184 | evidence | yes |  |
+| P185 | evidence | yes |  |
+| P186 | evidence | yes |  |
+| P187 | evidence | yes |  |
+| P188 | turn | yes |  |
+| P189 | turn | yes |  |
+| P190 | tension | yes |  |
+| P191 | tension | yes |  |
+| P192 | tension | yes |  |
+| P193 | tension | yes |  |
+| P194 | turn | yes |  |
+| P195 | evidence | yes |  |
+| P196 | evidence | yes |  |
+| P197 | evidence | yes |  |
+| P198 | aside | yes | Qualifier guarding against over-generalization. |
+| P199 | aside | yes | Same qualifier restated. |
+| P200 | turn | yes |  |
+| P201 | payoff | yes |  |
+| P202 | payoff | yes |  |
+| P203 | payoff | yes |  |
+| P204 | callback | yes |  |
+| P205 | setup | yes |  |
+| P206 | tension | yes |  |
+| P207 | turn | yes |  |
+| P208 | evidence | yes |  |
+| P209 | evidence | yes |  |
+| P210 | evidence | yes |  |
+| P211 | evidence | yes |  |
+| P212 | payoff | yes |  |
+| P213 | turn | yes |  |
+| P214 | evidence | yes |  |
+| P215 | evidence | yes |  |
+| P216 | payoff | yes |  |
+| P217 | evidence | yes |  |
+| P218 | evidence | yes |  |
+| P219 | evidence | yes |  |
+| P220 | turn | yes |  |
+| P221 | payoff | yes |  |
+| P222 | evidence | yes |  |
+| P223 | payoff | yes |  |
+| P224 | setup | yes |  |
+| P225 | turn | yes |  |
+| P226 | evidence | yes |  |
+| P227 | evidence | yes |  |
+| P228 | evidence | yes |  |
+| P229 | evidence | yes |  |
+| P230 | evidence | yes |  |
+| P231 | evidence | yes |  |
+| P232 | turn | yes |  |
+| P233 | payoff | yes |  |
+| P234 | evidence | yes |  |
+| P235 | evidence | yes |  |
+| P236 | tension | yes |  |
+| P237 | payoff | yes |  |
+| P238 | aside | yes | Methodological caution. |
+| P239 | tension | yes |  |
+| P240 | setup | yes |  |
+| P241 | turn | yes |  |
+| P242 | setup | yes |  |
+| P243 | setup | partly | Concrete instance of the disciples' status-seeking, but the argument from authority runs through it rather than the through-line's forgiveness/restoration arc. |
+| P244 | evidence | yes |  |
+| P245 | evidence | yes |  |
+| P246 | evidence | yes |  |
+| P247 | evidence | yes |  |
+| P248 | evidence | yes |  |
+| P249 | tension | yes |  |
+| P250 | evidence | partly | Confirms authority persists; supports the reframing rather than the restoration move. |
+| P251 | evidence | partly | Same as P250. |
+| P252 | evidence | partly | Same as P250. |
+| P253 | evidence | partly | Same as P250. |
+| P254 | turn | yes |  |
+| P255 | payoff | yes |  |
+| P256 | payoff | yes |  |
+| P257 | turn | yes |  |
+| P258 | setup | yes |  |
+| P259 | setup | yes |  |
+| P260 | turn | yes |  |
+| P261 | tension | yes |  |
+| P262 | tension | yes |  |
+| P263 | tension | yes |  |
+| P264 | tension | yes |  |
+| P265 | tension | yes |  |
+| P266 | tension | yes |  |
+| P267 | payoff | yes |  |
+| P268 | callback | yes |  |
+| P269 | payoff | yes |  |
+| P270 | setup | yes |  |
+| P271 | hook | yes |  |
+| P272 | evidence | yes |  |
+| P273 | tension | yes |  |
+| P274 | setup | yes |  |
+| P275 | setup | yes |  |
+| P276 | setup | yes |  |
+| P277 | setup | yes |  |
+| P278 | setup | yes |  |
+| P279 | setup | yes |  |
+| P280 | setup | yes |  |
+| P281 | turn | yes |  |
+| P282 | turn | yes |  |
+| P283 | aside | yes |  |
+| P284 | aside | yes |  |
+| P285 | aside | yes |  |
+| P286 | payoff | yes |  |
+| P287 | payoff | yes |  |
+| P288 | aside | partly | Evaluative filler line; advances no argument but frames the next claim. |
+| P289 | evidence | yes |  |
+| P290 | payoff | yes |  |
+| P291 | aside | yes |  |
+| P292 | aside | yes |  |
+| P293 | payoff | yes |  |
+| P294 | payoff | yes |  |
+| P295 | setup | yes |  |
+| P296 | tension | yes |  |
+| P297 | tension | yes |  |
+| P298 | tension | yes |  |
+| P299 | tension | yes |  |
+| P300 | tension | yes |  |
+| P301 | turn | yes |  |
+| P302 | aside | yes |  |
+| P303 | payoff | yes |  |
+| P304 | turn | yes |  |
+| P305 | evidence | yes |  |
+| P306 | evidence | yes |  |
+| P307 | evidence | yes |  |
+| P308 | evidence | yes |  |
+| P309 | evidence | yes |  |
+| P310 | evidence | yes |  |
+| P311 | payoff | yes |  |
+| P312 | payoff | yes |  |
+| P313 | callback | yes |  |
+| P314 | hook | yes |  |
+| P315 | turn | yes |  |
+| P316 | evidence | yes |  |
+| P317 | aside | yes |  |
+| P318 | evidence | yes |  |
+| P319 | payoff | yes |  |
+| P320 | setup | yes |  |
+| P321 | callback | yes |  |
+| P322 | setup | yes |  |
+| P323 | setup | yes |  |
+| P324 | setup | yes |  |
+| P325 | setup | yes |  |
+| P326 | setup | yes |  |
+| P327 | setup | yes |  |
+| P328 | turn | yes |  |
+| P329 | turn | yes |  |
+| P330 | payoff | yes |  |
+| P331 | turn | yes |  |
+| P332 | turn | yes |  |
+| P333 | payoff | yes |  |
+| P334 | aside | yes |  |
+| P335 | turn | yes |  |
+| P336 | tension | yes |  |
+| P337 | turn | yes |  |
+| P338 | payoff | yes |  |
+| P339 | payoff | yes |  |
+| P340 | payoff | yes |  |
+| P341 | payoff | yes |  |
+| P342 | payoff | yes |  |
+| P343 | aside | yes |  |
+| P344 | aside | yes |  |
+| P345 | payoff | yes |  |
+| P346 | payoff | yes |  |
+| P347 | payoff | yes |  |
+| P348 | payoff | yes |  |
+| P349 | payoff | yes |  |
+| P350 | payoff | yes |  |
+| P351 | turn | yes |  |
+| P352 | turn | yes |  |
+| P353 | payoff | yes |  |
+| P354 | tension | yes |  |
+| P355 | evidence | yes |  |
+| P356 | payoff | yes |  |
+| P357 | payoff | yes |  |
+| P358 | setup | yes |  |
+| P359 | setup | yes |  |
+| P360 | setup | yes |  |
+| P361 | setup | yes |  |
+| P362 | setup | yes |  |
+| P363 | setup | yes |  |
+| P364 | tension | yes |  |
+| P365 | tension | yes |  |
+| P366 | tension | yes |  |
+| P367 | evidence | yes |  |
+| P368 | tension | yes |  |
+| P369 | turn | yes |  |
+| P370 | setup | yes |  |
+| P371 | setup | yes |  |
+| P372 | payoff | yes |  |
+| P373 | payoff | yes |  |
+| P374 | evidence | yes |  |
+| P375 | evidence | yes |  |
+| P376 | evidence | yes |  |
+| P377 | setup | yes |  |
+| P378 | payoff | yes |  |
+| P379 | callback | yes |  |
+| P380 | turn | yes |  |
+| P381 | setup | yes |  |
+| P382 | payoff | yes |  |
+| P383 | setup | yes |  |
+| P384 | payoff | yes |  |
+| P385 | payoff | yes |  |
+| P386 | setup | yes |  |
+| P387 | callback | yes |  |
+| P388 | setup | yes |  |
+| P389 | setup | yes |  |
+| P390 | setup | yes |  |
+| P391 | setup | yes |  |
+| P392 | tension | yes |  |
+| P393 | setup | yes |  |
+| P394 | setup | yes |  |
+| P395 | setup | yes |  |
+| P396 | setup | yes |  |
+| P397 | tension | yes |  |
+| P398 | tension | yes |  |
+| P399 | evidence | yes |  |
+| P400 | evidence | yes |  |
+| P401 | evidence | yes |  |
+| P402 | evidence | yes |  |
+| P403 | evidence | yes |  |
+| P404 | tension | yes |  |
+| P405 | tension | yes |  |
+| P406 | turn | yes |  |
+| P407 | payoff | yes |  |
+| P408 | setup | yes |  |
+| P409 | setup | yes |  |
+| P410 | payoff | yes |  |
+| P411 | payoff | yes |  |
+| P412 | payoff | yes |  |
+| P413 | setup | yes |  |
+| P414 | payoff | yes |  |
+| P415 | turn | yes |  |
+| P416 | tension | yes |  |
+| P417 | tension | yes |  |
+| P418 | tension | yes |  |
+| P419 | tension | yes |  |
+| P420 | turn | yes |  |
+| P421 | setup | yes |  |
+| P422 | payoff | yes |  |
+| P423 | payoff | yes |  |
+| P424 | payoff | yes |  |
+| P425 | evidence | yes |  |
+| P426 | evidence | yes |  |
+| P427 | evidence | yes |  |
+| P428 | evidence | yes |  |
+| P429 | setup | yes |  |
+| P430 | payoff | yes |  |
+| P431 | setup | yes |  |
+| P432 | payoff | yes |  |
+| P433 | callback | yes |  |
+| P434 | setup | yes |  |
+| P435 | evidence | yes |  |
+| P436 | evidence | yes |  |
+| P437 | payoff | yes |  |
+| P438 | payoff | yes |  |
+| P439 | payoff | yes |  |
+| P440 | setup | yes |  |
+| P441 | callback | yes |  |
+| P442 | evidence | yes |  |
+| P443 | evidence | yes |  |
+| P444 | evidence | yes |  |
+| P445 | evidence | yes |  |
+| P446 | evidence | yes |  |
+| P447 | evidence | yes |  |
+| P448 | turn | yes |  |
+| P449 | evidence | yes |  |
+| P450 | tension | yes |  |
+| P451 | payoff | yes |  |
+| P452 | setup | yes |  |
+| P453 | payoff | yes |  |
+| P454 | payoff | yes |  |
+| P455 | setup | yes |  |
+| P456 | setup | yes |  |
+| P457 | setup | yes |  |
+| P458 | setup | yes |  |
+| P459 | payoff | yes |  |
+| P460 | turn | yes |  |
+| P461 | payoff | yes |  |
+| P462 | payoff | yes |  |
+| P463 | setup | yes |  |
+| P464 | setup | yes |  |
+| P465 | turn | yes |  |
+| P466 | payoff | yes |  |
+| P467 | payoff | yes |  |
+| P468 | payoff | yes |  |
+| P469 | turn | yes |  |
+| P470 | setup | yes |  |
+| P471 | setup | yes |  |
+| P472 | setup | yes |  |
+| P473 | setup | yes |  |
+| P474 | setup | yes |  |
+| P475 | tension | yes |  |
+| P476 | turn | yes |  |
+| P477 | evidence | yes |  |
+| P478 | evidence | yes |  |
+| P479 | evidence | yes |  |
+| P480 | evidence | yes |  |
+| P481 | evidence | yes |  |
+| P482 | turn | yes |  |
+| P483 | setup | yes |  |
+| P484 | setup | yes |  |
+| P485 | evidence | yes |  |
+| P486 | payoff | yes |  |
+| P487 | tension | yes |  |
+| P488 | turn | yes |  |
+| P489 | turn | yes |  |
+| P490 | setup | yes |  |
+| P491 | turn | yes |  |
+| P492 | setup | yes |  |
+| P493 | tension | yes |  |
+| P494 | tension | yes |  |
+| P495 | payoff | yes |  |
+| P496 | aside | partly | Section heading; structural marker, not argumentative content on its own. |
+| P497 | callback | yes |  |
+| P498 | setup | yes |  |
+| P499 | setup | yes |  |
+| P500 | setup | yes |  |
+| P501 | setup | yes |  |
+| P502 | setup | yes |  |
+| P503 | turn | yes |  |
+| P504 | tension | yes |  |
+| P505 | payoff | yes |  |
+| P506 | payoff | yes |  |
+| P507 | payoff | yes |  |
+| P508 | payoff | yes |  |
+| P509 | turn | yes |  |
+| P510 | turn | yes |  |
+| P511 | tension | yes |  |
+| P512 | aside | partly | Section heading; structural marker. |
+| P513 | turn | yes |  |
+| P514 | setup | yes |  |
+| P515 | setup | yes |  |
+| P516 | setup | yes |  |
+| P517 | setup | yes |  |
+| P518 | evidence | yes |  |
+| P519 | evidence | yes |  |
+| P520 | evidence | yes |  |
+| P521 | evidence | yes |  |
+| P522 | evidence | yes |  |
+| P523 | payoff | yes |  |
+| P524 | tension | yes |  |
+| P525 | tension | yes |  |
+| P526 | tension | yes |  |
+| P527 | tension | yes |  |
+| P528 | tension | yes |  |
+| P529 | setup | yes |  |
+| P530 | payoff | yes |  |
+| P531 | turn | yes |  |
+| P532 | setup | yes |  |
+| P533 | turn | yes |  |
+| P534 | payoff | yes |  |
+| P535 | aside | partly | Section heading. |
+| P536 | setup | yes |  |
+| P537 | setup | yes |  |
+| P538 | setup | yes |  |
+| P539 | evidence | yes |  |
+| P540 | evidence | yes |  |
+| P541 | evidence | yes |  |
+| P542 | evidence | yes |  |
+| P543 | evidence | yes |  |
+| P544 | evidence | yes |  |
+| P545 | evidence | yes |  |
+| P546 | turn | yes |  |
+| P547 | turn | yes |  |
+| P548 | setup | yes |  |
+| P549 | setup | yes |  |
+| P550 | turn | yes |  |
+| P551 | tension | yes |  |
+| P552 | tension | yes |  |
+| P553 | payoff | yes |  |
+| P554 | payoff | yes |  |
+| P555 | payoff | yes |  |
+| P556 | payoff | yes |  |
+| P557 | callback | yes |  |
+| P558 | payoff | yes |  |
+| P559 | payoff | yes |  |
+| P560 | payoff | yes |  |
+| P561 | payoff | yes |  |
+| P562 | aside | partly | Section heading. |
+| P563 | turn | yes |  |
+| P564 | setup | yes |  |
+| P565 | turn | yes |  |
+| P566 | setup | yes |  |
+| P567 | setup | yes |  |
+| P568 | setup | yes |  |
+| P569 | setup | yes |  |
+| P570 | evidence | yes |  |
+| P571 | evidence | yes |  |
+| P572 | evidence | yes |  |
+| P573 | evidence | yes |  |
+| P574 | evidence | yes |  |
+| P575 | payoff | yes |  |
+| P576 | evidence | yes |  |
+| P577 | evidence | yes |  |
+| P578 | evidence | yes |  |
+| P579 | turn | yes |  |
+| P580 | payoff | yes |  |
+| P581 | aside | partly | Section heading. |
+| P582 | callback | yes |  |
+| P583 | callback | yes |  |
+| P584 | callback | yes |  |
+| P585 | callback | yes |  |
+| P586 | callback | yes |  |
+| P587 | callback | yes |  |
+| P588 | callback | yes |  |
+| P589 | turn | yes |  |
+| P590 | turn | yes |  |
+| P591 | payoff | yes |  |
+| P592 | payoff | yes |  |
+| P593 | payoff | yes |  |
+| P594 | payoff | yes |  |
+| P595 | tension | yes |  |
+| P596 | tension | yes |  |
+| P597 | tension | yes |  |
+| P598 | tension | yes |  |
+| P599 | payoff | yes |  |
+| P600 | hook | partly | Trailing hook into the next unit; the through-line is implicit ('image of perfection' vs. restoration) but not stated. |
+| P601 | payoff | yes |  |
+| P602 | turn | yes |  |
+| P603 | callback | yes |  |
+| P604 | callback | yes |  |
+| P605 | callback | yes |  |
+| P606 | callback | yes |  |
+| P607 | hook | yes |  |
+| P608 | tension | yes |  |
+| P609 | tension | yes |  |
+| P610 | tension | yes |  |
+| P611 | tension | yes |  |
+| P612 | turn | yes |  |
+| P613 | setup | yes |  |
+| P614 | turn | yes |  |
+| P615 | setup | yes |  |
+| P616 | setup | partly | Rhetorical probe, subordinated to P619; carries little weight alone. |
+| P617 | setup | partly | Rhetorical probe, subordinated to P619. |
+| P618 | setup | partly | Rhetorical probe that sets up the contrast, but the 'condemn' foil foreshadows the covenant theme. |
+| P619 | turn | yes |  |
+| P620 | evidence | yes |  |
+| P621 | evidence | yes |  |
+| P622 | evidence | yes |  |
+| P623 | evidence | yes |  |
+| P624 | evidence | yes |  |
+| P625 | evidence | yes |  |
+| P626 | payoff | yes |  |
+| P627 | aside | yes |  |
+| P628 | turn | yes |  |
+| P629 | payoff | yes |  |
+| P630 | payoff | yes |  |
+| P631 | setup | yes |  |
+| P632 | callback | yes |  |
+| P633 | setup | yes |  |
+| P634 | callback | yes |  |
+| P635 | callback | yes |  |
+| P636 | callback | yes |  |
+| P637 | callback | yes |  |
+| P638 | callback | yes |  |
+| P639 | callback | yes |  |
+| P640 | callback | yes |  |
+| P641 | callback | yes |  |
+| P642 | callback | yes |  |
+| P643 | payoff | yes |  |
+| P644 | callback | yes |  |
+| P645 | payoff | yes |  |
+| P646 | callback | yes |  |
+| P647 | callback | yes |  |
+| P648 | evidence | yes |  |
+| P649 | evidence | yes |  |
+| P650 | evidence | yes |  |
+| P651 | evidence | yes |  |
+| P652 | payoff | yes |  |
+| P653 | payoff | yes |  |
+| P654 | payoff | yes |  |
+| P655 | setup | yes |  |
+| P656 | callback | yes |  |
+| P657 | setup | yes |  |
+| P658 | setup | yes |  |
+| P659 | setup | yes |  |
+| P660 | setup | yes |  |
+| P661 | setup | yes |  |
+| P662 | turn | yes |  |
+| P663 | turn | yes |  |
+| P664 | setup | yes |  |
+| P665 | setup | yes |  |
+| P666 | setup | yes |  |
+| P667 | setup | yes |  |
+| P668 | setup | yes |  |
+| P669 | setup | yes |  |
+| P670 | setup | yes |  |
+| P671 | setup | yes |  |
+| P672 | payoff | yes |  |
+| P673 | aside | yes |  |
+| P674 | aside | yes |  |
+| P675 | payoff | yes |  |
+| P676 | payoff | yes |  |
+| P677 | payoff | yes |  |
+| P678 | payoff | yes |  |
+| P679 | callback | yes |  |
+| P680 | callback | yes |  |
+| P681 | callback | yes |  |
+| P682 | payoff | yes |  |
+| P683 | payoff | yes |  |
+| P684 | payoff | yes |  |
+| P685 | payoff | yes |  |
+| P686 | payoff | yes |  |
+| P687 | payoff | yes |  |
+| P688 | aside | yes |  |
+| P689 | evidence | yes |  |
+| P690 | evidence | yes |  |
+| P691 | payoff | yes |  |
+| P692 | turn | yes |  |
+| P693 | payoff | yes |  |
+| P694 | payoff | yes |  |
+| P695 | payoff | yes |  |
+| P696 | aside | partly | Production marker, not argument; harmless but not through-line work. |

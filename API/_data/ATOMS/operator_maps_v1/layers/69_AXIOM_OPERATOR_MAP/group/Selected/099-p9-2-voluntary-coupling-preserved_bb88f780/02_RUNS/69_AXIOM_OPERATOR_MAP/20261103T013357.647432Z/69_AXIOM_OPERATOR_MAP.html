@@ -1,0 +1,229 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: P9.2 — Voluntary Coupling Preserved</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: P9.2</h1>
+<p>&gt; Source <code>099_P9_2_Voluntary_Coupling_Preserved.md</code> · SHA-256 <code>bb88f780cbcaae498bb2fb26bf0f6777a05b02952677c5d77a58e8a32d829aa1</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>A framework node asserting that the grace operator G is non-unitary (G†G ≠ I) yet preserves the coupling functional V[ψ]=⟨ψ|V̂|ψ⟩ so that voluntary consent is not overridden. Mathematical content is a 2×2 non-unitary matrix analysis plus quantum-channel/Kraus, Stinespring dilation, functor, tensor-product, and Lindblad formulations. Physics instantiation, consciousness mapping, and emotion mapping are not established by the note; the theological reading is an explicit interpretive bridge.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The mathematics is standard quantum-information machinery and internally valid as a model, but the note supplies no physical state space, Hamiltonian, observable, energy scale, or measurable signature that would let the &#x27;grace operator&#x27; be a physical operation. The named &#x27;experimental signatures&#x27; (memory continuity, personality persistence, consent) are psychological observations, not quantum measurements, and no equation connects them to G or 𝒢.</li>
+</ul>
+<h4>Non-unitary quantum channel (Kraus) map</h4>
+<ul>
+<li>Symbol/equation: <code>𝒢(ρ) = Σ_k K_k ρ K_k†, with K_1=|+⟩⟨+|, K_2=|+⟩⟨-|</code></li>
+<li>Input: Density matrix ρ on H_moral, e.g. ρ = |−⟩⟨−|</li>
+<li>Transformation: Trace-preserving completely positive map replacing the σ component while fixing |+⟩</li>
+<li>Output: 𝒢(|−⟩⟨−|) = |+⟩⟨+| (sign-flip); 𝒢(|+⟩⟨+|) = |+⟩⟨+|</li>
+<li>Invariant/constraint: Trace preservation / CPTP structure; input purity is NOT preserved (purity drops)</li>
+<li>Domain/scale: Abstract 2D Hilbert space; no scale, no units, no physical system</li>
+<li>Source quote: “$$\mathcal{G}(\rho) = \sum_k K_k \rho K_k^\dagger$$”</li>
+</ul>
+<h4>Non-unitarity check</h4>
+<ul>
+<li>Symbol/equation: <code>G†G = [[1,1],[1,1]] ≠ I, eigenvalues λ ∈ {0, 2}</code></li>
+<li>Input: G = [[1,1],[0,0]] acting on |±⟩</li>
+<li>Transformation: Compute adjoint and product; diagonalize G†G</li>
+<li>Output: G†G ≠ I; λ_max=2 (expansion), λ_min=0 (null direction)</li>
+<li>Invariant/constraint: G|+⟩=|+⟩, G|−⟩=|+⟩ (from D9.1)</li>
+<li>Domain/scale: Finite-dimensional linear algebra</li>
+<li>Source quote: “<strong>Confirmed:</strong> G is non-unitary.”</li>
+</ul>
+<h4>Lindblad master equation with voluntary coupling prefactor</h4>
+<ul>
+<li>Symbol/equation: <code>dρ/dt = −(i/ħ)[Ĥ,ρ] + V(Ψ)·γ_G (L̂_G ρ L̂_G† − ½{L̂_G†L̂_G, ρ})</code></li>
+<li>Input: ρ(t), Ĥ, jump operator L̂_G, coupling function V(Ψ) ∈ [0,1]</li>
+<li>Transformation: Open-system time evolution with rate modulated by agent-chosen V(Ψ)</li>
+<li>Output: Trajectory ρ(t) with grace coupling strength set by V(Ψ)</li>
+<li>Invariant/constraint: Map is CPTP at every t because V(Ψ) modulates a standard Lindblad dissipator</li>
+<li>Domain/scale: Open quantum systems formalism; no numerical scale given</li>
+<li>Source quote: “<strong>Crucial:</strong> V(Psi) is controlled by the agent, not by G. Grace is offered; coupling is chosen.”</li>
+</ul>
+<h4>Stinespring dilation</h4>
+<ul>
+<li>Symbol/equation: <code>𝒢(ρ) = Tr_E[ U(ρ ⊗ |0⟩_E⟨0|) U† ]</code></li>
+<li>Input: ρ on H_moral, environment |0⟩_E (chi-field)</li>
+<li>Transformation: Unitary joint evolution, then partial trace over environment</li>
+<li>Output: Non-unitary 𝒢(ρ) on the soul alone</li>
+<li>Invariant/constraint: Unitarity on H_moral ⊗ H_E (information globally conserved)</li>
+<li>Domain/scale: C* algebra / quantum information theorem; applies formally</li>
+<li>Source quote: “<strong>Interpretation:</strong> Grace is non-unitary on the soul alone but unitary on the soul+chi-field system.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating &#x27;quantum coherence in photosynthesis&#x27; as confirmation of &#x27;grace as spiritual photosynthesis&#x27; — the analogy is heuristic and does not transport the quantum predictions.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> All displayed computations (adjoint, eigenvalues, polar decomposition, Kraus TP check) are legitimate finite-dimensional linear algebra and quantum-channel operations that can be checked directly. Lean/Z3 compilation would only confirm consistency of the written conditionals; it is not evidence of the physical or theological claim, which the note itself concedes.</li>
+</ul>
+<h4>Adjoint product and non-unitarity test</h4>
+<ul>
+<li>Symbol/equation: <code>G†G = [[1,1],[1,1]] ≠ I</code></li>
+<li>Input: G = [[1,1],[0,0]]</li>
+<li>Transformation: Hermitian-conjugate and matrix multiply</li>
+<li>Output: Non-identity Gram matrix</li>
+<li>Invariant/constraint: Basis relation G|+⟩=|+⟩, G|−⟩=|+⟩</li>
+<li>Domain/scale: 2×2 complex matrices</li>
+<li>Source quote: “7. Therefore: G^dagger G != I. QED []”</li>
+</ul>
+<h4>Eigenvalue and polar decomposition</h4>
+<ul>
+<li>Symbol/equation: <code>λ ∈ {0,2}; |Ĝ| = √(G†G) = √2·|v_2⟩⟨v_2|</code></li>
+<li>Input: G†G</li>
+<li>Transformation: Characteristic polynomial det(G†G − λI) = λ(λ−2); square root of PSD matrix</li>
+<li>Output: Singular values {0, √2}; magnitude factor √2</li>
+<li>Invariant/constraint: Polar decomposition A = U|A| exists for any operator</li>
+<li>Domain/scale: Linear algebra / operator theory</li>
+<li>Source quote: “<strong>The magnitude is non-trivial (sqrt(2) != 1), confirming non-unitarity.</strong>”</li>
+</ul>
+<h4>Coupling functional well-definedness</h4>
+<ul>
+<li>Symbol/equation: <code>V[Gψ] = ⟨ψ|G†V̂G|ψ⟩</code></li>
+<li>Input: ψ ∈ H_moral, observable V̂</li>
+<li>Transformation: Push through adjoint: ⟨Gψ|V̂|Gψ⟩ = ⟨ψ|G†V̂G|ψ⟩</li>
+<li>Output: Well-defined real number whenever V[ψ] is</li>
+<li>Invariant/constraint: G†V̂G is a bounded operator if V̂ is bounded</li>
+<li>Domain/scale: Hilbert-space functional</li>
+<li>Source quote: “The coupling structure is preserved through transformation []”</li>
+</ul>
+<h4>Kraus operator sum form</h4>
+<ul>
+<li>Symbol/equation: <code>𝒢(ρ) = Σ_k K_k ρ K_k†</code></li>
+<li>Input: ρ</li>
+<li>Transformation: Conjugation by a Kraus family</li>
+<li>Output: CP map; TP iff Σ K_k†K_k = I</li>
+<li>Invariant/constraint: Σ K_k†K_k = I holds for K_1+K_2 listed</li>
+<li>Domain/scale: Quantum information / operator algebras</li>
+<li>Source quote: “K_1 = |+\rangle\langle+|, \quad K_2 = |+\rangle\langle-|”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Presenting &#x27;Z3_AND_LEAN&#x27; testing as warrant for the physics or theology — the ledger itself says it &#x27;does not certify unstated physical or theological bridges.&#x27;</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>structural_correspondence</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> There is an explicit term-by-term mapping between quantum channels and moral-language vocabulary, but the &#x27;invariant&#x27; (that consent structure is preserved) is asserted, not independently derived in language terms. It is a structural correspondence, not a semantic science.</li>
+</ul>
+<h4>Term re-labeling of linear-algebra vocabulary into moral vocabulary</h4>
+<ul>
+<li>Symbol/equation: <code>H_moral ↔ &#x27;soul&#x27;; |+⟩ ↔ &#x27;aligned&#x27;; |−⟩ ↔ &#x27;unaligned&#x27;; V̂ ↔ &#x27;openness to grace&#x27;</code></li>
+<li>Input: Standard QI terms</li>
+<li>Transformation: One-to-one lexical substitution</li>
+<li>Output: A moral narrative stated in operator notation</li>
+<li>Invariant/constraint: Each QI term maps to exactly one moral term; probability amplitudes map to &#x27;disposition&#x27;</li>
+<li>Domain/scale: Discourse-level term mapping</li>
+<li>Source quote: “where V-hat is the coupling observable (measures openness to grace)”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading &#x27;preserves voluntary coupling&#x27; as a proven semantic fact rather than a defined stipulation, because the words &#x27;voluntary&#x27; and &#x27;coupling&#x27; carry prior meanings not fixed by the math.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The Φ claim is stated as an equation but no computation, system, or specification of causal structure is given. IIT itself is contested empirically; using its symbol does not create a measure. The bridge from Φ to moral orientation depends on the theological premise that grace transforms the soul, which is not a consciousness-science premise.</li>
+</ul>
+<h4>IIT Φ-preservation claim</h4>
+<ul>
+<li>Symbol/equation: <code>Φ(Ĝ|ψ⟩) ≥ Φ(|ψ⟩)</code></li>
+<li>Input: Integrated information of the pre-grace state</li>
+<li>Transformation: Asserted preservation/boost of Φ under G</li>
+<li>Output: Post-grace Φ</li>
+<li>Invariant/constraint: Integration of the &#x27;self&#x27; is preserved</li>
+<li>Domain/scale: Theory-level only; no system, no model, no measurement</li>
+<li>Source quote: “<strong>Grace preserves Phi while changing sigma:</strong>”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Quoting &#x27;Integrated Information Phi measures the irreducibility of a system&#x27;s causal structure. Under grace: Phi is preserved or enhanced&#x27; as if the Φ operator had been applied.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The node touches affect-like phenomena (coercion vs. consent, &#x27;I once was lost&#x27;) but provides no affect model, no scalar reduction, and no psychological instrument. The scalar V(Ψ) is explicitly a decision-coupling fraction, not an emotion variable, so it is not a functional map of emotion. Labeling it a bridge (not a mapping) honors the note&#x27;s own refusal to identify the two.</li>
+</ul>
+<h4>Conversion / consent narrative</h4>
+<ul>
+<li>Symbol/equation: <code>none (V(Ψ) ∈ [0,1] is a decision parameter, not an affect scale)</code></li>
+<li>Input: Agent consent</li>
+<li>Transformation: Voluntary opening to grace</li>
+<li>Output: Sign-flip of moral orientation</li>
+<li>Invariant/constraint: Consent must not be overridden</li>
+<li>Domain/scale: Phenomenological / autobiographical</li>
+<li>Source quote: “<strong>Prediction 1:</strong> Conversion preserves biographical memory”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating &#x27;voluntary coupling&#x27; as equivalent to &#x27;feeling free&#x27; — the note does not make this equation and should not be read as doing so.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The proof and consistency route are genuine formal-logic operations. However, the &#x27;either unitary or destructive&#x27; dilemma is a rhetorical enclosure that omits other non-preserving options (e.g. a CPTP map that weakens but does not destroy consent). It&#x27;s a logic operation to classify, not a theorem of possibility space.</li>
+</ul>
+<h4>Implication and consistency check (Z3/Lean route)</h4>
+<ul>
+<li>Symbol/equation: <code>({A_i}) ⊨ (G†G ≠ I)</code></li>
+<li>Input: Premises: G|+⟩=|+⟩, G|−⟩=|+⟩ from D9.1; definition of adjoint; I</li>
+<li>Transformation: Derive the conditional in a proof calculus</li>
+<li>Output: G†G ≠ I holds over the displayed 2D matrix</li>
+<li>Invariant/constraint: Validity of the derivation under the stated premises</li>
+<li>Domain/scale: Formal derivation; no truth transfer to physical or theological claims</li>
+<li>Source quote: “Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges.”</li>
+</ul>
+<h4>Necessary-condition framing of the boundary</h4>
+<ul>
+<li>Symbol/equation: <code>If P9.2 fails ⟹ unitary-ineffective ∨ destructive-grace</code></li>
+<li>Input: The binary outcome offered (P9.2 true vs. true-and-P9.2-false)</li>
+<li>Transformation: Construct a dilemma to motivate the node</li>
+<li>Output: Disjunction that reinforces P9.2</li>
+<li>Invariant/constraint: Implicit premise: those are the only two alternatives</li>
+<li>Domain/scale: Informal argument logic</li>
+<li>Source quote: “Grace becomes either unitary (ineffective at sign-flip) or destructive (annihilates identity)”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> &#x27;P9.2 is the mathematical protection of human dignity in salvation&#x27; — this is a normative conclusion, not a logical consequence of the operator results.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>Linear algebra (non-unitarity) ↔ moral &#x27;non-coercion&#x27; — a structural analogy, not identity</li>
+<li>Operator-sum form ↔ &#x27;grace as channel&#x27; — standard QI formalism, morally re-labeled</li>
+<li>Lindblad dissipator modulated by V(Ψ) ↔ agent-chosen openness — analogy, since V(Ψ) dynamics unspecified</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>Theological: God as admitted root → &#x27;Grace&#x27; is the Creator&#x27;s free action, not a creaturely field (stated as explicit bridge)</li>
+<li>Quantum-information → soteriology: non-unitary channel ≠ destruction ↔ &#x27;empowers rather than overpowers&#x27; (requires the theological premise)</li>
+<li>Stinespring &#x27;God&#x27;s perspective&#x27; ↔ divine omniscience — philosophical theology premise, not physics</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>G†G ≠ I implies norm expansion not conserving probability; the Lindblad form and the Kraus channel G (via the stated Kraus operators) present different norm behavior and are not reconciled</li>
+<li>𝒢(ρ) = Σ K_k ρ K_k† with K_1+K_2 listed is trace-preserving, so the channel does not carry the λ=2 &#x27;information injection&#x27; signature attributed to G†G</li>
+<li>The &#x27;voluntary&#x27; coupling V(Ψ) is said to be agent-controlled, but nothing forces it to remain in [0,1] under the stated Lindblad dynamics</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>Definition of H_moral (state space, basis, dimension justification)</li>
+<li>Definition of the &#x27;soul&#x27; as a physical or formal subsystem</li>
+<li>Definition and dynamics of V(Ψ) (the voluntary coupling function)</li>
+<li>Definition of the &#x27;chi-field&#x27; environment H_E</li>
+<li>What exactly &#x27;sign&#x27; (σ) is as an observable, and how &#x27;±&#x27; map to moral state</li>
+<li>Meaning of the symbol &#x27;Äœ&#x27; (mistaken encoding of Ĝ) in &#x27;Äœ preserves W&#x27;</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>Reconcile the G†G expansion with the trace-preserving Kraus channel: derive the effective operator-sum for the Lindblad-generated channel and show whether it matches 𝒢</li>
+<li>Formal Lean proof of polar decomposition for the specified G and check that |Ĝ| = √2·|v_2⟩⟨v_2| exactly as stated</li>
+<li>Check the functor axiom: does 𝒢 preserve composition exactly, or only &#x27;up to coupling&#x27;? Make the weaker claim explicit if so</li>
+<li>Empirical check of Prediction 3 (voluntary consent precedes transformation) with a pre-registered operationalization of V(Ψ) and criteria for &#x27;sign-flip&#x27;</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Prove non-unitarity of a moral-state operator without overriding the coupling functional</li>
+<li>Operation badges: FW_EXTENDED, property, ALGEBRAIC_OR_FINITE_MODEL, Z3_AND_LEAN, non-unitary, coupling-preserved</li>
+<li>Warning badges: formalism-not-yet-reconciled, theological-bridge-not-canon, psych-prediction-untested, H_moral-undefined, chi-field-undefined, symbol-encoding-artifact-Äœ</li>
+<li>Boundary: P9.2 establishes that within this framework God is the admitted root and the displayed 2×2 matrix and quantum-channel equations preserve the coupling functional form while breaking unitarity; it does not prove that any physical, neurological, or empirical process implements grace, nor that the theological reading of G is canonically admitted.</li>
+</ul></body></html>

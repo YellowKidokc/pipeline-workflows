@@ -16,12 +16,12 @@ import cocoindex as coco
 from cocoindex.connectors import localfs
 
 from schema import AxiomNode, Edge, EntityNode, PaperNode, TruthPredicateNode
+import bridge_runtime as bridge
 
 DEFAULT_DB = "D:/GitHub/Canonizationv1/theophysics_pipeline.db"
 DEFAULT_AXIOM_JS = (
     "D:/GitHub/Canonizationv1/Canonization-integration-20260904/workbench/axiom-all-nodes.js"
 )
-DEFAULT_OUTPUT_DIR = "D:/GitHub/Canonizationv1/bridge/cocoindex-pipeline/output"
 
 STOP_WORDS = {
     # Recommended base list.
@@ -141,23 +141,10 @@ def extract_entities(text: str) -> list[tuple[str, str]]:
 
 
 @coco.fn(memo=True)
-def load_papers(db_path: str) -> list[PaperNode]:
-    conn = sqlite3.connect(db_path)
-    conn.row_factory = sqlite3.Row
-    cur = conn.cursor()
-    cur.execute(
-        """
-        SELECT
-            paper_id, source_sha256, clean_title, chapter, series, domain,
-            content_type, paper_rating, governing_question, one_sentence_finding,
-            evd_support, evd_counter, evd_balance, truth_predicates_count,
-            semantic_provider, semantic_model, processed_date
-        FROM papers
-        ORDER BY paper_id
-        """
-    )
+def load_papers(data: dict) -> list[PaperNode]:
+    rows = data["tables"]["papers"]
     papers: list[PaperNode] = []
-    for row in cur.fetchall():
+    for row in rows:
         papers.append(
             PaperNode(
                 id=row["paper_id"],
@@ -179,28 +166,17 @@ def load_papers(db_path: str) -> list[PaperNode]:
                 processed_date=row["processed_date"] or "",
             )
         )
-    conn.close()
     return papers
 
 
 @coco.fn(memo=True)
-def load_truth_predicates(db_path: str) -> list[TruthPredicateNode]:
-    conn = sqlite3.connect(db_path)
-    conn.row_factory = sqlite3.Row
-    cur = conn.cursor()
-    cur.execute(
-        """
-        SELECT
-            id, paper_id, predicate_num, predicate_text, modality, warrant, formal_notation
-        FROM truth_predicates
-        ORDER BY paper_id, predicate_num
-        """
-    )
+def load_truth_predicates(data: dict) -> list[TruthPredicateNode]:
+    rows = data["tables"]["truth_predicates"]
     predicates: list[TruthPredicateNode] = []
-    for row in cur.fetchall():
+    for row in rows:
         predicates.append(
             TruthPredicateNode(
-                id=f"{row['paper_id']}/{row['predicate_num']}",
+                id=f"predicate:{row['id']}",
                 paper_id=row["paper_id"],
                 predicate_num=row["predicate_num"],
                 predicate_text=row["predicate_text"] or "",
@@ -209,21 +185,18 @@ def load_truth_predicates(db_path: str) -> list[TruthPredicateNode]:
                 formal_notation=row["formal_notation"] if row["formal_notation"] is not None else "",
             )
         )
-    conn.close()
     return predicates
 
 
 @coco.fn(memo=True)
-def load_axiom_nodes(js_path: str) -> list[AxiomNode]:
-    with open(js_path, encoding="utf-8") as f:
-        text = f.read()
+def load_axiom_nodes(text: str) -> list[AxiomNode]:
     match = re.search(
         r"window\.ALL_CANONICAL_AXIOM_NODES\s*=\s*(\[.*?\]);",
         text,
         re.DOTALL,
     )
     if not match:
-        raise ValueError(f"Could not find ALL_CANONICAL_AXIOM_NODES array in {js_path}")
+        raise ValueError("Could not find ALL_CANONICAL_AXIOM_NODES array")
     raw_nodes = json.loads(match.group(1))
     axioms: list[AxiomNode] = []
     for node in raw_nodes:
@@ -303,44 +276,44 @@ def build_graph(
 
 @coco.lifespan
 def theophysics_lifespan(builder: coco.EnvironmentBuilder) -> Iterator[None]:
-    """Keep CocoIndex engine state inside the pipeline directory."""
-    builder.settings.db_path = pathlib.Path(__file__).parent / "cocoindex.db"
+    builder.settings.db_path = bridge.owned_home() / "state"
     yield
 
 
 @coco.fn
 def app_main() -> None:
-    db_path = os.environ.get("THEOPHYSICS_DB", DEFAULT_DB)
-    axiom_js_path = os.environ.get("AXIOM_NODES_JS", DEFAULT_AXIOM_JS)
-    output_dir = pathlib.Path(
-        os.environ.get("OUTPUT_DIR", DEFAULT_OUTPUT_DIR)
-    )
+    owned = bridge.owned_home()
+    legacy = bridge.snapshot(os.environ.get("THEOPHYSICS_DB", DEFAULT_DB), ["papers", "truth_predicates"])
+    registry_data = bridge.snapshot(os.environ.get("REGISTRY_DB", str(bridge.OS_ROOT/"_data/registry.sqlite")), ["files","works","versions","series","nabla"])
+    axiom_path = pathlib.Path(os.environ.get("AXIOM_NODES_JS", DEFAULT_AXIOM_JS)).resolve(strict=True)
+    axiom_text = axiom_path.read_text(encoding="utf-8")
+    papers = load_papers(legacy)
+    predicates = load_truth_predicates(legacy)
+    axioms = load_axiom_nodes(axiom_text)
+    legacy_nodes, legacy_edges = build_graph(papers, predicates, axioms)
+    legacy_nodes, legacy_edges = bridge.namespace_legacy(legacy_nodes, legacy_edges, legacy["source"], str(axiom_path))
+    bridge.verify_sources(registry_data)
+    registry_nodes, registry_edges = bridge.project_registry(registry_data)
+    nodes = sorted(legacy_nodes+registry_nodes, key=lambda n:n["id"])
+    links = bridge.exact_links(nodes)
+    edges = sorted(legacy_edges+registry_edges+links,key=bridge.encode)
+    validation = bridge.validate(nodes,edges)
+    manifest = {"schema":bridge.SCHEMA,"hub":bridge.HUB,"legacy_snapshot":legacy["fingerprint"],
+                "registry_snapshot":registry_data["fingerprint"],"axiom_fingerprint":bridge.fingerprint(axiom_text),
+                "source_registry":registry_data["source"],"exact_source_links":len(links),
+                "unlinked_pilot_sources":sum(n["type"]=="FileInstance" and not any(e["from_id"]==n["id"] for e in links) for n in registry_nodes),
+                "cocoindex_version":"1.0.26","validation":validation}
+    preview = "# Coco registry pilot\n\nCandidate graph only; no source writes or admissions.\n\n"+"\n".join(f"- {k}: {v}" for k,v in validation.items())+f"\n- Exact source links: {len(links)}\n- Unlinked pilot sources: {manifest['unlinked_pilot_sources']}\n"
+    for name, value in {"nodes.json":nodes,"edges.json":edges,"manifest.json":manifest,"validation.json":validation}.items():
+        localfs.declare_file(owned/"output"/name,bridge.encode(value),create_parent_dirs=True)
+    localfs.declare_file(owned/"output/PREVIEW.md",preview,create_parent_dirs=True)
 
-    papers = load_papers(db_path)
-    predicates = load_truth_predicates(db_path)
-    axioms = load_axiom_nodes(axiom_js_path)
 
-    nodes, edges = build_graph(papers, predicates, axioms)
-
-    output_dir.mkdir(parents=True, exist_ok=True)
-    localfs.declare_file(
-        output_dir / "nodes.json",
-        json.dumps(nodes, ensure_ascii=False, indent=2),
-        create_parent_dirs=True,
-    )
-    localfs.declare_file(
-        output_dir / "edges.json",
-        json.dumps(edges, ensure_ascii=False, indent=2),
-        create_parent_dirs=True,
-    )
-
-
-app = coco.App(
-    coco.AppConfig(name="TheophysicsBridgePhase1"),
-    app_main,
-)
-
+app = coco.App(coco.AppConfig(name="TheophysicsRegistryBridgeV1"),app_main)
 
 if __name__ == "__main__":
+    import importlib.metadata
+    if importlib.metadata.version("cocoindex") != "1.0.26":
+        raise RuntimeError("This bridge is pinned to CocoIndex 1.0.26")
     with coco.runtime():
         app.update_blocking(report_to_stdout=True)

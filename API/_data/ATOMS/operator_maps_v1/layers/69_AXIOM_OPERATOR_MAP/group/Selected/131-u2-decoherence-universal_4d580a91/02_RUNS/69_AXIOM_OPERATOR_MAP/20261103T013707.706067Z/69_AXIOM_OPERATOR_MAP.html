@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: U2 — Decoherence Universal</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: U2</h1>
+<p>&gt; Source <code>131_U2_Decoherence_Universal.md</code> · SHA-256 <code>4d580a914e6118c87cfe2fcdd2f69c6e1db8da8ca888c02a1922ff0d460414ba</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>U2 asserts that decoherence is the universal process of coherence loss and is the &#x27;physical basis of the Fall.&#x27; The note bundles a genuine, well-developed quantum-decoherence formalism (reduced density matrices, einselection, Lindblad dynamics, decoherence times) with a theological identification asserted verbally (&#x27;Decoherence = universal entropy = physical Fall&#x27;) rather than derived. Mathematics and physics support the decoherence formalism natively; the Fall mapping is an interpretive/theological bridge, not a physical result.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> These are textbook open-quantum-systems operations (partial trace, Lindblad/Fermi rates, einselection) with state space, allowed transformations, observables, constraints, and testable scalings explicitly given. This is native physics for the decoherence formalism itself.</li>
+</ul>
+<h4>Partial trace / rank reduction of total system to subsystem</h4>
+<ul>
+<li>Symbol/equation: <code>\rho_S(t) = \text{Tr}_E[U(t)(\rho_S \otimes \rho_E)U^\dagger(t)]</code></li>
+<li>Input: product state \rho_S \otimes \rho_E on Hilbert space S tensor E</li>
+<li>Transformation: unitary evolution of the composite followed by tracing out the environment</li>
+<li>Output: reduced density matrix \rho_S(t), generally mixed</li>
+<li>Invariant/constraint: total state remains pure and unitarily evolved; trace preserved = 1; CPTP</li>
+<li>Domain/scale: open quantum systems; from electrons (10^-30 kg) to macroscopic bodies; timescales 10^-12 s to 10^-39 s per the note&#x27;s table</li>
+<li>Source quote: “$$\rho_S(t) = \text{Tr}_E\left[U(t)(\rho_S \otimes \rho_E)U^\dagger(t)\right]$$”</li>
+</ul>
+<h4>Off-diagonal coherence decay (dephasing)</h4>
+<ul>
+<li>Symbol/equation: <code>\frac{d\rho_{ij}}{dt} = -\Gamma_{ij}\rho_{ij} \quad (i \neq j)</code></li>
+<li>Input: density matrix with nonzero coherences</li>
+<li>Transformation: exponential damping of off-diagonal terms at rate Gamma_ij</li>
+<li>Output: diagonal-dominant (decohered) density matrix</li>
+<li>Invariant/constraint: diagonal populations (p_i) preserved under pure dephasing</li>
+<li>Domain/scale: dephasing channels; system-environment coupling strength sets Gamma</li>
+<li>Source quote: “$$\frac{d\rho_{ij}}{dt} = -\Gamma_{ij}\rho_{ij} \quad (i \neq j)$$”</li>
+</ul>
+<h4>Einselection / pointer-basis selection</h4>
+<ul>
+<li>Symbol/equation: <code>[H_{int}, \sum_i p_i |i\rangle\langle i|] = 0</code></li>
+<li>Input: interaction Hamiltonian H_int = sum_alpha S_alpha tensor E_alpha</li>
+<li>Transformation: selects system states commuting with the interaction (robust pointer states)</li>
+<li>Output: preferred (pointer) basis in which coherence decays fastest</li>
+<li>Invariant/constraint: commutator with diagonal projector = 0</li>
+<li>Domain/scale: open systems; classicality emergence</li>
+<li>Source quote: “$$[H_{int}, \sum_i p_i |i\rangle\langle i|] = 0$$”</li>
+</ul>
+<h4>Decoherence rate from Fermi&#x27;s Golden Rule</h4>
+<ul>
+<li>Symbol/equation: <code>\Gamma = \frac{2\pi}{\hbar}|\langle f|H_{int}|i\rangle|^2 \rho(E_f)</code></li>
+<li>Input: interaction matrix element and density of final environmental states</li>
+<li>Transformation: computes transition rate; thermal Gamma proportional to k_B T</li>
+<li>Output: environment-dependent decoherence rate</li>
+<li>Invariant/constraint: weak-coupling / perturbative regime</li>
+<li>Domain/scale: open quantum systems at finite temperature</li>
+<li>Source quote: “$$\Gamma = \frac{2\pi}{\hbar}|\langle f|H_{int}|i\rangle|^2 \rho(E_f)$$”</li>
+</ul>
+<h4>Decoherence time scaling</h4>
+<ul>
+<li>Symbol/equation: <code>\tau_D \sim \frac{\hbar^2}{mk_BT\Delta x^2}</code></li>
+<li>Input: mass m, temperature T, position uncertainty Delta x</li>
+<li>Transformation: estimates superposition lifetime against environmental scattering</li>
+<li>Output: decoherence timescale tau_D</li>
+<li>Invariant/constraint: thermal scattering-dominated regime</li>
+<li>Domain/scale: from electron to &#x27;cat&#x27; scales per the note&#x27;s table</li>
+<li>Source quote: “$$\tau_D \sim \frac{\hbar^2}{mk_BT\Delta x^2}$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> That any of this physical formalism establishes the Fall, or that &#x27;universal entropy = physical Fall&#x27; is a physical equation rather than a verbal identification.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The math is valid and internally coherent as a formal model (CPTP semigroups, consistent histories). But the note&#x27;s &#x27;Theorem: Decoherence is Universal&#x27; as stated (dimension of environment &gt; system implies diagonalization as t to infinity) is not a rigorous theorem in general: it requires ergodicity/bath assumptions and positivity of decay rates. It is a formal model, not established physics in all cases. Hence formal_analogue, not native_operation.</li>
+</ul>
+<h4>Decoherence functional (consistent histories)</h4>
+<ul>
+<li>Symbol/equation: <code>D[\alpha, \beta] = \text{Tr}[C_\alpha \rho C_\beta^\dagger] \approx 0 \;(\alpha \neq \beta)</code></li>
+<li>Input: initial density matrix rho and coarse-graining projectors C_alpha</li>
+<li>Transformation: evaluates pairwise interference between histories</li>
+<li>Output: approximately zero off-diagonal interference terms</li>
+<li>Invariant/constraint: positivity / decoherence condition D[alpha,beta] approx 0</li>
+<li>Domain/scale: consistent-histories quantum mechanics</li>
+<li>Source quote: “$$D[\alpha, \beta] = \text{Tr}\left[C_\alpha \rho C_\beta^\dagger\right]$$”</li>
+</ul>
+<h4>CPTP semigroup / Lindbladian generator</h4>
+<ul>
+<li>Symbol/equation: <code>\mathcal{D}_{t_1} \circ \mathcal{D}_{t_2} = \mathcal{D}_{t_1 + t_2};\; \mathcal{D}_t = e^{\mathcal{L}t}</code></li>
+<li>Input: density matrix rho</li>
+<li>Transformation: one-parameter CPTP semigroup generated by Lindbladian L</li>
+<li>Output: time-evolved density matrix, limit to rho_diag</li>
+<li>Invariant/constraint: CPTP for all t &gt;= 0; D_0 = identity</li>
+<li>Domain/scale: open-system dynamics</li>
+<li>Source quote: “$$\mathcal{D}_{t_1} \circ \mathcal{D}_{t_2} = \mathcal{D}_{t_1 + t_2}$$”</li>
+</ul>
+<h4>Diagonalization as asymptotic limit</h4>
+<ul>
+<li>Symbol/equation: <code>\lim_{t\to\infty}\mathcal{D}_t(\rho) = \rho_{diag}</code></li>
+<li>Input: arbitrary rho</li>
+<li>Transformation: asymptotic projection onto pointer-basis diagonal</li>
+<li>Output: diagonal (classical) state</li>
+<li>Invariant/constraint: population (diagonal) preservation</li>
+<li>Domain/scale: asymptotic t to infinity</li>
+<li>Source quote: “$$\lim_{t\to\infty}\mathcal{D}_t(\rho) = \rho_{diag}$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Presenting &#x27;Theorem: Decoherence is Universal&#x27; as proven universality, and &#x27;G is the grace functor&#x27; as a mathematical object, when neither is fully specified here.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>structural_correspondence</code></li>
+<li><strong>Confidence:</strong> medium</li>
+<li><strong>Reason:</strong> The &#x27;=&#x27; signs function as an identification claim, not a term-by-term mapping with a named invariant. The Fall table (Eden/coupling/decoherence/mixed state/error correction) is a structured analogy, not a semantics-preserving translation. So a structural correspondence in the sense of textual alignment, but no linguistic operation is defined.</li>
+</ul>
+<h4>Metaphorical equation &#x27;=&#x27; between physics and theology</h4>
+<ul>
+<li>Symbol/equation: <code>Decoherence = universal entropy = physical Fall</code></li>
+<li>Input: physical term (decoherence)</li>
+<li>Transformation: identity assertion by &#x27;=&#x27; without defined mapping</li>
+<li>Output: theological term (&#x27;physical Fall&#x27;)</li>
+<li>Invariant/constraint: NONE stated; the &#x27;=&#x27; is undefined and entropy is not defined in the node</li>
+<li>Domain/scale: rhetorical/theological register</li>
+<li>Source quote: “Decoherence = universal entropy = physical Fall”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading &#x27;=&#x27; as ontological identity rather than a labeled analogy.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> No consciousness mechanism (no neural, cognitive, or phenomenal mapping). The note itself labels this a &#x27;metaphysical/theological door,&#x27; an interpretive bridge requiring a prior theological premise.</li>
+</ul>
+<h4>Human-register reading of coherence loss</h4>
+<ul>
+<li>Symbol/equation: ``</li>
+<li>Input: human experience of maintaining order/intelligibility</li>
+<li>Transformation: analogical: loss of coherence read as loss of integrity</li>
+<li>Output: theological reading of the Fall</li>
+<li>Invariant/constraint: NONE; no cognitive or neural mechanism given</li>
+<li>Domain/scale: metaphysical/theological</li>
+<li>Source quote: “In human experience, this reflects how order, intelligibility, and consistency are maintained in thought and observation.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating &#x27;coherence loss&#x27; in thought as physically the same process as quantum decoherence.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The node contains no emotion operation, no affect dynamics, no subject model. The words &#x27;temptation&#x27; and &#x27;serpent&#x27; appear only in an analogy table about the Fall. Per rules, no operation is manufactured.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading &#x27;temptation (serpent)&#x27; in the table as an emotional mechanism.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The logical structure is a conditional implication with a proof sketch; it is consistent if premises hold, but the note&#x27;s own screening says &#x27;A theorem prover cannot establish the empirical premise from prose.&#x27; Logic here checks consistency, does not establish truth.</li>
+</ul>
+<h4>Implication from premise to conclusion in the universality proof</h4>
+<ul>
+<li>Symbol/equation: <code>dim(H_E) &gt; dim(H_S) =&gt; rho_S -&gt; rho_diag</code></li>
+<li>Input: premise that environment is larger than system</li>
+<li>Transformation: invokes &#x27;random environment states are typically orthogonal&#x27;</li>
+<li>Output: claim of diagonalization</li>
+<li>Invariant/constraint: conditional on unstated bath assumptions</li>
+<li>Domain/scale: proof sketch, not Lean/Z3-verified theorem</li>
+<li>Source quote: “This follows from the large dimension of \mathcal{H}_E: random environment states are typically orthogonal”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating a proof sketch as a proven physical theorem about all environments.</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>Physics equations (partial trace, dephasing rate) map directly onto mathematics (CPTP semigroup); this is a genuine native correspondence.</li>
+<li>The consistent-history decoherence functional is mathematics native to the physics of open systems.</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>Physics decoherence to theology of Fall (temptation/coherence loss/mixed state) requires a bridge premise: &#x27;moral disorder has the same structure as entropy increase.&#x27;</li>
+<li>&#x27;Quantum error correction = Grace&#x27; is an analogy proposed by the note, not an identity.</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>&#x27;Decoherence = universal entropy&#x27; conflicts with the standard picture that decoherence is entropy-increasing but not itself entropy; the two are related, not identical.</li>
+<li>&#x27;Theorem: Decoherence is Universal&#x27; as stated is stronger than what the physics establishes (requires bath/ergodicity conditions).</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>&#x27;universal entropy&#x27; is never defined operationally.</li>
+<li>&#x27;physical Fall&#x27; is never defined as a physical state or observable.</li>
+<li>&#x27;grace functor G&#x27; is asserted without a definition of its objects or morphisms.</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>Check the universality theorem under non-Markovian and structured baths: does rho_S always diagonalize?</li>
+<li>Operationalize &#x27;entropy&#x27; and &#x27;decoherence&#x27; separately to test the identification &#x27;Decoherence = universal entropy&#x27;.</li>
+<li>Define the grace functor precisely and check whether it reverses the decoherence morphism.</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Reduced-density-matrix decoherence (partial trace plus off-diagonal decay) with an unproven identification of decoherence with the Fall.</li>
+<li>Operation badges: native_physics, formal_analogue_math, interpretive_theological_bridge</li>
+<li>Warning badges: identity-by-equation, universality-overclaim, undefined-entities: universal-entropy, physical-Fall, grace-functor</li>
+<li>Boundary: The physics of decoherence is native and testable; the claim that it is the &#x27;physical basis of the Fall&#x27; is an interpretive theological bridge, not a physical result, and the &#x27;=&#x27; signs assert identity without a defined mapping.</li>
+</ul></body></html>

@@ -1,0 +1,488 @@
+{
+  "goal_id": "API-69.1",
+  "task": "axiom_operator_map",
+  "ok": true,
+  "error": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "tokens": 13248,
+  "reply": {
+    "node_id": "T19.1",
+    "node_title": "Laws Derive From Chi",
+    "node_kind": "theorem",
+    "summary": "A framework theorem asserting that all Ten Laws are Euler-Lagrange equations of a single chi-field Master Lagrangian and are further organized as a five-pair involution (1↔8, 2↔9, 3↔10, 4↔7, 5↔6) claimed to be unique. The node contains multiple mutually-uncoordinated formal frameworks (variational, category-theoretic, information-theoretic, Lie-algebraic, homological, spectral, supersymmetric) presented as confirmations of the same claim. Nothing in the node instantiates the chi-field empirically; all mathematics is classification-worthy, not evidence.",
+    "lenses": {
+      "physics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Stationary-action / Euler-Lagrange derivation",
+            "symbol_or_equation": "δS[χ] = 0 ⟹ L_χ = χ(t)(d/dt Σ_i X_i)^2 − Sχ(t)",
+            "input": "Chi-field configuration and a Master Lagrangian density L_master",
+            "transformation": "Take functional variation of the action with respect to χ, set to zero, rearrange into an Euler–Lagrange equation",
+            "output": "An equation of motion claimed to equal Law I (LLC)",
+            "invariant_or_constraint": "Stationarity of the action under smooth variations vanishing on the boundary",
+            "boundary_conditions": [
+              "regularity of χ (smoothness, boundary terms)",
+              "typed domains for χ's ten arguments",
+              "specification of the source terms omitted as '(source terms)'"
+            ],
+            "domain_and_scale": "Framework-internal; no coordinate scale, unit, or measurement scale is given",
+            "source_quote": "All Ten Laws derive from the χ-field Master Equation via variational principles."
+          },
+          {
+            "name": "Noether current for conservation (attributed to Law V)",
+            "symbol_or_equation": "∂_μχ = εη ⟹ J^μ: ∂_μ J^μ = 0",
+            "input": "A continuous symmetry of the chi-field Lagrangian",
+            "transformation": "Apply Noether's theorem to obtain a conserved current",
+            "output": "Conservation law J^μ",
+            "invariant_or_constraint": "∂_μ J^μ = 0",
+            "boundary_conditions": [
+              "explicit statement of the symmetry group is absent",
+              "the symbol εη is undefined in the note"
+            ],
+            "domain_and_scale": "Framework-internal; no field-identities or units supplied",
+            "source_quote": "**Law V (Conservation):** Noether's theorem applied to chi-field:"
+          },
+          {
+            "name": "Z₂ gauge sign structure (attributed to Law VIII)",
+            "symbol_or_equation": "L(σχ) = L(χ) ⟹ σ ∈ {+1, −1}",
+            "input": "Chi-field and a sign operator σ",
+            "transformation": "Require Lagrangian invariance under sign flip",
+            "output": "Discrete sign sector σ = ±1",
+            "invariant_or_constraint": "Lagrangian invariance under σ",
+            "boundary_conditions": [
+              "no identification of a physical gauge field carrying this Z₂",
+              "no coupling to observed matter stated"
+            ],
+            "domain_and_scale": "Framework-internal",
+            "source_quote": "**Law VIII (Sign Algebra):** From Z₂ gauge structure:"
+          }
+        ],
+        "why_this_status": "The variational, Noether, and Z₂ constructions are legitimate mathematical physics procedures applied to a field χ that is nowhere given states, units, observables, empirical constraints, or a measurement protocol. The node's own screening note demands 'typed domains, regularity assumptions, and a distinction between model definition and physical truth'; the note supplies these programmatically, not substantively. Hence formal analogue, not native physics.",
+        "what_would_verify_it": [
+          "A concrete χ-field state space with units and a specified observable for at least one law",
+          "An independent empirical prediction (e.g. a measurable correction to a standard conservation law) that is falsifiable",
+          "A demonstration that the Lagrangian yields the standard-model/GR equations in a stated limit with matching parameters",
+          "Removal of the '(source terms)' placeholder in step 3 of the Law I proof"
+        ],
+        "nearest_overclaim": "That deriving an Euler-Lagrange equation from a named Lagrangian constitutes derivation of a physical law."
+      },
+      "mathematics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "high",
+        "operations": [
+          {
+            "name": "Variational / Euler-Lagrange operator",
+            "symbol_or_equation": "𝒱[χ; λ_i] = 0 with Lagrange multiplier λ_i enforcing constraint C_i",
+            "input": "Chi-field configuration and constraint C_i",
+            "transformation": "Constrained variation with multiplier",
+            "output": "Law L_i",
+            "invariant_or_constraint": "Constraint C_i satisfied at the stationary point",
+            "boundary_conditions": [
+              "'for appropriate Lagrange multiplier' — not stated how λ_i is determined",
+              "constraints C_i are named but not enumerated in the node"
+            ],
+            "domain_and_scale": "Formal; internally defined",
+            "source_quote": "**Theorem (Law Derivation):** Each Law $L_i$ is equivalent to:\n$$\\mathcal{V}[\\chi; \\lambda_i] = 0$$"
+          },
+          {
+            "name": "Involution functor on a category of laws",
+            "symbol_or_equation": "𝒫: Law → Law, 𝒫² = Id_Law with 𝒫(L_1)=L_8, 𝒫(L_8)=L_1, etc.",
+            "input": "Object set {L_1,...,L_10} with derivation morphisms",
+            "transformation": "Apply 𝒫; verify 2-cycle structure",
+            "output": "A Z₂ action on the law set",
+            "invariant_or_constraint": "𝒫² = Id",
+            "boundary_conditions": [
+              "functoriality on morphisms is asserted, not proven",
+              "consistency of pairing with the derivation relation is assumed"
+            ],
+            "domain_and_scale": "Formal",
+            "source_quote": "**Theorem:** The pairing structure defines an involution functor:\n$$\\mathcal{P}: \\mathbf{Law} \\to \\mathbf{Law}$$"
+          },
+          {
+            "name": "Maximum-entropy derivation under moment constraints",
+            "symbol_or_equation": "I = −Σ p_i log p_i subject to ⟨E⟩=E_0, ⟨S⟩≤S_max, C=1; 10 multipliers ⟹ 10 laws",
+            "input": "Probability distribution over configurations and constraint functionals",
+            "transformation": "Lagrange-multiplier maximization of entropy",
+            "output": "Claimed bijection between constraints and laws",
+            "invariant_or_constraint": "Constraint satisfaction at the maximum",
+            "boundary_conditions": [
+              "the step 'each constraint = one law' is asserted, not derived",
+              "the constraints given (⟨E⟩, ⟨S⟩, C=1) number three, not ten; nine more are not listed"
+            ],
+            "domain_and_scale": "Formal",
+            "source_quote": "**Theorem:** The Ten Laws maximize information entropy subject to chi-field constraints."
+          },
+          {
+            "name": "Lie algebra of law generators under Poisson bracket",
+            "symbol_or_equation": "{L_i, L_j} = C_ij^k L_k ; {L_5,L_6}=0 ; {L_1,L_8}=L_1+L_8 ; {L_3,L_10} ∝ L_7",
+            "input": "Ten generators L_i with a bracket",
+            "transformation": "Bracket algebra closure computation",
+            "output": "Structure constants C_ij^k",
+            "invariant_or_constraint": "Jacobi identity (asserted, not checked)",
+            "boundary_conditions": [
+              "{L_1,L_8}=L_1+L_8 is not antisymmetric in L_i,L_j and so is inconsistent with a Poisson bracket unless the bracket is redefined",
+              "the {L_5,L_6}=0 statement mislabels a bracket as commutativity of operations"
+            ],
+            "domain_and_scale": "Formal; the bracket's phase space is undefined",
+            "source_quote": "The laws generate a Lie algebra under Poisson bracket:\n$$\\{L_i, L_j\\} = C_{ij}^k L_k$$"
+          },
+          {
+            "name": "Chain complex with exact homology",
+            "symbol_or_equation": "0 → L_1 →…→ L_10 → 0, H_k = ker(d_k)/im(d_{k−1}) = 0",
+            "input": "Derivation maps d_i between laws",
+            "transformation": "Compute kernels and images",
+            "output": "Claimed exactness H_k = 0",
+            "invariant_or_constraint": "Exactness",
+            "boundary_conditions": [
+              "the maps d_i are never defined; without them the complex is not a complex",
+              "exactness of a length-10 chain requires each L_i to be an abelian group/vector space, which is not established"
+            ],
+            "domain_and_scale": "Formal",
+            "source_quote": "**Theorem:** $H_k = 0$ for all $k$ (the complex is exact)."
+          },
+          {
+            "name": "Uniqueness argument for the pairing",
+            "symbol_or_equation": "{1↔8, 2↔9, 3↔10, 4↔7, 5↔6} is unique",
+            "input": "Set of ten laws with informal duality labels",
+            "transformation": "Enumeration by 'structural duality'",
+            "output": "Claim of uniqueness",
+            "invariant_or_constraint": "None named — no invariant is stated that the pairing must preserve",
+            "boundary_conditions": [
+              "uniqueness depends on unstated dualities ('continuous ↔ discrete', 'Noether duality', 'relational structure')",
+              "no proof that alternative pairings violate any stated invariant"
+            ],
+            "domain_and_scale": "Formal",
+            "source_quote": "**Theorem:** The pairing 1↔8, 2↔9, 3↔10, 4↔7, 5↔6 is unique."
+          },
+          {
+            "name": "Spectral analysis / operator sum",
+            "symbol_or_equation": "L̂ = Σ λ_i L̂_i ; spec(L̂) = {E_1,…,E_10} ; E_1+E_8 = E_total ; E_5 = −E_6",
+            "input": "Operators L̂_i",
+            "transformation": "Superposition with coefficients and diagonalization",
+            "output": "Spectrum",
+            "invariant_or_constraint": "Eigenvalue relations of paired laws",
+            "boundary_conditions": [
+              "operators L̂_i are undefined; no Hilbert space is specified",
+              "E_5 = −E_6 asserts positivity violation for one eigenvalue, which is not discussed"
+            ],
+            "domain_and_scale": "Formal",
+            "source_quote": "$$\\text{spec}(\\hat{L}) = \\{E_1, ..., E_{10}\\}$$"
+          }
+        ],
+        "why_this_status": "The mathematical moves (Euler–Lagrange, adjoint involution, maximum-entropy with multipliers, Poisson-bracket Lie algebra, chain complex, spectral decomposition) are all recognizable. Several are internally flawed as written — the bracket {L_1,L_8}=L_1+L_8 is not antisymmetric; the homological complex has no maps; the entropy derivation lists three constraints, not ten; the pairing uniqueness is asserted, not proven; the pairing formula 𝒫(Law_n)=Law_{11−n mod 5 + ⌊n/5⌋·5} does not reproduce the stated pairs. These are claims to classify and audit, not established results. Mathematics is the strongest lens, but at grade 'formal_analogue with defects', not 'proven'.",
+        "what_would_verify_it": [
+          "Provide the maps d_i and show the complex is exact in a real category",
+          "Prove the involution functor is functorial on morphisms, not just objects",
+          "Produce the missing seven constraints in the entropy argument",
+          "Reconcile the involution formula with the listed pairs",
+          "State the invariant preserved by the pairing and prove no alternative pairing preserves it"
+        ],
+        "nearest_overclaim": "That consistency of a symbol-manipulation passes as uniqueness proof or as derivation of a physical law."
+      },
+      "language": {
+        "mapping_status": "structural_correspondence",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Category-theoretic relabeling of derivation claims",
+            "symbol_or_equation": "Objects: Laws; Morphisms: 'Derivation relations'",
+            "input": "The set of Ten Laws and their stated cross-relations",
+            "transformation": "Rename them as objects and morphisms",
+            "output": "A category-styled description of the same relation",
+            "invariant_or_constraint": "None independently fixed — the mapping is stipulated",
+            "boundary_conditions": [
+              "'Derivation relations' is not defined as a morphism",
+              "composition is never checked"
+            ],
+            "domain_and_scale": "Framework text",
+            "source_quote": "**Definition:** Let $\\mathbf{Law}$ be the category of theophysical laws."
+          },
+          {
+            "name": "Pairing gloss as 'Structural Duality' table",
+            "symbol_or_equation": "Continuous ↔ Discrete, Internal ↔ External, Coupling ↔ Closure, Symmetry ↔ Measurement, Time-reversal ↔ Arrow",
+            "input": "Five label pairs",
+            "transformation": "Assert each label pair names a structural duality",
+            "output": "Pairing table",
+            "invariant_or_constraint": "None stated",
+            "boundary_conditions": [
+              "the 'dualities' are natural-language pairs, not formal dualities (contrast: Stone/Verdier duality)"
+            ],
+            "domain_and_scale": "Framework text",
+            "source_quote": "| 5↔6 | Conservation | Entropy | Time-reversal ↔ Arrow |"
+          }
+        ],
+        "why_this_status": "The lens of 'language' here is only the borrowed vocabulary — 'functor', 'involution', 'Noether duality', 'supersymmetric superpartner' — being imported into a theological/metaphysical frame without an explicit term-by-term mapping preserving an invariant. The pairing table is a term-correspondence table, but no invariant is named that the correspondence preserves.",
+        "what_would_verify_it": [
+          "An explicit list of terms on each side with an invariant preserved (e.g. a conserved quantity, a symmetry group)",
+          "A demonstration that the mapping is bijective and composes"
+        ],
+        "nearest_overclaim": "That importing category-theoretic or supersymmetry vocabulary confers the structure those words normally carry."
+      },
+      "consciousness": {
+        "mapping_status": "interpretive_bridge",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Observer coupling as 'measurement term'",
+            "symbol_or_equation": "Kχ†χ ≠ 0 ⟹ observer required",
+            "input": "A chi-field and a coupling constant K",
+            "transformation": "Require nonzero field density for observation to be possible",
+            "output": "Claim that observation is required by the model",
+            "invariant_or_constraint": "Kχ†χ ≠ 0",
+            "boundary_conditions": [
+              "'observer' is never defined as a physical or cognitive agent",
+              "no connection to any theory of consciousness is supplied"
+            ],
+            "domain_and_scale": "Framework text; no scale or subject"
+          },
+          {
+            "name": "Faith as observer–field coupling strength",
+            "symbol_or_equation": "L_coupling = F · ψ̄χψ",
+            "input": "An observer variable F, a fermion ψ, and χ",
+            "transformation": "Multiply a Yukawa-style vertex by F",
+            "output": "Coupling strength",
+            "invariant_or_constraint": "None — F is unconstrained",
+            "boundary_conditions": [
+              "F is not a measurable; no operationalization of faith is given"
+            ],
+            "domain_and_scale": "Framework text"
+          }
+        ],
+        "why_this_status": "The node uses the word 'observer' and folds 'faith' into a coupling constant, but supplies no theory of consciousness, no subject, no experience, no report, no first-person data. Calling this 'consciousness' would reduce a person to a coupling constant. The claim functions as an interpretive bridge: it requires the philosophical premise that observation is a chi-field interaction, which is not established here.",
+        "what_would_verify_it": [
+          "Operationalization of F as an empirically-measurable quantity",
+          "A test distinguishing faith-as-coupling from ordinary quantum measurement theory"
+        ],
+        "nearest_overclaim": "That an equation containing the word 'observer' therefore describes consciousness."
+      },
+      "emotion": {
+        "mapping_status": "no_mapping",
+        "confidence": "high",
+        "operations": [],
+        "why_this_status": "The node contains no treatment of affect, valence, feeling, emotional state, or subjective quality. Terms such as 'coherence', 'grace', 'faith', and 'trinity' are not operations on emotion; reading them as such would reduce persons to scalars.",
+        "what_would_verify_it": [],
+        "nearest_overclaim": "Reading 'grace' or 'faith' as emotional operators when they are here field-theoretic placeholders."
+      },
+      "logic": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Conditional implication / derivation claim",
+            "symbol_or_equation": "D2.1 ∧ E19.1 ⊨ T19.1",
+            "input": "Upstream axioms D2.1 and E19.1",
+            "transformation": "Implication claim, mechanically checkable in Lean under the listed premises",
+            "output": "Law_i = E-L equation of L_master",
+            "invariant_or_constraint": "Consistency of the encoded conditional under specified premises",
+            "boundary_conditions": [
+              "Lean/Z3 compilation certifies the conditional's consistency, not the physical or theological truth of the premises",
+              "the derivation list below (Law I — Law X) is informal prose, not the Lean specification"
+            ],
+            "domain_and_scale": "Formal",
+            "source_quote": "Route: `LEAN_SPECIFICATION` under `ADVANCED_ANALYTIC_MODEL`."
+          },
+          {
+            "name": "Completeness argument by variable-constraint counting",
+            "symbol_or_equation": "10 degrees of freedom ⟹ 10 constraints ⟹ complete",
+            "input": "The ten-field decomposition χ = χ(G,M,E,S,T,K,R,Q,F,C)",
+            "transformation": "Equate count of variables with count of laws",
+            "output": "Claim that ten is necessary and sufficient",
+            "invariant_or_constraint": "None — no independence or linear-independence argument is given",
+            "boundary_conditions": [
+              "variable count ≠ constraint rank; ten dependent constraints may be over- or under-determine the system",
+              "'each law constrains one degree of freedom' is asserted"
+            ],
+            "domain_and_scale": "Formal",
+            "source_quote": "3. 10 constraints for 10 variables = complete system"
+          }
+        ],
+        "why_this_status": "Logic here is used at three distinct strengths the note does not separate: (a) an in-principle formal implication, (b) an informal proof sketch, (c) an assertion of completeness. Only (a) can be verified by Lean/Z3; and even (b) and (c) have internal defects — the counting argument, for instance, is a heuristic, not a proof, and the uniqueness theorem relies on unproven duality premises. Logic can test consistency; it cannot establish physical or theological truth of the chi-field.",
+        "what_would_verify_it": [
+          "An explicit Lean statement of 'T19.1' with the dependencies as typed hypotheses",
+          "A machine-checked proof of the involution formula",
+          "A real linear-algebra argument for the completeness claim (rank of constraint system)"
+        ],
+        "nearest_overclaim": "That 'the conditional compiles' means the derived laws obtain."
+      }
+    },
+    "cross_lens": {
+      "direct_mappings": [
+        {
+          "from": "mathematics (variational derivation)",
+          "to": "physics (laws of nature)",
+          "claim": "Euler-Lagrange equation of a Master Lagrangian yields physical laws",
+          "status_assessment": "formal_analogue only; no physical χ-field is instantiated"
+        },
+        {
+          "from": "mathematics (involution / pairing)",
+          "to": "theology (Law III–X labels)",
+          "claim": "Five ↔ pairs 1↔8 etc. encode structural dualities named with theological terms",
+          "status_assessment": "structural_correspondence with unstated invariant"
+        },
+        {
+          "from": "language (category vocabulary)",
+          "to": "mathematics (category theory proper)",
+          "claim": "An object set with derivation morphisms is 'a category of laws'",
+          "status_assessment": "interpretive_bridge; functoriality not verified"
+        }
+      ],
+      "proposed_bridges": [
+        {
+          "bridge": "Law I as the LLC Lagrangian",
+          "missing": "a physical χ-field with units and observables",
+          "premise_needed": "that the Master Lagrangian is physically instantiated"
+        },
+        {
+          "bridge": "Law III (Faith coupling) as observer-chi interaction",
+          "missing": "an operationalization of F",
+          "premise_needed": "that faith is a physical coupling constant"
+        },
+        {
+          "bridge": "Laws I–X as derivations from χ",
+          "missing": "independent verification of each derivation beyond the Law I example",
+          "premise_needed": "that the Law I proof extends unproblematically to Laws II–X"
+        }
+      ],
+      "conflicts": [
+        {
+          "conflict": "Bracket {L_1,L_8}=L_1+L_8 is not antisymmetric; a Poisson bracket must satisfy {f,g} = −{g,f}",
+          "location": "Lie Algebraic Structure"
+        },
+        {
+          "conflict": "The chain complex has no maps d_i and its exactness theorem is asserted rather than constructed",
+          "location": "Homological Interpretation"
+        },
+        {
+          "conflict": "The maximum-entropy theorem lists three constraints (⟨E⟩, ⟨S⟩, C=1), not ten; nine are missing",
+          "location": "Information-Theoretic Formulation"
+        },
+        {
+          "conflict": "The involution formula 𝒫(Law_n) = Law_{11−n mod 5 + ⌊n/5⌋·5} does not reproduce the stated pairs (e.g. n=1 gives Law_10, not Law_8)",
+          "location": "Mathematical Structure of Pairing"
+        },
+        {
+          "conflict": "'Noether duality' claimed to pair Laws 5↔6 (Conservation ↔ Entropy) is not Noether duality — Noether duality relates a symmetry to a conserved current, not to entropy",
+          "location": "Uniqueness Theorem"
+        },
+        {
+          "conflict": "T19.1 is titled 'derives from chi' yet its stated dependencies are D2.1 and E19.1; whether D2.1 is the Master Equation is not stated in the node",
+          "location": "Dependency Spine"
+        }
+      ],
+      "missing_definitions": [
+        "chi-field itself — no state space, units, or physical referent",
+        "L_master — never written out in full",
+        "εη in the Noether step",
+        "the ten constraints C_i beyond a passing mention",
+        "the maps d_i in the chain complex",
+        "the pairing formula's intended index algebra",
+        "the meaning of 'observer' in Law VII",
+        "what F (faith) is as a measurable"
+      ],
+      "priority_tests": [
+        "Encode T19.1 in Lean with D2.1, E19.1 as explicit hypotheses and require a kernel-check of the conditional",
+        "Reproduce the involution formula against the listed pairing — good first falsifiable mathematical test",
+        "Enumerate all ten constraints in the maximum-entropy derivation and show they are independent",
+        "Write out L_master explicitly with units and required symmetries",
+        "Attack the uniqueness theorem: attempt to construct an alternative pairing satisfying the stated dualities"
+      ]
+    },
+    "axiom_black": {
+      "primary_operation": "Assert bijection between Ten Laws and Euler-Lagrange equations of one Master Lagrangian, organized by a claimed-unique five-pair involution.",
+      "operation_badges": [
+        "FW_EXTENDED",
+        "theorem",
+        "ADVANCED_ANALYTIC_MODEL",
+        "LEAN_SPECIFICATION",
+        "formal_analogue_not_physical_derivation"
+      ],
+      "warning_badges": [
+        "uninstantiated_field",
+        "multiple_inconsistent_formalisms",
+        "antisymmetry_violation_in_Lie_step",
+        "homology_without_maps",
+        "counting_as_completeness_proof",
+        "uniqueness_asserted_not_proven",
+        "no_empirical_operationalization"
+      ],
+      "one_sentence_boundary": "T19.1 defines a formal conditional that, if its premises obtain, would make the Ten Laws E-L equations of one chi-field Lagrangian; it does not show that the premises obtain physically, does not prove its uniqueness or completeness claims, and cannot by itself admit any empirical or theological bridge."
+    },
+    "focus_findings": {
+      "distinctions_preserved": "Mathematics is graded formal_analogue (high confidence in the moves, low in the claims' truth); physics is formal_analogue only (not native, per rule 8: no state space, observables, or test given); 'consciousness' and 'observer' claims are graded interpretive_bridge; emotion is no_mapping. The document itself says at the Boundary Reminder: 'A mathematical / structural form states an encoded form or proposed structure. It does not, by itself, prove physical instantiation, theological identification, or canon admission.'",
+      "no_manufactured_operations": "Emotion lens is deliberately no_mapping. Words 'grace', 'faith', 'trinity', 'coherence' are NOT promoted to emotional operations. Within mathematics, the spectral and homological claims are flagged with their own defects rather than accepted.",
+      "equations_audited": "Not accepted as physics. Specifically audited: (a) {L_1,L_8}=L_1+L_8 violates Poisson-bracket antisymmetry; (b) the chain complex lists no maps; (c) the entropy theorem supplies three constraints despite claiming ten; (d) the involution formula fails to reproduce the stated pairing; (e) the Noether attribution to 5↔6 misapplies Noether; (f) E_5 = −E_6 asserts a negative eigenvalue without discussion.",
+      "concrete_fields_returned": "Per-lens mapping_status, confidence, source_quote, boundary_conditions, nearest_overclaim all populated. Axiom Black object carries primary_operation, badges (with the caveat flag 'not_physical_derivation'), warnings, one_sentence_boundary.",
+      "five_most_important_unasked_things": [
+        {
+          "sentence": "'The pairing structure resembles supersymmetry … This suggests a supersymmetric extension of Theophysics where laws are superpartners.'",
+          "location": "Connection to Supersymmetry section",
+          "why_it_matters": "Makes a specific, falsifiable analogy to a well-defined physical structure; if taken seriously this would require a χ-field superpartner in any empirical test. Bigger commitment than the section's hedged language suggests."
+        },
+        {
+          "sentence": "'Each Law $L_i$ is equivalent to: 𝒱[χ; λ_i] = 0 for appropriate Lagrange multiplier λ_i enforcing constraint C_i.'",
+          "location": "Formal Derivation Framework",
+          "why_it_matters": "Equivalence claim is stronger than derivation: it would mean the laws are identical to constrained stationary points. That is a much bigger, more falsifiable claim than 'derives from'."
+        },
+        {
+          "sentence": "'Δependent nodes in chain' / 'Enables list | Dependent nodes in chain | Pending crosswalk'",
+          "location": "0C Recovery-Supplied / Pending Crosswalk Fields",
+          "why_it_matters": "T19.1's downstream is claimed (148_U1_Coherence_Universal) but the enables list is un-crosswalked; the blast radius is undocumented, which means any failure of T19.1 has unquantified downstream cost — the very thing the node claims to prevent."
+        },
+        {
+          "sentence": "'This suggests a supersymmetric extension of Theophysics where laws are superpartners.'",
+          "location": "Connection to Supersymmetry",
+          "why_it_matters": "Programmatic commitment; if not delivered, the framework has made a promise it cannot keep — a signal that escalation is being used as a rhetorical confirmation. The same dynamic appears in the uniqueness proof and completeness proof."
+        },
+        {
+          "sentence": "'Faith F is the strength of observer-chi coupling.'",
+          "location": "Scientific Layer, Law III",
+          "why_it_matters": "This is where the framework literally identifies a theological term with a Lagrangian parameter. It is the load-bearing bridge in T19.1 and it is stated without any operationalization, meaning every downstream 'Law' derived from it inherits an undefined constant."
+        }
+      ],
+      "notes_for_corpus": [
+        {
+          "note": "NOTE: Multiple formal frameworks (category, entropy, Lie, homology, spectral, supersymmetry) are stacked on the same ten laws without any mutual consistency check. A future paper should either unify them through one master structure (e.g. Lie algebra) or explicitly mark them as alternative illustrations. The current stacking invites the reader to treat 'many formalisms = many confirmations', which is a classic overclaim pattern."
+        },
+        {
+          "note": "NOTE: The uniqueness claim depends on labeling structural dualities in words ('continuous ↔ discrete', 'time-reversal ↔ arrow'). This is a recurring pattern in this corpus (also seen in paired-law arguments). Watch for it in any paper with the words 'unique', 'only', 'must' in a pairing or correspondence claim."
+        },
+        {
+          "note": "NOTE: The bracket rule {L_5,L_6}=0 'conservation commutes with entropy' is language from operator-commutativity being applied to a Poisson bracket. Similar language slippage appears in 'Law I' vs 'the Lagrangian'. Term used two ways — worth flagging across the corpus."
+        },
+        {
+          "note": "NOTE: 'FW_EXTENDED' / 'scaffold component' status combined with the term 'theorem' in the Record header is a term collision. 'Theorem' here means an internal framework claim, not a theorem in logic or mathematics. Other nodes likely carry the same collision; a prefix would help (e.g. 'FW-theorem')."
+        },
+        {
+          "note": "NOTE: The Lean/Z3 route is cited as 'evidence' in the Warrant Panel alongside 'philosophical analysis' and 'empirical correlations', which are three different evidence types. The note's own rule 7 says not to treat Lean compilation as empirical evidence; the Warrant table's Evidence row conflates them."
+        },
+        {
+          "note": "NOTE: The chain position drift 128 of 188 → 128 of 191 suggests corpus renumbering. Positions in downstream nodes likely need rechecking."
+        }
+      ],
+      "processes": [
+        {
+          "process": "A single field χ is varied through all its values and the configuration where its action is extremal is selected.",
+          "physics_math_analogue": "Euler–Lagrange / stationary-action equation δS/δχ = 0.",
+          "theological_analogue": "Sustaining Logos selecting the coherent creation.",
+          "rung": "ANALOGY"
+        },
+        {
+          "process": "Each law is folded into one of five pairs under an involution that maps it to its signed partner, then the pairing claims uniqueness.",
+          "physics_math_analogue": "Z₂ involution on a state space.",
+          "theological_analogue": "Symmetry-with-Trinity as involution 𝒫² = Id (the node's Law IV ↔ Law VII pairing).",
+          "rung": "ANALOGY — the involution formula as written does not reproduce the pairs, so even the parallel fails at the formal level."
+        },
+        {
+          "process": "Entropy is bounded by a maximum, and a finite set of constraints drives the system toward that bound.",
+          "physics_math_analogue": "Maximum-entropy (Jaynes) variational problem with Lagrange multipliers.",
+          "theological_analogue": "Coherence non-increase (Law VI) as a framework version of the second law in a theological register.",
+          "rung": "PARALLEL at the mathematics; the count mismatch (3 vs 10 constraints) blocks ISOMORPHISM."
+        }
+      ]
+    },
+    "review_status": "AI_ANALYSIS_FOR_REVIEW"
+  }
+}

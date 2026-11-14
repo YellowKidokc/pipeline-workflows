@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard · 04_THEOPYHISCS</title>
+<style>
+:root {
+  --plane:#f5f5f2; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --accent:#2a78d6; --accent2:#1baf7a; --border:rgba(11,11,11,.10);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --plane:#0e0e0d; --surface:#171716; --ink:#ecebe7; --ink2:#b4b2ab; --muted:#7d7b74;
+    --grid:#2a2a27; --accent:#3987e5; --accent2:#199e70; --border:rgba(255,255,255,.10);
+  }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--plane); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; padding:32px 20px 80px; }
+main { max-width:960px; margin:0 auto; display:grid; gap:24px; }
+h1 { font-size:32px; font-weight:600; margin:0 0 6px; letter-spacing:-.01em; }
+.sub { color:var(--muted); font-size:13px; margin:0; word-break:break-all; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; margin-top:12px; }
+.card { background:var(--surface); border:1px solid var(--grid); border-radius:12px; padding:24px; display:grid; gap:12px; transition:border-color .15s, box-shadow .15s; }
+.card:hover { border-color:var(--accent); box-shadow:0 6px 24px rgba(0,0,0,.08); }
+.badge { display:inline-block; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; padding:4px 10px; border-radius:999px; background:rgba(42,120,214,.1); color:var(--accent); width:max-content; }
+.badge.green { background:rgba(27,175,122,.1); color:var(--accent2); }
+h2 { font-size:20px; font-weight:600; margin:0; }
+p { margin:0; color:var(--ink2); font-size:14px; line-height:1.5; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 18px; border-radius:8px; background:var(--accent); color:#fff; text-decoration:none; font-size:13.5px; font-weight:500; margin-top:8px; width:max-content; transition:opacity .15s; }
+.btn:hover { opacity:.9; }
+.btn.secondary { background:transparent; border:1px solid var(--grid); color:var(--ink); }
+.btn.secondary:hover { background:var(--grid); }
+footer { font-size:12px; color:var(--muted); margin-top:20px; }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>04_THEOPYHISCS</h1>
+    <p class="sub">C:\Users\David\Documents\faiththruphysics.com\_FaiththruPhysics\40_VAULTS\04_THEOPYHISCS · Generated on November 08, 2026 at 12:53 PM</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <span class="badge">Structure & Topology</span>
+      <h2>Folder Snapshot</h2>
+      <p>Visual map of the entire directory tree, file sizes, families, vocabulary pulse, change timeline, and potential duplicates.</p>
+      <a class="btn" href="_FOLDER_SNAPSHOT.html">Open Folder Snapshot →</a>
+    </div>
+
+    <div class="card">
+      <span class="badge green">Analytics & Rigor</span>
+      <h2>Paper Information Matrix</h2>
+      <p>Full 19-family statistics matrix: readability scores, vocabulary richness (MTLD), citation counts, math & Lean proof metrics, and CPEL scorecards.</p>
+      <a class="btn" style="background:var(--accent2)" href="_STATISTICS_MATRIX.html">Open Information Matrix →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>Theophysics Pipeline Workflows · Station 023 FOLDER_SNAPSHOT</p>
+  </footer>
+</main>
+</body>
+</html>

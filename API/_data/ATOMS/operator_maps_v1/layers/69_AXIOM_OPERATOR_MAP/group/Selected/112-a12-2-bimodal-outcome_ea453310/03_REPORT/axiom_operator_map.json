@@ -1,0 +1,272 @@
+{
+  "node_id": "A12.2",
+  "node_title": "Bimodal Outcome",
+  "node_kind": "axiom",
+  "summary": "A framework-commitment axiom asserting exactly two attractors (integration/heaven at Φ_max and fragmentation/hell at Φ=0), determined by a conserved binary sign σ ∈ {+1,−1}, with the destiny equation Φ̇ = σγΦ(Φ_max−Φ) having exactly two fixed points and, for each σ, exactly one stable one. Formal bimodality follows from the logistic root structure; the physical, psychological, and theological identifications are interpretive bridges, not derived.",
+  "lenses": {
+    "physics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Bistable relaxation to one of two fixed points",
+          "symbol_or_equation": "Φ̇ = σγΦ(Φ_max − Φ)",
+          "input": "initial coherence Φ_0 ∈ [0, Φ_max] and sign σ ∈ {+1,−1}",
+          "transformation": "logistic approach to the σ-selected stable equilibrium; Φ=0 unstable for σ=+1; Φ=Φ_max unstable for σ=−1",
+          "output": "Φ(t→∞) = Φ_max if σ=+1; Φ(t→∞)=0 if σ=−1",
+          "invariant_or_constraint": "Φ ∈ [0, Φ_max]; σ conserved under self-dynamics (T8.1)",
+          "boundary_conditions": [
+            "σ = 0 is undefined / degenerate bifurcation point",
+            "sign flip requires external grace Ĝ, not noise"
+          ],
+          "domain_and_scale": "unspecified; no physical units, no measured Φ, no identification of Φ with an experimental observable",
+          "source_quote": "$$\\dot{\\Phi} = \\sigma \\gamma \\Phi (\\Phi_{max} - \\Phi)$$"
+        },
+        {
+          "name": "Sigma as transcritical bifurcation parameter",
+          "symbol_or_equation": "V(Φ) = −σγ(Φ_max Φ²/2 − Φ³/3)",
+          "input": "parameter σ varied through 0",
+          "transformation": "stability exchanges between Φ=0 and Φ=Φ_max at σ=0",
+          "output": "one stable well for each sign",
+          "invariant_or_constraint": "fixed-point set {0, Φ_max} unchanged by σ",
+          "boundary_conditions": [
+            "σ=0 degenerate"
+          ],
+          "domain_and_scale": "idealized 1-D potential; a = b coefficients in V_total = −aΦ² + bΦ⁴ are not fitted to any data",
+          "source_quote": "**The sign flip is a transcritical bifurcation:** As σ passes through 0, stability exchanges between the two fixed points."
+        }
+      ],
+      "why_this_status": "The dynamical-systems mathematics is valid for the displayed ODE, but no state space, units, observable, or measurement protocol for Φ or σ is given; the note itself never demonstrates a physical instantiation.",
+      "what_would_verify_it": [
+        "A measurable variable identified with Φ that obeys a logistic approach to two discrete limits",
+        "Detection of exactly two stable attractors (no intermediate plateau) in an empirical time series",
+        "Evidence that σ is conserved except under a specified external intervention"
+      ],
+      "nearest_overclaim": "Treating 'bimodality is a theorem of dynamical systems' as empirical proof that eschatology is bimodal."
+    },
+    "mathematics": {
+      "mapping_status": "native_operation",
+      "confidence": "high",
+      "operations": [
+        {
+          "name": "Fixed-point enumeration of a factorable scalar field",
+          "symbol_or_equation": "f(Φ)=σγΦ(Φ_max−Φ)=0 ⇒ Φ*∈{0, Φ_max}",
+          "input": "polynomial f on Φ ∈ [0, Φ_max]",
+          "transformation": "set f = 0 and factor",
+          "output": "exactly two roots",
+          "invariant_or_constraint": "degree-2 field, so no third root",
+          "boundary_conditions": [
+            "σ ≠ 0"
+          ],
+          "domain_and_scale": "1-D real scalar; Φ_max finite positive",
+          "source_quote": "These are the only roots. No other fixed point exists. ∎"
+        },
+        {
+          "name": "Linear stability / Lyapunov exponent",
+          "symbol_or_equation": "df/dΦ|₀ = σγΦ_max; df/dΦ|_{Φ_max} = −σγΦ_max; λ = −γΦ_max",
+          "input": "sign of σ",
+          "transformation": "evaluate derivative at each fixed point",
+          "output": "one asymptotically stable point per sign",
+          "invariant_or_constraint": "sign of eigenvalue, not magnitude, sets stability",
+          "boundary_conditions": [
+            "σ=0 gives zero eigenvalue (degenerate)"
+          ],
+          "domain_and_scale": "local linear analysis; validity for the global basin is not proved for this exact f beyond the logistic argument",
+          "source_quote": "**Exactly two stable fixed points, one for each sign.**"
+        },
+        {
+          "name": "Asymptotic distribution as sum of Dirac deltas",
+          "symbol_or_equation": "P_final(Φ)=μ₊δ(Φ−Φ_max)+μ₋δ(Φ)",
+          "input": "measures μ₊, μ₋ > 0",
+          "transformation": "push measures forward under the limit map",
+          "output": "two-point (bimodal) distribution",
+          "invariant_or_constraint": "μ₊+μ₋=1",
+          "boundary_conditions": [
+            "requires both signs nonempty"
+          ],
+          "domain_and_scale": "measure-theoretic statement with undefined base measure on 'souls'",
+          "source_quote": "$$P_{final}(\\Phi) = \\mu_+ \\delta(\\Phi - \\Phi_{max}) + \\mu_- \\delta(\\Phi - 0)$$"
+        }
+      ],
+      "why_this_status": "The fixed-point, stability, and limit statements are legitimate, checkable results for the written ODE; this is real algebra, not analogy.",
+      "what_would_verify_it": [
+        "Mechanical check in Lean of the root enumeration and eigenvalue signs",
+        "Proof that the global basin of each attractor equals the σ-hyperplane (currently asserted, not shown beyond 1-D logistic intuition)"
+      ],
+      "nearest_overclaim": "That the topological paragraph constitutes a proof; the note asserts 'the dynamics partition it into two invariant sets' without deriving it for this field."
+    },
+    "language": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Metaphor load of 'attractor' and 'basin'",
+          "symbol_or_equation": "n/a",
+          "input": "technical dynamical-systems vocabulary",
+          "transformation": "applied to souls and destinies",
+          "output": "rhetorical identification heaven≈Φ_max, hell≈0",
+          "invariant_or_constraint": "none stated",
+          "boundary_conditions": [
+            "metaphor itself is not a mapping proof"
+          ],
+          "domain_and_scale": "discourse-level",
+          "source_quote": "**This is eschatological wavefunction collapse.**"
+        }
+      ],
+      "why_this_status": "The note's idiom ('Iron Chain', 'Harvest', 'soul rolls downhill') performs rhetorical bridging; no term-by-term lexical mapping with an invariant is given.",
+      "what_would_verify_it": [
+        "A defined correspondence between theological terms and model variables with an explicit preserved relation"
+      ],
+      "nearest_overclaim": "Reading vivid metaphor as a demonstrated semantic identity between 'hell' and 'zero integrated information'."
+    },
+    "consciousness": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Integrated-information reading of Φ",
+          "symbol_or_equation": "σ=+1 ⇒ Φ=Φ_max = 'maximum integrated information'",
+          "input": "soul state",
+          "transformation": "limit to attractor",
+          "output": "maximal vs zero integrated information",
+          "invariant_or_constraint": "none established; note's Φ is not shown to be IIT Φ",
+          "boundary_conditions": [
+            "author must justify Φ ≡ IIT measure"
+          ],
+          "domain_and_scale": "undefined; persons are not scalars without argument",
+          "source_quote": "- σ = +1 souls: Φ = Φ_max = maximum integrated information"
+        }
+      ],
+      "why_this_status": "The note explicitly invokes 'maximal consciousness (heaven) vs minimal consciousness (hell)', but the Φ in the equation is a generic coherence scalar; equating it with an integrated-information measure is an added premise.",
+      "what_would_verify_it": [
+        "A stated identity or formal reduction of the node's Φ to an IIT-style measure (e.g. Φ^max or Φ^*)",
+        "Independent measurement of Φ and of the attractor dynamics in a system with known consciousness correlates"
+      ],
+      "nearest_overclaim": "Concluding that zero coherence Φ=0 means non-conscious annihilation, when annihilationism is separately treated as only one interpretive option."
+    },
+    "emotion": {
+      "mapping_status": "no_mapping",
+      "confidence": "high",
+      "operations": [],
+      "why_this_status": "The note performs no operation on affect, valence, arousal, or appraisal; it is a dynamical/esotericological claim. Emotion words (love, refusal) appear only as theological framing, not as modeled quantities.",
+      "what_would_verify_it": [
+        "An explicit affect variable with substrate, dynamics, and boundary conditions, which the note does not supply"
+      ],
+      "nearest_overclaim": "Reading 'hell' or 'heaven' as scalar measures of emotional state."
+    },
+    "logic": {
+      "mapping_status": "native_operation",
+      "confidence": "high",
+      "operations": [
+        {
+          "name": "Conditional implication from sign to limit",
+          "symbol_or_equation": "σ=+1 ⇒ lim Φ=Φ_max; σ=−1 ⇒ lim Φ=0",
+          "input": "premises (conserved binary sign, destiny equation)",
+          "transformation": "modus ponens / case analysis",
+          "output": "exhaustive two-case conclusion",
+          "invariant_or_constraint": "σ∈{+1,−1}, no third value",
+          "boundary_conditions": [
+            "if σ=0 is admissible, the exhaustiveness fails"
+          ],
+          "domain_and_scale": "syntactic/formal",
+          "source_quote": "The asymptotic fate is entirely determined by the sign. There is no other possibility."
+        },
+        {
+          "name": "Exhaustiveness claim of 'No Third Attractor'",
+          "symbol_or_equation": "f(Φ)=0 ⇔ Φ∈{0,Φ_max}",
+          "input": "algebraic form of f",
+          "transformation": "root enumeration",
+          "output": "negation of any third fixed point",
+          "invariant_or_constraint": "the equation's form is a premise, not a logical necessity",
+          "boundary_conditions": [
+            "a modified dynamics (e.g. higher-degree f) would admit more attractors"
+          ],
+          "domain_and_scale": "conditional on the chosen ODE",
+          "source_quote": "**Corollary:** There is no third attractor. Bimodality is necessary, not contingent."
+        }
+      ],
+      "why_this_status": "Implication and consistency are legitimate operations here, but the note slips from 'bimodal for this ODE' to 'bimodality is a theorem of dynamical systems' — a modal overreach the logic lens should flag.",
+      "what_would_verify_it": [
+        "Z3/Lean check of the conditional under explicitly listed premises",
+        "Explicit statement that necessity is relative to the destiny equation as an assumption"
+      ],
+      "nearest_overclaim": "'Bimodality is a theorem of dynamical systems, not an arbitrary theological decree.' — that conclusion requires the dynamical model to be granted, which the note has not shown."
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      "σ ↔ binary sign bifurcation parameter ↔ conserved moral invariant (T8.1)",
+      "Φ ↔ coherence scalar ↔ 'integrated information' ↔ order parameter"
+    ],
+    "proposed_bridges": [
+      "Φ_max ↔ heaven (T12.1, next node)",
+      "0 ↔ hell / absolute autonomy C₀",
+      "σ flip ↔ grace Ĝ ↔ transcritical bifurcation",
+      "two-delta distribution ↔ phase separation / harvest"
+    ],
+    "conflicts": [
+      "Note claims topological proof but does not derive the invariant-set partition from the ODE",
+      "Φ is used both as a generic coherence scalar and as IIT integrated information without an identity statement",
+      "Ergodicity is asserted to fail, but no theorem is given; conservation of σ is cited from T8.1 which is not shown here",
+      "V_total(Φ)=−aΦ²+bΦ⁴ (double well, one well lower) is inconsistent in form with V(Φ)=−σγ(...) (single well, selected by σ) — two pictures, not one"
+    ],
+    "missing_definitions": [
+      "Definition of Φ and its measurement/observable",
+      "What 'soul' state space is and its measure",
+      "Why σ=0 is excluded (only asserted)",
+      "Conditions under which grace flips σ (dynamics unspecified)",
+      "Relation of this Φ to IIT Φ"
+    ],
+    "priority_tests": [
+      "Lean check: root enumeration and eigenvalue signs for Φ̇ = σγΦ(Φ_max−Φ)",
+      "Z3 check: exhaustiveness under explicitly declared premises",
+      "Consistency check between the single-well and double-well potentials",
+      "Specify whether the global basin equals the σ-hyperplane; attempt a countermodel at intermediate Φ"
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "Bifurcate a scalar coherence state into exactly two sing-selectable stable attractors via a conserved binary sign.",
+    "operation_badges": [
+      "DYNAMICAL_FIXED_POINT",
+      "SIGN_PARAMETERIZED_ODE",
+      "TWO_ATTRACTOR_PARTITION",
+      "DELTA_DISTRIBUTION_LIMIT"
+    ],
+    "warning_badges": [
+      "FRAMEWORK_COMMITMENT",
+      "THEOLOGICAL_IDENTIFICATION_UNPROVEN",
+      "IIT_PHI_EQUIVOCATION",
+      "NECESSITY_OVERCLAIM",
+      "NO_EMPIRICAL_STATE_SPACE"
+    ],
+    "one_sentence_boundary": "The ODE's two fixed points are proven; that souls, heaven, hell, grace, and integrated information are these objects is an added interpretive framework commitment, not a derived result."
+  },
+  "focus_findings": {
+    "native_vs_bridge_log": "Native mathematics: fixed-point enumeration, linear stability, and the delta-limit (§1 'No Third Attractor Theorem'; 'Exactly two stable fixed points'). Formal analogue only for physics (§1 'Mathematical / Structural Form' ODE, with no state space or units). Interpretive bridges: §1 'Information-Theoretic Formulation' equating Φ with integrated information; §1 'Quantum Two-Level System' 'This is eschatological wavefunction collapse'; §2.2 'Phase Separation' theological. Theology remains explicitly a bridge: §2.3 'Theological connections remain explicit bridge candidates.'",
+    "equations_audited": "(a) Logistic ODE and its fixed points: valid, but conditional on the model. (b) Lyapunov consistency: both attractors must have λ<0; the displayed λ=−γΦ_max is asserted, not recomputed per branch. (c) V(Φ) vs V_total(Φ): the first is a single well with σ-selected location; the second is a symmetric double well with 'sign determines which well is lower' — the well-depth asymmetry is not actually derived. (d) μ± and Dirac deltas: requires a base measure and an existence proof for the limit (only cited to A12.1).",
+    "false_completion_risk": "Lean/Z3 checks here prove consistency of the displayed conditional under premises; the note's own §0C math-ledger note already warns automated verification 'does not certify unstated physical or theological bridges.' The 'theorem of dynamical systems' line is the nearest overclaim.",
+    "top_five_unasked": [
+      "1. The note's 'no third attractor' security is relative to a specific quadratic field — changing f to higher degree silently reintroduces attractors (§1 'No Third Attractor Theorem'), which matters because the framework's 'necessity' brand depends on this structural choice.",
+      "2. The ergodicity/grace claim rests entirely on an external lemma (T8.1, Sign Invariance), not proved in-node (§1 'Ergodic Considerations'), so A12.2 inherits an unverified upstream — relevant to chain auditing.",
+      "3. There is an internal tension between the single-well V(Φ) and the double-well V_total(Φ) (§1 'The Bimodal Potential' vs 'Double-Well Potential'), which changes whether a barrier exists at σ=0 — affect any 'grace as tunnelling' argument.",
+      "4. The note itself adjudicates annihilationism and universalism in §2.2 by proposing Hell is a stable C₀ attractor — a substantive theological decision presented as consistent with the math, not derived from it.",
+      "5. The 'Measurement at death = wavefunction collapse' takes a hidden premise (§1 'Quantum Two-Level System'), i.e., that superposed sign is possible before death — contradicting §1 'The sign is binary' and §1 'No soul has σ=0'."
+    ],
+    "processes": [
+      "PROCESS: A state rolls toward one of two limits chosen by a conserved binary sign. Closest math/physics: logistic equation / over-damped motion in a 1-D potential. Closest theology: sanctification vs reprobation. Rung: ANALOGY (dynamics match, empirical side undefined).",
+      "PROCESS: A discontinuous flip of sign when an external agent intervenes, jumping wells. Closest math/physics: transcritical bifurcation / first-order phase transition under an external field; closest theology: conversion / new birth. Rung: PARALLEL (same ordering of stability exchange, but no verified agent or barrier).",
+      "PROCESS: Souls cluster finally into two sharp populations regardless of prior spread. Closest math/physics: push-forward of a measure under a limit map to two deltas (coarsening/phase separation logic); closest theology: final judgment / harvesting. Rung: ANALOGY."
+    ]
+  },
+  "notes": [
+    "NOTE: The slip between a generic coherence scalar and IIT Φ is a corpus-wide pattern — search other A-nodes for the same equivocation before citing A12.2 as an 'IIT' claim.",
+    "NOTE: V(Φ) vs V_total(Φ) should be reconciled in the math ledger 094_A12.2_Bimodal-Outcome.md; currently two incompatible potentials are displayed.",
+    "NOTE: The claim 'sign flip requires external grace (Ĝ), not random noise' is an explicit refusal of thermal activation — this is a falsifiable model choice worth cross-checking against any node that treats grace thermodynamically.",
+    "NOTE: Next node T12.1 (Heaven as High-Phi Attractor) will inherit the unresolved Φ-definition; flag before it is generated."
+  ],
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "112_A12_2_Bimodal_Outcome.md",
+  "source_hash": "ea453310446af15eac9c4390d422a4faef74fed08641a74682d796a176d493bc",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}

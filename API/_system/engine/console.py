@@ -27,7 +27,16 @@ def count_files(folder: Path) -> int:
     return sum(1 for p in folder.rglob("*") if p.is_file() and not p.name.startswith(("_", ".")))
 
 
-def station(row: dict) -> dict:
+def report_classification(label: str, family: str, policy: dict) -> dict:
+    """Report ownership is metadata; it never renumbers or relocates a station."""
+    group = policy.get("report_groups", {}).get(family, {})
+    override = policy.get("report_stations", {}).get(label, {})
+    if not group and not override:
+        return {}
+    return {"role": "report_contributor", "html_status": "unspecified", **group, **override}
+
+
+def station(row: dict, report_policy: dict | None = None) -> dict:
     back = station_dir(row["label"], repair=False)
     if not (back / row["script"]).is_file():
         raise ValueError(f"Registered script is missing: {back / row['script']}; repair the registry before running")
@@ -51,6 +60,7 @@ def station(row: dict) -> dict:
         "prompts": [{"file": name, "sha256": hashlib.sha256((back / name).read_bytes()).hexdigest()}
                     for name in meta.get("prompt_files", []) if (back / name).is_file()],
         "family": parts[0] if len(parts) > 1 else "",
+        "report": report_classification(row["label"], parts[0] if len(parts) > 1 else "", report_policy or {}),
         "front": str(front),
         "path": "\\".join(parts),
         "layer_of": front.parent.parent.name if front.parent.name == "OUTBOX" else "",
@@ -64,10 +74,11 @@ def station(row: dict) -> dict:
 
 def listing() -> dict:
     rows = [r for r in station_rows() if not r.get("retired")]
+    report_policy = json.loads((SYSTEM / "config/workspace.json").read_text(encoding="utf-8"))
     stations = []
     for row in rows:
         try:
-            stations.append(station(row))
+            stations.append(station(row, report_policy))
         except (OSError, ValueError) as e:
             stations.append({"number": row["number"], "label": row["label"], "error": str(e)})
     stations.sort(key=lambda s: s["number"])

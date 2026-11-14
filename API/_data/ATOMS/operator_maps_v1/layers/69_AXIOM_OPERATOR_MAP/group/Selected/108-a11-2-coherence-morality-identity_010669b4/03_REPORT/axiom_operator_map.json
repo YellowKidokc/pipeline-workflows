@@ -1,0 +1,405 @@
+{
+  "node_id": "A11.2",
+  "node_title": "Coherence-Morality Identity",
+  "node_kind": "identification",
+  "summary": "A stance-level identification claim asserting Good is Coherence-increasing and Evil is Coherence-decreasing, supported by paradigm-case correlation plus a Fregean identity criterion. The node layers heuristic formalisms (coherence functional C[chi], Kolmogorov moral complexity, game-theoretic equilibrium, category-theoretic ethics, fixed-point attractors) whose native operations are not established; most mappings are formal analogue, structural, or interpretive at best.",
+  "lenses": {
+    "physics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Coherence functional over chi-field",
+          "symbol_or_equation": "C[chi] = integral |chi|^2 * f(grad chi) d^4x",
+          "input": "A field configuration chi on 4D spacetime",
+          "transformation": "Integrate |chi|^2 weighted by a gradient-alignment function f(grad chi)",
+          "output": "Real-valued coherence score for a configuration",
+          "invariant_or_constraint": "None stated; f unspecified; dimensions of C depend on f",
+          "boundary_conditions": [
+            "Integration domain: all spacetime",
+            "f unspecified; not shown positive-definite"
+          ],
+          "domain_and_scale": "4D spacetime; unspecified scale; no known QFT/SM field named chi",
+          "source_quote": "C[\\chi] = \\int |\\chi|^2 \\cdot f(\\nabla\\chi) \\, d^4x"
+        },
+        {
+          "name": "Moral negenentropy identification",
+          "symbol_or_equation": "C = S_max - S",
+          "input": "Entropy S of a moral system",
+          "transformation": "Subtract system entropy from a maximal-entropy reference",
+          "output": "Coherence as linear negentropy",
+          "invariant_or_constraint": "Requires S <= S_max; no state space defined",
+          "boundary_conditions": [
+            "Closed moral systems: coherence decreases (Second-Law analog)",
+            "Grace acts as external input enabling coherence increase"
+          ],
+          "domain_and_scale": "Asserted to mirror Boltzmann entropy S = k_B ln W; no physical system identified",
+          "source_quote": "**Negentropy = Coherence:** C = S_max - S."
+        }
+      ],
+      "why_this_status": "The chi-field and C[chi] resemble a scalar-field action, and the entropy analogy resembles free-energy arguments, but there is no state space, no Lagrangian, no Hamiltonian, no conjugate observables, and no proposed measurement. f(grad chi) is unspecified. Calling this a native physical operation would violate Rule 8.",
+      "what_would_verify_it": [
+        "A concrete Lagrangian for chi with identifiable symmetries and known limiting cases",
+        "An explicit form of f with dimensional analysis and positivity",
+        "A proposed measurable observable (correlation function, energy density) and a null-model comparison",
+        "Reproduction of a known physical limit"
+      ],
+      "nearest_overclaim": "Treating 'the chi-field has a coherence gradient... as physical as gravitational direction' as an established physical claim rather than a proposed structural analogy."
+    },
+    "mathematics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Identity-vs-correlation operator distinction",
+          "symbol_or_equation": "C_moral != C_informational (identity, not correlation)",
+          "input": "Two candidate coherence measures",
+          "transformation": "Assertion of identity under a non-standard equality operator != (as written as an undefined symbol)",
+          "output": "Claim that the two measures coincide up to measurement convention",
+          "invariant_or_constraint": "The operator is undefined; no stated meaning of identity vs correlation",
+          "boundary_conditions": [
+            "Operator has no formal definition in the note"
+          ],
+          "domain_and_scale": "Formal/meta level",
+          "source_quote": "C_moral ≠¡ C_informational (identity, not correlation)"
+        },
+        {
+          "name": "Coherence measure axioms",
+          "symbol_or_equation": "C: Configurations -> R+; C(Logos)=max, C(chaos)=0, C(A union B) <= C(A) + C(B)",
+          "input": "Configuration space",
+          "transformation": "Subadditive, order-monotone functional",
+          "output": "Nonnegative real score",
+          "invariant_or_constraint": "Subadditivity with equality on independent parts; terminal object has maximum",
+          "boundary_conditions": [
+            "'Logos' and 'chaos' must be identified as configurations first"
+          ],
+          "domain_and_scale": "Abstract configuration space",
+          "source_quote": "1. C(Logos) = max (terminal object has maximal coherence)\n2. C(chaos) = 0 (pure disorder has zero coherence)\n3. C is additive: C(A ∪ B) ≤ C(A) + C(B) with equality for independent parts"
+        },
+        {
+          "name": "Kolmogorov moral complexity",
+          "symbol_or_equation": "K_moral(action) = complexity of describing the action's pattern",
+          "input": "An action described as a string",
+          "transformation": "Shortest-program length",
+          "output": "K_moral value; low = good, high = evil",
+          "invariant_or_constraint": "K is uncomputable; choice of encoding affects K up to constant",
+          "boundary_conditions": [
+            "Encoding not specified; K is not directly computable",
+            "No argument that good actions correspond to low-K strings"
+          ],
+          "domain_and_scale": "Information-theoretic",
+          "source_quote": "**Moral K:** K_moral(action) = complexity of describing the action's pattern."
+        },
+        {
+          "name": "Category-theoretic ethics functor",
+          "symbol_or_equation": "F: Actions -> Values, F(a) = dC",
+          "input": "A morphism a in the category of states of affairs",
+          "transformation": "Functor to a value category",
+          "output": "Change in coherence dC",
+          "invariant_or_constraint": "Functoriality (composition preservation) is asserted but not proven",
+          "boundary_conditions": [
+            "Terminal object = Logos; good morphisms point toward it; direction not derivable from category axioms alone"
+          ],
+          "domain_and_scale": "Category-theoretic",
+          "source_quote": "**Functorial goodness:** A functor F: Actions → Values where F(a) = ΔC (change in coherence from action a)."
+        },
+        {
+          "name": "Fregean identity by exceptionless correlation",
+          "symbol_or_equation": "Exceptionless explanatory correlation implies identity",
+          "input": "Two predicates with no known counterexamples plus explanatory linkage",
+          "transformation": "Inference to identity",
+          "output": "Claim: Good is identical to Coherence-increasing",
+          "invariant_or_constraint": "Requires exhaustive paradigm-case coverage and no counterexamples",
+          "boundary_conditions": [
+            "'No counterexamples exist (apparent ones dissolve on analysis)' is asserted, not shown"
+          ],
+          "domain_and_scale": "Meta-logical / philosophy of science",
+          "source_quote": "5. Exceptionless explanatory correlation = identity (Fregean criterion)"
+        }
+      ],
+      "why_this_status": "Static mathematical objects exist (subadditive functional, Kolmogorov complexity, categorical functor, fixed-point dynamics) and are recognizable, but their instantiation is neither proven nor here in scope. The headline operator is undefined, so the headline equation is not a formal claim yet. The Fregean identity inference is a philosophical move, not a theorem.",
+      "what_would_verify_it": [
+        "A formal definition of the identity operator and a proof that C_moral and C_informational coincide under it",
+        "A decision procedure mapping actions to K_moral strings",
+        "A category-theoretic model verified against the framework's own states-of-affairs taxonomy",
+        "A concrete countermodel attempt (Z3) that fixes premises and returns UNSAT rather than unknown"
+      ],
+      "nearest_overclaim": "'The Identity Proof' steps 1-6 read as a proof but each premise (paradigm coverage, no counterexamples, Fregean criterion) is an assumption of the framework, not a result."
+    },
+    "language": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Identity-by-rebranding (measured differently)",
+          "symbol_or_equation": "'the same thing measured differently'",
+          "input": "Two terms: Coherence and morality",
+          "transformation": "Assertion of coreference via measurement framing",
+          "output": "Identity claim",
+          "invariant_or_constraint": "Presupposes a shared substrate",
+          "boundary_conditions": [
+            "Only works if there is an acknowledged common measurement scheme, which is not provided"
+          ],
+          "domain_and_scale": "Discourse-level; a rhetorical move",
+          "source_quote": "Coherence IS morality — they are the same thing measured differently."
+        },
+        {
+          "name": "Water-is-H2O analogy",
+          "symbol_or_equation": "'This is how we discovered that water equals H2O'",
+          "input": "A historical scientific identification",
+          "transformation": "Analogical transfer of identification methodology",
+          "output": "Model for Good is Coherence",
+          "invariant_or_constraint": "Requires that the analogy hold on the relevant features (measurable, compositional, one substance)",
+          "boundary_conditions": [
+            "'Coherence' is not shown to be a compositional substance"
+          ],
+          "domain_and_scale": "Rhetorical / philosophy of science",
+          "source_quote": "**This is how we discovered that water ≡ H₂O—by exceptionless correlation that explained all the data.**"
+        }
+      ],
+      "why_this_status": "There is no native linguistic operation here, only a rhetorical framing move ('measured differently') and an extended scientific-discovery analogy. The analogy's sufficiency for identity is a philosophical premise imported via the Fregean criterion.",
+      "what_would_verify_it": [
+        "A formal specification of the measurement scheme under which both terms are read off",
+        "Semantic analysis distinguishing Coherence as physical quantity vs moral predicate",
+        "Test: does the analogy survive when both sides are stated as definitions?"
+      ],
+      "nearest_overclaim": "The water-is-H2O analogy slides from correlation-plus-explanation to identity without showing that the moral case has the compositional structure water does."
+    },
+    "consciousness": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Phi-max as Love/Law of Logos",
+          "symbol_or_equation": "Maximum Information Integration (Phi)",
+          "input": "A system (unspecified)",
+          "transformation": "Integration assessment",
+          "output": "Love identified as state of max Phi",
+          "invariant_or_constraint": "Phi defined only in Integrated Information Theory; not computed here",
+          "boundary_conditions": [
+            "No system, causal structure, or Phi value is specified",
+            "Reduction of Love to a scalar Phi is not licensed by the note"
+          ],
+          "domain_and_scale": "IIT scale would be neural or substrate-level; none given",
+          "source_quote": "it proves that \"Love\" is the most scientifically rational path because it is the state of **Maximum Information Integration ($\\Phi$).**"
+        }
+      ],
+      "why_this_status": "The note invokes IIT's Phi as a descriptor of a moral/relational maximum but provides no system, no causal graph, no computed Phi, and no argument that Love is a Phi-value. Rule 9 warns against reducing persons to a scalar; the note gestures at Phi without a substrate.",
+      "what_would_verify_it": [
+        "An explicit system (organism, social network) with a causal graph and a computed Phi",
+        "Showing Phi-max corresponds to a state plausibly labeled Love by independent psychological criteria",
+        "A non-scalar account preserving personhood"
+      ],
+      "nearest_overclaim": "Love identified with maximization of Phi, a mathematical-sounding label applied to a relational concept without any Phi computation."
+    },
+    "emotion": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Fruit-as-coherent-state phenomenology",
+          "symbol_or_equation": "'Fruits of the Spirit (Love, Joy, Peace) as the internal sensations of a highly coherent state'",
+          "input": "A coherent state (unspecified metric)",
+          "transformation": "Map coherence degree to reported affect",
+          "output": "Experiential valence (love/joy/peace)",
+          "invariant_or_constraint": "Assumes coherence function is monotone in subjective flourishing",
+          "boundary_conditions": [
+            "No operational bridge from C[chi] or dC to first-person report",
+            "Counterexamples not addressed (e.g., genuine joy amid low measured coherence)"
+          ],
+          "domain_and_scale": "Person-level affect; scale unspecified",
+          "source_quote": "This explains the \"Fruits of the Spirit\" (Love, Joy, Peace) as the internal sensations of a highly coherent state."
+        }
+      ],
+      "why_this_status": "Emotion is treated as an internal registration of an external coherence quantity. That is an interpretive bridge requiring a premise: that affect tracks dCoherence. Nothing in the note provides that premise argument or measure. Rule 9 caution: not reduce persons to scalars.",
+      "what_would_verify_it": [
+        "A psychometric instrument that tracks coherence increase and predicts affect",
+        "Longitudinal correlation between proposed coherence proxy and reported flourishing",
+        "Controls against confounds (social reward, mood, narrative)"
+      ],
+      "nearest_overclaim": "All virtues are negentropic ops; all vices are entropic ops. This is a totalizing claim about moral-psychological states driven by an unmeasured physical quantity."
+    },
+    "logic": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Identity vs correlation modal claim",
+          "symbol_or_equation": "'identity, not correlation'",
+          "input": "Two candidate predicates",
+          "transformation": "Promote correlation to identity under a modal-style criterion",
+          "output": "Identity claim under Fregean criterion",
+          "invariant_or_constraint": "Fregean criterion: identity iff exceptionless explanatory correlation",
+          "boundary_conditions": [
+            "'No counterexamples exist (apparent ones dissolve on analysis)' asserted, not shown",
+            "Z3 test route is countermodel search under stated premises; passing does not equal physical truth (Rule 7)"
+          ],
+          "domain_and_scale": "Propositional / modal fragment",
+          "source_quote": "5. Exceptionless explanatory correlation = identity (Fregean criterion)\n6. Therefore: Good ≡ Coherence-increasing"
+        },
+        {
+          "name": "Proof-by-paradigm-case induction",
+          "symbol_or_equation": "Steps 1-4 imply Step 5 implies Step 6",
+          "input": "Paradigm cases of good and evil",
+          "transformation": "Universal generalization plus Fregean criterion",
+          "output": "Claim: Good is identical to Coherence-increasing",
+          "invariant_or_constraint": "Depends on premise 'no counterexamples exist', itself in dispute",
+          "boundary_conditions": [
+            "Paradigm enumeration is not exhaustive",
+            "No independent way to check apparent counterexamples dissolve"
+          ],
+          "domain_and_scale": "Informal logic",
+          "source_quote": "3. No counterexamples exist (apparent ones dissolve on analysis)"
+        }
+      ],
+      "why_this_status": "There is a recognizable logical structure (induction over paradigm cases plus Fregean identity criterion), but the identity-inference is under defect: identity requires showing the predicates cannot come apart (necessity), whereas correlation, even exceptionless, is only a contingent regularity unless the Fregean criterion is invoked and defended. The criterion is asserted, not argued. Z3 can test internal consistency but not the falsity or truth of premises.",
+      "what_would_verify_it": [
+        "Statement of the Fregean criterion as a formal rule with a defense",
+        "A candidate counterexample class (e.g., cases where coherence rises and evil is present) tested formally",
+        "Z3/Lean verification that premises plus criterion entail the identity with the criterion clearly as a premise, not a tautology"
+      ],
+      "nearest_overclaim": "'Therefore: Good is identical to Coherence-increasing' presented as the conclusion of a proof while the load-bearing premise (Fregean criterion) is asserted as a philosophical thesis."
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      {
+        "from": "mathematics.coherence measure axioms (subadditive functional)",
+        "to": "physics.C[chi] integral",
+        "relation": "The integral is offered as a physical realization of a subadditive coherence functional, but positivity, additivity-over-independent-parts, and max-at-Logos are not shown to hold for the integral."
+      },
+      {
+        "from": "logic.Fregean identity inference",
+        "to": "language.water-is-H2O analogy",
+        "relation": "The analogy is used as a methodological template; the logical inference is the actual argument."
+      },
+      {
+        "from": "physics.negentropy C = S_max - S",
+        "to": "emotion.fruits-as-coherent-state",
+        "relation": "Affect assumed monotone in coherence; no mechanism."
+      }
+    ],
+    "proposed_bridges": [
+      {
+        "bridge": "dC (category functor) to normative valence",
+        "premise_needed": "That increasing coherence is objectively morally better than decreasing it (a normative premise, not a mathematical one)."
+      },
+      {
+        "bridge": "C[chi] as physically measurable to indicators of coherence in human affairs",
+        "premise_needed": "That moral states are features of chi-field configurations, i.e., that the chi-field exists with the proposed dynamics and couples to human action."
+      },
+      {
+        "bridge": "Logos as terminal object / maximal Phi",
+        "premise_needed": "Theological identification of the framework's Logos with the Christian Logos/Christ (declared as the admitted root but not derived)."
+      }
+    ],
+    "conflicts": [
+      {
+        "type": "internal",
+        "issue": "'C is additive: C(A union B) <= C(A) + C(B)' labels subadditivity as additivity; subadditivity is not additivity. The stated equality-on-independent-parts condition approximates additivity only in the tight case.",
+        "location": "Section Coherence Measure"
+      },
+      {
+        "type": "internal",
+        "issue": "The operator used to say identity-not-correlation is undefined; the intended operator is not specified.",
+        "location": "Mathematical / Structural Form"
+      },
+      {
+        "type": "cross-paper",
+        "issue": "Node's stance status (FW_EXTENDED / stance) is not hidden, but the body uses 'This is how we discovered', 'proves', 'as physical as gravitational direction', inconsistent with the warrant panel and Canon Boundary.",
+        "location": "Sections The Identity Proof, Connection to chi-Field, Perspective 3"
+      },
+      {
+        "type": "logical_method",
+        "issue": "'Exceptionless explanatory correlation = identity' is invoked as a Fregean criterion but Frege's actual criterion (sense/reference, informative identity) differs; the note's version is a weak empiricist substitution that the philosophy-of-science literature has questioned.",
+        "location": "The Identity Proof, step 5"
+      }
+    ],
+    "missing_definitions": [
+      "Coherence as a physical vs moral vs informational quantity, used across all three senses",
+      "The identity-not-correlation operator",
+      "f(grad chi) and the chi-field's Lagrangian, symmetries, and coupling to matter",
+      "Good and Evil as operational predicates (only paradigm examples given)",
+      "The category of states of affairs and its morphisms",
+      "The Fregean criterion as stated (its scope and justification)",
+      "Grace as an external input to the moral thermodynamic system"
+    ],
+    "priority_tests": [
+      "Define the identity operator and test whether C_moral = C_informational under it in Z3",
+      "Attempt an explicit countermodel: a scenario matching all stated premises but where coherence rises and an evil action occurs",
+      "Give a specific f and check the integral is finite and positive for valid configurations",
+      "Operationalize K_moral on a small action-string encoding and show polarity on a curated sample",
+      "Test the emotion bridge: does any proposed coherence proxy predict affect reports?"
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "identification",
+    "operation_badges": [
+      "stance_claim",
+      "identity_by_exceptionless_correlation",
+      "formal_analogue_physics",
+      "interpretive_emotion_consciousness",
+      "theological_premise_god_as_root"
+    ],
+    "warning_badges": [
+      "undefined_identity_operator",
+      "physics_lacks_state_space_and_observable",
+      "fregean_criterion_asserted_not_defended",
+      "additive_vs_subadditive_mislabel",
+      "phi_and_love_conflation",
+      "canon_boundary_present_but_body_overclaims",
+      "no_admitted_bridges"
+    ],
+    "one_sentence_boundary": "A11.2 is a stance-level identification (Good equals Coherence-increasing) with heuristic formal scaffolding in physics, mathematics, and philosophy, but with no established native physics operation, no defined identity operator, and no admitted cross-domain bridge; its strongest use is as a labeled framework axiom to be tested, never as an established identity or proof."
+  },
+  "focus_findings": {
+    "native_vs_formal_vs_bridge_vs_theology": "The node is explicitly a stance (FW_EXTENDED, stance) and its Canon Boundary states it does not smuggle premises. However, in the body, the identity proof (steps 1-6), the 'connection to chi-field as physical as gravitational direction' (Connection to chi-Field), and the Phi-max-as-Love line (Perspective 3) blur native, formal-analogue, and interpretive-bridge categories. The theological layer is the only place the Logos is properly marked as bridge candidate; elsewhere Logos functions as a mathematical terminal object, an equivocation.",
+    "no_manufactured_ops": "Physics: formal_analogue is the strongest defensible status; no state space, no conjugate observable, no test protocol given. Consciousness: Phi is invoked with no system, so interpretive_bridge, not native. Emotion: Fruits as internal sensations of a coherent state is an interpretive bridge needing a premise; no scalar reduction is licensed here, only gestured at. Language is largely a rhetorical/analogical layer, not native. Logic contains a recognizable inference, but its load-bearing criterion is asserted.",
+    "equations_treated_as_claims": "Three equations are audited: (1) C[chi] integral, unspecified f, no positivity or dimensional analysis, no physical system identified; (2) the identity-not-correlation equation, the operator undefined so not yet a formal statement; (3) C = S_max - S, asserts a negentropy identification with no state space, no k_B calibration, and grace as external input is a theological premise. None should be read as verified physics.",
+    "five_non_questioned_items": [
+      {
+        "sentence": "This is how we discovered that water equals H2O, by exceptionless correlation that explained all the data.",
+        "location": "The Identity Proof",
+        "why_it_matters": "Water-is-H2O is a scientific identification with a compositional story; using it to license Good is Coherence trades on an analogy whose terms (one substance vs normative predicate) are not aligned, letting an identity claim pass the correlation premise."
+      },
+      {
+        "sentence": "All virtues are negentropic operations. All vices are entropic operations.",
+        "location": "Good as Negentropic and Evil as Entropic",
+        "why_it_matters": "This is a total classification of all virtues and vices under one physical analogy; if any paradigm counterexample exists, the classification fails and the no-counterexamples step of the Identity Proof collapses."
+      },
+      {
+        "sentence": "Grace (external input) is required for coherence increase.",
+        "location": "Entropy and Moral Thermodynamics",
+        "why_it_matters": "Introduces a theological operator into a thermodynamic claim; the Second-Law analog implicitly requires a non-thermodynamic intervention, a premise shift from physics to theology hidden inside a physical-looking sentence."
+      },
+      {
+        "sentence": "The fundamental Physics of Virtue.",
+        "location": "Comparative Explanatory Assessment in 2.2",
+        "why_it_matters": "Frames a stance-claim as physics; this is the strongest overreach in the note and should be read as a framework slogan, not a physical theory; crosswalk papers should not cite it as evidence of physics."
+      },
+      {
+        "sentence": "This view cannot explain why individuals will die for a Good that offers them no personal utility.",
+        "location": "Instrumentalism in 2.2",
+        "why_it_matters": "This is the note's most substantive dialectical argument for moral realism-by-elimination; worth checking whether other framework nodes lean on it as support for A11.1 Moral Realism."
+      }
+    ],
+    "processes": [
+      "PROCESS: Coherence increase as moving toward Logos/terminal object, actions move a configuration along a gradient toward maximum coherence. Closest physics: gradient ascent on a potential energy landscape or heat-equation relaxation to equilibrium. Closest theology: sanctification (theosis) as movement toward God. Rung: PARALLEL (same steps of identify a maximum and move toward it; checkable prediction: does measured dC of nominated actions correlate with gradient direction?).",
+      "PROCESS: Second-Law analog with grace as external input, closed moral systems gain entropy while grace reverses it. Closest physics: open-system entropy balance dS = dS_gen + dS_external with an external entropy flow term. Closest theology: creation and redemption as ongoing external sustaining. Rung: ANALOGY (requires S_gen and S_external, neither given here).",
+      "PROCESS: Correlation-to-identity epistemic process, accumulate paradigm cases, check counterexamples, promote to identity via Fregean criterion. Closest formal process: inductive generalization plus model selection. Closest theology: none directly. Rung: ANALOGY, borderline PARALLEL (checkable by attempting formal countermodels under Z3)."
+    ],
+    "notes_for_wider_corpus": [
+      "NOTE: Coherence is used at least three distinct ways in this single note, as a physical integral, a moral predicate, and an information measure, a term drift that will contaminate any crosswalk to A3.2 Coherence Measure, A7.2 (Many to One binding), T11.1 (Virtue as High Phi) and D4.1 (Kolmogorov).",
+      "NOTE: Logos is used both as a mathematical terminal object (category-theoretic max coherence) and as the Christian Logos (theology layer). Downstream papers that route argument through Logos equals max C risk quietly importing the theological premise.",
+      "NOTE: The Z3 test route LOGICAL_OR_MODAL_CLAIM as implemented only tests consistency of the displayed formal conditional under specified premises; the receipt doesn't record which premises were fed, and the claimed identity would fail under any premise set where Good and Coherence-increasing come apart.",
+      "NOTE: The line labeled additive is in fact subadditive; reuse with caution if downstream nodes cite additivity of coherence as a load-bearing smoothness property.",
+      "NOTE: The exceptionless-correlation-equals-identity criterion is presented as Fregean but is closer to a Millian/Jevonian identification-by-correlation; cross-check with psychophysical-identity debates and the Kripkean a-posteriori-necessity critique.",
+      "NOTE: Grace enters as an unspecified external input in the thermodynamic analog; downstream moral thermodynamics nodes will need a formal closure condition, or the Second-Law analog is not falsifiable."
+    ]
+  },
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "108_A11_2_Coherence-Morality_Identity.md",
+  "source_hash": "010669b4f65ea3b1b36084fad6c17265079d8dc62c170dd18e95f61bc3a78cc0",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}

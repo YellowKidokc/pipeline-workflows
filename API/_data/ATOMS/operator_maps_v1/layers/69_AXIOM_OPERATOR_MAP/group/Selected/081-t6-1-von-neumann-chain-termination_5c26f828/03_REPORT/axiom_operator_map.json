@@ -1,0 +1,214 @@
+{
+  "node_id": "T6.1",
+  "node_title": "Von Neumann Chain Termination",
+  "node_kind": "theorem",
+  "summary": "Framework-mandated assertion that the Von Neumann measurement chain must terminate at some observer N because infinite regress is 'unphysical'. The node supplies no actual state space, Hamiltonian, decoherence mechanism, or observer theory; its formal content is the bare existential ∃N: chain terminates at observer N, screened as NO_EXPLICIT_MATH with test route NONE. Its real function is to license the downstream node LN6.1 (Terminal Observer Necessity).",
+  "lenses": {
+    "physics": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Terminal measurement event",
+          "symbol_or_equation": "∃N: chain terminates at observer N",
+          "input": "A von Neumann measurement chain (system → apparatus → observer → ...) nested without bound",
+          "transformation": "Truncate the chain at some finite observer N instead of continuing the regress",
+          "output": "A well-defined final measurement outcome at N",
+          "invariant_or_constraint": "No infinite regress of measurement events (asserted, not derived)",
+          "boundary_conditions": [
+            "Requires an account of what 'observer' is (absent in node)",
+            "Requires a decoherence or collapse rule that selects N (absent in node)",
+            "Requires a stated state space and dynamics (absent in node)"
+          ],
+          "domain_and_scale": "Not specified in node; no scale, no Hilbert space, no apparatus model",
+          "source_quote": "The Von Neumann measurement chain must terminate — infinite regress is unphysical."
+        }
+      ],
+      "why_this_status": "The claim names a real physics debate (von Neumann chain, Wigner's friend, decoherence, Heisenberg cut), but the node supplies none of the required physics primitives: no state space, no allowed transformation, no measurable output, no scale, no test. 'Unphysical' is asserted, not demonstrated. The transfer from physics intuition to a termination axiom is carried by an extra premise (that a finite observer must exist), which is not itself physical evidence.",
+      "what_would_verify_it": [
+        "A specific decoherence model showing a finite termination scale (e.g., environmental cutoff) with an observable prediction",
+        "An explicit observer formalism (Heisenberg cut, quantum reference frame) with computable N",
+        "An experimental signature distinguishing finite chain from regress (not available in current QM)"
+      ],
+      "nearest_overclaim": "Treating 'infinite regress is unphysical' as an established physical theorem, when it is a metaphysical premise about admissible theories."
+    },
+    "mathematics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Bare existential termination",
+          "symbol_or_equation": "∃N: chain terminates at observer N",
+          "input": "An indexed chain C = (O_0, O_1, O_2, …)",
+          "transformation": "Assert existence of a finite N at which C(N) is terminal",
+          "output": "A witness N (existence only; not constructive)",
+          "invariant_or_constraint": "Finiteness / well-foundedness of the chain",
+          "boundary_conditions": [
+            "No domain of indices specified",
+            "No definition of the chain relation given",
+            "Screening lane: NO_EXPLICIT_MATH; test route: NONE"
+          ],
+          "domain_and_scale": "Unspecified; the formula is schematic",
+          "source_quote": "∃N: chain terminates at observer N"
+        }
+      ],
+      "why_this_status": "The displayed formula is a valid schema for a well-foundedness / no-infinite-descent condition, but the node explicitly records NO_EXPLICIT_MATH and test route NONE. It is a formal analogue of a well-foundedness claim, not a developed mathematical object with domain, relation, or proof.",
+      "what_would_verify_it": [
+        "A specified relation R on a specified class of observers, with a proof that R has no infinite descending chain",
+        "An explicit proof in Lean/Z3 of the conditional from stated premises (currently the ledger records NONE)",
+        "Statement of the minimal set-theoretic or order-theoretic assumptions under which ∃N holds"
+      ],
+      "nearest_overclaim": "Presenting the existential formula as a mathematical proof of termination when the ledger records no explicit math and no test route."
+    },
+    "language": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Regress-terminating assertion",
+          "symbol_or_equation": "—",
+          "input": "A recursively defined descriptive chain ('the observer of the observer of …')",
+          "transformation": "Assert a finite stopping point in the descriptive act",
+          "output": "A terminated description with a named terminus",
+          "invariant_or_constraint": "Finite description length",
+          "boundary_conditions": [
+            "Term 'observer' is left undefined in the node",
+            "'Unphysical' is used as a verdict, not a technical predicate"
+          ],
+          "domain_and_scale": "Natural-language philosophical register",
+          "source_quote": "The Von Neumann measurement chain must terminate — infinite regress is unphysical."
+        }
+      ],
+      "why_this_status": "The node's core move is linguistic-philosophical: it invokes the grammar of regress-termination ('must terminate') to close a descriptive sequence. The bridge is carried by an unstated premise that descriptions, like state chains, must be well-founded.",
+      "what_would_verify_it": [
+        "A rigorous account of when regress-termination in a description tracks termination in an ontology",
+        "Disambiguation of 'observer' as (a) physical apparatus, (b) conscious agent, (c) formal index"
+      ],
+      "nearest_overclaim": "Reading 'must terminate' as a linguistic necessity that transfers to physical reality."
+    },
+    "consciousness": {
+      "mapping_status": "no_mapping",
+      "confidence": "high",
+      "operations": [],
+      "why_this_status": "The node never defines what an 'observer' is, gives no model of consciousness, and does not distinguish a conscious observer from a physical apparatus. Any consciousness mapping would be manufactured, not found in the note.",
+      "what_would_verify_it": [
+        "An explicit definition of 'observer' that names a conscious agent vs a device",
+        "An account of why a conscious observer adds anything a device cannot supply"
+      ],
+      "nearest_overclaim": "Reading 'observer N' as necessarily conscious and then citing Wigner-style consciousness-collapse as support."
+    },
+    "emotion": {
+      "mapping_status": "no_mapping",
+      "confidence": "high",
+      "operations": [],
+      "why_this_status": "No affective, motivational, or experiential term appears; the node is purely structural and ontological. The rhetorical 'must' is normative-logical, not emotional.",
+      "what_would_verify_it": [
+        "Nothing would — an emotion mapping here would be invented"
+      ],
+      "nearest_overclaim": "Treating the 'must' in 'must terminate' as felt compulsion rather than a formal/ontological constraint."
+    },
+    "logic": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Regress terminus via finiteness",
+          "symbol_or_equation": "¬(infinite regress) ⇒ ∃N: terminal(N)",
+          "input": "Premise P1: the chain is a regress; Premise P2: infinite regress is inadmissible ('unphysical')",
+          "transformation": "Existence introduction on a finite admissible chain",
+          "output": "∃N with terminal(N)",
+          "invariant_or_constraint": "Validity is conditional on P2; P2 itself is asserted",
+          "boundary_conditions": [
+            "P2 ('infinite regress is unphysical') is a premise, not a theorem",
+            "The chain relation is unspecified, so formalisation is schematic"
+          ],
+          "domain_and_scale": "Schematic; no formal encoding recorded (NO_EXPLICIT_MATH, test route NONE)",
+          "source_quote": "The Von Neumann measurement chain must terminate — infinite regress is unphysical."
+        }
+      ],
+      "why_this_status": "As logic, the inference from 'no infinite regress admissible' to 'finite terminus exists' is valid only if the underlying order is well-founded; the node does not establish well-foundedness, it posits it. The implication is consistent but the premise (P2) carries no proof in the node.",
+      "what_would_verify_it": [
+        "A well-foundedness proof for the specific chain relation used downstream",
+        "An explicit derivation showing P2 is required and not replaceable by a stronger or weaker premise",
+        "Lean/Z3 check of the conditional with the actual relation, not the schematic one"
+      ],
+      "nearest_overclaim": "Presenting the conditional as establishing the physical or theological truth of termination, rather than its consistency relative to P2."
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      "Physics debate (von Neumann chain / Heisenberg cut) ↔ bare logical schema ∃N terminal(N) — but only as an interpretive bridge, since no physics primitives are supplied.",
+      "'Observer' is used once and never defined, coupling physics (apparatus), consciousness (agent?), and logic (index) without disambiguation."
+    ],
+    "proposed_bridges": [
+      "Terminal-observer necessity (LN6.1) as downstream consequence — legitimate only if P2 is admitted as an axiom, not derived.",
+      "Theological bridge to Logos/sustaining coherence (§2.3) — requires an additional theological premise and does not follow from the formal schema.",
+      "Information-theoretic bridge (listed in §7 'Native domains') — not developed in the node; would need an entropy or channel-termination formalism."
+    ],
+    "conflicts": [
+      "Node labels itself 'theorem' but records proof/test route NONE and NO_EXPLICIT_MATH — status word exceeds evidential content.",
+      "'Native domains: Physics, Mathematics…' (§7) conflicts with the audited screening lane NO_EXPLICIT_MATH and with the absence of any physical state space or test.",
+      "'Unphysical' is stated as fact but is a meta-theoretical admissibility judgment, not a physics result."
+    ],
+    "missing_definitions": [
+      "'Observer' (apparatus vs agent vs formal index)",
+      "'Chain' relation (what links O_k to O_{k+1})",
+      "'Terminates' (collapse event? decoherence? index bound?)",
+      "'Unphysical' (which admissibility criterion?)",
+      "Domain and scale of the claim"
+    ],
+    "priority_tests": [
+      "Attempt a Lean/Z3 encoding of the conditional with an explicit chain relation; record whether ∃N follows only under an added well-foundedness axiom.",
+      "Compare against standard decoherence literature (Zurek, Schlosshauer) to see whether a finite termination scale is defensible as physics, not just as a cut.",
+      "Write the definition of 'observer' used downstream in LN6.1 and check consistency with T6.1.",
+      "Test whether the theological bridge in §2.3 can be stated without smuggling the conclusion into the premise."
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "Assert finite termination of a measurement/observer chain via the existential ∃N: chain terminates at observer N, justified by the meta-theoretical verdict 'infinite regress is unphysical'.",
+    "operation_badges": [
+      "theorem_status_claimed",
+      "existential_termination",
+      "FW_EXTENDED",
+      "framework_scaffold"
+    ],
+    "warning_badges": [
+      "NO_EXPLICIT_MATH",
+      "test_route_NONE",
+      "observer_undefined",
+      "unphysical_premise_unproven",
+      "theorem_label_exceeds_evidence",
+      "native_domains_listed_without_mapping"
+    ],
+    "one_sentence_boundary": "T6.1 licenses a downstream terminal-observer claim only by positing that infinite regress is inadmissible; it provides no physics state space, no observer definition, no proof, and no test, so it functions as a framework axiom in 'theorem' clothing rather than a derived result."
+  },
+  "focus_findings": {
+    "distinctions_preserved": "Physics is interpretive_bridge (no state space/test); mathematics is formal_analogue (schematic ∃N, screened NO_EXPLICIT_MATH); logic is formal_analogue (valid only under P2); language is interpretive_bridge (regress-termination grammar); consciousness and emotion are no_mapping. Theology appears only as an explicit 'bridge candidate' (§2.3), not as an identification.",
+    "no_manufactured_operations": "Consciousness and emotion were returned as no_mapping because the node defines no observer, no affect, no experience. Filling them would have required inventing content.",
+    "equations_audited_not_accepted": "∃N: chain terminates at observer N is classified as a schematic existential, not as a proven physical or mathematical result; the ledger's own NO_EXPLICIT_MATH / NONE classification is quoted against any upgrade.",
+    "interface_readiness": "Source quotes, boundary_conditions, warning_badges, and nearest_overclaims are all populated so the Axiom Black UI can flag the theorem-label vs NO_EXPLICIT_MATH gap directly.",
+    "five_most_important_unasked_things": [
+      "The node's epistemic status word is 'theorem' while the same page records proof/test route NONE — the status word, not the formula, is doing most of the persuasive work (§0A 'Epistemic status: theorem'; §4 Warrant 'Route: NONE').",
+      "'Native domains: Physics, Mathematics, Theology, Information Theory' (§7) appears without any of those four having a defined mapping in the body — this is the single biggest upgrade risk if quoted out of context.",
+      "The kill condition ('Rigorous countermodels or empirical disproof of the stated relation', §4) is stated generically and cannot be operationalised, because no relation is specified — the node is unfalsifiable as written.",
+      "The downstream dependency 0082_LN6.1 'Terminal-Observer Necessity' (§3) already presumes the conclusion of T6.1; this is a closed-loop risk (§8 explicitly warns 'Do not use downstream conclusions to prove upstream premises').",
+      "'Infinite regress is unphysical' is the load-bearing premise and is not itself a node — it is embedded in the claim, so it escapes the audit that T6.1 receives."
+    ],
+    "notes_for_corpus": [
+      "NOTE: 'theorem' is used here for a framework-mandated assertion without proof — check other FW_EXTENDED nodes for the same status-inflation pattern before citing them downstream.",
+      "NOTE: 'observer' is used in §1 (formal definition), §3 (downstream title 'Terminal Observer Necessity'), and §2.3 (theological Logos) with three different senses; disambiguating it is a corpus-wide dependency.",
+      "NOTE: §7 lists 'Native domains' as a field distinct from 'Bridge candidates' — this vocabulary should be reconciled with the lens-level mapping_status terms, or nodes will be read as natively physical when they are bridge-only.",
+      "NOTE: The 'infinite regress is unphysical' premise echoes cosmological and Wigner's-friend literature; worth checking whether the cosmological version (A-series regress) and the quantum version (measurement chain) are being identified without argument."
+    ],
+    "processes": [
+      "PROCESS: nested measurement is truncated at a finite observer, ending regress; closest physics/math: well-foundedness / no infinite descending chain (ZFC foundation); closest theology: Logos as terminating ground of intelligibility; rung: ANALOGY — no shared step structure or equation is given, and no checkable prediction results on either side.",
+      "PROCESS: an apparent infinite chain is asserted inadmissible and thereby replaced by a finite terminus; closest physics/math: existence introduction from a finiteness premise (∀-elimination / minimal counterexample style); closest theology: creatio ex nihilo confining regress to created order; rung: PARALLEL — same inference order (premise → existence), but the theological premise is not the formal one.",
+      "PROCESS: the framework routes ontological ground → physical instantiation → downstream derivation; closest physics/math: no matching dynamical process; closest theology: ontological participation / sustaining concursus; rung: ANALOGY — a structural claim, not a stepwise physical or theological process."
+    ]
+  },
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "081_T6_1_Von_Neumann_Chain_Termination.md",
+  "source_hash": "5c26f828829a69bda4e43d384c4ae8eb980a6f94cf11fc599703351131c927cb",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}

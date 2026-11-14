@@ -1,0 +1,304 @@
+{
+  "node_id": "F7",
+  "node_title": "Faithfulness Measurement Domain",
+  "node_kind": "axiom",
+  "summary": "F7 proposes 'faithfulness' (pistis) as a coherence-based measurement domain, formalized via temporal autocorrelation of a behavior function B(t) against an initial commitment state B(0), with derived theorem claims (boundedness, exponential decay, phase portrait), an information-theoretic reading (mutual information), a 'Faithfulness Operator' and 'field equation' borrowed in form from physics, and a proposed coupling to Integrated Information Phi. The node itself flags HY_EVIDENCE / fruit status, EMPIRICAL_OR_PROTOCOL lane, and DATA_REQUIRED test route; no empirical instantiation, no admitted bridges, and no canon admission are claimed.",
+  "lenses": {
+    "physics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Faithfulness field evolution (proposed)",
+          "symbol_or_equation": "∂F_Faithfulness/∂t = D_F ∇²F_Faithfulness − γ(B(t) − B_0)² + μC[χ]",
+          "input": "A scalar field F_Faithfulness over an unspecified space, a behavior variable B(t), a coherence term C[χ]",
+          "transformation": "Diffusion of F, quadratic penalty for drift of B from B_0, source term from coherence",
+          "output": "Rate of change of F_Faithfulness",
+          "invariant_or_constraint": "None stated; γ, D_F, μ, χ undefined",
+          "boundary_conditions": [
+            "Not specified in node"
+          ],
+          "domain_and_scale": "Not specified — no reference frame, length scale, or units given",
+          "source_quote": "Faithfulness field dynamics follow:\n$$\\frac{\\partial F_{\\text{Faithfulness}}}{\\partial t} = D_F \\nabla^2 F_{\\text{Faithfulness}} - \\gamma(B(t) - B_0)^2 + \\mu C[\\chi]$$"
+        },
+        {
+          "name": "Faithfulness operator (proposed)",
+          "symbol_or_equation": "F̂_Faithfulness = (1/T)∫_0^T Û†(t) B̂ Û(t) · B̂(0) dt",
+          "input": "Alignment operator B̂ and time-evolution operator Û(t)",
+          "transformation": "Heisenberg-picture evolution of B̂, time-averaged inner product with B̂(0)",
+          "output": "Scalar autocorrelation average",
+          "invariant_or_constraint": "Requires Û to be unitary; B̂ to be a self-adjoint operator on a defined Hilbert space — neither specified",
+          "boundary_conditions": [
+            "Hilbert space unspecified",
+            "B̂ ↔ Hilbert-space self-adjointness unestablished"
+          ],
+          "domain_and_scale": "Quantum-mechanical notation, human-scale claim",
+          "source_quote": "$$\\hat{F}_{\\text{Faithfulness}} = \\frac{1}{T} \\int_0^T \\hat{U}^\\dagger(t) \\hat{B} \\hat{U}(t) \\cdot \\hat{B}(0) \\, dt$$"
+        }
+      ],
+      "why_this_status": "The equations borrow the shape of diffusion-reaction PDEs and Kubo/Green-Kubo autocorrelation integrals, but the node supplies no state space, no observable, no units, no scale, no admissible Hilbert space for B̂, and no experiment distinguishing F_Faithfulness from any other autocorrelation. Under rule 8 this is at best a formal analogue — a physically flavored model without an instantiated physical system.",
+      "what_would_verify_it": [
+        "Define the physical system and state space for B(t); show B is an observable with units",
+        "Specify Û(t) and prove B̂ self-adjoint on a named Hilbert space",
+        "Provide a measured autocorrelation curve from a real system and fit D_F, γ, μ",
+        "Show the diffusion term predicts a measurable spatial spread of some trackable variable",
+        "Kill test: exhibit a system satisfying the equation's form where 'faithfulness' predictions fail"
+      ],
+      "nearest_overclaim": "Treating the field equation and 'Faithfulness Operator' as established physics because they look like a reaction–diffusion PDE and a Kubo autocorrelation."
+    },
+    "mathematics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Faithfulness metric (definition)",
+          "symbol_or_equation": "F_Faithfulness(A) = (1/|C|) Σ_{c∈C} (1/T)∫_0^T Corr(B_c(t), B_c(0)) dt",
+          "input": "Agent A with commitment set C; behavior function B_c: C×ℝ₊ → [0,1]",
+          "transformation": "Time-averaged Pearson autocorrelation, averaged over commitments",
+          "output": "Scalar in [−1, 1]",
+          "invariant_or_constraint": "Requires Var(B_c) > 0 for Corr to be defined; assumes stationarity for the average to be meaningful",
+          "boundary_conditions": [
+            "Undefined when B_c is constant (zero variance)",
+            "Requires bounded B in [0,1] as stated"
+          ],
+          "domain_and_scale": "Abstract agent model; t in ℝ₊",
+          "source_quote": "$$F_{\\text{Faithfulness}}(\\mathcal{A}) = \\frac{1}{|\\mathcal{C}|} \\sum_{c \\in \\mathcal{C}} \\frac{1}{T} \\int_0^T \\text{Corr}(B_c(t), B_c(0)) \\, dt$$"
+        },
+        {
+          "name": "Boundedness / extremum properties (claimed theorem)",
+          "symbol_or_equation": "−1 ≤ F ≤ 1; F = 1 iff B(t)=B(0) ∀t; F = 0 if uncorrelated; F < 0 under systematic opposition",
+          "input": "Metric from previous row",
+          "transformation": "Inherited from Pearson correlation bounds",
+          "output": "Range and extremal characterization",
+          "invariant_or_constraint": "Holds only for the Corr-based definition, not the ∫⟨B(t)·B(0)⟩/⟨B(0)²⟩ form, which is not bounded in [−1,1] in general",
+          "boundary_conditions": [
+            "Requires zero-variance exclusion",
+            "The two displayed formulas are not equivalent — the theorem is only proved for the first"
+          ],
+          "domain_and_scale": "Abstract",
+          "source_quote": "**Boundedness:** $-1 \\leq F_{\\text{Faithfulness}} \\leq 1$ (correlation bounds)"
+        },
+        {
+          "name": "Faithfulness decay (claimed theorem)",
+          "symbol_or_equation": "dB = −α(B − B_0)dt + σ dW_t;  E[Corr(B(t),B(0))] = e^{−αt}; τ = 1/α",
+          "input": "Ornstein–Uhlenbeck drift-diffusion on B",
+          "transformation": "Exponential autocorrelation decay",
+          "output": "Decay time constant τ",
+          "invariant_or_constraint": "Requires α > 0 (mean reversion), stationary OU process; 'α < 0 (attraction to commitment)' in the text is a sign error — attraction is α > 0",
+          "boundary_conditions": [
+            "Stationarity required for the exponential correlation result",
+            "Unbounded B contradicts earlier B ∈ [0,1]"
+          ],
+          "domain_and_scale": "Stochastic process, abstract",
+          "source_quote": "**Theorem:** Without active maintenance, faithfulness decays exponentially."
+        }
+      ],
+      "why_this_status": "The core object — a time-averaged autocorrelation of a bounded behavior function — is a legitimate mathematical construction. Its claimed properties are mostly inherited from Pearson correlation and Ornstein–Uhlenbeck theory, both real. However the node itself reports two non-equivalent starting formulas (Corr-based vs. Kubo-type inner-product integral), a sign error on α, and no proof that the 'theorem' covers the ∫⟨B·B(0)⟩ form. Mathematics here is valid-for-the-Corr-version but not for everything the node prints.",
+      "what_would_verify_it": [
+        "Prove or refute equivalence of the Corr-definition and the ⟨B(t)·B(0)⟩/⟨B(0)²⟩ integral",
+        "Repair the sign on α in the OU proof",
+        "Give a counterexample showing where −1 ≤ F ≤ 1 fails for the second formula",
+        "Specify the topology and functor laws for the proposed 'Faithfulness functor' into [0,1]"
+      ],
+      "nearest_overclaim": "Presenting 'Theorem (Faithfulness Metric Properties)' as proved when it only holds for one of the two displayed definitions and inherits all its content from Pearson correlation."
+    },
+    "language": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Greek-term gloss (pistis → faithfulness → coherence measurement)",
+          "symbol_or_equation": "pistis ≈ faithfulness := coherence-based measurement domain",
+          "input": "Greek noun πίστις in its theological and ordinary usages",
+          "transformation": "Redefinition as a measurable autocorrelation quantity",
+          "output": "New technical term 'Faithfulness Measurement Domain'",
+          "invariant_or_constraint": "The gloss suppresses the relational/trust sense of πίστις in favor of a self-consistency sense; no argument given that these coincide",
+          "boundary_conditions": [
+            "Applies only within framework's stipulated vocabulary"
+          ],
+          "domain_and_scale": "Lexical/semantic; Greek → English → technical notation",
+          "source_quote": "Faithfulness (pistis) = coherence-based measurement domain."
+        }
+      ],
+      "why_this_status": "The node asserts an equation between an ordinary-language/theological term and a technical formal quantity without argument. That is a semantic stipulation, not a linguistic operation. It is a bridge because the additional premise 'πίστις in Scripture is best modeled as temporal autocorrelation of behavior' does the work and is unstated.",
+      "what_would_verify_it": [
+        "Lexical study showing πίστις usage clusters around commitment-consistency rather than trust/relational reliability",
+        "Independent coding of Scriptural/first-century uses and comparison against the proposed metric"
+      ],
+      "nearest_overclaim": "Reading the equation 'Faithfulness (pistis) = coherence-based measurement domain' as a translation when it is a stipulative redefinition with no lexical warrant supplied."
+    },
+    "consciousness": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Faithfulness–Phi covariance (proposed)",
+          "symbol_or_equation": "F_Faithfulness = Corr(Φ(0), Φ(t)) · Alignment(C_0)",
+          "input": "Time series of integrated information Φ(t) and alignment to commitments",
+          "transformation": "Temporal correlation of Φ, multiplied by alignment score",
+          "output": "Faithfulness score",
+          "invariant_or_constraint": "Requires a well-defined, time-resolved Φ for a specific system — the node cites D5.2 but supplies no operational Φ measurement here",
+          "boundary_conditions": [
+            "Φ(t) for a person is not operationally specified",
+            "Alignment(C_0) undefined"
+          ],
+          "domain_and_scale": "Consciousness science (IIT) — human or system scale",
+          "source_quote": "$$F_{\\text{Faithfulness}} = \\text{Corr}(\\Phi(0), \\Phi(t)) \\cdot \\text{Alignment}(C_0)$$"
+        },
+        {
+          "name": "Neural signature list (reported correlates)",
+          "symbol_or_equation": "(no equation supplied; prose list)",
+          "input": "Hippocampal-prefrontal connectivity, ACC engagement, working memory load",
+          "transformation": "Not specified — these are named as 'correlates', not computed",
+          "output": "None — set of speculative markers",
+          "invariant_or_constraint": "None",
+          "boundary_conditions": [
+            "No study, effect size, or citation supplied in the node"
+          ],
+          "domain_and_scale": "Human neuroimaging, unspecified task",
+          "source_quote": "Strong hippocampal-prefrontal connectivity (memory-guided behavior)"
+        }
+      ],
+      "why_this_status": "The node proposes a consciousness link via Φ, but no operation is actually performed on a conscious system; Φ on a human subject over time is not an established measurement, and the neural list is a menu of plausible correlates without data. The bridge premise is 'coherence of behavior tracks coherence of experience' — a philosophical claim.",
+      "what_would_verify_it": [
+        "A measurable proxy for Φ (e.g., perturbational complexity index) tracked longitudinally in a defined population",
+        "Preregistered study relating promise-keeping rates to Φ-proxy stability",
+        "Show the predicted 'stable vs. volatile Φ' distinction survives controls for arousal, task difficulty, age"
+      ],
+      "nearest_overclaim": "Presenting the Φ-correlation formula as though the 'Prediction: faithful agents will show stable Φ profiles' follows from established IIT results rather than from an unoperationalized analogy."
+    },
+    "emotion": {
+      "mapping_status": "no_mapping",
+      "confidence": "medium",
+      "operations": [],
+      "why_this_status": "The node mentions 'temptations, distractions' and 'trust' but provides no affect model, no valence/arousal construct, and no operation on any emotional state. Faithfulness in this node is a behavioral-consistency metric, not an affective one. Under rule 9, no operation is warranted.",
+      "what_would_verify_it": [
+        "A separately specified affect model whose dynamics could couple to B(t)",
+        "Empirical work showing promise-keeping varies with a named affective variable"
+      ],
+      "nearest_overclaim": "Reading 'faithfulness' as an emotion (feeling loyal) when the node defines it as behavioral autocorrelation."
+    },
+    "logic": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Consistency check of stated conditional",
+          "symbol_or_equation": "F_Faithfulness = consistency(commitments, t)",
+          "input": "Commitment set and time-indexed behavior",
+          "transformation": "Not typed — the 'consistency' operator is not defined; the Lean/Z3 audit tests only the displayed formal conditional under stated premises",
+          "output": "Consistency verdict under premises",
+          "invariant_or_constraint": "Consistency ≠ truth; satisfiability ≠ instantiation",
+          "boundary_conditions": [
+            "Premises come from the node's own stipulations; Z3 cannot certify the empirical premise 'B(t) is measurable for human commitments'"
+          ],
+          "domain_and_scale": "Proof assistant / SMT, symbolic",
+          "source_quote": "A theorem prover cannot establish the empirical premise from prose."
+        },
+        {
+          "name": "Implication test (structural dependence)",
+          "symbol_or_equation": "D11.1 ⇒ F7 ⇒ F8",
+          "input": "Stated dependency chain",
+          "transformation": "Propagation of warrant from upstream to downstream",
+          "output": "Downstream derivations gain formal warrant",
+          "invariant_or_constraint": "Only as strong as the weakest link; the node's own blast-radius note concedes this",
+          "boundary_conditions": [
+            "Bridge premises at D11.1 → F7 not evaluated here"
+          ],
+          "domain_and_scale": "Framework chain",
+          "source_quote": "**STRUCTURAL:** Downstream derivations depending on `F7` lose their formal warrant and structural grounding."
+        }
+      ],
+      "why_this_status": "Genuine logical work is present — a claimed theorem list, a dependency implication, and an honest note that proof assistants cannot certify empirical premises. But logic here confirms internal consistency, not the truth of premises (rule 10). Classified as formal analogue rather than native because the 'theorems' as stated are not proved for all displayed definitions.",
+      "what_would_verify_it": [
+        "Machine-check the boundedness/extremum claims against the ∫⟨B·B(0)⟩ form and report any failure",
+        "Check the claimed dependency D11.1 ⇒ F7 — does the upstream node's content actually entail the autocorrelation definition, or merely mention it?",
+        "State the exact premises fed to Z3 and check that each appears in the human-readable text"
+      ],
+      "nearest_overclaim": "Reading 'Audited in OLD_AXIOM_MATH_RECOVERY_LEDGER ... Automated formal verification tests consistency' as evidence that the atom is true or admitted."
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      "Mathematics ↔ Physics: the autocorrelation form (Kubo-type integral) is presented as both a mathematical definition and a 'Faithfulness Operator' — the latter is only notation until a physical system is named",
+      "Mathematics ↔ Logic: the theorem list inherits Pearson-correlation properties; the Z3/Lean audit tests the conditional form of that inheritance, not the empirical content",
+      "Language ↔ Mathematics: 'pistis = coherence-based measurement domain' is the sole linguistic-to-formal bridge and is stipulative"
+    ],
+    "proposed_bridges": [
+      "Theological: 'In Christian theology, all created order, intelligibility, and sustaining coherence reflect the divine wisdom and Logos' — this premise, plus the identification of faithfulness with sustained order, is what would connect the metric to theology; neither is argued from the metric",
+      "Consciousness: Corr(Φ(0), Φ(t)) formula presumes IIT yields a time-resolved Φ for persons",
+      "Information theory: 'Faithfulness = mutual information between initial and current behavior' — plausible under stationarity but not derived"
+    ],
+    "conflicts": [
+      "Two non-equivalent definitions of F_Faithfulness coexist in the node: the Corr-based definition and the normalized ⟨B(t)·B(0)⟩/⟨B(0)²⟩ integral — the stated boundedness theorem is proved only for the former",
+      "B is defined as taking values in [0,1] in the recovered definition, but the Ornstein-Uhlenbeck proof and phase portrait let B range over ℝ (including negative 'betrayal' region)",
+      "The OU decay theorem says faithfulness decays when α is the mean-reversion rate, but the text says it persists when α < 0 — a sign error, since α>0 is attraction to B_0",
+      "The node claims 'Native domains: Physics, Mathematics, Theology, Information Theory' while also saying 'Admitted bridges: None' and marking the domain '> CANDIDATE DRAFT — NOT ADMITTED'"
+    ],
+    "missing_definitions": [
+      "What is B(t), operationally, for a human agent — a scalar, a vector, a rate? Method of measurement not given",
+      "What is 'C[χ]' in the field equation? χ is never defined",
+      "What values do D_F, γ, μ approximate? No units or dimensional analysis",
+      "What Hilbert space admits B̂ as a self-adjoint operator?",
+      "How is Φ(t) for a person measured at timescale T?",
+      "What is 'Alignment(C_0)'?",
+      "Which specific Scriptural or lexical evidence links pistis to 'coherence-based measurement'?"
+    ],
+    "priority_tests": [
+      "Reconcile the two displayed definitions of F_Faithfulness; report where they diverge numerically on synthetic data",
+      "Fix the OU sign error and re-derive the decay theorem cleanly under stationarity and boundedness",
+      "Pre-register a measurement protocol for B(t) with an operational single-instance definition, and test F against a known outcome (promise-keeping) with plausible base rates",
+      "Kill test: show two agents with identical measured F but divergent actual promise-keeping — if common, the mapping is broken",
+      "Test whether the field equation predicts any spatial spread (e.g., of faithfulness across a social network) that is distinguishable from ordinary contagion models"
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "Define faithfulness as time-averaged autocorrelation of a bounded behavior function against an initial commitment state, and claim it is a measurable coherence domain.",
+    "operation_badges": [
+      "HY_EVIDENCE",
+      "fruit",
+      "EMPIRICAL_OR_PROTOCOL",
+      "DATA_REQUIRED",
+      "CANDIDATE DRAFT — NOT ADMITTED",
+      "no admitted bridges"
+    ],
+    "warning_badges": [
+      "Two non-equivalent F definitions coexist",
+      "OU decay proof contains a sign error on α",
+      "Field equation and Faithfulness Operator have no state space or units",
+      "Phi-coupling formula presumes an unestablished temporal Φ measurement",
+      "Neural correlates listed without citation",
+      "Native domains claimed as Physics while no physical instantiation is given"
+    ],
+    "one_sentence_boundary": "F7 defines faithfulness as a bounded temporal-autocorrelation metric and proposes, but does not instantiate, physical, informational, and consciousness-layer extensions; it establishes no empirical measurement, admits no bridge, and does not derive God from a neutral domain."
+  },
+  "focus_findings": {
+    "distinction_preservation": "Physics is classified as formal_analogue (not native) because no state space, units, or test are supplied; mathematics is formal_analogue because the two formulas are non-equivalent and the theorem is proved only for one; consciousness is interpretive_bridge because Φ for a person is not operationally defined here; emotion is no_mapping because the node never defines an affective quantity; logic is formal_analogue because Z3/Lean tests are explicitly consistency-only ('A theorem prover cannot establish the empirical premise from prose'); the pistis gloss is interpretive_bridge, done by the unstated premise that πίστις means commitment-consistency rather than trust.",
+    "no_manufactured_operations": "The emotion lens is deliberately empty (no_mapping) because the node's only affective content is the word 'temptations' in a parenthetical. Consciousness is given one interpretive_bridge operation (the Φ-correlation formula) rather than a native operation, and the neural-signature prose is listed as a second entry without being promoted to an operation.",
+    "equations_as_claims": "Every displayed equation is classified as a claim under audit, not as physics. Notably: the Kubo-form integral, the field PDE, and the 'Faithfulness Operator' are flagged as borrowed shapes; the Corr-based metric is the only one with a meaningful (Pearson-inherited) mathematical content; the OU decay theorem is flagged for the sign error in the 'α < 0 (attraction)' clause; the Φ-correlation formula is flagged because Corr(Φ(0),Φ(t)) presumes an operationally available time series.",
+    "five_additional_findings": [
+      "[What This Solves, end of §1] The node openly says 'F7 provides exact delimitation and boundaries ... preventing conflation of physical models with theological revelations' — this is arguably the strongest and most defensible thing in the note and deserves to be the headline, not a footnote.",
+      "[§3 Dependency Spine] The spine is D11.1 → F7 → F8 with 'Sequence continuation' after; but the 'Blast radius' field says 'Downstream consequences in > CANDIDATE DRAFT — NOT ADMITTED domain' — i.e., the node concedes that downstream warrant is provisional even though it claims to provide 'the verified prerequisite basis' for F8.",
+      "[§2.4 Conservation Rules] 'Faithfulness-Trust Coupling: d(Trust)/dt ∝ F_Faithfulness' introduces Trust as a new dynamical variable that is never defined, never measured, and never bounded — an entire hidden sub-model lives in one line.",
+      "[§7 Bridges table] 'Native domains: Physics, Mathematics, Theology, Information Theory' is asserted in a table that simultaneously says 'Admitted bridges: None admitted by this companion page' — the two statements are in tension: if a domain is native, no bridge is needed; if no bridge is admitted, 'native' is an overclaim.",
+      "[§2.6 Encyclopedia / External-Reference Layer] The external-reference section is a placeholder ('Standard philosophical and scientific treatments ... compare physicalist, idealist, and structural interpretations across the literature') with no citation, no author, no year — meaning the node's own 'Source independence' warrant field is unsupported within the text."
+    ],
+    "notes": [
+      "NOTE: 'Faithfulness' (pistis) is used in this node as behavioral autocorrelation, but pistis in Paul and in Hebrews carries the sense of trust/loyalty rooted in another's reliability — these are different constructs. Any downstream node (F8 Gentleness) that inherits F7's meaning will drift from the Scriptural sense if the lexical distinction is not re-examined.",
+      "NOTE: The two formulas for F_Faithfulness (Corr-based vs. normalized ⟨B(t)·B(0)⟩ integral) correspond to two distinct constructs: Pearson correlation and an unnormalized Kubo response function. Later nodes that quote 'the' F_Faithfulness formula will inherit an ambiguity unless one is retired.",
+      "NOTE: The Φ-coupling formula Corr(Φ(0), Φ(t)) imports the temporal-Φ question from the IIT literature; if D5.2 (Integrated Information Phi) does not already justify time-resolved Φ for persons, that dependency is unverified.",
+      "NOTE: §2.4 'Faithfulness Energy: E_F = ∫ V(B − B_0) dt' implies a potential well picture — but 'Faithfulness Decay Theorem' omits the potential well, treating B as free OU; the two dynamical pictures are not reconciled and should be cross-checked against any future F8 or dynamical-systems node.",
+      "NOTE: 'Trust' appears as a dynamical variable (Faithfulness-Trust Coupling) without a node of its own in the cited chain; this may be a missing dependency worth a registry check."
+    ],
+    "processes": [
+      "PROCESS: Sustained faithfulness under perturbation — behavior drifts, is corrected by mean reversion, and returns to B_0; closest physics process: Ornstein–Uhlenbeck mean reversion, E[B(t)] = B_0 + (B(0)−B_0)e^{−αt}; closest theological process: perseverance / sanctification as maintained return to covenant loyalty; rung: PARALLEL (same drift-and-return steps) — an isomorphism would require a checkable prediction on both sides, e.g., that measured decay timescales match the metric's predicted τ.",
+      "PROCESS: Decay without maintenance — in the absence of reinforcement, faithfulness falls exponentially; closest mathematical process: autocorrelation decay of a stationary OU process, Corr = e^{−αt}; closest theological process: covenant-breaking / drift as in Hosea; rung: ANALOGY (the exponential is not derived from any Scriptural claim, and the decay timescale τ = 1/α is unfixed).",
+      "PROCESS: Faithfulness propagation across a population — diffusion term D_F ∇²F in the field equation suggests faithfulness spreads socially; closest physics process: reaction–diffusion (Fisher–KPP / heat equation with source); closest theological process: transmission of faithfulness through covenant community and generations; rung: ANALOGY (no spatial coordinate, no measured front velocity, and D_F unspecified — no checkable prediction issued)."
+    ]
+  },
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "186_F7_Faithfulness_Measurement_Domain.md",
+  "source_hash": "10c75775fcbfd2a1a8c4e0273e288923f2fa0693971a976f258b398c5c108859",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}

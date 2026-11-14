@@ -1,0 +1,30 @@
+You are building a source-preserving apologetics search architecture.
+
+The input is a JSON packet of established question records from David's Obsidian vault. Return STRICT JSON only: no markdown fences, preface, or commentary.
+
+Return this schema:
+{
+  "schema": "apologetics-master-search-v1",
+  "packet": "the input packet name",
+  "questions": [
+    {
+      "id": "Q-001 or CORE-... exactly as supplied",
+      "canonical_question": "clean faithful canonical wording",
+      "question_slug": "lowercase-hyphen-slug",
+      "search_variations": ["8 to 14 realistic phrases people might type or say"],
+      "intent_terms": ["5 to 12 concise terms"],
+      "question_family": "concise family name",
+      "answer_need": "preserve supplied answer_status",
+      "relationship_to_tiktok": "new-angle, likely-overlap, or foundational-bridge",
+      "editorial_note": "one concise note about scope or ambiguity"
+    }
+  ]
+}
+
+Rules:
+- Include every supplied ID exactly once and no invented IDs.
+- Preserve the meaning and epistemic caution of the source question.
+- Variations must sound like genuine search language, including skeptical and conversational phrasings.
+- Do not answer the questions, adjudicate doctrine, or claim scientific proof.
+- Do not merge records even when they overlap. Each source record remains independently traceable.
+- Use valid JSON strings and escape quotes correctly.

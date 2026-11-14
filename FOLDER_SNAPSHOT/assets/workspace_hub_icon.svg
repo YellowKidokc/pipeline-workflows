@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Connected Workspace Hub</title>
+  <desc id="desc">Three layered workspace folders connected to one central document identity hub.</desc>
+
+  <defs>
+    <linearGradient id="backFill" x1="37" y1="40" x2="220" y2="198" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4B3322"/>
+      <stop offset="1" stop-color="#2A2019"/>
+    </linearGradient>
+    <linearGradient id="frontFill" x1="25" y1="69" x2="232" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E99A51"/>
+      <stop offset="1" stop-color="#BC5D20"/>
+    </linearGradient>
+    <linearGradient id="paperFill" x1="95" y1="82" x2="170" y2="185" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFDF7"/>
+      <stop offset="1" stop-color="#E8E3D8"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#0E0F0D" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Back layer: x=17..241, y=34..210. -->
+  <path d="M29 34H91L107 49H229C235.627 49 241 54.373 241 61V190C241 196.627 235.627 202 229 202H29C22.373 202 17 196.627 17 190V46C17 39.373 22.373 34 29 34Z"
+        fill="url(#backFill)" stroke="#F2B77E" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Connection lines remain behind the front folder and document. -->
+  <g fill="none" stroke="#FFD0A1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+    <path d="M59 126H96"/>
+    <path d="M160 126H198"/>
+    <path d="M128 160V186"/>
+  </g>
+  <g fill="#FFF4E8" stroke="#A64F1A" stroke-width="4">
+    <circle cx="55" cy="126" r="10"/>
+    <circle cx="202" cy="126" r="10"/>
+    <circle cx="128" cy="190" r="10"/>
+  </g>
+
+  <!-- Front layer starts at y=62 and finishes at the required y=210 bottom margin. -->
+  <path d="M29 62H83L99 78H227C234.732 78 241 84.268 241 92V196C241 203.732 234.732 210 227 210H31C23.268 210 17 203.732 17 196V76C17 68.268 23.268 62 31 62Z"
+        fill="url(#frontFill)" stroke="#7B3514" stroke-width="5" stroke-linejoin="round" filter="url(#shadow)"/>
+  <path d="M19.5 93H238.5" stroke="#FFBE7E" stroke-width="4" opacity="0.72"/>
+
+  <!-- Three connected workspace roots. -->
+  <g fill="#642B13" opacity="0.92">
+    <rect x="35" y="111" width="42" height="31" rx="7"/>
+    <rect x="179" y="111" width="42" height="31" rx="7"/>
+    <rect x="107" y="166" width="42" height="27" rx="7"/>
+  </g>
+  <g fill="#FFD3A8">
+    <path d="M42 116H55L59 120H70V136H42Z"/>
+    <path d="M186 116H199L203 120H214V136H186Z"/>
+    <path d="M114 171H127L131 175H142V188H114Z"/>
+  </g>
+
+  <!-- Central stable identity document. -->
+  <path d="M94 81H148L166 99V158C166 165.732 159.732 172 152 172H104C96.268 172 90 165.732 90 158V95C90 87.268 96.268 81 104 81Z"
+        fill="url(#paperFill)" stroke="#522714" stroke-width="5" stroke-linejoin="round" filter="url(#shadow)"/>
+  <path d="M148 82V99H165" fill="#D7D0C4" stroke="#522714" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#C86728" stroke-width="5" stroke-linecap="round">
+    <path d="M108 116H148"/>
+    <path d="M108 132H148"/>
+    <path d="M108 148H137"/>
+  </g>
+  <circle cx="128" cy="101" r="7" fill="#2E7D4A" stroke="#F5FFF8" stroke-width="3"/>
+</svg>

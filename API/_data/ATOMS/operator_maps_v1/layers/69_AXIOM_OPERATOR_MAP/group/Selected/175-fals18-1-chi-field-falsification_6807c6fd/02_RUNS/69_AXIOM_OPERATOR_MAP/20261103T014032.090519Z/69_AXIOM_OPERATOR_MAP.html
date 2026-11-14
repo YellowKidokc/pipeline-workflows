@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Axiom operator map: FALS18.1 — Chi Field Falsification</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#6b6a66;--line:#e2dfd8;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe6;--mute:#a09e97;--line:#34332f;--accent:#8fb5de}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:24px 16px}
+h1,h2,h3{line-height:1.25} table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600} .mute{color:var(--mute)} code,pre{font-size:12.5px}
+pre{white-space:pre-wrap;background:rgba(127,127,127,.08);padding:10px;border-radius:6px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px;font-size:12px}
+</style></head><body><h1>Axiom operator map: FALS18.1</h1>
+<p>&gt; Source <code>175_FALS18_1_Chi_Field_Falsification.md</code> · SHA-256 <code>6807c6fdd82b303cbd09848022d5fd760b2c7bbd6669fded0bc54d00f42456a7</code> · deepseek:deepseek-chat</p>
+<p><strong>Status: AI analysis for review.</strong> No canon, physical, mathematical, psychological, or theological claim is promoted by this output.</p>
+<p>This node asserts a bimodality necessary condition on a hypothetical chi-field distribution: if the observed P(χ) is continuous and unimodal, the framework is falsified. It supplies formal definitions (bimodality, separation Δ, falsification set), theorems relating double-well potentials to bimodal Boltzmann distributions, an information-theoretic bound, a statistical test protocol (Hartigan dip, bimodality coefficient), and categorical/information formulations. The χ-field, its observables, and its physical instantiations are not defined in the node.</p>
+<h2>Lens map</h2>
+<h3>Physics</h3>
+<ul>
+<li><strong>Status:</strong> <code>formal_analogue</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The mathematical physics of double-well Boltzmann distributions and phase coexistence is standard, but the node never defines a chi-field state space, an allowed transformation, a measurable observable, or a scale. The analogies to spin, orbitals, and QHE are illustrative; the measurement protocol proposes IIT Phi and neural integration as correlates without argument. No native physics operation is defined on χ.</li>
+</ul>
+<h4>Double-well equilibrium distribution (Boltzmann)</h4>
+<ul>
+<li>Symbol/equation: <code>V(χ)=a(χ-χ_low)²(χ-χ_high)² ; P(χ)∝exp(-V(χ)/k_B T)</code></li>
+<li>Input: Double-well potential V(χ) and temperature T</li>
+<li>Transformation: Compute Boltzmann weight and normalize</li>
+<li>Output: Bimodal P(χ) with peaks at wells for k_B T ≪ barrier</li>
+<li>Invariant/constraint: Normalization; thermal equilibrium</li>
+<li>Domain/scale: Statistical mechanics; unspecified scale — no mapping from χ to any measured physical quantity is given</li>
+<li>Source quote: “If the chi-field has two stable states separated by an energy barrier, the equilibrium distribution is bimodal.”</li>
+</ul>
+<h4>Phase coexistence bimodality</h4>
+<ul>
+<li>Symbol/equation: <code>P(χ) = p_ego·δ(χ-χ_low) + p_grace·δ(χ-χ_high) + fluctuations</code></li>
+<li>Input: Two coexisting phases at a first-order boundary</li>
+<li>Transformation: Mixture distribution of phase-resolved order parameter</li>
+<li>Output: Bimodal histogram of order parameter</li>
+<li>Invariant/constraint: Phase coexistence at coexistence curve</li>
+<li>Domain/scale: Condensed matter; analogy is illustrative only</li>
+<li>Source quote: “In physical systems, phase coexistence produces bimodal distributions. Consider water at 100C, 1 atm”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading the standard double-well result as evidence that a chi-field exists or is bimodal. The theorem is conditional on an assumed potential; no χ-potential is measured.</p>
+<h3>Mathematics</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The definitions (bimodality, Δ, F_chi), the dip test, BC, and the mutual-information bound are recognized statistical operations and are correctly framed. Theorem 5 (bimodal entropy &lt; unimodal entropy at fixed variance) is true for the stated approximation but is stated loosely. The category-theoretic &#x27;falsification functor&#x27; is a re-description rather than a verified functorial construction — Theorem 4&#x27;s proof conflates Type II error with functoriality.</li>
+</ul>
+<h4>Bimodality definition and separation criterion</h4>
+<ul>
+<li>Symbol/equation: <code>Δ = |χ_high-χ_low| / sqrt(σ_high² + σ_low²) ; bimodal iff Δ&gt;2</code></li>
+<li>Input: Two-peak candidate distribution parameters</li>
+<li>Transformation: Compute peak separation normalized by pooled width</li>
+<li>Output: Boolean bimodality decision</li>
+<li>Invariant/constraint: Peak resolution</li>
+<li>Domain/scale: Probability theory / statistics</li>
+<li>Source quote: “Bimodality requires $\Delta &gt; 2$ (resolved peaks).”</li>
+</ul>
+<h4>Falsification set definition</h4>
+<ul>
+<li>Symbol/equation: <code>F_chi = {P(χ) : P is unimodal and continuous}</code></li>
+<li>Input: Observed distribution P_obs</li>
+<li>Transformation: Membership test in F_chi</li>
+<li>Output: Falsified / not falsified</li>
+<li>Invariant/constraint: Unimodality + continuity</li>
+<li>Domain/scale: Set-theoretic statistics</li>
+<li>Source quote: “If observed distribution $P_{\text{obs}} \in \mathcal{F}_{\text{chi}}$, framework is falsified.”</li>
+</ul>
+<h4>Hartigan dip test</h4>
+<ul>
+<li>Symbol/equation: <code>D = sup_x |F_n(x) - U(x)|</code></li>
+<li>Input: Empirical CDF F_n</li>
+<li>Transformation: Distance to nearest unimodal CDF</li>
+<li>Output: Dip statistic, p-value for unimodality</li>
+<li>Invariant/constraint: Null H_0 : unimodal</li>
+<li>Domain/scale: Nonparametric statistics</li>
+<li>Source quote: “Test null hypothesis that distribution is unimodal.”</li>
+</ul>
+<h4>Bimodality coefficient</h4>
+<ul>
+<li>Symbol/equation: <code>BC = (m_3² + 1) / (m_4 + 3(n-1)²/((n-2)(n-3)))</code></li>
+<li>Input: Sample skewness m_3, kurtosis m_4, n</li>
+<li>Transformation: Algebraic scoring</li>
+<li>Output: BC; &gt;0.555 suggests bimodality</li>
+<li>Invariant/constraint: Requires n&gt;3</li>
+<li>Domain/scale: Descriptive statistics</li>
+<li>Source quote: “$BC &gt; 0.555$ suggests bimodality.”</li>
+</ul>
+<h4>Information bound from separated peaks</h4>
+<ul>
+<li>Symbol/equation: <code>I(χ;B) ≳ H(B) - 0.29 bits ; for p=0.5, ≳0.71 bits</code></li>
+<li>Input: Bimodal P(χ), threshold χ_mid</li>
+<li>Transformation: Bound mutual information via ≤5% misclassification</li>
+<li>Output: Lower bound on categorical information</li>
+<li>Invariant/constraint: Δ&gt;2 ⇒ classification error &lt;5%</li>
+<li>Domain/scale: Information theory</li>
+<li>Source quote: “A bimodal distribution with separation $\Delta$ carries at least $H_{\text{binary}} = 1$ bit of categorical information.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Presenting the formal conditional (bimodal→supported) as if its truth carries the framework; the math only fixes what would count as failure.</p>
+<h3>Language</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The only linguistic move in the node is the mapping of ego/grace onto distribution modes. The node itself warns &#x27;Do not conflate analogy or mathematical isomorphism with ontological identity&#x27; (Bridges §7). The bridge requires the extra premise that sin/grace are literally two values of a continuous order parameter — which the theological layer in the node asserts but does not derive.</li>
+</ul>
+<h4>Metaphorical substitution of χ by ego/grace</h4>
+<ul>
+<li>Symbol/equation: <code>χ_low ↔ ego, χ_high ↔ grace</code></li>
+<li>Input: Theological terms &#x27;ego&#x27; and &#x27;grace&#x27;</li>
+<li>Transformation: Assign them to modes of a probability distribution</li>
+<li>Output: A formal label for each mode</li>
+<li>Invariant/constraint: Requires that the theological terms function as possible values of a continuous variable</li>
+<li>Domain/scale: Theological semantics → probabilistic notation</li>
+<li>Source quote: “$$P(\chi) = p_{\text{ego}} \cdot \delta(\chi - \chi_{\text{low}}) + p_{\text{grace}} \cdot \delta(\chi - \chi_{\text{high}}) + \text{fluctuations}$$”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Treating a notational assignment (χ_low = ego) as though it carried the meaning of &#x27;ego&#x27; in Christian dogmatics.</p>
+<h3>Consciousness</h3>
+<ul>
+<li><strong>Status:</strong> <code>interpretive_bridge</code></li>
+<li><strong>Confidence:</strong> low</li>
+<li><strong>Reason:</strong> The node borrows IIT Φ as a measurement proxy without argument. IIT is itself a contested theory; identifying Φ with χ, and requiring it to be bimodal, is an interpretive bridge resting on an unstated premise that Φ has two stable attractors corresponding to ego and grace.</li>
+</ul>
+<h4>Chi-field correlate via IIT Phi / neural integration</h4>
+<ul>
+<li>Symbol/equation: <code>χ ≈ f(Phi_IIT, neural integration)</code></li>
+<li>Input: Neural integration measures</li>
+<li>Transformation: Distribution over χ correlates</li>
+<li>Output: Population histogram of χ-correlates</li>
+<li>Invariant/constraint: Requires that Φ is a valid proxy for χ</li>
+<li>Domain/scale: Consciousness science (contested)</li>
+<li>Source quote: “Measure chi-field correlates (Phi from IIT, neural integration) across large population.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> The 0.95/0.05 ego/grace ratio presented as &#x27;expected&#x27;, which is numerology unless it comes from an independent measurement.</p>
+<h3>Emotion</h3>
+<ul>
+<li><strong>Status:</strong> <code>no_mapping</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The node does not operate on emotional states. Mood, affect, and valence are not mentioned; ego/grace are theological categories, not emotions. Mapping emotion onto a scalar here would be precisely the reduction rule 9 forbids.</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading ego/grace modes as emotional states.</p>
+<h3>Logic</h3>
+<ul>
+<li><strong>Status:</strong> <code>native_operation</code></li>
+<li><strong>Confidence:</strong> high</li>
+<li><strong>Reason:</strong> The conditional structure (bimodal is necessary; its failure implies falsification) is logically valid. The upstream dependency on D2.1 and downstream collapse radius are stated as logical consequences. Note that logic checks implication only — it does not establish that the χ-field or the sin/grace distinction is real.</li>
+</ul>
+<h4>Necessary-condition falsification (modus tollens)</h4>
+<ul>
+<li>Symbol/equation: <code>Bimodal → supported; ¬Bimodal → falsified</code></li>
+<li>Input: Observation P_obs</li>
+<li>Transformation: Test whether P_obs ∈ F_chi</li>
+<li>Output: Falsified / not falsified</li>
+<li>Invariant/constraint: Bimodality is necessary (not sufficient) for support</li>
+<li>Domain/scale: Classical propositional logic</li>
+<li>Source quote: “bimodal → supported; unimodal → fails”</li>
+</ul>
+<h4>Downstream dependency blast radius</h4>
+<ul>
+<li>Symbol/equation: <code>FALS18.1 fail ⇒ {FALS18.2, FALS18.3, stage 18+} lose warrant</code></li>
+<li>Input: Failure of FALS18.1</li>
+<li>Transformation: Propagate warrant loss through the dependency spine</li>
+<li>Output: Collapse of the sin/grace physics subsystem</li>
+<li>Invariant/constraint: Requires that the named downstream nodes actually depend on FALS18.1</li>
+<li>Domain/scale: Proof-dependency bookkeeping</li>
+<li>Source quote: “<strong>Collapse Radius:</strong> Critical - this is a framework-level falsification.”</li>
+</ul>
+<p><strong>Nearest overclaim:</strong> Reading the falsification conditional as if it witnessed the framework&#x27;s truth (bimodal ⇒ supported is too weak; supported requires a positive argument).</p>
+<h2>Cross-lens audit</h2>
+<h3>Direct Mappings</h3>
+<ul>
+<li>Mathematics ↔ Logic: the set-theoretic falsification set F_chi implements the modus-tollens conditional &#x27;unimodal ⇒ fail&#x27;.</li>
+<li>Mathematics ↔ Physics: the double-well Boltzmann result is a legitimate statistical-mechanical theorem but its mapping to χ is only formal.</li>
+</ul>
+<h3>Proposed Bridges</h3>
+<ul>
+<li>Theology → Mathematics: &#x27;sin/grace is binary (Rom 6:23)&#x27; asserted as a premise that forces bimodality — this is the load-bearing theological bridge and it is exactly the one the node has not argued.</li>
+<li>Consciousness science → Physics: IIT Φ offered as a χ-proxy without justification.</li>
+<li>Physics → Biology: analogies to spin, orbitals, QHE are rhetorical illustrations, not operations.</li>
+</ul>
+<h3>Conflicts</h3>
+<ul>
+<li>Node says &#x27;continuous χ contradicts binary theology&#x27;, but also allows broadened peaks with σ_ego, σ_grace — so χ itself is continuous, only its distribution is bimodal. The &#x27;no middle ground&#x27; claim lives at the distributional level, not the value level; the node conflates these.</li>
+<li>The 0.95/0.05 ego/grace ratio is presented both as &#x27;expected&#x27; and as a measurement target — a pre-registration-vs-prediction conflict.</li>
+<li>Theorem 4&#x27;s &#x27;functor respects composition&#x27; argument actually describes Type II error, not functoriality — the category-theoretic framing is decorative relative to the statistical claims.</li>
+</ul>
+<h3>Missing Definitions</h3>
+<ul>
+<li>χ itself: dimension, units, measurement operator, allowable values.</li>
+<li>What operation produces &#x27;P(χ)&#x27; — is it over persons? over time within a person? The distribution&#x27;s support is unstated.</li>
+<li>What &#x27;ego&#x27; and &#x27;grace&#x27; mean such that they can be distribution modes rather than states of a person.</li>
+<li>Which specific IIT Φ estimator is the χ-proxy and why it should be double-well.</li>
+<li>The exact connection to D2.1.</li>
+</ul>
+<h3>Priority Tests</h3>
+<ul>
+<li>Pre-register a dataset and χ-measurement procedure; report Hartigan dip p-value and Δ under a blinded protocol.</li>
+<li>Compare Δ estimates across at least two candidate χ-proxies (IIT Φ, neural integration) to see whether they agree on bimodality.</li>
+<li>Test the theological bridging premise: whether the framework&#x27;s own downstream nodes (FALS18.2, FALS18.3) actually require bimodality or only require *some* two-class structure.</li>
+<li>Power analysis: what sample size is needed to distinguish Δ=2 from Δ=1.5 at α=0.05?</li>
+</ul>
+<h2>Axiom Black fields</h2>
+<ul>
+<li>Primary operation: Necessary-condition falsification test: bimodal(χ) → framework supported; unimodal(χ) → framework falsified.</li>
+<li>Operation badges: statistical_test, modus_tollens, bimodality_criterion, DATA_REQUIRED, empirical_or_protocol</li>
+<li>Warning badges: chi_field_undefined, theological_bridge_unargued, IIT_FPhi_proxy_contested, category_theory_decorative, illustrative_physics_analogies, 0.95_0.05_ratio_numerological</li>
+<li>Boundary: FALS18.1 specifies what would count as empirical failure of a hypothetical bimodal χ-field, but it does not define χ, does not establish that any bimodal χ-field exists, and does not license the theological premise that sin/grace are the two modes.</li>
+</ul></body></html>

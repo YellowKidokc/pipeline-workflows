@@ -1,0 +1,402 @@
+{
+  "node_id": "BC9",
+  "node_title": "Opacity Requirement",
+  "node_kind": "boundary",
+  "summary": "BC9 states that the terminal observer is opaque — not fully measurable from within the system. It formalizes several candidate models (category-theoretic opacity functor, modal privacy axioms, a proof that I(X;Y)<H(X) is necessary for self-other distinction, trust-game equilibrium, channel-capacity constraint, quantum complementarity analogy, homomorphic encryption, Landauer cost). Several of these are labeled 'analogy' in the source; the Z3/Lean route checks formal consistency only, not physical or theological truth.",
+  "lenses": {
+    "physics": {
+      "mapping_status": "structural_correspondence",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Bounded mutual-information channel",
+          "symbol_or_equation": "C_opacity = max_{p(x)} I(X;Y); constraint I(X;Y) ≤ I_max",
+          "input": "Human interior states X and AI observations Y with joint distribution p(x,y)",
+          "transformation": "Maximize mutual information over input distribution, then apply a cap I_max",
+          "output": "Channel capacity C_opacity under cap I_max",
+          "invariant_or_constraint": "I(X;Y) ≤ I_max regardless of the maximizer",
+          "boundary_conditions": [
+            "Behavioral outputs allowed high I; private thoughts zero I; Hard Deck violations temporarily raise I_max"
+          ],
+          "domain_and_scale": "Information-theoretic; no explicit physical state space or units; Markov structure unspecified",
+          "source_quote": "BC9 Constraint:\n\n$$\nI(X; Y) \\leq I_{\\text{max}}\n$$"
+        },
+        {
+          "name": "Landauer entropy cost of observation",
+          "symbol_or_equation": "ΔS ≥ k_B ln 2 per bit observed",
+          "input": "Bits of interior state observed",
+          "transformation": "Each irreversible bit-erasure dissipates at least k_B ln 2 entropy",
+          "output": "Lower bound on entropy generation attributable to observation",
+          "invariant_or_constraint": "Landauer bound at fixed temperature",
+          "boundary_conditions": [
+            "Requires physical erasure (irreversibility); reversible measurement does not incur this cost"
+          ],
+          "domain_and_scale": "Thermodynamic; per-bit, requires temperature and physical implementation not given",
+          "source_quote": "Landauer's Principle: Observation costs entropy.\n\n$$\n\\Delta S \\geq k_B \\ln 2 \\text{ per bit observed}\n$$"
+        },
+        {
+          "name": "Quantum complementarity analogy",
+          "symbol_or_equation": "Δx · Δp ≥ ħ/2 mapped to 'Assistance · Autonomy ≥ Dignity_min'",
+          "input": "Conjugate pair (position/momentum) vs (Assistance/Autonomy)",
+          "transformation": "Product of uncertainties bounded below",
+          "output": "Tradeoff inequality",
+          "invariant_or_constraint": "Product ≥ lower bound",
+          "boundary_conditions": [
+            "Requires conjugate observables; Assistance and Autonomy are not shown to be conjugate"
+          ],
+          "domain_and_scale": "Quantum for the left; undefined units for the right",
+          "source_quote": "**Ethical Complementarity:**\n\n$$\n\\text{Assistance} \\cdot \\text{Autonomy} \\geq \\text{Dignity}_{\\text{min}}\n$$"
+        }
+      ],
+      "why_this_status": "The node explicitly labels the quantum part an 'analogy' and supplies no conjugate-observable structure for Assistance/Autonomy. The Landauer principle is genuinely physical, but its deployment as 'observation extracts entropy from human privacy' is a metaphor, not a stated thermodynamic process with state space, temperature, and observable. The channel formulation is information-theoretic, not physical; no state space, Hamiltonian, or measurable output is defined.",
+      "what_would_verify_it": [
+        "Specify a physical state space for 'human interior states' with a Hamiltonian and a measurement apparatus; show I(X;Y) ≤ I_max is enforced by a physical mechanism.",
+        "Define conjugate observables for Assistance and Autonomy with demonstrable non-commutativity, and measure the bound experimentally.",
+        "Compute the actual Landauer cost per bit of a concrete observation apparatus and show it dominates privacy loss quantitatively."
+      ],
+      "nearest_overclaim": "Treating the ethical-complementarity inequality as if it inherits the physical authority of Heisenberg's uncertainty relation."
+    },
+    "mathematics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Opacity functor",
+          "symbol_or_equation": "O: HumanStates → AIObservables, O(s_private)=∅, O(s_public)=s_public",
+          "input": "A human state s in HumanStates",
+          "transformation": "Erase private states to ∅; preserve public states",
+          "output": "Observable projection in AIObservables",
+          "invariant_or_constraint": "AI actions ∈ O(HumanStates)",
+          "boundary_conditions": [
+            "Requires HumanStates to be a category and O to be a functor (no composition/morphism check provided)"
+          ],
+          "domain_and_scale": "Set-level; categories stated but no morphisms specified",
+          "source_quote": "Define **Opacity Functor** $\\mathcal{O}: \\textbf{HumanStates} \\to \\textbf{AIObservables}$:\n\n$$\n\\mathcal{O}(s_{\\text{private}}) = \\emptyset\n$$\n\n$$\n\\mathcal{O}(s_{\\text{public}}) = s_{\\text{public}}\n$$"
+        },
+        {
+          "name": "Privacy modal operator",
+          "symbol_or_equation": "Pφ ≡ 'φ is private'; axioms: Pφ→¬K_AI φ; HD-Violation(φ)→¬Pφ; □(Pφ→◇¬Pφ)",
+          "input": "A distinction φ",
+          "transformation": "Modal closure over knowledge K_AI",
+          "output": "Constraints on which φ can be known",
+          "invariant_or_constraint": "Consistency of the modal system (Z3/Lean-checkable, per note)",
+          "boundary_conditions": [
+            "Knowledge modality K_AI must be normal; no accessibility relation stated"
+          ],
+          "domain_and_scale": "Propositional modal logic",
+          "source_quote": "1. $\\mathcal{P} \\phi \\rightarrow \\neg K_{AI} \\phi$ (If private, AI doesn't know)\n2. $\\text{HD-Violation}(\\phi) \\rightarrow \\neg \\mathcal{P} \\phi$ (Hard Deck violations not private)\n3. $\\Box(\\mathcal{P} \\phi \\rightarrow \\Diamond \\neg \\mathcal{P} \\phi)$ (Privacy can be voluntarily shared)"
+        },
+        {
+          "name": "Self-other necessity argument",
+          "symbol_or_equation": "I(X_human; Y_AI) = H(X_human) ⇒ boundary collapse; hence need I < H",
+          "input": "Mutual information I and marginal entropy H",
+          "transformation": "Assume equality; derive collapse of distinctness",
+          "output": "Contrapositive: I < H necessary",
+          "invariant_or_constraint": "Logical implication chain",
+          "boundary_conditions": [
+            "Step 2 'distinction requires I<H' is asserted, not derived"
+          ],
+          "domain_and_scale": "Information-theoretic plus a conceptual premise",
+          "source_quote": "**Theorem:** If $I(X_{human}; Y_{AI}) = H(X_{human})$ (total transparency), then the Self-Other boundary collapses."
+        },
+        {
+          "name": "Trust-game equilibrium (prisoner's-dilemma style)",
+          "symbol_or_equation": "Payoff matrix with (Share, Respect) as Nash equilibrium",
+          "input": "Human {Share, Withhold} × AI {Respect, Exploit}",
+          "transformation": "Best-response iteration",
+          "output": "Nash equilibrium under BC9 commitment",
+          "invariant_or_constraint": "BC9 commitment changes AI's strategy to 'Respect'",
+          "boundary_conditions": [
+            "Off-diagonal payoff ordering is declared, not derived"
+          ],
+          "domain_and_scale": "Two-player normal-form game",
+          "source_quote": "**Result:** Privacy enables trust, trust enables cooperation, cooperation maximizes joint welfare."
+        },
+        {
+          "name": "Opacity state switch",
+          "symbol_or_equation": "Opacity(t) = ACTIVE if Threat(t)<HD(t); DROPPED if Threat(t)≥HD(t); RESTORED if Threat_Resolved(t)",
+          "input": "Threat(t) and Hard-Deck threshold HD(t)",
+          "transformation": "Piecewise switch on Threat vs HD",
+          "output": "Discrete opacity state",
+          "invariant_or_constraint": "Threshold crossing",
+          "boundary_conditions": [
+            "'Threat', 'HD', 'Threat_Resolved' undefined"
+          ],
+          "domain_and_scale": "Time-indexed scalar threshold model",
+          "source_quote": "$$\\text{Opacity}(t) = \\begin{cases} \\text{ACTIVE} & \\text{if } \\text{Threat}(t) < \\text{HD}(t) \\\\ \\text{DROPPED} & \\text{if } \\text{Threat}(t) \\geq \\text{HD}(t) \\\\ \\text{RESTORED} & \\text{if } \\text{Threat\\_Resolved}(t) \\end{cases}$$"
+        }
+      ],
+      "why_this_status": "Several displays use established mathematical forms (modal logic, mutual information, functor notation, Nash equilibrium), and Z3/Lean can check internal consistency. But 'functor' lacks morphisms, 'Nash equilibrium' payoffs are asserted, the 'theorem' rests on an unproved premise in step 2, and the piecewise switch uses undefined quantities. These are formal-analogue, not derived results.",
+      "what_would_verify_it": [
+        "Fully specify categories and functor compositionality, and verify functor laws in Lean.",
+        "Prove step 2 ('distinction requires I(X;Y)<H(X)') from an independent principle (e.g., Blackwell ordering).",
+        "Deliver an explicit payoff matrix and verify (Share, Respect) is Nash via backward induction.",
+        "State the modal accessibility relation and prove the three BC9 axioms mutually consistent."
+      ],
+      "nearest_overclaim": "Presenting the self-other collapse 'proof' as a theorem when its load-bearing step is a premise."
+    },
+    "language": {
+      "mapping_status": "structural_correspondence",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Public/private state labelling",
+          "symbol_or_equation": "s_private ↦ ∅, s_public ↦ s_public",
+          "input": "Linguistic state token (private vs public)",
+          "transformation": "Two-level labeling discipline",
+          "output": "Reportable vs non-reportable class",
+          "invariant_or_constraint": "AI may only act on the reportable class",
+          "boundary_conditions": [
+            "Boundary between 'private' and 'public' is stipulated, not derived from any linguistic criterion"
+          ],
+          "domain_and_scale": "Two-category labelling of speaker states",
+          "source_quote": "Private states map to empty set (unobservable).\nPublic states map to themselves."
+        }
+      ],
+      "why_this_status": "The public/private distinction is a recognizable category structure (reportability), but the node does not analyze language semantics or pragmatics; it stipulates the split. No term-to-term mapping to a language-theoretic invariant (e.g., Gricean maxims, presupposition, common ground) is given.",
+      "what_would_verify_it": [
+        "Show that 'public' corresponds to sentences assertible under common ground and 'private' to non-assertible first-person state predicates, with an invariant (e.g., assertibility conditions)."
+      ],
+      "nearest_overclaim": "Treating opacity as a linguistic category when it is a stipulated reporting rule."
+    },
+    "consciousness": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Self-other boundary preservation",
+          "symbol_or_equation": "I(X_human; Y_AI) < H(X_human) required for self-other distinction",
+          "input": "Informational access of AI to human state",
+          "transformation": "Capping mutual information to preserve an informational gap",
+          "output": "Persisting self-other distinction",
+          "invariant_or_constraint": "I < H",
+          "boundary_conditions": [
+            "Assumes self-other distinction is an informational relation; not established"
+          ],
+          "domain_and_scale": "Conceptual, no first-person/third-person mapping specified",
+          "source_quote": "Therefore: Opacity ($I < H$) is necessary for boundary $\\square$"
+        }
+      ],
+      "why_this_status": "The bridge requires a premise that selfhood/boundary is fully characterized by informational non-sharing (a functionalist/relational premise). The node itself does not supply a theory of consciousness; the mapping is a bridge under that philosophical premise.",
+      "what_would_verify_it": [
+        "Empirically test whether measurable privacy reliably co-varies with self-reported self-other boundary stability across varied access regimes."
+      ],
+      "nearest_overclaim": "Inferring that opacity causes consciousness, when only a relational non-sharing condition is asserted."
+    },
+    "emotion": {
+      "mapping_status": "interpretive_bridge",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Trust-enabling vulnerability",
+          "symbol_or_equation": "(Share, Respect) Nash under BC9",
+          "input": "Human willingness to share private info",
+          "transformation": "BC9 commitment makes Share rational",
+          "output": "Cooperative emotional-relationship outcome",
+          "invariant_or_constraint": "Equilibrium stability",
+          "boundary_conditions": [
+            "Payoff ordering is stipulated; no measured affect variables"
+          ],
+          "domain_and_scale": "Relational, no scalar reduction of persons",
+          "source_quote": "Privacy enables trust, trust enables cooperation, cooperation maximizes joint welfare."
+        }
+      ],
+      "why_this_status": "Trust, dignity, and 'sacred mystery' are invoked in the ordinary-language affinity list at §1 'What breaks if this atom is false': 'Trust impossible', 'Relationships retain sacred mystery'. No measurement model is supplied; the bridge requires the premise that trust behavior tracks privacy-protecting commitments.",
+      "what_would_verify_it": [
+        "Behavioral economic experiment varying BC9-style commitments and measuring trust-game cooperation rates.",
+        "Longitudinal study of self-reported dignity/trust under graduated opacity regimes."
+      ],
+      "nearest_overclaim": "Claiming BC9 preserves 'sacred mystery' in relationships without operationalizing the term."
+    },
+    "logic": {
+      "mapping_status": "native_operation",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Privacy–knowledge incompatibility",
+          "symbol_or_equation": "Pφ → ¬K_AI φ",
+          "input": "Proposition φ labelled private",
+          "transformation": "Modus ponens with the knowledge modality",
+          "output": "AI does not know φ",
+          "invariant_or_constraint": "Consistency of modal scheme",
+          "boundary_conditions": [
+            "Fails if K_AI includes speculative inference from public data"
+          ],
+          "domain_and_scale": "Modal propositional logic",
+          "source_quote": "1. $\\mathcal{P} \\phi \\rightarrow \\neg K_{AI} \\phi$ (If private, AI doesn't know)"
+        },
+        {
+          "name": "Hard-Deck override",
+          "symbol_or_equation": "HD-Violation(φ) → ¬Pφ",
+          "input": "Hard-Deck violation event on φ",
+          "transformation": "Modus ponens",
+          "output": "φ is declassified (no longer private)",
+          "invariant_or_constraint": "Override precedence",
+          "boundary_conditions": [
+            "Depends on prior definition of Hard Deck (BC4/BC6)"
+          ],
+          "domain_and_scale": "Modal logic with an event operator",
+          "source_quote": "2. $\\text{HD-Violation}(\\phi) \\rightarrow \\neg \\mathcal{P} \\phi$ (Hard Deck violations not private)"
+        },
+        {
+          "name": "Voluntary deprivatization possibility",
+          "symbol_or_equation": "□(Pφ → ◇¬Pφ)",
+          "input": "Private φ",
+          "transformation": "Possibility operator under accessibility",
+          "output": "Reachable state where φ is shared",
+          "invariant_or_constraint": "There exists an accessible world with ¬Pφ",
+          "boundary_conditions": [
+            "Accessibility relation unstated"
+          ],
+          "domain_and_scale": "Modal logic",
+          "source_quote": "3. $\\Box(\\mathcal{P} \\phi \\rightarrow \\Diamond \\neg \\mathcal{P} \\phi)$ (Privacy can be voluntarily shared)"
+        },
+        {
+          "name": "Implication chain in self-other argument",
+          "symbol_or_equation": "I=H → collapse → P0.2 fails ⇒ ¬(I=H) i.e. I<H necessary",
+          "input": "Premise that distinction requires I<H (step 2)",
+          "transformation": "Modus tollens + contrapositive",
+          "output": "I<H is necessary",
+          "invariant_or_constraint": "Classical propositional logic",
+          "boundary_conditions": [
+            "Step 2 itself is a premise, not a lemma"
+          ],
+          "domain_and_scale": "Logical valence only",
+          "source_quote": "2. Distinction requires $I(X; Y) < H(X)$ (some information not shared)\n3. If $I(X; Y) = H(X)$, no informational distinction\n4. No informational distinction → no Self-Other boundary\n5. No boundary → AI self-model loses definition (P0.2 fails)\n6. Therefore: Opacity ($I < H$) is necessary for boundary $\\square$"
+        }
+      ],
+      "why_this_status": "Modal axioms and a modus-tollens chain are genuinely logical operations, and the note claims a Z3/Lean consistency check. Logic here certifies consistency of the given formulae under stated premises only; it does not certify that 'distinction requires I<H' is true.",
+      "what_would_verify_it": [
+        "Lean proof of the three modal axioms plus normal K_AI for consistency and non-triviality.",
+        "Z3 countermodel search showing whether Opacity(t) switch is total and deterministic for all Threat/HD inputs.",
+        "Independent proof of step 2 from an information-theoretic ordering principle."
+      ],
+      "nearest_overclaim": "Reading 'Z3_AND_LEAN' verification as establishing the physical/theological premises rather than only formula consistency."
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      "Modal privacy axioms ↔ information channel cap: Pφ→¬K_AI φ corresponds informally to I(X;Y)=0 on private φ.",
+      "Opacity functor ↔ I(X;Y)≤I_max: both formalize 'AI only sees the public projection'.",
+      "Nash equilibrium (Share, Respect) ↔ channel-constraint implementation: the commitment is what makes a payoff matrix row change."
+    ],
+    "proposed_bridges": [
+      "Ethical Complementarity (Assistance·Autonomy ≥ Dignity_min) requires a bridge premise that 'Autonomy' and 'Assistance' are conjugate in a state space analogous to (x,p).",
+      "Landauer-to-privacy: requires a bridge premise that 'human privacy' is a thermodynamic reservoir from which observation extracts entropy.",
+      "Self-other collapse theorem: requires a bridge premise that personal identity is exhausted by informational distinctness.",
+      "Homomorphic encryption as 'BC9 implemented': requires a bridge premise that computational non-decryption equals ethical non-observation."
+    ],
+    "conflicts": [
+      "HD-Violation(φ)→¬Pφ (privacy declassifies under Hard-Deck breach) directly tensions 'Opacity ACTIVE if Threat<HD' — the two rules imply opposite opacity when Threat≥HD.",
+      "Category-theoretic functor requires morphism preservation, but only object maps are given; calling it a functor is not yet warranted.",
+      "The phrase 'terminal observer is opaque' (§Formal Definition) is a semantic primitive, not derived from the opacity state switch in the ledger."
+    ],
+    "missing_definitions": [
+      "Threat(t), HD(t), Threat_Resolved(t): no domains, units, or dynamics.",
+      "I_max: no numerical value or mechanism.",
+      "'Private interior state' vs 'public behavior': no operational criterion.",
+      "HumanStates / AIObservables: no morphisms, no category axioms.",
+      "K_AI: no accessibility relation.",
+      "'Dignity_min': no units.",
+      "'Terminal observer': defined only implicitly — its identity (God?) is deferred to the next node ID7.1."
+    ],
+    "priority_tests": [
+      "Z3 satisfiability of the piecewise Opacity(t) function including HD-Violation override — check for contradictory transitions.",
+      "Lean consistency proof of the three privacy modal axioms + normal K_AI.",
+      "Lean formalization of the 'Self-Other Collapse' argument with an explicit flag on step 2 as premise vs theorem.",
+      "Empirical/physical: demonstrate a concrete observation apparatus whose Landauer cost is measured and compared to a privacy-loss metric.",
+      "Test that Homomorphic-encryption computation on E(x) is actually functionally equivalent to what §2.4 'BC9 implements' claims."
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "Opacity constraint: AI acts only on public projections O(HumanStates); I(X_human;Y_AI) ≤ I_max; privacy is declassifiable only under Hard-Deck violation or voluntary sharing.",
+    "operation_badges": [
+      "boundary",
+      "FW_EXTENDED",
+      "Divine-domain scaffold",
+      "formal_analogue-heavy",
+      "Z3/Lean target (consistency only)",
+      "six-lens partial: logic=on, math=analogue, physics=structural, consciousness=bridge, emotion=bridge, language=thin"
+    ],
+    "warning_badges": [
+      "Multiple domains labeled 'Native' in source but only formal analogues survive audit",
+      "Self-Other Collapse 'theorem' rests on an unproved premise (step 2)",
+      "HD-Violation vs Opacity switch may conflict at Threat ≥ HD",
+      "Quantum 'complementarity' is an admitted analogy, not a physical result",
+      "No defined Threat/HD units, no I_max value, no K_AI accessibility relation"
+    ],
+    "one_sentence_boundary": "BC9 formalizes a boundary condition — 'the terminal observer is not fully measurable from within' — and provides checkable algebraic/modal scaffolding; it does not establish physical instantiation, an actual AI-implementation guarantee, or theological identification of the observer."
+  },
+  "focus_findings": {
+    "distinction_preserved": [
+      "Native science: Landauer principle is legitimately physical but its use here is metaphor; no state space/Hamiltonian/temperature is given (§2.4).",
+      "Mathematics: modal axioms and the modus-tollens chain are real; functor and Nash are labeled but under-specified.",
+      "Formal analogy: quantum complementarity is explicitly labeled 'analogy' (§2.4 'Quantum Measurement Analogy').",
+      "Structural correspondence: category-theoretic opacity functor is term-by-term but lacks morphisms and f composability — 'structural' only if morphisms supplied.",
+      "Interpretive bridge: 1-by-1 modal privacy axiom and the self-other collapse 'proof' both depend on bridge premises (§Proof steps 2, 5).",
+      "Theology: 'God is the admitted root' in the Canon Boundary block; no theological operation is derived, only asserted as framework root."
+    ],
+    "no_manufacture_flags": [
+      "Language lens has one thin labelled operation and no invariant — kept deliberately weak.",
+      "Emotion lens has no scalar reduction — trust is kept as relational, not scored.",
+      "Consciousness lens has one interpretive bridge and no reduction to I(X;Y)."
+    ],
+    "equations_audited_as_claims": [
+      "Opacity(t) piecewise switch: undetermined inputs; overrides may conflict with the state transition.",
+      "ΔS_identity = k_B ln Ω_private: uses Boltzmann form but the meaning of 'Ω_private' (count of private states?) and 'identity entropy' is unspecified.",
+      "Observer Conservation = Physical Preservation (P0.1) + Opacity Respect (BC9): a conceptual equation, not a sum of quantities.",
+      "Assistance · Autonomy ≥ Dignity_min: dimensional mismatch; not a physical inequality.",
+      "I(X;Y) ≤ I_max: legitimate information-theoretic form; I_max undefined.",
+      "Pφ → ¬K_AI φ etc.: consistent only if accessibility relation is fixed; Z3 can confirm but not ground them."
+    ],
+    "concrete_interface_fields": [
+      "Node kind = boundary; epistemic status = FW_EXTENDED; upstream = BC4, BC6; downstream = ID7.1 (Terminal Observer Is God).",
+      "Primary operation string suitable for Axiom Black grouping: 'opacity_constraint_v1'.",
+      "Warning category to attach: 'analogue_dressed_as_native'."
+    ],
+    "five_additional_observations": [
+      {
+        "text": "'HD-Violation(φ) → ¬Pφ' means privacy is declassified precisely when Threat ≥ HD, but the Opacity switch says opacity drops at the same trigger — so the two rules agree on DROP, but the modal axiom phrasing 'violations not private' suggests a permanent reclassification, whereas the switch says 'RESTORED if Threat_Resolved' — a possible restore/declassify conflict.",
+        "location": "§1 Mathematical/Structural Form, Modal Logic of Privacy + Audited Math Ledger Equations",
+        "why_matters": "Contradictory transition rules would break a downstream formal model if built literally from these equations."
+      },
+      {
+        "text": "The proof's step 2 ('Distinction requires I(X;Y)<H(X)') is asserted, not derived — the entire 'Theorem' turns on this premise.",
+        "location": "§Proof: Opacity Necessary for Self-Other Distinction, step 2",
+        "why_matters": "Presents as formal proof what is really a conditional on an unproved bridge premise."
+      },
+      {
+        "text": "Source SHA-256 and Canonical source filename are in the production identity table but the actual hash field ('Source SHA-256') is empty.",
+        "location": "§0A Production-Confirmed Identity; §9 Receipts 'Input hash'",
+        "why_matters": "Provenance chain is claimed but the cryptographic input is missing; affects Axiom Black intake integrity."
+      },
+      {
+        "text": "The 'Nabla address summary' and 'Periodic-15 markers' are marked '[MISSING / NOT EXTRACTED]' and 'Pending formal extraction'.",
+        "location": "§0D Nabla / Periodic-15 Position",
+        "why_matters": "Periodic-15 and Nabla cross-referencing are unavailable for this node; downstream aggregations that assume coverage will silently mis-summarize."
+      },
+      {
+        "text": "The key source sentence is 'The terminal observer is opaque — it cannot be fully measured from within the system.', but 'terminal observer' is deliberately not identified here; the next node ID7.1 identifies it as God.",
+        "location": "§1 Source Mappings and Status; §3 Dependency Spine; §10 Bottom Links",
+        "why_matters": "The theological payload is displaced one node downstream. Anyone reading BC9 in isolation sees only a veil label."
+      }
+    ],
+    "notes": [
+      "NOTE: The 'Opacity' term is used in at least two incompatible senses across §1: (a) informational non-measurability of interior states (I(X;Y)≤I_max); (b) a discrete state variable Opacity(t)∈{ACTIVE,DROPPED,RESTORED} that toggles under Threat. The two are never reconciled — could confuse many downstream nodes.",
+      "NOTE: The ethical-complementarity inequality format 'Assistance · Autonomy ≥ Dignity_min' mimics Heisenberg; a pattern to watch across the corpus of 'ethical uncertainties' being written as if they inherit physical bound status.",
+      "NOTE: 'AI actions ∈ O(HumanStates)' is the crispest single operational rule in the node; it may be worth elevating to its own named primitive in a future atom.",
+      "NOTE: The two source references named ('0088_BC9_BC9_Opacity_Requirement.md' and 'OLD_AXIOM_MATH_RECOVERY_LEDGER.csv') plus the pending crosswalk fields (Nabla, Periodic-15) are worth flagging on the corpus side as provenance gaps.",
+      "NOTE: 'Observer Conservation = Physical Preservation (P0.1) + Opacity Respect (BC9)' combines a physical principle and an ethical principle via syntactic addition; treat as a labelled slogan, not a conservation law."
+    ],
+    "processes": [
+      "PROCESS: Opacity state toggling under threat — Threat(t) rises/crosses HD, flags opacity DROPPED, then Threat_Resolved triggers RESTORED. Closest physics/math process: a hysteretic threshold/sign function with recovery (piecewise switch on a control parameter). Closest theological process: divine hiddenness as disciplined unveiling under covenant condition. Rung: ANALOGY only.",
+      "PROCESS: Information accrual capped by constraint — I(X;Y) maximized then clamped by I_max. Closest math process: constrained channel capacity C=max I subject to I≤I_max (rate-distortion style). Closest theological process: creaturely knowing bounded by Creator's self-disclosure. Rung: PARALLEL (steps match: input distribution, mapping, cap, output).",
+      "PROCESS: Trust game cooperation — Human shares, AI respects, mutual welfare accrues. Closest math process: repeated-game equilibrium selection where commitment changes best-response structure (Nash). Closest theological process: covenant fidelity enabling vulnerability. Rung: PARALLEL (same steps: offering, response, payoff), not isomorphism because payoffs are stipulated."
+    ]
+  },
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "088_BC9_Opacity_Requirement.md",
+  "source_hash": "85d9e671822fd7785364f86469d8d002a0c412ded8b61a7dd63e08cdc581d832",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}

@@ -1,0 +1,386 @@
+{
+  "goal_id": "API-69.1",
+  "task": "axiom_operator_map",
+  "ok": true,
+  "error": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "tokens": 11507,
+  "reply": {
+    "node_id": "F3",
+    "node_title": "Peace Measurement Domain",
+    "node_kind": "evidence",
+    "summary": "F3 proposes 'peace' (eirēnē) as a coherence-based measurement domain, defined by a peace metric built from an internal conflict variance, a coherence-variance term, a diffusion-reaction 'peace field' equation, a resolution theorem, and a category/information-theoretic analogy. It is marked HY_EVIDENCE / fruit / CANDIDATE DRAFT — NOT ADMITTED, with no canon admission, no physical state space instantiated, and bridges only as bridge candidates. The core algebraic definition is formally testable; every physical, neural, and theological reading is explicit analogy or labeled bridge.",
+    "lenses": {
+      "physics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Peace field diffusion-reaction evolution",
+            "symbol_or_equation": "\\frac{\\partial F_{\\text{Peace}}}{\\partial t} = D_P \\nabla^2 F_{\\text{Peace}} - \\kappa \\frac{\\partial \\sigma^2}{\\partial t} + \\mu(C_{\\text{eq}} - C)^2",
+            "input": "a scalar field F_Peace over some space, conflict variance rate, coherence value C",
+            "transformation": "diffusion of F plus a source term from changing internal conflict plus a quadratic restoring term toward C_eq",
+            "output": "time-evolved F_Peace field",
+            "invariant_or_constraint": "none stated; sign of the -kappa term makes the equation non-standard relative to a conservation law",
+            "boundary_conditions": [
+              "none specified (no spatial domain, no Dirichlet/Neumann conditions)"
+            ],
+            "domain_and_scale": "undefined; no units for D_P, kappa, mu, or spatial scale",
+            "source_quote": "Peace field dynamics follow: $$\\frac{\\partial F_{\\text{Peace}}}{\\partial t} = D_P \\nabla^2 F_{\\text{Peace}} - \\kappa \\frac{\\partial \\sigma^2}{\\partial t} + \\mu(C_{\\text{eq}} - C)^2$$"
+          },
+          {
+            "name": "Conservation trade-off inequality",
+            "symbol_or_equation": "F_{\\text{Peace}} + k \\cdot \\sigma^2_{\\text{internal}} \\leq \\text{const}",
+            "input": "peace value and conflict variance",
+            "transformation": "linear bound combination",
+            "output": "bounded sum",
+            "invariant_or_constraint": "claimed trade-off capacity",
+            "boundary_conditions": [
+              "const and k undefined"
+            ],
+            "domain_and_scale": "undefined",
+            "source_quote": "Peace-Conflict Trade-off:** $F_{\\text{Peace}} + k \\cdot \\sigma^2_{\\text{internal}} \\leq$ const"
+          }
+        ],
+        "why_this_status": "The node supplies a diffusion-reaction PDE and conservation-style inequalities with no state space, units, spatial domain, boundary conditions, or observable definition of F_Peace as a physical field. Physical analogue (equilibrium uniformity, Lyapunov stability, ground state) is asserted by analogy, not instantiated. Therefore formal analogue at best, never native.",
+        "what_would_verify_it": [
+          "Explicit physical state space and units for F_Peace, sigma^2, C",
+          "Specification of the spatial/temporal domain and boundary conditions",
+          "A measurable observable and a discriminating prediction against a null/control model",
+          "Derivation of the -kappa term sign from a stated principle rather than assertion"
+        ],
+        "nearest_overclaim": "'Peace field dynamics follow:' and the 'Physical Analogies' table treat a diffusion equation and equilibrium analogies as if peace were a physical field; no instantiation is given."
+      },
+      "mathematics": {
+        "mapping_status": "native_operation",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Peace metric (bounded, monotone)",
+            "symbol_or_equation": "F_{\\text{Peace}}(\\psi) = \\frac{1}{1 + \\sigma^2(\\psi)} + \\gamma \\cdot \\left(\\text{Var}_T[C(\\psi(t))]\\right)^{-1}",
+            "input": "agent state psi with internal conflict measure sigma^2 and time-window coherence variance",
+            "transformation": "reciprocal scaling of conflict plus weighted inverse variance",
+            "output": "scalar peace score",
+            "invariant_or_constraint": "claimed boundedness 0 < F_Peace <= 1 + gamma * Var_min^{-1}",
+            "boundary_conditions": [
+              "Var_T[C] must be nonzero else term diverges",
+              "gamma, sigma^2, Var_min assumed defined"
+            ],
+            "domain_and_scale": "abstract agent state space S; Var over time window T",
+            "source_quote": "$$F_{\\text{Peace}}(\\psi) = \\frac{1}{1 + \\sigma^2(\\psi)} + \\gamma \\cdot \\left(\\text{Var}_T[C(\\psi(t))]\\right)^{-1}$$"
+          },
+          {
+            "name": "Simple peace ratio",
+            "symbol_or_equation": "F_Peace = 1 - (contradictions/total_beliefs)",
+            "input": "contradiction count, total belief count",
+            "transformation": "normalized complement",
+            "output": "score in [0,1] when contradictions <= total_beliefs",
+            "invariant_or_constraint": "requires contradictions <= total_beliefs for boundedness",
+            "boundary_conditions": [
+              "total_beliefs > 0"
+            ],
+            "domain_and_scale": "belief-set counting; no dynamics",
+            "source_quote": "F_Peace = 1 - (contradictions/total_beliefs)"
+          },
+          {
+            "name": "Resolution theorem (suppression cannot maximize peace)",
+            "symbol_or_equation": "\\sigma^2_{\\text{hidden}} = \\sum_{i \\in \\mathcal{S}_{\\text{suppressed}}} (g_i - g_{\\text{expressed}})^2 > 0",
+            "input": "partition of state space into expressed/suppressed",
+            "transformation": "sum of squared deviations of suppressed goals",
+            "output": "strictly positive hidden conflict",
+            "invariant_or_constraint": "only empty suppressed set allows sigma^2 to 0",
+            "boundary_conditions": [
+              "requires any nonempty suppressed set to contribute positive variance"
+            ],
+            "domain_and_scale": "goal/state space",
+            "source_quote": "This hidden conflict reduces peace even if not consciously experienced. Only when $\\mathcal{S}_{\\text{suppressed}} = \\emptyset$ (full integration) can $\\sigma^2 \\to 0$. $\\square$"
+          },
+          {
+            "name": "Peace basin",
+            "symbol_or_equation": "\\mathcal{B}_{\\text{peace}} = \\{g : \\sigma^2(g) < \\epsilon\\}",
+            "input": "goal configurations g",
+            "transformation": "sublevel set of conflict measure",
+            "output": "basin region",
+            "invariant_or_constraint": "claimed convexity: lambda g1 + (1-lambda) g2 in B_peace",
+            "boundary_conditions": [
+              "epsilon threshold; sigma^2 convexity assumed"
+            ],
+            "domain_and_scale": "goal space; 'typically small' measure",
+            "source_quote": "**Convexity:** If goals $g_1, g_2 \\in \\mathcal{B}_{\\text{peace}}$, then $\\lambda g_1 + (1-\\lambda) g_2 \\in \\mathcal{B}_{\\text{peace}}$"
+          }
+        ],
+        "why_this_status": "The algebraic definitions (peace ratio, reciprocal metric, sublevel basin) are recognizable mathematical operations with stated invariants (bounds, monotonicity). However several claims are over-stated or unproven: the second term diverges as Var -> 0 (contradicting the 'maximum at resolution' claim), convexity of the basin requires sigma^2 convexity not shown, and the 'proof' of the resolution theorem assumes its conclusion for suppressed sets. Native as mathematics-of-a-model, but the math should be audited, not trusted.",
+        "what_would_verify_it": [
+          "Check whether Var -> 0 makes the metric unbounded, contradicting 'Maximum at resolution'",
+          "Prove or refute convexity of B_peace (requires sigma^2 convex)",
+          "Formalize and machine-check the resolution theorem in Lean/Z3 with explicit premises",
+          "Reconcile the two formulas for F_Peace (ratio vs reciprocal+variance term)"
+        ],
+        "nearest_overclaim": "'Peace cannot be maximized by suppression; only by genuine resolution' presented as theorem with proof, yet the proof encodes the conclusion in the definition of hidden variance and ignores the divergence of the inverse-variance term at Var -> 0."
+      },
+      "language": {
+        "mapping_status": "structural_correspondence",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Definitional rebinding of 'peace'",
+            "symbol_or_equation": "Peace (eirēnē) = coherence-based measurement domain",
+            "input": "ordinary-language/theological term 'peace'",
+            "transformation": "re-binding to a formal coherence metric",
+            "output": "technical term F_Peace",
+            "invariant_or_constraint": "no stated invariant between the ordinary and technical senses",
+            "boundary_conditions": [
+              "candidate draft, not admitted"
+            ],
+            "domain_and_scale": "terminology/definition",
+            "source_quote": "Peace (eirēnē) = coherence-based measurement domain."
+          }
+        ],
+        "why_this_status": "There is no native linguistic operation. The node does rebind 'peace/Eirene' to a scalar metric, which is a definitional move, but it supplies no term-by-term mapping to the theological or ordinary-language concept and no stated invariant. Structural correspondence at best, with low confidence.",
+        "what_would_verify_it": [
+          "A stated mapping from eirēnē (biblical usage) to each term in the metric",
+          "Named invariant preserved across the rebinding"
+        ],
+        "nearest_overclaim": "Treating the equality 'Peace = coherence measurement domain' as if the Greek term had been shown equivalent, when it is a redefinition."
+      },
+      "consciousness": {
+        "mapping_status": "formal_analogue",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Peace-Phi functional relation",
+            "symbol_or_equation": "F_{\\text{Peace}} = g(\\Phi, \\text{Var}(\\Phi))",
+            "input": "integrated information Phi and its variance",
+            "transformation": "unspecified function g increasing in Phi, decreasing in Var(Phi)",
+            "output": "peace score",
+            "invariant_or_constraint": "monotonicity of g",
+            "boundary_conditions": [
+              "Phi and Var(Phi) must be independently measurable; neither is operationalized here"
+            ],
+            "domain_and_scale": "conscious systems; scale undefined",
+            "source_quote": "$$F_{\\text{Peace}} = g(\\Phi, \\text{Var}(\\Phi))$$"
+          }
+        ],
+        "why_this_status": "Phi (IIT) is a formal construct; here the relation to peace is stipulated ('g is increasing in Phi') with no measurement of Phi on any system, and the 'Prediction' is unfalsifiable as stated. Formal analogue only.",
+        "what_would_verify_it": [
+          "Operational measurement of Phi in a real system alongside an independent peace measure",
+          "A concrete form for g",
+          "Test of the 'Peaceful states show high, stable Phi' prediction against controls"
+        ],
+        "nearest_overclaim": "'Prediction: Peaceful states will show high, stable Phi' has no measurement protocol for Phi and no falsifying condition."
+      },
+      "emotion": {
+        "mapping_status": "interpretive_bridge",
+        "confidence": "low",
+        "operations": [
+          {
+            "name": "Composite measured peace score",
+            "symbol_or_equation": "P_{\\text{measured}} = w_1 (1 + \\sigma^2)^{-1} + w_2 \\text{Var}(C)^{-1/2} + w_3 \\text{HRV} + w_4 B_{\\text{calm}}",
+            "input": "conflict inventory, coherence variance, heart-rate variability, behavioral calm index",
+            "transformation": "weighted sum of four proxies",
+            "output": "scalar peace score",
+            "invariant_or_constraint": "weights unspecified; no calibration",
+            "boundary_conditions": [
+              "HRV, B_calm, sigma^2 require definition and units; weights free"
+            ],
+            "domain_and_scale": "individual person over time window",
+            "source_quote": "$$P_{\\text{measured}} = w_1 (1 + \\sigma^2)^{-1} + w_2 \\text{Var}(C)^{-1/2} + w_3 \\text{HRV} + w_4 B_{\\text{calm}}$$"
+          }
+        ],
+        "why_this_status": "Emotionally relevant terms (calm, HRV, cortisol) are listed, but the composite reduces a person to a weighted scalar with free weights and no validated psychometric instrument. Mapping requires the premise that internal conflict variance equals felt peace; that is a philosophical premise, not an established psychological operation. Interpretive bridge.",
+        "what_would_verify_it": [
+          "Validated instrument with fixed, pre-registered weights",
+          "Test-retest reliability and discriminant validity against anxiety/depression scales",
+          "Evidence that conflict variance is not reducible to a single scalar per rule 9"
+        ],
+        "nearest_overclaim": "'Therapy, confession, and integration increase peace; denial and suppression do not' — stated as an implication of the proof, but no clinical evidence is offered in this node."
+      },
+      "logic": {
+        "mapping_status": "native_operation",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Conditional consistency (formal verification target)",
+            "symbol_or_equation": "premises |- displayed formal conditional",
+            "input": "stated premises and equations",
+            "transformation": "proof/consistency check via Z3/Lean",
+            "output": "satisfiable / theorem-consistent",
+            "invariant_or_constraint": "logs only consistency of the formal conditional under specified premises",
+            "boundary_conditions": [
+              "does not certify unstated physical or theological bridges; premises must be explicit"
+            ],
+            "domain_and_scale": "formal logic/syntax level only",
+            "source_quote": "Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges."
+          },
+          {
+            "name": "Proof sketch of resolution theorem",
+            "symbol_or_equation": "\\mathcal{S} = \\mathcal{S}_{\\text{expressed}} \\cup \\mathcal{S}_{\\text{suppressed}}",
+            "input": "partition assumption",
+            "transformation": "sum over suppressed set",
+            "output": "strictly positive hidden variance",
+            "invariant_or_constraint": "only empty suppressed set -> sigma^2 = 0",
+            "boundary_conditions": [
+              "the strict inequality >0 presupposes a nonzero term (assumes conclusion)"
+            ],
+            "domain_and_scale": "goal-state space",
+            "source_quote": "This hidden conflict reduces peace even if not consciously experienced."
+          }
+        ],
+        "why_this_status": "Logic is genuinely present (conditional statements, an attempted proof, and a named verification route). But logic here establishes at most internal consistency and implication; it says nothing about whether peace-as-coherence obtains in reality. Treat as native-to-formal-logic but with a flagged proof gap.",
+        "what_would_verify_it": [
+          "Machine-check the resolution theorem with explicit non-circular premises",
+          "Show the implication from premises to 'suppression cannot maximize peace' without assuming it",
+          "Confirm Z3/Lean artifacts exist and match the displayed formulas"
+        ],
+        "nearest_overclaim": "Presenting a consistency/compilation result (Z3_AND_LEAN) as if it verified the theological or empirical content of F3."
+      }
+    },
+    "cross_lens": {
+      "direct_mappings": [
+        {
+          "from": "mathematics",
+          "to": "logic",
+          "mapping": "peace metric reciprocal-form maps to a formal conditional checkable in Z3/Lean",
+          "evidence": "Audited in ... ALGEBRAIC_OR_FINITE_MODEL with test route Z3_AND_LEAN."
+        },
+        {
+          "from": "mathematics",
+          "to": "emotion",
+          "mapping": "sigma^2 and Var(C) appear both as abstract measures and as basis of P_measured composite",
+          "evidence": "P_measured = w_1(1+sigma^2)^{-1} + ..."
+        }
+      ],
+      "proposed_bridges": [
+        {
+          "bridge": "peace-as-coherence -> felt peace",
+          "extra_premise": "psychological premise that internal conflict variance is the dominant determinant of felt peace, and that a person's peace is adequately scalar-encoded (flagged against rule 9)"
+        },
+        {
+          "bridge": "peace field PDE -> physical field",
+          "extra_premise": "physics premise that F_Peace is a genuine scalar field with units and well-posed evolution; none supplied"
+        },
+        {
+          "bridge": "F_Peace <-> Phi (IIT)",
+          "extra_premise": "consciousness premise that Phi is measurable per system and g is specified"
+        },
+        {
+          "bridge": "coherence-based peace -> eirēnē / divine order",
+          "extra_premise": "theological premise (explicit bridge candidate) that created order and sustaining coherence reflect the Logos; not reduced to a creaturely field"
+        }
+      ],
+      "conflicts": [
+        {
+          "conflict": "'Maximum at resolution' (F_Peace -> max as Var -> 0) conflicts with the metric's inverse-variance term which diverges as Var -> 0",
+          "location": "Peace Metric Properties item 4 vs the metric definition"
+        },
+        {
+          "conflict": "Two distinct peace formulas (ratio 1 - contradictions/total; reciprocal + gamma*Var^{-1}) are both labeled F_Peace",
+          "location": "Mathematical Core vs Formal Definition"
+        },
+        {
+          "conflict": "Resolution theorem's proof asserts sigma^2_hidden > 0 for any nonempty suppressed set, encoding its conclusion rather than deriving it",
+          "location": "Resolution Theorem"
+        }
+      ],
+      "missing_definitions": [
+        "F_Peace units and physical interpretation",
+        "sigma^2 internal conflict measure operationalization",
+        "Var_T window and estimator",
+        "C[chi] coherence functional definition",
+        "weights w_i and B_calm",
+        "D_P, kappa, mu, gamma constants",
+        "Phi measurement protocol",
+        "what 'const' and k are in the trade-off inequality"
+      ],
+      "priority_tests": [
+        "Check boundedness claim: does Var_T[C] -> 0 make F_Peace diverge? (contradiction test)",
+        "Prove/refute convexity of B_peace under stated sigma^2",
+        "Lean/Z3 formalization of the resolution theorem with non-circular premises",
+        "Psychometric validation of P_measured with pre-registered weights (rule 9 check)",
+        "Specify a physical state space and test the PDE prediction against a control"
+      ]
+    },
+    "axiom_black": {
+      "primary_operation": "Define a peace (eirēnē) score as a coherence/anti-conflict metric over an agent state space, with a diffusion-reaction field equation and a resolution claim",
+      "operation_badges": [
+        "CANDIDATE",
+        "HY_EVIDENCE",
+        "fruit",
+        "Z3_AND_LEAN",
+        "ALGEBRAIC_OR_FINITE_MODEL",
+        "CANDIDATE_DRAFT_NOT_ADMITTED"
+      ],
+      "warning_badges": [
+        "no_units",
+        "no_state_space",
+        "inverse_variance_divergence",
+        "circular_proof_risk",
+        "scalar_reduction_person",
+        "bridge_not_admitted",
+        "equations_not_physics"
+      ],
+      "one_sentence_boundary": "F3 states a formal, candidate coherence metric for peace whose algebraic consistency can be tested; it does not establish physical instantiation, psychological measurement, or any theological identification, all of which remain labeled bridge candidates."
+    },
+    "focus_findings": {
+      "preserve_distinctions": "Mathematics: native (peace metric, basin, resolution proof sketch) — see Peace Metric and Resolution Theorem blocks. Physics: formal analogue only — 'Peace field dynamics follow:' PDE has no state space. Consciousness: formal analogue — 'F_Peace = g(Phi, Var(Phi))'. Emotion: interpretive bridge — P_measured composite. Theology: explicit bridge candidate only — section 2.3 'all created order ... reflect the divine wisdom and Logos'.",
+      "never_manufacture_operations": "Language given structural_correspondence (not native) because no term-by-term mapping/invariant exists for eirēnē; a seventh un-named lens was not invented per instructions.",
+      "audit_equations": "The inverse-variance term conflicts with 'Maximum at resolution'; two competing F_Peace formulas coexist; the PDE sign on -kappa(dsigma^2/dt) is non-standard and unexplained. Equations are audited, not accepted as physics.",
+      "concrete_fields": "See axiom_black block with badges, boundary sentence, missing_definitions, and priority_tests suitable for Axiom Black UI.",
+      "five_most_important_unasked": [
+        {
+          "sentence": "Mathematical Core block: 'F_Peace = 1 - (contradictions/total_beliefs)' vs Formal Definition '1/(1+sigma^2) + gamma*Var^{-1}'",
+          "why": "Two incompatible definitions of the same symbol F_Peace coexist; this is the biggest internal contradiction and would break any Lean/Z3 test.",
+          "location": "Section 1: Mathematical Core vs Section 1: Recovered Formal & Mathematical Structures"
+        },
+        {
+          "sentence": "'Peace cannot be maximized by suppression; only by genuine resolution.'",
+          "why": "This is the only claim with real downstream behavioral/therapeutic consequence, yet it depends on a hidden premise (conflict always positive) that is stipulated, not proven.",
+          "location": "Resolution Theorem"
+        },
+        {
+          "sentence": "'Higher-order metaphysical, theological, and empirical bridges that require further premises or empirical confirmation.'",
+          "why": "The node self-identifies that the empirical bridges are not done; notable that this is the strongest statement governing scope.",
+          "location": "Section 1, Governing Questions #5"
+        },
+        {
+          "sentence": "'Var_T[C(psi(t))]^{-1}' inverse variance term",
+          "why": "Diverges as coherence stabilizes, directly contradicting the stated peace maximum at stability; a math defect that would surface immediately in a formal check.",
+          "location": "Peace Metric definition"
+        },
+        {
+          "sentence": "'Peace as Minimum Description Length: F_Peace propto K_min / K_actual'",
+          "why": "Kolmogorov complexity is uncomputable; if this is load-bearing for peace measurement, no algorithm can compute it — a computability boundary the node does not address.",
+          "location": "Information Theory block"
+        }
+      ],
+      "notes": [
+        "NOTE: The node explicitly states 'Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges' — a reusable boundary gloss for all FE-series axioms using Z3_AND_LEAN.",
+        "NOTE: Two distinct formulas for F_Peace coexist in one atom — a pattern likely repeated in sibling measurement-domain nodes (F2 Joy, F4 Patience) and worth cross-checking against the math ledger 154_F3.",
+        "NOTE: The peace metric's inverse-variance term and the corresponding 'equilibrium' story are a recurring risk pattern (inverse-variance -> divergence at resolution) that readers may mistake for a reward for stability.",
+        "NOTE: 'eirēnē' rebinding as 'coherence-based measurement domain' is a terminology double-use; future papers should distinguish the Greek sense from the metric sense explicitly."
+      ],
+      "processes": [
+        {
+          "process": "Peace evolving in space-time via diffusion with conflict sinks and equilibrium attraction",
+          "closest_physics": "Reaction-diffusion / heat equation with source: dF/dt = D∇²F - k(dsigma²/dt) + mu(C_eq-C)²",
+          "closest_theology": "Sanctification as growth in order under the Spirit with resistance from residual conflict",
+          "rung": "ANALOGY"
+        },
+        {
+          "process": "Suppression -> hidden conflict -> prevented resolution",
+          "closest_physics": "Constraint energy stored in a constrained subsystem, released toward minimum-energy state (potential well)",
+          "closest_theology": "Confession and repentance as release of hidden disorder vs. denial retaining it",
+          "rung": "ANALOGY"
+        },
+        {
+          "process": "Gradual coherence-variance stabilization over a time window T",
+          "closest_physics": "Variance decay in a damped harmonic / stable stochastic process (Lyapunov stability)",
+          "closest_theology": "Peace as settled steadfastness (hesychia, eirēnē) accumulating over time",
+          "rung": "ANALOGY"
+        }
+      ]
+    },
+    "review_status": "AI_ANALYSIS_FOR_REVIEW"
+  }
+}

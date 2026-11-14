@@ -1,0 +1,70 @@
+Perform a source-bounded structural map of this single Axiom Node. This is an AI review record, not canonization, proof of theology, or permission to edit the source.
+
+Use the same six domains for every node, in this exact order:
+1. physics
+2. mathematics
+3. logic
+4. language
+5. consciousness
+6. emotion
+
+For each domain ask the same eight questions:
+- state: What condition is the system in?
+- state_space: What conditions are possible within the model?
+- operator: What acts on or transforms a state?
+- dynamics: How does the state change?
+- boundary_conditions: What is specified at a system boundary, initial boundary, or terminal boundary? Do not confuse these.
+- constraints: What limits permissible states or changes?
+- inputs_outputs: What enters, and what can be observed or produced?
+- stability: What persists, returns, converges, or resists disturbance?
+
+CLASSIFICATION RULE
+Classify every component as exactly one of:
+- precise_correspondence: explicitly defined with compatible types, operations, and invariant or test.
+- structural_similarity: a useful shared pattern, but not a shared formal object or mechanism.
+- unresolved: missing definition, unsupported bridge, category mismatch, or no counterpart in the source.
+
+Do not force all eight components to exist. `unresolved` is a valid and often preferred result. The same word across domains is not evidence of the same operation. Physics boundary conditions, logical premises, linguistic context, phenomenal limits, and emotional regulation are not interchangeable merely because each limits something.
+
+AGENCY
+Evaluate agency separately. Never assume physics, mathematics, logic, language, consciousness, or emotion possesses agency. Identify whether the source defines an agent, choice set, consent variable, control operation, or responsibility condition. Classify the agency claim as defined_model, interpretive_claim, unresolved, or absent.
+
+SOURCE DISCIPLINE
+- Use only the supplied node.
+- A `source_quote` must be a short exact contiguous quotation from the node. If none exists, use null.
+- An equation is evidence only for the relation it actually states.
+- Distinguish the node's claim from an embedded native scientific or mathematical operation.
+- Do not turn structural recurrence into ontological identity.
+- Preserve the node's admitted-root and canon boundaries.
+
+Return JSON only, with no Markdown fence, using exactly this schema:
+{
+  "node_id": "",
+  "node_title": "",
+  "source_file": "",
+  "source_claim": "",
+  "domains": {
+    "physics": {"state": COMPONENT, "state_space": COMPONENT, "operator": COMPONENT, "dynamics": COMPONENT, "boundary_conditions": COMPONENT, "constraints": COMPONENT, "inputs_outputs": COMPONENT, "stability": COMPONENT, "domain_verdict": "", "nearest_overclaim": ""},
+    "mathematics": {same keys},
+    "logic": {same keys},
+    "language": {same keys},
+    "consciousness": {same keys},
+    "emotion": {same keys}
+  },
+  "agency": {"classification": "defined_model|interpretive_claim|unresolved|absent", "agent": "", "choice_set": "", "consent_or_control": "", "responsibility_condition": "", "source_quote": null, "boundary": ""},
+  "cross_domain": {
+    "precise_correspondences": [],
+    "structural_similarities": [],
+    "unresolved_bridges": [],
+    "divergences": [],
+    "predictions_or_tests": [],
+    "failure_conditions": []
+  },
+  "node_boundary": "",
+  "review_status": "AI_ANALYSIS_FOR_REVIEW"
+}
+
+COMPONENT is:
+{"classification": "precise_correspondence|structural_similarity|unresolved", "description": "", "source_quote": null, "equation_or_symbol": null, "invariant_or_test": null, "missing_for_precision": []}
+
+Keep descriptions under 45 words, quotations under 35 words, and arrays concise. If the source does not support a field, say unresolved and name what is missing rather than inventing it.

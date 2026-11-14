@@ -1,0 +1,259 @@
+{
+  "goal_id": "API-69.1",
+  "task": "axiom_operator_map",
+  "ok": true,
+  "error": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "tokens": 22543,
+  "reply": {
+    "node_id": "D3.3",
+    "node_title": "Interaction Lagrangian",
+    "node_kind": "definition",
+    "summary": "A formal definition/scaffold node stating that the field chi couples to other fields via a Yukawa-type interaction Lagrangian L_int = g*chi*psi-bar*psi, plus an audited ledger expansion and an unrelated L_LLC expression. It defines a coupling structure under AX_SCAFFOLD; it does not establish physical instantiation, a specific field identity for chi, or a theological claim.",
+    "lenses": {
+      "physics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Yukawa-type coupling between a scalar chi and a Dirac bilinear psi-bar psi",
+            "symbol_or_equation": "L_int = g*chi*psi_bar*psi",
+            "input": "A scalar field configuration chi(x) and a spinor field pair psi, psi-bar (Dirac bilinear psi-bar psi)",
+            "transformation": "Multiply chi by the Lorentz-scalar bilinear psi-bar psi and a coupling constant g; add to the total Lagrangian as an interaction term",
+            "output": "An interaction contribution to the action S = integral d4x L; in principle a vertex in the Feynman rules with coupling g",
+            "invariant_or_constraint": "Lorentz invariance (chi scalar times psi-bar psi scalar); Hermiticity if g real; locality",
+            "boundary_conditions": [
+              "Requires a specified field content and spin assignment for chi (not given in the node)",
+              "Requires a kinetic and mass term for chi and psi (not given here)",
+              "Renormalizability holds only for the single Yukawa term; higher-dimension terms lambda_2, lambda_3 in the ledger are non-renormalizable without a cutoff"
+            ],
+            "domain_and_scale": "Four-dimensional relativistic quantum field theory; weak-coupling perturbative regime; unspecified energy scale",
+            "source_quote": "L_int = g·χ·ψ̄ψ — Yukawa-type coupling"
+          },
+          {
+            "name": "Effective operator expansion (audited ledger)",
+            "symbol_or_equation": "L_int(chi,psi) = lambda_1 chi psibar psi + lambda_2 chi^2 (psibar psi)^2 + lambda_3 chi d_mu psibar d^mu psi + lambda_4 chi^3 + ...",
+            "input": "Fields chi, psi and arbitrary coefficients lambda_i",
+            "transformation": "Sum of increasingly higher-dimension local operators allowed by the stated symmetries",
+            "output": "An effective Lagrangian (EFT-style)",
+            "invariant_or_constraint": "Terms must share the transformation properties needed for a scalar density; dimensional analysis fixes operator dimensions (not stated)",
+            "boundary_conditions": [
+              "Requires a cutoff Lambda for interpretation; not specified",
+              "Symmetries permitting each operator are not stated (e.g., chi -> -chi would kill lambda_1 and lambda_4)"
+            ],
+            "domain_and_scale": "Effective field theory, unspecified cutoff Lambda",
+            "source_quote": "$$L_{\\text{int}}(\\chi, \\psi) = \\lambda_1 \\chi \\bar{\\psi} \\psi + \\lambda_2 \\chi^2 (\\bar{\\psi} \\psi)^2 + \\lambda_3 \\chi \\partial_\\mu \\bar{\\psi} \\partial^\\mu \\psi + \\lambda_4 \\chi^3 + \\ldots$$"
+          }
+        ],
+        "why_this_status": "The displayed Yukawa term is a formally valid QFT interaction structure and is a recognized operation in physics, but the node supplies no state space for chi, no kinetic term, no symmetry or mass specification, no observable, and no test. So it is a formal model (analogue) rather than a native physical operation established by this node. The ledger's third expression (L_LLC) is not a recognizable physics Lagrangian and is scored under logic and mathematics instead.",
+        "what_would_verify_it": [
+          "A specified field content and mass/spin for chi with a full L = L_kin + L_mass + L_int and a stated symmetry",
+          "A computed observable (e.g., a cross-section, decay width, or potential) compared with data",
+          "Statement of renormalizability or cutoff for the ledger expansion",
+          "Explicit statement of what chi is (dark energy scalar? dilaton? inflaton?) - the node never says"
+        ],
+        "nearest_overclaim": "Treating 'Yukawa-type coupling' as evidence that chi physically exists and couples to known matter, when the node only states a structural form."
+      },
+      "mathematics": {
+        "mapping_status": "formal_analogue",
+        "confidence": "high",
+        "operations": [
+          {
+            "name": "Term-wise algebraic Lagrangian construction",
+            "symbol_or_equation": "L_int = sum_i lambda_i * O_i(chi, psi, d psi)",
+            "input": "Field symbols and coupling constants",
+            "transformation": "Linear combination of operators with real coefficients",
+            "output": "A scalar-valued function on field configurations",
+            "invariant_or_constraint": "Algebraic well-formedness; Hermiticity if lambda_i real",
+            "boundary_conditions": [
+              "Each operator must be a well-defined function of the fields and at most first derivatives as written"
+            ],
+            "domain_and_scale": "Formal symbolic algebra",
+            "source_quote": "$$L_{\\text{int}}(\\chi, \\psi) = \\lambda_1 \\chi \\bar{\\psi} \\psi + \\lambda_2 \\chi^2 (\\bar{\\psi} \\psi)^2 + \\lambda_3 \\chi \\partial_\\mu \\bar{\\psi} \\partial^\\mu \\psi + \\lambda_4 \\chi^3 + \\ldots$$"
+          },
+          {
+            "name": "L_LLC scalar functional (typed operator on a ten-term sum)",
+            "symbol_or_equation": "L_LLC = chi(t) * [ (d/dt(G+M+E+S+T+K+R+Q+F+C))^2 - S*chi(t) ]",
+            "input": "Time-dependent chi(t), a sum of ten labelled quantities, and scalar S",
+            "transformation": "Square the total time-derivative of the sum, subtract S*chi(t), multiply the whole bracket by chi(t)",
+            "output": "A time-dependent scalar L_LLC(t)",
+            "invariant_or_constraint": "Requires the ten symbols to be typed as differentiable functions of t - not stated",
+            "boundary_conditions": [
+              "Terms G..C are undefined; units of S*chi vs (d/dt sum)^2 are not reconciled"
+            ],
+            "domain_and_scale": "Undetermined; the notation mimics 1D mechanics (T-V form) or Routhian but the symbols are untyped",
+            "source_quote": "$$L_{\\text{LLC}} = \\chi(t) \\left[ \\left(\\frac{d}{dt}(G + M + E + S + T + K + R + Q + F + C)\\right)^2 - S \\cdot \\chi(t) \\right]$$"
+          }
+        ],
+        "why_this_status": "The Yukawa structure is legitimate mathematics sitting inside a physics formalism. The L_LLC expression is syntactically valid (well-formed real-valued expression of functions of t) but the coefficient definitions and types of G..C are unstated - so at best a formal analogue, and the math ledger itself admits 'Requires typed domains, regularity assumptions'.",
+        "what_would_verify_it": [
+          "Declared type and units for G, M, E, S, T, K, R, Q, F, C and chi",
+          "A stated derivation of L_LLC from a variational principle (Euler-Lagrange) and what its equations of motion describe",
+          "A Lean specification that type-checks the sum as differentiable in t and yields the Euler-Lagrange equation"
+        ],
+        "nearest_overclaim": "Reading L_LLC's structural resemblance to L = T - V as a mechanics Lagrangian without identifying T and V or deriving an equation of motion."
+      },
+      "language": {
+        "mapping_status": "structural_correspondence",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Domain-relative naming (chi, psi, coupling, Lagrangian)",
+            "symbol_or_equation": "n/a",
+            "input": "Standard physics vocabulary transplanted into a theological scaffold",
+            "transformation": "Names carry physics denotation while the node's stated home domain is Ontological",
+            "output": "A vocabulary surface that reads as physics but is declared ontological",
+            "invariant_or_constraint": "Terms must stay tied to their declared domain of use",
+            "boundary_conditions": [
+              "If chi has no physical referent, terms like field and coupling are used in an extended sense"
+            ],
+            "domain_and_scale": "Lexical and semantic register of the corpus",
+            "source_quote": "Interaction Lagrangian — how χ couples to other fields."
+          }
+        ],
+        "why_this_status": "The node's single sentence defines the term via another term ('other fields') without naming those fields. The correspondence is that each technical term maps onto a physics concept, but the referents (chi, psi) are left open. This is structural (explicit term-for-term move) without a named invariant beyond 'physics vocabulary retained'.",
+        "what_would_verify_it": [
+          "A glossary entry fixing the referent of chi and psi in the corpus",
+          "A statement of which other fields D3.3 claims to couple chi to"
+        ],
+        "nearest_overclaim": "Treating 'field' here as the physics word quantum field rather than a corpus-relative placeholder."
+      },
+      "consciousness": {
+        "mapping_status": "no_mapping",
+        "confidence": "high",
+        "operations": [],
+        "why_this_status": "The node never mentions consciousness, awareness, experience, or a subject. Nothing in the definition, math, dynamics panel, or warrant panel describes a phenomenal or psychological operation. Manufacturing one would violate rule 9.",
+        "what_would_verify_it": [
+          "Explicit textual introduction of a subject of experience in this node or an upstream node"
+        ],
+        "nearest_overclaim": "Reading chi or cosmic scalar as a mind-like field - not supported by any text here."
+      },
+      "emotion": {
+        "mapping_status": "no_mapping",
+        "confidence": "high",
+        "operations": [],
+        "why_this_status": "No affect, valence, appraisal, or emotion vocabulary appears. The Metaphysical and Rhetorical panels speak of order, intelligibility, and consistency but do not name emotion. Rule 9 forbids scalar reduction of persons.",
+        "what_would_verify_it": [
+          "An explicit affective operation defined in this node"
+        ],
+        "nearest_overclaim": "Mapping chi*psibar*psi onto a scalar emotional intensity."
+      },
+      "logic": {
+        "mapping_status": "formal_analogue",
+        "confidence": "medium",
+        "operations": [
+          {
+            "name": "Definitional assertion (interaction equals this form)",
+            "symbol_or_equation": "D3.3 : L_int := g chi psibar psi",
+            "input": "Upstream node A2.2 and the symbol set {chi, psi, g, psibar}",
+            "transformation": "Stipulative definition fixing L_int by equation",
+            "output": "A defined symbol yielding syntactic closure for downstream nodes (E3.1)",
+            "invariant_or_constraint": "Stipulative definitions must not conflict with upstream definitions (A2.2 not restated here)",
+            "boundary_conditions": [
+              "Equations from the ledger (three distinct forms) must be mutually consistent - they are not shown to be"
+            ],
+            "domain_and_scale": "Formal system and definitional layer",
+            "source_quote": "L_int = g·χ·ψ̄ψ — Yukawa-type coupling"
+          },
+          {
+            "name": "Consistency-testable conditional (per LEAN_SPECIFICATION route)",
+            "symbol_or_equation": "Lean/Z3 satisfiability of the displayed conditional under stated premises",
+            "input": "Stated premises and displayed equations",
+            "transformation": "Formal consistency and satisfiability check",
+            "output": "Provable consistency conditional on premises",
+            "invariant_or_constraint": "The premises, not the equations, license the conclusion",
+            "boundary_conditions": [
+              "Consistency is not truth (rule 7); premises are not certified"
+            ],
+            "domain_and_scale": "Formal logic and verification tooling",
+            "source_quote": "Automated formal verification tests consistency of the displayed formal conditional under specified premises. It does not certify unstated physical or theological bridges."
+          }
+        ],
+        "why_this_status": "Logical work here is genuinely definitional and consistential (which is native logic), but the node offers no argument that the defined object exists or is instantiated, and multiple displayed equations (two Yukawa forms plus L_LLC) are not shown to be the same or related. Hence formal-analogue weight, not a validated implication claim.",
+        "what_would_verify_it": [
+          "An explicit statement that the three displayed math-core equations are alternatives versus one definition",
+          "A Lean file showing the conditional (D3.1 and D3.2 and premises entail D3.3 form)",
+          "Named bridge premises between A2.2 and D3.3, or admission that D3.3 is stipulative"
+        ],
+        "nearest_overclaim": "Using a LEAN_SPECIFICATION pass as evidence the node's content is true (rule 7 forbids this)."
+      }
+    },
+    "cross_lens": {
+      "direct_mappings": [
+        "Physics and Mathematics: L_int = g chi psibar psi is simultaneously a physics Lagrangian term and a well-formed algebraic monomial - the same object under two lenses.",
+        "Logic to Physics: LEAN_SPECIFICATION consistency is a logical property of the displayed conditional, NOT a physical claim."
+      ],
+      "proposed_bridges": [
+        "Physics to Ontology: bridge requires naming a physical referent for chi (dilaton, dark-energy scalar, inflaton) plus its potential - currently absent.",
+        "Ontology to Theology: bridge requires a premise such as 'created order reflects divine Logos'; the node names this as a bridge candidate but admits no bridge."
+      ],
+      "conflicts": [
+        "Math-core block gives one form (g chi psibar psi); the audited ledger gives a different first form with lambda_1 and adds three more operators plus L_LLC - the relation among these is not specified.",
+        "Section 7 'Native domains: Physics, Mathematics, Theology, Information Theory' asserts physics nativity while the node's own screening note warns of a 'distinction between model definition and physical truth'.",
+        "Home domain Ontological versus the entire content being a QFT expression - the corpus classifies physics notation as ontological without a bridging thesis."
+      ],
+      "missing_definitions": [
+        "Referent and mass/spin of chi",
+        "Referent of psi (fermion species)",
+        "Meaning and types of G, M, E, S, T, K, R, Q, F, C in L_LLC",
+        "Whether lambda_1..lambda_4 are independent couplings or a series expansion; whether the ellipsis is a truncation",
+        "The stated relationship to upstream A2.2 (not restated here)",
+        "The relationship between the node's primary form and the ledger forms"
+      ],
+      "priority_tests": [
+        "Lean specification: type chi, psi as scalar and Dirac fields; verify that the three math-core expressions are well-formed and mutually non-equivalent.",
+        "Consistency check that the ledger's ellipsis does not hide a term already present.",
+        "Textual audit: locate where chi is defined in the corpus; if not, D3.3 is a floating definition.",
+        "Kill-condition clarity: what experimental result or countermodel would falsify the claim that chi couples to psi?"
+      ]
+    },
+    "axiom_black": {
+      "primary_operation": "Definition: fix L_int as a Yukawa-type coupling g chi psibar psi.",
+      "operation_badges": [
+        "definition",
+        "formal-analogue",
+        "AX_SCAFFOLD",
+        "non-renormalizable-EFT-risk",
+        "referent-unidentified"
+      ],
+      "warning_badges": [
+        "no-physical-test",
+        "equation-of-motion-absent",
+        "three-incompatible-display-forms",
+        "physics-labeled-ontological-without-bridge",
+        "lean-pass-is-not-truth"
+      ],
+      "one_sentence_boundary": "D3.3 stipulates a Yukawa-type interaction structure for an unidentified scalar chi; it establishes sentence-level definitional form only, not physical instantiation, an observed coupling, or a theological identification."
+    },
+    "focus_findings": {
+      "distinctions_preserved": [
+        "Native physics operation: none asserted, because state space, kinetic terms, observables, and test are absent - scored formal_analogue to be safe.",
+        "Formal mathematics: L_int as an algebraic monomial and L_LLC as a typed scalar functional are both syntactically valid but under-specified.",
+        "Structural correspondence: only for the language lens (physics vocabulary transplanted into the Ontological home domain).",
+        "Interpretive bridge: the Metaphysical and Theological panels explicitly label bridge candidates without admitting a bridge.",
+        "Theology: appears only in section 2.3 with the Logos and created-order clause and is clearly separated."
+      ],
+      "equations_are_claims": "Every displayed equation is treated as a claim to audit, not as physics: (1) the single Yukawa form in section 2.5 and section 1; (2) the four-term ledger expansion; (3) L_LLC. They differ in form and are not shown to be derivable from each other.",
+      "five_things_questions_did_not_ask": [
+        "Which field is chi? The node never identifies it (section 1 Formal Definition, section 2.4 Scientific Door) - without a referent the whole physics reading floats.",
+        "The L_LLC expression silently mixes a 1D-mechanics-like structure (d/dt of a sum) squared with a Yukawa scalar (section 1 Audited Math Ledger Equations) - a category error in the ledger that leaks into the corpus.",
+        "Section 7 lists Information Theory as a native domain but no information-theoretic operation appears anywhere in the node (section 7 Bridges) - over-claims home domains.",
+        "The dependency spine is single-rooted (A2.2 to D3.3 to E3.1) but feedback of chi on A2.2 is not considered (section 3 Dependency Spine); dependence is loaded onto a listed upstream that may not match the interaction content.",
+        "The warning 'Blast radius: downstream' and 'Kill condition: empirical disproof' (section 4) do not name any testable observable responsible for falsification - the node has no operational kill condition."
+      ],
+      "notes": [
+        "NOTE: Reference to A2.2 as a stated dependency but content in this file never restates A2.2 - the derivation chain has an opacity gap that other papers must fill.",
+        "NOTE: L_LLC in the audited ledger uses time-derivative-squared of a ten-symbol sum; this is very likely a mis-imported coherence expression into a QFT file. Flag for the math-recovery ledger audit.",
+        "NOTE: 'Native domains: Physics, Mathematics, Theology, Information Theory' (section 7) is a recurring per-node template clause; treat as boilerplate unless the node's own math supports each claim.",
+        "NOTE: Two different Yukawa forms coexist across the node (g form versus lambda_1 form). This may be pre-multiplication by a constant, but the lambda_2..lambda_4 neighbours suggest an expansion in chi which the g form does not foreshadow."
+      ],
+      "processes": [
+        "PROCESS: chi-mediated coupling between fermions via a scalar-exchange vertex; closest physics: Yukawa potential V(r) = -g^2 e^(-mr)/(4 pi r) from t-channel exchange; closest theology: Logos-mediated sustaining of created order; rung: ANALOGY (same diagrammatic shape, no shared measured quantity).",
+        "PROCESS: time evolution under L_LLC as written (chi(t) drives a squared derivative of a ten-term sum); closest physics: Euler-Lagrange for a scalar with position-dependent effective potential, or Hamilton-Jacobi with a kinetic term (dS/dt)^2; closest theology: none pinpointable; rung: ANALOGY.",
+        "PROCESS: Lean-verified conditional consistency of the scaffold (formal, no temporal evolution); closest mathematics: proof-conditional satisfiability; closest theology: NONE; rung: ANALOGY."
+      ]
+    },
+    "review_status": "AI_ANALYSIS_FOR_REVIEW"
+  }
+}

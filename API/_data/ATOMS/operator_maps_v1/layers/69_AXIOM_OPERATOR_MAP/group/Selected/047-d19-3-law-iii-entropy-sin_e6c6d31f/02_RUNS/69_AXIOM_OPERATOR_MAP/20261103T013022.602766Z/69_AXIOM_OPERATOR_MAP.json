@@ -1,0 +1,292 @@
+{
+  "node_id": "D19.3",
+  "node_title": "Law III: Entropy-Sin",
+  "node_kind": "definition",
+  "summary": "A scaffold definition asserting an entropy-sin correspondence via a summed 'total entropy' S = σ_physical + σ_moral, with Shannon/Gibbs entropy defined over both physical and moral state distributions and a second-law analogue dS/dt ≥ 0 holding only under an explicit G=0 (no-grace) assumption. The math is internally type-checkable; the physical and moral instantiations, the conversion constant α, and the Second-Law transfer are labeled bridge claims with no admitted evidence.",
+  "lenses": {
+    "physics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Gibbs/Shannon entropy of a physical distribution",
+          "symbol_or_equation": "σ_physical(P) = -k_B Σ_i p_i ln p_i",
+          "input": "Probability distribution P over physical microstates (P(𝒳_phys))",
+          "transformation": "Negative expected log-probability, scaled by k_B",
+          "output": "Non-negative real in J/K",
+          "invariant_or_constraint": "σ_physical ≥ 0; maximized at uniform distribution k_B ln Ω_phys",
+          "boundary_conditions": [
+            "P must be normalized",
+            "Ω_phys finite for the maximum-entropy bound to exist",
+            "Assumes standard statistical-mechanical ensemble"
+          ],
+          "domain_and_scale": "Thermodynamic / statistical-mechanical microstate ensembles",
+          "source_quote": "σ_physical = -k_B Σ_i p_i ln p_i"
+        },
+        {
+          "name": "Second-Law increase in physical entropy",
+          "symbol_or_equation": "dσ_physical/dt ≥ 0",
+          "input": "Time-evolving physical entropy of an isolated system",
+          "transformation": "Monotone non-decreasing evolution",
+          "output": "Non-negative entropy production rate",
+          "invariant_or_constraint": "Requires isolation (no entropy export)",
+          "boundary_conditions": [
+            "Isolated system assumption is stated only for the combined S, not separately proved for σ_physical",
+            "No coarse-graining or Hamiltonian specified"
+          ],
+          "domain_and_scale": "Macroscopic thermodynamics",
+          "source_quote": "Physical entropy satisfies Second Law: dσ_physical/dt ≥ 0"
+        }
+      ],
+      "why_this_status": "The Gibbs entropy formula and Second Law are native physics; but the node's claim is about S = σ_physical + σ_moral and dS/dt ≥ 0. The added moral term has no physical state space, no Hamiltonian, no observable, no coupling mechanism. The physical derivative term alone is standard, so the whole structure is a formally valid model, not a physically instantiated claim.",
+      "what_would_verify_it": [
+        "An explicit physical state space and Hamiltonian for the moral term's interface (some field or observable whose change tracks σ_moral)",
+        "A measurable entropy-production rate attributable to moral-state changes in a real isolated or open system",
+        "An independent calibration of α from experiment (the node gives α ≈ 2.97×10⁻²¹ J per moral bit at 310 K without measurement)"
+      ],
+      "nearest_overclaim": "That the summed S obeys the Second Law as a physical law. The proof of dS/dt ≥ 0 at G=0 depends entirely on the conceded external assumption dσ_moral/dt|_{G=0} ≥ 0, which is stipulated, not derived."
+    },
+    "mathematics": {
+      "mapping_status": "formal_analogue",
+      "confidence": "high",
+      "operations": [
+        {
+          "name": "Additive total entropy on product distributions",
+          "symbol_or_equation": "S(P ⊗ Q) = σ_physical(P) + σ_moral(Q)",
+          "input": "Independent physical distribution P and moral distribution Q",
+          "transformation": "Product distribution (P⊗Q)_ij = p_i q_j, then evaluate joint entropy",
+          "output": "Sum of marginals",
+          "invariant_or_constraint": "Independence (no mutual information) required for exact additivity",
+          "boundary_conditions": [
+            "Independent distributions only",
+            "Constant matching k_B vs α (the proof says 'with appropriate constant matching')"
+          ],
+          "domain_and_scale": "Probability simplex over a Cartesian product of state spaces",
+          "source_quote": "S(P ⊗ Q) = σ_physical(P) + σ_moral(Q)"
+        },
+        {
+          "name": "Entropy functor and correspondence functor",
+          "symbol_or_equation": "𝒮: Prob → Real⁺; 𝒞(P,Q) = 𝒮(P) + α𝒮(Q)",
+          "input": "Pair of probability distributions",
+          "transformation": "Weighted sum",
+          "output": "Non-negative real",
+          "invariant_or_constraint": "Additive and monotone (claimed, not fully proven)",
+          "boundary_conditions": [
+            "Functoriality claim is not shown to preserve morphisms, only additivity on ⊗ and monotonicity",
+            "Category Prob morphisms are unspecified"
+          ],
+          "domain_and_scale": "Category-theoretic reformulation",
+          "source_quote": "Definition 5 (Correspondence Functor): C(P, Q) = S(P) + αS(Q)"
+        },
+        {
+          "name": "Mutual-information independence test",
+          "symbol_or_equation": "I(X_phys; X_moral) = H(X_phys) + H(X_moral) − H(X_phys, X_moral) = 0",
+          "input": "Joint distribution over physical and moral variables",
+          "transformation": "Standard mutual-information difference",
+          "output": "Zero iff independent",
+          "invariant_or_constraint": "I ≥ 0 by Gibbs' inequality",
+          "boundary_conditions": [
+            "Requires a joint distribution over the product space, which the node has not defined",
+            "Requires that a moral variable be a well-defined random variable"
+          ],
+          "domain_and_scale": "Information theory",
+          "source_quote": "Physical and moral domains are independent iff: I(X_phys; X_moral) = 0"
+        }
+      ],
+      "why_this_status": "The displayed Shannon/Gibbs entropy algebra, additivity on product distributions, bounds, and mutual-information criterion are standard and internally consistent — a valid formal model. The 'functor' language is looser than a real functor property (morphism preservation not shown). Theorems 2 and 4 fail as mathematics without the stipulated moral second-law premise; that stipulation is not mathematical.",
+      "what_would_verify_it": [
+        "A worked example defining 𝒳_moral as a concrete measurable space with specified σ-algebra so that q_j is genuinely a probability",
+        "A demonstration that the correspondence functor 𝒞 preserves morphisms (a stated identification of morphisms in Prob)",
+        "An explicit definition of the coupled joint distribution needed for the mutual-information test"
+      ],
+      "nearest_overclaim": "Theorem 2 ('Second Law for Total Entropy') is titled as a theorem but premises dσ_moral/dt|_{G=0} ≥ 0 as step 2, so the conclusion is a restatement of the premise added to the physical case. This is not a proof of the combined Second Law."
+    },
+    "language": {
+      "mapping_status": "structural_correspondence",
+      "confidence": "low",
+      "operations": [
+        {
+          "name": "Cross-domain word substitution (physical ↔ moral)",
+          "symbol_or_equation": "S_physical ↔ S_moral",
+          "input": "Thermodynamic vocabulary (entropy, order, disorder, gradient, force)",
+          "transformation": "Reuse the same lexical item for a moral quantity by placing a subscript",
+          "output": "Moral-entropy lexicon",
+          "invariant_or_constraint": "The reuse is explicit (subscript) rather than said to be identity",
+          "boundary_conditions": [
+            "Reuse is a naming convention, not a demonstration of shared semantics",
+            "Words like 'force' and 'work' are used loosely (moral forces, external work)"
+          ],
+          "domain_and_scale": "Lexical / register level",
+          "source_quote": "The Entropy-Sin Correspondence — S_physical ↔ S_moral; dS/dt ≥ 0"
+        }
+      ],
+      "why_this_status": "There is a coherent term-by-term naming: 'entropy' mapped to 'sin-disorder', 'temperature' mapped to 'moral intensity' via α, 'grace' mapped to an external work source. The named invariant is 'deviation from order' (both computed with the same Shannon functional form). That is a structural correspondence at the vocabulary and functional-form level, but not a genuine identity of terms: 'moral bit' has no independent readout.",
+      "what_would_verify_it": [
+        "An independent, non-entropy definition of 'moral state' with its own counting measure",
+        "Demonstration that 'moral bit' has an operational metric (a test that could yield a different count than the entropy formula)",
+        "Cross-lens check that the same word 'order' means the same thing when applied to molecules and to persons"
+      ],
+      "nearest_overclaim": "Treating 'moral bit' as interchangeable with 'physical bit' because the symbol α has units J/K per bit. The dimensional bridge is asserted, not operationalized, so the linguistic identity is still a bridge."
+    },
+    "consciousness": {
+      "mapping_status": "no_mapping",
+      "confidence": "low",
+      "operations": [],
+      "why_this_status": "The node names a 'moral state' distribution and speaks of 'moral information lost' and being 'restored', but never discusses experience, subjectivity, attention, or first-person consciousness. 'Moral state' is a formal slot, not a phenomenal state. Rule 9: we do not reduce persons to a scalar because the node uses a scalar.",
+      "what_would_verify_it": [
+        "If any future version claims a mapping from σ_moral to experienced guilt/conscience, an independent phenomenal indicator would be needed"
+      ],
+      "nearest_overclaim": "Reading 'moral state j' as a person's conscious state would be a category error; the node gives no warrant for it."
+    },
+    "emotion": {
+      "mapping_status": "no_mapping",
+      "confidence": "low",
+      "operations": [],
+      "why_this_status": "The node explicitly operates in moral/disorder terms (sin, virtue, grace), not affective or emotional terms. 'Moral force' is a structural metaphor; no affect variable, valence, arousal, or appraisal structure is defined. Filling this lens would be manufacturing an operation.",
+      "what_would_verify_it": [
+        "If 'moral entropy' were later tied to a measurable affective construct following the node's own probability distribution, an affect–entropy calibration would be a first step"
+      ],
+      "nearest_overclaim": "'Sin begets sin' is read emotionally in some traditions, but the node treats it as entropy increase; equating guilt with entropy without an affect definition is unwarranted."
+    },
+    "logic": {
+      "mapping_status": "formal_analogue",
+      "confidence": "medium",
+      "operations": [
+        {
+          "name": "Conditional (material) claim under G=0",
+          "symbol_or_equation": "If G = 0 then dS/dt ≥ 0",
+          "input": "Premises: dσ_phys/dt ≥ 0 and dσ_moral/dt|_{G=0} ≥ 0",
+          "transformation": "Sum of non-negatives",
+          "output": "dS/dt|_{G=0} ≥ 0",
+          "invariant_or_constraint": "Valid only under the stipulated G=0 condition",
+          "boundary_conditions": [
+            "Grace-off assumption must be carried as a premise",
+            "Does not establish that G≠0 conditions also satisfy the inequality"
+          ],
+          "domain_and_scale": "Propositional logic over the displayed conditionals",
+          "source_quote": "Grace can reduce moral entropy (dσ_moral/dt < 0), but requires external work, consistent with open-system thermodynamics."
+        },
+        {
+          "name": "Entropy bounds (consistency claim)",
+          "symbol_or_equation": "0 ≤ S ≤ σ_phys,max + σ_moral,max",
+          "input": "Non-negativity of both components and finite Ω",
+          "transformation": "Sum of bounds",
+          "output": "Boundedness of S",
+          "invariant_or_constraint": "Requires finite microstate counts",
+          "boundary_conditions": [
+            "Ω_phys finite",
+            "Ω_moral finite (unstated but used)"
+          ],
+          "domain_and_scale": "Real-analysis bounds",
+          "source_quote": "0 ≤ S ≤ S_max = σ_phys,max + σ_moral,max"
+        }
+      ],
+      "why_this_status": "The displayed conditionals are consistent under their stated premises and the algebraic manipulation is sound. But consistency is not truth of premises; the G=0 conditional is a firewall, not a derivation. The Z3/Lean consistency check does not lift to physical or theological truth (rule 7, 10).",
+      "what_would_verify_it": [
+        "A formal derivation of dσ_moral/dt|_{G=0} ≥ 0 from independently stated premises, not a stipulated premise",
+        "An explicit statement of a counter-condition (what G≈0 vs G=∞ would do to σ_moral dynamics) as a testable boundary"
+      ],
+      "nearest_overclaim": "Calling Theorem 2 a 'Second Law for Total Entropy' in the title but only proving it under a premise named 'G=0' — that title overclaims a logical result."
+    }
+  },
+  "cross_lens": {
+    "direct_mappings": [
+      "Physics ↔ Mathematics: The Gibbs/Shannon entropy formula is used identically in both the physical and moral definitions (same functional form, different constants).",
+      "Logic ↔ Physics: The condition dS/dt|_{G=0} ≥ 0 is explicitly conditioned on grace absence, which is a logical firewall around the physical Second Law, not a transfer of it.",
+      "Language ↔ Mathematics: The subscript notation (σ_physical, σ_moral) performs the cross-domain substitution; the invariant is 'deviation from order' as computed by the same functional."
+    ],
+    "proposed_bridges": [
+      "Ontological bridge: moral disorder and physical disorder share a common ground in 'deviation from created order' — requires a theological premise (God as admitted root) that the node itself admits.",
+      "Causal bridge: grace as an external work source doing negative entropy work on σ_moral — requires an account of how non-physical grace couples to a physical or quasi-physical state variable.",
+      "Translational bridge: 'moral bit' α = k_B ln 2 · T — requires an operational definition of a moral bit, which is currently undefined."
+    ],
+    "conflicts": [
+      "The node calls the result a 'Second Law for Total Entropy' while the proof requires G=0 (no grace). Under the framework's own open-system analogy, G>0 systems are not covered. The title and the proof condition conflict.",
+      "The node also claims 'grace can reduce moral entropy but requires external work, consistent with open-system thermodynamics' — but no open-system equation (dS = dₑS + dᵢS) is actually written; only a sum of physical and moral terms is displayed. The claim and the formal show are mismatched.",
+      "'Both measure deviation from order' (physical is statistical, moral is normative) — the invariant 'order' is ambiguous across the two domains, and the node does not state a common measure.",
+      "D19.3 definitional status is asserted alongside 'derived or framework stance' — the record itself flags the ambiguity."
+    ],
+    "missing_definitions": [
+      "𝒳_moral — the moral state space is never defined, only called 𝒳_moral.",
+      "α — the conversion constant is written with units J/K per moral bit and a value at body temperature, but never given an operational definition, measurement, or derivation.",
+      "'moral bit' — no independent operationalization; only the entropy formula.",
+      "'grace' — appears as G=0 / G>0 in the second-law conditional but never defined as an operator or a state.",
+      "'moral force' F_moral = T_moral ∇S_moral — T_moral is undefined.",
+      "'moral information lost' dS_sin = α · (moral information lost) — 'moral information' is not defined."
+    ],
+    "priority_tests": [
+      "Type-check the conditional dS/dt|_{G=0} ≥ 0 with G explicitly as a free parameter; verify the proof is only valid at G=0 and confirm no hidden strengthening to all G.",
+      "Formalize 𝒳_moral as a measurable space with a specified σ-algebra and re-check additivity of S on product distributions.",
+      "Attempt an operationalization of α: is there any finite, repeatable measurement (even a thought experiment) that fixes units of σ_moral independently of the entropy formula?",
+      "Cross-check Theorem 4 (free-energy minimization) — it claims both physical and moral equilibration at equilibrium, but the moral term has no energy and no temperature, so ∂F/∂σ_moral is dimensionally inconsistent with ∂F/∂σ_physical.",
+      "Check whether the functor claim in Theorem 5 actually preserves morphisms in Prob or only satisfies additivity/monotonicity under a loose functor label."
+    ]
+  },
+  "axiom_black": {
+    "primary_operation": "Define-and-bridge: defines a sum S = σ_physical + σ_moral (each a Shannon/Gibbs entropy) and asserts a G=0 Second-Law analogue dS/dt|_{G=0} ≥ 0 over that sum.",
+    "operation_badges": [
+      "definitional-sum-of-heterogeneous-entropies",
+      "shannon-gibbs-functional-form",
+      "G=0-conditional-scalar-invariant",
+      "no-admitted-bridge"
+    ],
+    "warning_badges": [
+      "moral-state-space-undefined",
+      "no-bond-calibration-for-α",
+      "second-law-title-overclaims-proof-condition",
+      "functor-label-loose",
+      "free-energy-relation-dimensionally-strained"
+    ],
+    "one_sentence_boundary": "D19.3 defines a formally consistent scalar S = σ_physical + σ_moral and a G=0 conditional inequality over it; it does not establish that moral entropy is physically instantiated, that α is measurable, or that the combined Second Law holds beyond the stipulated G=0 condition."
+  },
+  "focus_findings": {
+    "native_vs_analogy": "The Gibbs entropy formula σ = −k_B Σ p ln p is native physics and mathematics; the combined 'S = σ_physical + σ_moral' and the Second-Law transfer are formal analogues and interpretive bridges, not native.",
+    "no_manufactured_operations": "The consciousness and emotion lenses are marked no_mapping; the node gives no phenomenal or affective evidence and does not reduce persons to the scalar S (rule 9 respected).",
+    "equations_as_claims": "Theorem 2's title 'Second Law for Total Entropy' is softened by its premise dσ_moral/dt|_{G=0} ≥ 0 — the proof is a conditional, not a derivation, and the title overclaims.",
+    "concrete_fields": "Each lens carries mapping_status, confidence, operations with input/transformation/output/invariant, and source quotes; uncertainty preserved as 'low' where physics instantiation is absent.",
+    "five_things_not_asked_about": [
+      {
+        "point": "The conversion constant α is given a numerical value (≈ 2.97×10⁻²¹ J per moral bit at 310 K) without any independent calibration or measurement.",
+        "location": "Scientific Layer, 'Numerical Estimate' paragraph",
+        "why_it_matters": "This is the load-bearing number that turns a formal sum into a claimed physical equivalence; without calibration it is a unit-convention, not evidence."
+      },
+      {
+        "point": "Theorem 4's free energy F = E − T(σ_physical + σ_moral) weights both entropies by the same T, giving σ_moral physical units of J/K implicitly — but Definition 2 defines σ_moral in dimensionless 'bits' with α as a separate J/K-per-bit conversion.",
+        "location": "Theorem 4 and the Conversion Factor subsection",
+        "why_it_matters": "Either T must be replaced by T·α for the moral term, or Definition 2 must be re-dimensioned. This internal inconsistency is untouched by the displayed proof."
+      },
+      {
+        "point": "The node itself flags 'Screening Note: Definition may type-check, but correctness of the interpretation is a separate bridge claim.'",
+        "location": "Audited Math Ledger block",
+        "why_it_matters": "This is the node's own admissions boundary; it is the strongest anti-overclaim line in the document and should be the one Axiom Black surfaces first."
+      },
+      {
+        "point": "The Fall is treated as an entropy-production event with ΔS_Fall > 0, and its irreversibility is described as requiring 'external input (grace)'.",
+        "location": "Scientific Layer, 'Sin as Entropy Production' subsection",
+        "why_it_matters": "This is the only place the node implicitly claims a historical event had a physical entropy signature; it is a theological-historical claim wearing a thermodynamics label."
+      },
+      {
+        "point": "The node repeats the phrase 'consistent with open-system thermodynamics' for grace reducing σ_moral, but never writes the open-system balance dS = dₑS + dᵢS.",
+        "location": "Theorem 2, step 4 and the Redemption paragraph",
+        "why_it_matters": "Without the open-system equation the 'consistent with' claim is rhetorical; with it, the framework would need to specify what dₑS_moral is (grace flux) and its sign, which is the actual testable object."
+      }
+    ],
+    "notes": [
+      "NOTE: 'Moral bit' is used in two ways — as an entropy unit in σ_moral and as the unit of α. If a future paper (D19.4 Grace Dynamics) uses 'moral bit' as a conserved quantity, check that it is conserved under grace.",
+      "NOTE: The functor 𝒞 is claimed additive and monotonic but not shown to preserve morphisms; likely a repeated pattern in this corpus where 'functor' means 'additive and monotone on product' rather than a categorical functor. Worth checking against other D-series nodes that use 'functor'.",
+      "NOTE: The 'Maxwell's Demon' analogy is used inside the node itself, and the node says grace is like the demon but genuinely works. This is a useful confessional move but also a place where the framework admits the physical impossibility of the analogy — worth tracking where else this pattern appears.",
+      "NOTE: The Warn Panel 'Kill condition' — 'Rigorous countermodels or empirical disproof of the stated relation' — is unusually weak for a definition; check whether D19.4 inherits it and thereby becomes unfalsifiable by design.",
+      "NOTE: The 'Total Entropy' S is defined as a sum, but 'total' in the physics sense usually means the full entropy of a system, not the sum of two heterogeneous entropies. Terminology mismatch worth flagging for the corpus glossary."
+    ],
+    "processes": [
+      "PROCESS: Sin accumulates → moral disorder rises → grace restores order; closest physics: entropy production dS/dt ≥ 0 in an isolated system plus external work reducing entropy in an open subsystem (Second Law + open-system balance); closest theology: Fall → sin accumulation → redemption; rung: PARALLEL (same steps of disorder increase, external intervention, order restoration), but not isomorphism — the node itself gives no checkable prediction that differs from a linear accumulation-plus-reset model.",
+      "PROCESS: A single sin loses moral information → σ_moral increases by α·(bits lost); closest mathematical process: channel-noise information loss (Shannon H loss under a lossy map); closest theology: an act of sin as privation of order; rung: ANALOGY — the map from moral action to a state-transition on 𝒳_moral is asserted but not specified, so no checkable prediction is derivable.",
+      "PROCESS: Without grace, the moral universe approaches moral heat death where all distinctions dissolve; closest physics: approach to maximum entropy / thermodynamic equilibrium (heat death) via dσ/dt ≥ 0; closest theology: eschatological judgment as loss of created distinctions; rung: ANALOGY — no equation of motion for σ_moral(t) is given, only a limiting value, so no dynamic isomorphism can be verified."
+    ]
+  },
+  "review_status": "AI_ANALYSIS_FOR_REVIEW",
+  "source_file": "047_D19_3_Law_III_Entropy-Sin.md",
+  "source_hash": "e6c6d31fd485d8ffcc0d269a5bbc0fcc1bb52a545d10dcffa7057bcdb8c176d4",
+  "provider": "deepseek",
+  "model": "deepseek-chat"
+}
