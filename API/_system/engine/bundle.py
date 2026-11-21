@@ -200,7 +200,26 @@ def step_chi(job: Job) -> StepResult:
     return StepResult("chi", True, "chi-Evaluator", body, files)
 
 
-STEPS = {"turbo": step_turbo, "dials": step_dials, "atoms": step_atoms, "axioms": step_axioms, "chi": step_chi}
+def step_paperkey(job: Job) -> StepResult:
+    """Paper Key v3: Master Equation name + one slot per paragraph (keywords, function, truth type, dominant chi letter,
+    NEW, KEEP) + every Bible verse labelled with its exact KJV text from a local file (never model text), then a blind
+    rebuild test graded against the source. DeepSeek. The vendored script runs unchanged in a scratch copy."""
+    w = job.work / "paperkey"
+    (w / "V3_INBOX").mkdir(parents=True, exist_ok=True)
+    shutil.copytree(VENDOR / "paper_key", w, dirs_exist_ok=True)
+    (w / "V3_INBOX" / f"{job.slug}.md").write_text(job.text, encoding="utf-8")
+    env = dict(job.env, PAPER_KEY_PROVIDER="deepseek")
+    code = run([sys.executable, "-X", "utf8", "-u", str(w / "paper_key_v3.py"), str(w / "V3_INBOX")], w, env, w / "run.log")
+    mds = sorted((w / "V3_OUT").glob("*__V3.md")) if (w / "V3_OUT").is_dir() else []
+    if code or not mds:
+        return StepResult("paperkey", False, "Paper Key", error=f"no key came back (exit {code}): {tail(w / 'run.log')}")
+    body = demote(mds[0].read_text(encoding="utf-8", errors="replace"), 1)
+    files = {p.name: p.read_text(encoding="utf-8", errors="replace") for p in (w / "V3_OUT").glob("*__V3.json")}
+    return StepResult("paperkey", True, "Paper Key", body, files)
+
+
+STEPS = {"turbo": step_turbo, "dials": step_dials, "atoms": step_atoms, "axioms": step_axioms, "chi": step_chi,
+         "paperkey": step_paperkey}
 
 
 # ------------------------------------------------------------------ one note, then all notes
