@@ -18,6 +18,7 @@ import {
   WifiOff,
   Map,
   LayoutGrid,
+  Activity,
 } from 'lucide-react'
 
 interface NavItem {
@@ -47,6 +48,7 @@ const stageGroups: StageGroup[] = [
       { label: 'Research vault', path: '/vault', icon: LayoutDashboard, statusColor: '#4ade80' },
       { label: 'Scan history', path: '/top-of-mind', icon: Brain, statusColor: '#d9a441' },
       { label: 'Click-Down Atlas', path: '/atlas/index.html', icon: Map, statusColor: '#d9a441' },
+      { label: 'Page Assembler', path: '/engine/', icon: PanelsTopLeft, statusColor: '#d9a441' },
     ],
   },
   {
@@ -75,6 +77,7 @@ const stageGroups: StageGroup[] = [
     label: 'APPS',
     items: [
       { label: 'App Intake', path: '/apps/index.html', icon: LayoutGrid, statusColor: '#d9a441' },
+      { label: 'API Console', path: '/api/index.html', icon: Activity, statusColor: '#d9a441' },
     ],
   },
 ]
@@ -173,8 +176,8 @@ export default function Navbar() {
                 const linkCls = `flex items-center gap-3 rounded-lg transition-all duration-150 relative my-0.5
                       ${isCollapsed ? 'justify-center px-0 py-3' : 'px-3 py-2.5'}
                       ${isActive ? 'bg-bg-elevated text-text-primary' : 'text-text-muted hover:bg-bg-elevated hover:text-text-primary'}`
-                /* Static atlas pages live outside the SPA router — plain anchor opens them */
-                if (item.path.endsWith('.html')) {
+                /* Static/external pages live outside the SPA router — plain anchor opens them */
+                if (item.path.endsWith('.html') || item.path === '/engine/') {
                   return (
                     <a
                       key={item.path}
@@ -182,7 +185,7 @@ export default function Navbar() {
                       target="_blank"
                       rel="noreferrer"
                       className={linkCls}
-                      title="Click-Down Atlas"
+                      title={item.label}
                     >
                       <div className="relative">
                         <item.icon size={20} />
