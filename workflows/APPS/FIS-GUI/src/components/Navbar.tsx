@@ -48,6 +48,7 @@ const stageGroups: StageGroup[] = [
       { label: 'Research vault', path: '/vault', icon: LayoutDashboard, statusColor: '#4ade80' },
       { label: 'Scan history', path: '/top-of-mind', icon: Brain, statusColor: '#d9a441' },
       { label: 'Click-Down Atlas', path: '/atlas/index.html', icon: Map, statusColor: '#d9a441' },
+      { label: 'The Consilient · ledger', path: '/consilient/index.html', icon: BookOpen, statusColor: '#d9a441' },
       { label: 'Page Assembler', path: '/engine/', icon: PanelsTopLeft, statusColor: '#d9a441' },
     ],
   },

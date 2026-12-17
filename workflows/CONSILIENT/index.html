@@ -522,7 +522,8 @@ var CORPUS_EXTRA = [
      markers:{ home:'Theology Bridge', objectType:'Lean file', commitment:'Working', standing:'Prose', evidenceGrade:'D (no receipt)' },
      neighbors:[
        n('FRUIT-LEMMAS','premise','Fruit-of-the-spirit factor lemmas','drafts',5),
-       n('MISSING-RECEIPT','audit','Receipt missing — do not cite as verified','flags',2)
+       n('MISSING-RECEIPT','audit','Receipt missing — do not cite as verified','flags',2),
+       n('AUDIT-FRUITS-DIAG','audit','Diagnostic pilot 2026-12-17 — non-discriminating, quarantined','diagnosed',2)
      ] } },
 
  { type:'CLAIM', paper:'Grace model', text:'G/D conjugacy — restoring grace is the mirror of corruption, proved not an undo (Grace packet)',
@@ -735,6 +736,21 @@ var PIECES_ROWS = [
      neighbors:[
        n('R-16','audit','prior flag R-16','carries',2),
        n('REPRO-DUE','receipt','re-run owed','awaits',2)
+     ] } },
+
+ { type:'AUDIT', paper:'Fruits instrument',
+   text:'Diagnostic pilot — 32 synthetic episodes x2 runs: perfectly repeatable (max diff 0.000000) but non-discriminating — legacy gate admits 5/5 neutral and 9/9 counterfeit; target Fruit strongest isolated increase 0/9; all-zero vector admitted at 0.5',
+   domain:'Audit', family:'Instrument diagnostics', status:'OPEN', receipt:'FRUITS_REVIEW run_20261217 · SHA256 6ac1a8a9…',
+   layer:2, clevel:1, penalty:'none',
+   killtest:'An independently-labeled longitudinal set on which the instrument beats decoys; until then it stays quarantined.',
+   killLayer:2,
+   atom:{ id:'AUDIT-FRUITS-DIAG', role:'Audit', title:'Fruits instrument · diagnostic pilot',
+     claim:'The fruits text-scorer is repeatable but does not distinguish the nine Fruits: neutral and counterfeit examples pass the legacy gate at 100%, and the target Fruit is never the strongest isolated signal (0/9). The all-zero vector is admitted at 0.5 — missing evidence must remain unknown, not pass. Quarantined until independently labeled data says otherwise; the scoring formula is unchanged pending review.',
+     markers:{ home:'Audit', objectType:'Instrument diagnostic', commitment:'Open', standing:'Quarantined', evidenceGrade:'B (synthetic pilot, deterministic reruns)' },
+     neighbors:[
+       n('TheophysicsFruits.lean','claim','TheophysicsFruits.lean (PROSE row)','now_diagnosed',2),
+       n('ZERO-VECTOR','audit','all-zero admitted at 0.5 — gate math bug','flags',2),
+       n('RERUN','receipt','python -B run_review.py · input SHA256 on file','reproduces',2)
      ] } },
 
  { type:'AUDIT', paper:'ISO registry',
