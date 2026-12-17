@@ -1,0 +1,14 @@
+filters:
+  and:
+  - file.ext == "md"
+  - note.record_type == "equation"
+views:
+- type: table
+  name: Equations
+  order:
+  - file.name
+  - note.equation
+  - note.domain
+  - note.units
+  - note.source
+  - note.review_state

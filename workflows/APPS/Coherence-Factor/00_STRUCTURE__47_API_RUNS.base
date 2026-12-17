@@ -1,0 +1,14 @@
+filters:
+  and:
+  - file.ext == "md"
+  - note.record_type == "api_run"
+views:
+- type: table
+  name: API runs
+  order:
+  - file.name
+  - note.station_shortcut
+  - note.paper_code
+  - note.processing_state
+  - note.source_hash
+  - note.receipt

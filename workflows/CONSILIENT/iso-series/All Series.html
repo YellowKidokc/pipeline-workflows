@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Series — Faith thru Physics</title>
+<style>
+:root{--gold:#d4af37;--blue:#5b9bd5}
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#ddd;font:16px/1.5 Georgia,serif}
+.w{max-width:1200px;margin:0 auto;padding:40px 24px}
+.k{font:600 .72rem ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font:600 2.2rem system-ui,sans-serif;color:#f4f4f4;margin:.3rem 0 .4rem}
+.sub{color:#999;margin:0 0 28px}
+#totals{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.tot{flex:1;min-width:150px;border:1px solid #262626;border-radius:8px;padding:14px 16px;background:#0c0c0c}
+.tot b{display:block;font:700 1.8rem system-ui;color:var(--gold)}.tot span{color:#999;font-size:.85rem}
+#series{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-bottom:40px}
+.sc{border:1px solid #262626;border-top:3px solid var(--c);border-radius:8px;padding:18px;background:#0c0c0c;text-decoration:none;color:inherit;display:block}
+.sc:hover{border-color:var(--c)}.sc .code{font:600 .75rem ui-monospace,monospace;color:var(--c)}
+.sc h2{font:600 1.2rem system-ui;color:#f2f2f2;margin:.3rem 0}.sc p{color:#999;margin:0 0 10px;font-size:.92rem}
+.sc .n{font:.75rem ui-monospace,monospace;color:#777}
+h3{font:600 1.1rem system-ui;color:#eee;margin:0 0 10px}
+#q{width:100%;padding:10px 12px;background:#111;border:1px solid #2a2a2a;color:#eee;border-radius:6px;margin-bottom:12px}
+#list{max-height:520px;overflow:auto;border:1px solid #1f1f1f;border-radius:8px}
+.row{display:grid;grid-template-columns:90px 120px 1fr;gap:10px;padding:8px 12px;border-bottom:1px solid #161616;font-size:.92rem}
+.row a{color:#ddd;text-decoration:none}.row a:hover{color:var(--gold)}
+.row .s{font:.72rem ui-monospace,monospace;color:var(--c)}.row .c{font:.72rem ui-monospace,monospace;color:#888}
+</style></head>
+<body><main class="w" id="all-series">
+<div class="k">Faith thru Physics</div><h1 id="as-title">Every series, one place</h1>
+<p class="sub">Built from each series' wrapper. Add a series by adding its wrapper file to the list at the bottom of this page.</p>
+<section id="totals"></section>
+<section id="series"></section>
+<section id="every-page"><h3>Every page, every series</h3><input id="q" type="search" placeholder="Search all series"><div id="list"></div></section>
+</main>
+<script>
+/* the only list to edit: one wrapper per series */
+var WRAPPERS=["mda-series.js","iso-series.js"];
+function load(i){if(i>=WRAPPERS.length)return render();var s=document.createElement('script');s.src=WRAPPERS[i];s.onload=s.onerror=function(){load(i+1)};document.body.appendChild(s)}
+function render(){var A=window.ALL_SERIES||[],rows=[],pages=0,vids=0,terms=0;
+ document.getElementById('series').innerHTML=A.map(function(S){var s=S.series,n=0;(S.groups||[]).forEach(function(g){(g.parts||[]).forEach(function(p){n++;rows.push({c:s.colors.main,s:s.code,code:p.code||'',t:p.title,h:p.href||'',home:s.home})})});
+  pages+=n;vids+=(S.videos||[]).length;terms+=(S.terms||[]).length;
+  return '<a class="sc" style="--c:'+s.colors.main+'" href="'+s.home+'"><div class="code">'+s.code+'</div><h2>'+s.title+'</h2><p>'+(s.tagline||'')+'</p><div class="n">'+n+' pages · '+(S.videos||[]).length+' videos · '+(S.terms||[]).length+' terms</div></a>'}).join('');
+ document.getElementById('totals').innerHTML=[[A.length,'series'],[pages,'pages'],[vids,'videos'],[terms,'defined terms']].map(function(x){return '<div class="tot"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+ var L=document.getElementById('list');function draw(q){L.innerHTML=rows.filter(function(r){return !q||(r.s+' '+r.code+' '+r.t).toLowerCase().indexOf(q)>=0}).map(function(r){return '<div class="row" style="--c:'+r.c+'"><span class="s">'+r.s+'</span><span class="c">'+r.code+'</span>'+(r.h?'<a href="'+r.h+'">'+r.t+'</a>':'<span>'+r.t+'</span>')+'</div>'}).join('')}
+ draw('');document.getElementById('q').oninput=function(e){draw(e.target.value.trim().toLowerCase())}}
+load(0);
+</script></body></html>

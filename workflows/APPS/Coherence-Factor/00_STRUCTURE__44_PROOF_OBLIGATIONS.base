@@ -1,0 +1,14 @@
+filters:
+  and:
+  - file.ext == "md"
+  - note.record_type == "proof_obligation"
+views:
+- type: table
+  name: Proof obligations
+  order:
+  - file.name
+  - note.paper_code
+  - note.formal_statement
+  - note.premises
+  - note.proof_state
+  - note.receipt

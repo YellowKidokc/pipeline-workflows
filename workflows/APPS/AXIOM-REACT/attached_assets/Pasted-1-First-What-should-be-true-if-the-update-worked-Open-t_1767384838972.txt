@@ -1,0 +1,175 @@
+1. First: What should be true if the update worked
+
+Open the Replit preview and verify these in order:
+
+✅ A. Phase Navigation Loads Correctly
+
+You should see exactly these phases, in this order:
+
+Seed
+
+Roots
+
+Bedrock
+
+Scaffolding
+
+Motion
+
+Momentum
+
+Horizon
+
+Reckoning
+
+No duplicates.
+No missing phases.
+No alphabetical sorting.
+
+If phases appear out of order → parsing bug.
+
+✅ B. Axiom Counts Match Excel
+
+Pick one phase (e.g. Bedrock) and count how many axioms appear.
+
+Then:
+
+Open THEOPHYSICS_AXIOM_FRAMEWORK.xlsx
+
+Filter by phase = bedrock
+
+The counts must match exactly
+
+If they don’t:
+
+Either a column name mismatch
+
+Or the loader ignored some rows
+
+✅ C. UUIDs Are Preserved (Critical)
+
+Click any axiom → detail view.
+
+You must see:
+
+The exact UUID from Excel
+
+Not an auto-generated ID
+
+Not a truncated hash
+
+If UUIDs differ → stop immediately (identity corruption).
+
+✅ D. Dependency Links Resolve
+
+On an axiom page, look for:
+
+Upstream / Depends On
+
+Downstream / Enables
+
+Click an upstream link:
+
+It should open the correct axiom
+
+No dead links
+
+No self-loops
+
+If dependencies don’t render:
+
+The Excel dependency column may need normalization
+(comma-separated vs JSON list)
+
+✅ E. Deterministic Ordering Holds
+
+Within a phase:
+
+Nodes before maps
+
+Maps before meta
+
+Ordered by id, not title
+
+Rename a file or change a title:
+
+Order should not change
+
+If order changes → UI is sorting incorrectly.
+
+2. Common Issues (and What They Mean)
+⚠️ Issue: Some axioms missing
+
+Likely causes:
+
+Empty cells interpreted as null
+
+Phase name mismatch (Bedrock vs bedrock)
+
+Hidden Excel filters
+
+Fix: normalize phase values to lowercase strings.
+
+⚠️ Issue: Dependencies show but no downstream
+
+This is expected unless downstream is computed.
+
+Downstream links are derived, not stored.
+If missing, that’s OK unless you explicitly wanted them.
+
+⚠️ Issue: New fields not visible (tier, collapse radius)
+
+This just means:
+
+UI hasn’t been told to render them yet
+
+Data is likely loaded but not displayed
+
+Not a data integrity problem.
+
+3. One Fast Test That Catches 90% of Bugs
+
+Pick one axiom you know well.
+
+Confirm:
+
+Phase is correct
+
+UUID matches Excel
+
+Depends_on matches Excel
+
+It appears only once
+
+It’s reachable from Phase → Click → Dependencies
+
+If that axiom is correct, the pipeline is almost certainly correct.
+
+4. If You Want Me to Help Further (No Guessing)
+
+If you want me to be precise instead of inferential, do one of these:
+
+Paste a screenshot of:
+
+Phase list
+
+One axiom detail page
+
+Paste one row from the Excel + what the app shows
+
+Tell me what looks wrong (even vaguely)
+
+Then I’ll tell you exactly what needs adjusting (data vs UI vs schema).
+
+5. Strategic Note (Important)
+
+You are now doing something very few people do correctly:
+
+Single source of truth
+
+Read-only public navigator
+
+Human-auditable + machine-enforceable
+
+If this passes the checklist above, you are well past “note system” territory.
+You’ve built a formal knowledge artifact.

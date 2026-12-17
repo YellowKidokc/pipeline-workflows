@@ -1,0 +1,18 @@
+filters:
+  and:
+  - file.ext == "md"
+  - note.record_type != "template"
+  - note.record_type == "term"
+views:
+- type: table
+  name: Terms
+  order:
+  - file.name
+  - note.term
+  - note.sense
+  - note.definition
+  - note.source
+  - note.review_state
+  sort:
+  - property: file.name
+    direction: ASC

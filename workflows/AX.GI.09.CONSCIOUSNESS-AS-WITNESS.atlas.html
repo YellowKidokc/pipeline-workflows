@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AX.GI.09.CONSCIOUSNESS-AS-WITNESS — Atlas</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --void: #050505;
+  --deep: #0a0a0a;
+  --surface: #111111;
+  --surface2: #1a1a1a;
+  --surface3: #222222;
+  --border: #2a2520;
+  --border-strong: #3d3530;
+  --gold: #d4af37;
+  --golddim: #8a7129;
+  --goldglow: rgba(212,175,55,0.12);
+  --goldbright: #e8c84c;
+  --text: #e8e6e1;
+  --textdim: #9a9590;
+  --textfaint: #5a5550;
+  --red: #c94040;
+  --green: #7fc77f;
+  --blue: #5b9bd5;
+  --teal: #3bb39a;
+  --purple: #a78bfa;
+  --amber: #d7a94b;
+  --font-display: 'Cinzel', 'Georgia', serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--void);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--deep); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+.mono { font-family: var(--font-mono); }
+.gold { color: var(--gold); }
+.dim { color: var(--textdim); }
+.faint { color: var(--textfaint); }
+.hidden { display: none !important; }
+
+/* ═══════════════════════════════════════════════════════════════
+   1. IDENTITY BAND — Permanent at every resolution
+   ═══════════════════════════════════════════════════════════════ */
+.identity-band {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, rgba(5,5,5,0.98) 0%, rgba(10,10,10,0.96) 100%);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.identity-inner {
+  max-width: 1480px;
+  margin: auto;
+  padding: 10px 22px;
+}
+.id-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.id-uuid {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--textfaint);
+  letter-spacing: 0.05em;
+}
+.id-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--golddim);
+  background: var(--surface2);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  letter-spacing: 0.08em;
+}
+.id-label {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--textdim);
+}
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.meta-pill .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--textfaint);
+}
+.meta-pill.status-canon .dot { background: var(--green); }
+.meta-pill.status-draft .dot { background: var(--amber); }
+.meta-pill.status-review .dot { background: var(--blue); }
+
+/* ═══════════════════════════════════════════════════════════════
+   2. NABLA BAND
+   ═══════════════════════════════════════════════════════════════ */
+.nabla-band {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 6px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.nabla-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--golddim);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.nabla-address {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text);
+  letter-spacing: 0.06em;
+}
+.nabla-vector {
+  display: flex;
+  gap: 3px;
+}
+.nabla-v {
+  width: 20px; height: 20px;
+  display: grid; place-items: center;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  border-radius: 3px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--textdim);
+}
+.nabla-v.active {
+  background: rgba(212,175,55,0.15);
+  border-color: var(--golddim);
+  color: var(--gold);
+  font-weight: 700;
+}
+.nabla-hash {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--textfaint);
+}
+.nabla-decode-btn {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--golddim);
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.nabla-decode-btn:hover {
+  border-color: var(--golddim);
+  color: var(--gold);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   3. PERIODIC-15 TILE
+   ═══════════════════════════════════════════════════════════════ */
+.p15-band {
+  background: var(--deep);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 22px;
+}
+.p15-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.p15-title {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--golddim);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.p15-grid {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 4px;
+}
+.p15-cell {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 4px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.p15-cell:hover {
+  border-color: var(--golddim);
+  background: var(--surface2);
+}
+.p15-cell.computed { border-style: dashed; }
+.p15-cell.alert {
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 1px rgba(201,64,64,0.2);
+}
+.p15-num {
+  position: absolute;
+  top: 2px; left: 4px;
+  font-size: 8px;
+  color: var(--textfaint);
+  font-family: var(--font-mono);
+}
+.p15-key {
+  font-size: 9px;
+  color: var(--textdim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+.p15-val {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+  line-height: 1.2;
+}
+.p15-val.small { font-size: 9px; }
+
+@media (max-width: 1200px) {
+  .p15-grid { grid-template-columns: repeat(5, 1fr); }
+}
+@media (max-width: 640px) {
+  .p15-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   4. CONTROL BAR — Resolution + State Toggles + Breadcrumb
+   ═══════════════════════════════════════════════════════════════ */
+.control-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+.res-toggle {
+  display: flex;
+  gap: 2px;
+  background: var(--deep);
+  padding: 3px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+.res-btn {
+  padding: 5px 14px;
+  border: none;
+  background: transparent;
+  color: var(--textdim);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+.res-btn:hover { color: var(--text); }
+.res-btn.active {
+  background: var(--surface2);
+  color: var(--gold);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+.state-toggle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.state-label {
+  font-size: 10px;
+  color: var(--textfaint);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.toggle-pair {
+  display: flex;
+  gap: 1px;
+  background: var(--deep);
+  border-radius: 5px;
+  padding: 2px;
+  border: 1px solid var(--border);
+}
+.toggle-btn {
+  padding: 4px 10px;
+  border: none;
+  background: transparent;
+  color: var(--textdim);
+  font-size: 10px;
+  cursor: pointer;
+  border-radius: 3px;
+  letter-spacing: 0.06em;
+}
+.toggle-btn.active {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+.breadcrumb {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--textfaint);
+  font-family: var(--font-mono);
+}
+.breadcrumb a {
+  color: var(--golddim);
+  text-decoration: none;
+  cursor: pointer;
+}
+.breadcrumb a:hover { color: var(--gold); }
+.breadcrumb .sep { margin: 0 6px; color: var(--textfaint); }
+
+/* ═══════════════════════════════════════════════════════════════
+   5. MAIN LAYOUT
+   ═══════════════════════════════════════════════════════════════ */
+.main-wrap {
+  max-width: 1480px;
+  margin: auto;
+  padding: 16px 22px 80px;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 280px;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 1200px) {
+  .main-wrap { grid-template-columns: 1fr; }
+  .side-rail { display: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   6. SIDE RAILS
+   ═══════════════════════════════════════════════════════════════ */
+.side-rail {
+  position: sticky;
+  top: 120px;
+}
+.rail-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.rail-title {
+  font-size: 9px;
+  color: var(--golddim);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rail-stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(42,37,32,0.5);
+  font-size: 11px;
+}
+.rail-stat:last-child { border-bottom: none; }
+.rail-stat .lbl { color: var(--textdim); }
+.rail-stat .val {
+  font-family: var(--font-mono);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.alert-item {
+  padding: 6px 8px;
+  background: rgba(201,64,64,0.06);
+  border: 1px solid rgba(201,64,64,0.2);
+  border-radius: 4px;
+  font-size: 10px;
+  color: #dc8b8b;
+  margin-bottom: 6px;
+}
+.alert-item.warn {
+  background: rgba(215,169,75,0.06);
+  border-color: rgba(215,169,75,0.2);
+  color: var(--amber);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   7. CENTER PANEL
+   ═══════════════════════════════════════════════════════════════ */
+.center-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Tab nav inside center */
+.tab-nav {
+  display: flex;
+  gap: 1px;
+  background: var(--deep);
+  padding: 4px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+.tab-btn {
+  padding: 8px 14px;
+  border: none;
+  background: transparent;
+  color: var(--textdim);
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 5px;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  transition: all 0.15s ease;
+}
+.tab-btn:hover { color: var(--text); background: var(--surface2); }
+.tab-btn.active {
+  background: var(--surface2);
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.tab-body {
+  padding: 16px;
+  min-height: 400px;
+}
+.tab-pane { display: none; }
+.tab-pane.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ─── ATOM TILE (mini) ─── */
+.atom-tile {
+  width: 100px;
+  min-height: 64px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: all 0.15s ease;
+  position: relative;
+}
+.atom-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--golddim);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.atom-tile.center-node {
+  border-color: var(--gold);
+  background: linear-gradient(145deg, rgba(212,175,55,0.08), transparent);
+  box-shadow: 0 0 0 2px rgba(212,175,55,0.15);
+}
+.atom-tile .tile-hiero {
+  font-size: 9px;
+  color: var(--textfaint);
+  font-family: var(--font-mono);
+}
+.atom-tile .tile-sym {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+}
+.atom-tile .tile-name {
+  font-size: 8px;
+  color: var(--textdim);
+  margin-top: 2px;
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.atom-tile .tile-grade {
+  position: absolute;
+  top: 3px; right: 4px;
+  font-size: 8px;
+  font-weight: 700;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+}
+.grade-a { background: var(--green); color: var(--void); }
+.grade-b { background: var(--blue); color: #fff; }
+.grade-c { background: var(--amber); color: var(--void); }
+.grade-d { background: var(--red); color: #fff; }
+
+/* Spine arrows */
+.spine-arrow {
+  text-align: center;
+  color: var(--textfaint);
+  font-size: 14px;
+  padding: 2px 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ATOM INTERIOR STYLES (merged from prototype)
+   ═══════════════════════════════════════════════════════════════ */
+.hero {
+  display: grid;
+  grid-template-columns: 300px minmax(0,1fr);
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+.atomcard {
+  position: relative;
+  min-height: 260px;
+  border: 2px solid var(--blue);
+  border-radius: 16px;
+  background: linear-gradient(145deg,#111923,#0c1117);
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,.35);
+}
+.atomcard:before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(90deg,var(--purple),var(--blue),var(--teal),var(--gold));
+}
+.center {
+  position: absolute;
+  inset: 52px 22px 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.sym { font: 58px Georgia,serif; color: white; }
+.aname { font-size: 18px; font-weight: 700; margin-top: 8px; }
+.asub { font-size: 11px; color: var(--textdim); margin-top: 5px; }
+
+.marker {
+  position: absolute;
+  min-width: 25px;
+  height: 21px;
+  padding: 0 5px;
+  border: 1px solid #495766;
+  background: #202a35;
+  color: #e8edf2;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  font: 9px ui-monospace,Consolas,monospace;
+  font-weight: 700;
+}
+.m1{left:9px;top:13px}.m2{left:41px;top:13px}.m3{left:73px;top:13px}.m4{left:105px;top:13px}
+.m5{right:73px;top:13px}.m6{right:41px;top:13px}.m7{right:9px;top:13px}
+.m8{left:9px;bottom:10px}.m9{left:41px;bottom:10px}.m10{left:73px;bottom:10px}.m11{left:105px;bottom:10px}
+.m12{right:105px;bottom:10px}.m13{right:73px;bottom:10px}.m14{right:41px;bottom:10px}.m15{right:9px;bottom:10px}
+.dom{background:#153b54;border-color:#2d739b}
+.sem{background:#332d5a;border-color:#655a9c}
+.epi{background:#16463b;border-color:#287962}
+.warn{background:#553614;border-color:#9a6428}
+
+.identity {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 20px;
+}
+.kicker {
+  font: 10px var(--font-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+h1 { font: 400 38px Georgia,serif; margin: 8px 0 5px; }
+.subtitle { color: var(--textdim); max-width: 900px; }
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 15px;
+}
+.pill {
+  font: 11px var(--font-mono);
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface2);
+  color: #b9c2cb;
+}
+.contract {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 7px;
+}
+.contract div {
+  background: #0b1016;
+  border: 1px solid #202a34;
+  border-radius: 7px;
+  padding: 7px 8px;
+}
+.contract b {
+  display: block;
+  color: #657281;
+  font: 9px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.contract span { font-size: 11px; }
+
+/* Interior nav */
+.nav {
+  margin: 20px 0 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 11px;
+  padding: 6px;
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 68px;
+  z-index: 10;
+}
+.nav button {
+  border: 0;
+  background: transparent;
+  color: var(--textdim);
+  padding: 8px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.nav button.active, .nav button:hover {
+  background: var(--surface3);
+  color: var(--gold);
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0,1.45fr) minmax(330px,.55fr);
+  gap: 16px;
+}
+.card {
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  padding: 17px;
+  margin-bottom: 14px;
+}
+.ctitle {
+  font: 10px var(--font-mono);
+  color: var(--gold);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.source {
+  font: 20px Georgia,serif;
+  line-height: 1.7;
+  color: #cbd3da;
+}
+.claim {
+  border-bottom: 1px solid rgba(212,175,55,.55);
+  background: linear-gradient(to top,rgba(212,175,55,.08) 25%,transparent 25%);
+  cursor: pointer;
+}
+.drawer {
+  display: none;
+  margin-top: 12px;
+  padding: 14px;
+  border-left: 3px solid var(--gold);
+  background: #11171e;
+  border-radius: 0 8px 8px 0;
+}
+.drawer.open { display: block; }
+.dhead {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cid {
+  font: 10px var(--font-mono);
+  color: var(--textdim);
+}
+.status {
+  font: 9px var(--font-mono);
+  color: var(--amber);
+  border: 1px solid #71572a;
+  border-radius: 99px;
+  padding: 2px 6px;
+}
+.formal {
+  font: 17px Georgia,serif;
+  margin: 11px 0;
+  color: white;
+}
+.step {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 9px;
+  align-items: start;
+  margin: 7px 0;
+}
+.step span {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #3d4b58;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 10px var(--font-mono);
+  color: var(--teal);
+}
+.step p { margin: 1px 0; color: #b4bec8; font-size: 13px; }
+.kill {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: rgba(201,64,64,.08);
+  border: 1px solid rgba(201,64,64,.28);
+  color: #dc8b8b;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.eq {
+  font: 15px var(--font-mono);
+  color: var(--green);
+  background: #08120f;
+  border: 1px solid #1f4a3d;
+  border-radius: 9px;
+  padding: 15px;
+  overflow: auto;
+  text-align: center;
+  white-space: pre-wrap;
+}
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th {
+  text-align: left;
+  color: var(--gold);
+  font: 10px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 8px;
+  border-bottom: 1px solid #54451d;
+}
+td {
+  padding: 8px;
+  border-bottom: 1px solid #202932;
+  color: #b7c0c9;
+}
+.mono { font-family: var(--font-mono); color: var(--teal); }
+.proof {
+  padding: 12px;
+  background: #0c1218;
+  border: 1px solid #24313d;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+.proof b { font-size: 13px; }
+.proof p { margin: 5px 0 0; color: var(--textdim); font-size: 12px; }
+.map {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 8px;
+  align-items: center;
+}
+.node {
+  min-height: 62px;
+  border: 1px solid #344352;
+  border-radius: 9px;
+  background: #101720;
+  padding: 9px;
+  text-align: center;
+  font-size: 11px;
+}
+.node.centerNode {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(91,155,213,.12);
+}
+.arrow { text-align: center; color: #536474; }
+.metric {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid #202831;
+  font-size: 12px;
+}
+.metric span:first-child { color: var(--textdim); }
+.metric span:last-child { font-family: var(--font-mono); }
+.auditgrid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+}
+.acol {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px;
+}
+.acol h3 { font-size: 12px; margin: 0 0 8px; }
+.acol ul { margin: 0; padding-left: 17px; color: #aab4bd; font-size: 12px; }
+.acol li { margin: 7px 0; }
+.right h3 { color: var(--teal); }
+.over h3 { color: var(--gold); }
+.wrong h3 { color: var(--red); }
+.markergrid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
+}
+.mk {
+  background: #0c1218;
+  border: 1px solid #24303a;
+  border-radius: 8px;
+  padding: 9px;
+}
+.mk b {
+  font: 9px var(--font-mono);
+  color: var(--gold);
+}
+.mk span {
+  display: block;
+  font-size: 11px;
+  margin-top: 3px;
+  color: #c0c9d1;
+}
+.note { font-size: 12px; color: var(--textdim); }
+.note strong { color: #d7dee4; }
+
+@media(max-width:1000px) {
+  .hero,.layout { grid-template-columns: 1fr; }
+  .contract { grid-template-columns: repeat(2,1fr); }
+  .auditgrid,.markergrid { grid-template-columns: 1fr; }
+  .map { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SERIES VIEW (Theophysics Atlas Story style)
+   ═══════════════════════════════════════════════════════════════ */
+.series-hero {
+  padding: 40px 28px;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+.series-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--golddim);
+  margin-bottom: 24px;
+}
+.series-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.series-subtitle {
+  font-size: 16px;
+  color: var(--textdim);
+  max-width: 600px;
+  line-height: 1.7;
+  margin: 0 auto 40px;
+}
+
+/* Journey spine for series */
+.journey-spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin: 40px 0;
+  position: relative;
+}
+.journey-spine::before {
+  content: '';
+  position: absolute;
+  top: 40px; bottom: 40px; left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--golddim) 20%, var(--golddim) 80%, transparent);
+  transform: translateX(-50%);
+}
+.journey-tier {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px 0;
+  position: relative;
+  z-index: 2;
+}
+.journey-node {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  min-width: 140px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+}
+.journey-node:hover {
+  border-color: var(--golddim);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+.journey-node.center {
+  border-color: var(--gold);
+  background: linear-gradient(145deg, rgba(212,175,55,0.08), transparent);
+  box-shadow: 0 0 0 2px rgba(212,175,55,0.12), 0 8px 32px rgba(0,0,0,0.5);
+  transform: scale(1.08);
+}
+.journey-node .node-hiero {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--textfaint);
+  margin-bottom: 6px;
+}
+.journey-node .node-sym {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.journey-node.center .node-sym { color: var(--gold); }
+.journey-node .node-name {
+  font-size: 11px;
+  color: var(--textdim);
+  margin-bottom: 8px;
+}
+.journey-node .node-grade {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.journey-arrow {
+  font-size: 20px;
+  color: var(--golddim);
+  opacity: 0.5;
+  z-index: 2;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GLOBAL VIEW (Full Axiom Graph style overlay)
+   ═══════════════════════════════════════════════════════════════ */
+.global-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--void);
+  z-index: 300;
+  overflow: auto;
+  display: none;
+}
+.global-overlay.active { display: block; }
+.global-header {
+  padding: 28px 22px 4px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.global-eyebrow {
+  font: 600 12px/1 var(--font-mono);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.global-title {
+  font-size: clamp(22px, 3vw, 33px);
+  margin: .3em 0 .12em;
+  letter-spacing: -.01em;
+}
+.global-sub {
+  color: var(--textdim);
+  max-width: 74ch;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.global-stage {
+  max-width: 1320px;
+  margin: 10px auto 40px;
+  padding: 0 22px;
+}
+.global-canvas {
+  position: relative;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface2);
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  max-height: 70vh;
+}
+.global-tier {
+  position: relative;
+  z-index: 2;
+  padding: 13px 20px;
+  border-bottom: 1px dashed var(--border);
+}
+.global-tl {
+  font: 600 10.5px/1 var(--font-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--textdim);
+  margin: 0 0 9px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.global-tl::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.global-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.global-node {
+  position: relative;
+  width: 186px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 10px 10px;
+  cursor: pointer;
+  border-top: 3px solid var(--k, var(--textdim));
+  transition: transform .1s, box-shadow .1s, opacity .12s;
+}
+.global-node:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  border-color: var(--k, var(--textdim));
+}
+.global-node .gn-id {
+  font: 700 10.5px/1 var(--font-mono);
+  color: var(--k, var(--textdim));
+  letter-spacing: .03em;
+  display: flex;
+  justify-content: space-between;
+}
+.global-node .gn-title {
+  font-weight: 640;
+  font-size: 12.5px;
+  margin: 4px 0 3px;
+  line-height: 1.2;
+}
+.global-node .gn-claim {
+  font-size: 11px;
+  color: var(--textdim);
+  line-height: 1.35;
+  max-height: 3.9em;
+  overflow: hidden;
+}
+.global-node .gn-tag {
+  margin-top: 6px;
+  font: 600 9px/1 var(--font-mono);
+  color: var(--k, var(--textdim));
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.k-primitive { --k: var(--teal); }
+.k-axiom { --k: var(--gold); }
+.k-definition { --k: var(--purple); }
+.k-theorem { --k: var(--green); }
+.k-lemma { --k: var(--amber); }
+.k-empirical { --k: var(--blue); }
+
+.close-global {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 301;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.close-global:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════════════════════════ */
+.atlas-footer {
+  border-top: 1px solid var(--border);
+  padding: 20px 22px;
+  text-align: center;
+  color: var(--textfaint);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     1. IDENTITY BAND
+     ═══════════════════════════════════════════════════════════════ -->
+<header class="identity-band" data-section="identity-band">
+  <div class="identity-inner">
+    <div class="id-row">
+      <span class="id-uuid" data-field="identity.uuid">UUID: 6f0849c8-...</span>
+      <span class="id-code" data-field="identity.semantic_code">ATOM.ME.L5.C1</span>
+      <span class="id-label" data-field="identity.human_label">Closed-System Trilemma</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-pill status-canon" data-field="identity.publication_state">
+        <span class="dot"></span> Canon
+      </span>
+      <span class="meta-pill" data-field="identity.version">v1.0</span>
+      <span class="meta-pill" data-field="identity.source_hash">sha256:a1b2...</span>
+      <span class="meta-pill" data-field="identity.last_computed">2026-08-11 20:31 UTC</span>
+      <span class="meta-pill" data-field="resolution">Resolution: LOCAL</span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     2. NABLA BAND
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="nabla-band" data-section="nabla-band">
+  <span class="nabla-label">Nabla</span>
+  <span class="nabla-address" data-field="nabla.address">TECH/MASTER_EQUATION/F/AI_RESEARCH/T/R1</span>
+  <div class="nabla-vector" data-field="nabla.vector">
+    <span class="nabla-v active" data-nabla="G" title="Ground">G3</span>
+    <span class="nabla-v active" data-nabla="M" title="Mechanism">M3</span>
+    <span class="nabla-v" data-nabla="E" title="Disorder">E0</span>
+    <span class="nabla-v" data-nabla="S" title="Identity">S0</span>
+    <span class="nabla-v active" data-nabla="T" title="Time">T3</span>
+    <span class="nabla-v active" data-nabla="K" title="Knowledge">K3</span>
+    <span class="nabla-v active" data-nabla="R" title="Relation">R3</span>
+    <span class="nabla-v" data-nabla="Q" title="Experience">Q0</span>
+    <span class="nabla-v active" data-nabla="F" title="Faith">F3</span>
+    <span class="nabla-v active" data-nabla="C" title="Coherence">C3</span>
+  </div>
+  <span class="nabla-hash" data-field="nabla.hash">[C·Q][G·S][K·E][M·F][T·R]</span>
+  <button class="nabla-decode-btn">Decode</button>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     3. PERIODIC-15 TILE
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="p15-band" data-section="periodic-15">
+  <div class="p15-header">
+    <span class="p15-title">Periodic-15 — Invariant Grammar</span>
+    <span style="font-size:10px;color:var(--textfaint);">Marker positions do not move between resolutions</span>
+  </div>
+  <div class="p15-grid" id="p15-grid"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     4. CONTROL BAR
+     ═══════════════════════════════════════════════════════════════ -->
+<nav class="control-bar" data-section="control-bar">
+  <div class="res-toggle" data-toggle="resolution">
+    <button class="res-btn" data-res="global" onclick="setResolution('global')">Global</button>
+    <button class="res-btn" data-res="series" onclick="setResolution('series')">Series</button>
+    <button class="res-btn active" data-res="atom" onclick="setResolution('atom')">Atom</button>
+    <button class="res-btn" data-res="interior" onclick="setResolution('interior')">Interior</button>
+  </div>
+
+  <div class="state-toggle">
+    <span class="state-label">Graph:</span>
+    <div class="toggle-pair" data-toggle="graph-state">
+      <button class="toggle-btn active" data-state="admitted" onclick="setGraphState('admitted')">Admitted</button>
+      <button class="toggle-btn" data-state="candidate" onclick="setGraphState('candidate')">Candidate</button>
+    </div>
+  </div>
+
+  <div class="breadcrumb" data-field="breadcrumb">
+    <a onclick="setResolution('global')">GLOBAL</a><span class="sep">›</span>
+    <a onclick="setResolution('series')">SERIES</a><span class="sep">›</span>
+    <a onclick="setResolution('atom')">PAPER</a><span class="sep">›</span>
+    <span style="color:var(--gold);">ATOM</span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     5. MAIN LAYOUT — Three columns
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="main-wrap">
+
+  <!-- LEFT RAIL -->
+  <aside class="side-rail" data-section="left-rail">
+    <div class="rail-card">
+      <div class="rail-title">Graph Signature</div>
+      <div class="rail-stat"><span class="lbl">Blast Radius</span><span class="val">8</span></div>
+      <div class="rail-stat"><span class="lbl">Articulation</span><span class="val">Yes</span></div>
+      <div class="rail-stat"><span class="lbl">Depth</span><span class="val">3</span></div>
+      <div class="rail-stat"><span class="lbl">Reach Up</span><span class="val">5</span></div>
+      <div class="rail-stat"><span class="lbl">Reach Down</span><span class="val">12</span></div>
+    </div>
+    <div class="rail-card">
+      <div class="rail-title">Receipts</div>
+      <div class="rail-stat"><span class="lbl">Human</span><span class="val">Admitted</span></div>
+      <div class="rail-stat"><span class="lbl">Python</span><span class="val">Verified</span></div>
+      <div class="rail-stat"><span class="lbl">API</span><span class="val">Admitted</span></div>
+      <div class="rail-stat"><span class="lbl">Convergence</span><span class="val">3/3 EXACT</span></div>
+    </div>
+  </aside>
+
+  <!-- CENTER PANEL -->
+  <main class="center-panel" data-section="center-panel">
+
+    <!-- SERIES VIEW -->
+    <div id="view-series" class="resolution-view hidden">
+      <div class="series-hero">
+        <div class="series-label">Series Navigation</div>
+        <h1 class="series-title">Master Equation Derivation</h1>
+        <p class="series-subtitle">A journey through the claims that build the χ-field formalism. Click any node to enter its atom interior.</p>
+      </div>
+      <div class="journey-spine">
+        <div class="journey-tier">
+          <div class="journey-node" onclick="enterAtom('atom-existence')">
+            <div class="node-hiero">ℂ</div>
+            <div class="node-sym">∃</div>
+            <div class="node-name">Existence</div>
+            <span class="node-grade" style="background:rgba(212,175,55,0.1);color:var(--gold);border:1px solid var(--golddim);">B</span>
+          </div>
+          <div class="journey-node" onclick="enterAtom('atom-distinction')">
+            <div class="node-hiero">ℂ</div>
+            <div class="node-sym">D</div>
+            <div class="node-name">Distinction</div>
+            <span class="node-grade" style="background:rgba(212,175,55,0.1);color:var(--gold);border:1px solid var(--golddim);">B</span>
+          </div>
+        </div>
+        <div class="journey-arrow">◆</div>
+        <div class="journey-tier">
+          <div class="journey-node center" onclick="enterAtom('atom-me')">
+            <div class="node-hiero">Σ</div>
+            <div class="node-sym">∫χ</div>
+            <div class="node-name">Master Equation</div>
+            <span class="node-grade" style="background:rgba(212,175,55,0.1);color:var(--gold);border:1px solid var(--golddim);">B+</span>
+          </div>
+        </div>
+        <div class="journey-arrow">◆</div>
+        <div class="journey-tier">
+          <div class="journey-node" onclick="enterAtom('atom-negentropy')">
+            <div class="node-hiero">χ</div>
+            <div class="node-sym">G</div>
+            <div class="node-name">Negentropy</div>
+            <span class="node-grade" style="background:rgba(212,175,55,0.1);color:var(--gold);border:1px solid var(--golddim);">B</span>
+          </div>
+          <div class="journey-node" onclick="enterAtom('atom-alignment')">
+            <div class="node-hiero">χ</div>
+            <div class="node-sym">M</div>
+            <div class="node-name">Alignment</div>
+            <span class="node-grade" style="background:rgba(212,175,55,0.1);color:var(--gold);border:1px solid var(--golddim);">B</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ATOM VIEW (Periodic Table of atoms in series) -->
+    <div id="view-atom" class="resolution-view">
+      <div class="tab-nav" style="border-bottom:1px solid var(--border);">
+        <button class="tab-btn active" data-tab="dependency" onclick="switchTab('dependency')">Dependency Spine</button>
+        <button class="tab-btn" data-tab="warrant" onclick="switchTab('warrant')">Warrant</button>
+        <button class="tab-btn" data-tab="dynamics" onclick="switchTab('dynamics')">Dynamics</button>
+        <button class="tab-btn" data-tab="atd" onclick="switchTab('atd')">Ascent / Translation / Descent</button>
+        <button class="tab-btn" data-tab="bridges" onclick="switchTab('bridges')">Bridges</button>
+        <button class="tab-btn" data-tab="reality" onclick="switchTab('reality')">Reality Mirror</button>
+      </div>
+      <div class="tab-body">
+        <!-- TAB: Dependency Spine -->
+        <div class="tab-pane active" id="tab-dependency" data-tab-pane="dependency">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="border:1px solid var(--border);border-radius:8px;background:var(--deep);overflow:hidden;">
+              <div style="padding:8px 12px;background:var(--surface2);font-size:9px;color:var(--golddim);letter-spacing:0.14em;text-transform:uppercase;font-weight:700;">Upstream <span style="font-family:var(--font-mono);font-size:10px;color:var(--textdim);margin-left:auto;">2 nodes</span></div>
+              <div style="padding:10px;display:flex;flex-wrap:wrap;gap:8px;">
+                <div class="atom-tile" onclick="enterAtom('atom-existence')"><span class="tile-hiero">ℂ</span><span class="tile-sym">∃</span><span class="tile-name">Existence</span><span class="tile-grade grade-b">B</span></div>
+                <div class="atom-tile" onclick="enterAtom('atom-distinction')"><span class="tile-hiero">ℂ</span><span class="tile-sym">D</span><span class="tile-name">Distinction</span><span class="tile-grade grade-b">B</span></div>
+              </div>
+            </div>
+            <div class="spine-arrow">▼</div>
+            <div style="border:1px solid var(--border);border-radius:8px;background:var(--deep);overflow:hidden;">
+              <div style="padding:8px 12px;background:var(--surface2);font-size:9px;color:var(--golddim);letter-spacing:0.14em;text-transform:uppercase;font-weight:700;">Selected Object</div>
+              <div style="padding:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+                <div class="atom-tile center-node" onclick="enterAtom('atom-me')"><span class="tile-hiero">Σ</span><span class="tile-sym">∫χ</span><span class="tile-name">Master Equation</span><span class="tile-grade grade-b">B+</span></div>
+              </div>
+            </div>
+            <div class="spine-arrow">▼</div>
+            <div style="border:1px solid var(--border);border-radius:8px;background:var(--deep);overflow:hidden;">
+              <div style="padding:8px 12px;background:var(--surface2);font-size:9px;color:var(--golddim);letter-spacing:0.14em;text-transform:uppercase;font-weight:700;">Downstream <span style="font-family:var(--font-mono);font-size:10px;color:var(--textdim);margin-left:auto;">2 nodes</span></div>
+              <div style="padding:10px;display:flex;flex-wrap:wrap;gap:8px;">
+                <div class="atom-tile" onclick="enterAtom('atom-negentropy')"><span class="tile-hiero">χ</span><span class="tile-sym">G</span><span class="tile-name">Negentropy</span><span class="tile-grade grade-b">B</span></div>
+                <div class="atom-tile" onclick="enterAtom('atom-alignment')"><span class="tile-hiero">χ</span><span class="tile-sym">M</span><span class="tile-name">Alignment</span><span class="tile-grade grade-b">B</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: Warrant -->
+        <div class="tab-pane" id="tab-warrant" data-tab-pane="warrant">
+          <div class="card">
+            <div class="ctitle">Claim</div>
+            <p style="font-size:13px;color:var(--text);line-height:1.6;">No closed system can sustain coherence without external negentropic input.</p>
+          </div>
+          <div class="card">
+            <div class="ctitle">Kill Conditions</div>
+            <div class="kill"><strong>Kill:</strong> Demonstration of perpetual motion machine sustaining coherence.</div>
+          </div>
+          <div class="card">
+            <div class="ctitle">Grade Summary</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:11px;">
+              <div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid rgba(42,37,32,0.4);"><span style="color:var(--textfaint);font-size:10px;">Native Grade</span><span style="font-family:var(--font-mono);">B+</span></div>
+              <div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid rgba(42,37,32,0.4);"><span style="color:var(--textfaint);font-size:10px;">Normalized Grade</span><span style="font-family:var(--font-mono);">B+</span></div>
+              <div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid rgba(42,37,32,0.4);"><span style="color:var(--textfaint);font-size:10px;">Coverage</span><span style="font-family:var(--font-mono);">84%</span></div>
+              <div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid rgba(42,37,32,0.4);"><span style="color:var(--textfaint);font-size:10px;">Strength</span><span style="font-family:var(--font-mono);">88%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: Dynamics -->
+        <div class="tab-pane" id="tab-dynamics" data-tab-pane="dynamics">
+          <table style="width:100%;border-collapse:collapse;font-size:11px;">
+            <thead><tr><th>#</th><th>Question</th><th>Answer</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td style="color:var(--text);font-weight:600;">What counts as coherence?</td><td style="color:var(--textdim);">System maintains local order against global entropy gradient</td><td><span style="display:inline-block;padding:1px 6px;border-radius:3px;font-size:9px;font-weight:600;text-transform:uppercase;background:rgba(127,199,127,0.12);color:var(--green);">OBSERVED</span></td></tr>
+              <tr><td>2</td><td style="color:var(--text);font-weight:600;">What counts as degradation?</td><td style="color:var(--textdim);">Entropy increase without external work input</td><td><span style="display:inline-block;padding:1px 6px;border-radius:3px;font-size:9px;font-weight:600;text-transform:uppercase;background:rgba(91,155,213,0.12);color:var(--blue);">DEFINED</span></td></tr>
+              <tr><td>3</td><td style="color:var(--text);font-weight:600;">How is it measured?</td><td style="color:var(--textdim);">Negentropy flux across system boundary</td><td><span style="display:inline-block;padding:1px 6px;border-radius:3px;font-size:9px;font-weight:600;text-transform:uppercase;background:rgba(91,155,213,0.12);color:var(--blue);">DEFINED</span></td></tr>
+              <tr><td>4</td><td style="color:var(--text);font-weight:600;">Is there a threshold?</td><td style="color:var(--textdim);">χ_c = ħ / (m_e c) — proposed, needs empirical anchor</td><td><span style="display:inline-block;padding:1px 6px;border-radius:3px;font-size:9px;font-weight:600;text-transform:uppercase;background:rgba(215,169,75,0.12);color:var(--amber);">PROPOSED</span></td></tr>
+              <tr><td>5</td><td style="color:var(--text);font-weight:600;">Is the transition asymmetric?</td><td style="color:var(--textdim);">Yes — decay is spontaneous, restoration requires work</td><td><span style="display:inline-block;padding:1px 6px;border-radius:3px;font-size:9px;font-weight:600;text-transform:uppercase;background:rgba(127,199,127,0.12);color:var(--green);">OBSERVED</span></td></tr>
+              <tr><td>6</td><td style="color:var(--text);font-weight:600;">What restores it?</td><td style="color:var(--textdim);"><strong>Self:</strong> Limited — local reversal possible, global reversal impossible<br><strong>External:</strong> Required — W_G operator</td><td><span style="display:inline-block;padding:1px 6px;border-radius:3px;font-size:9px;font-weight:600;text-transform:uppercase;background:rgba(91,155,213,0.12);color:var(--blue);">DEFINED</span></td></tr>
+              <tr><td>7</td><td style="color:var(--text);font-weight:600;">Is there a counterexample?</td><td style="color:var(--textdim);">None known</td><td><span style="display:inline-block;padding:1px 6px;border-radius:3px;font-size:9px;font-weight:600;text-transform:uppercase;background:rgba(201,64,64,0.12);color:var(--red);">UNRESOLVED</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TAB: ATD -->
+        <div class="tab-pane" id="tab-atd" data-tab-pane="atd">
+          <div style="text-align:center;margin-bottom:24px;">
+            <span style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--green);border:1px solid rgba(127,199,127,0.3);padding:4px 16px;border-radius:4px;">CONVERGED</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:24px;">
+              <div style="font-family:var(--font-display);font-size:13px;font-weight:600;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;text-align:center;">Ascent</div>
+              <div style="font-size:13px;color:var(--textdim);padding:8px 0;border-bottom:1px solid rgba(42,37,32,0.4);display:flex;align-items:baseline;gap:8px;"><span style="font-size:11px;width:16px;text-align:center;">·</span>Thermodynamic second law</div>
+              <div style="font-size:13px;color:var(--textdim);padding:8px 0;border-bottom:1px solid rgba(42,37,32,0.4);display:flex;align-items:baseline;gap:8px;"><span style="font-size:11px;width:16px;text-align:center;">·</span>Information theory channel capacity</div>
+              <div style="font-size:13px;color:var(--textdim);padding:8px 0;display:flex;align-items:baseline;gap:8px;"><span style="font-size:11px;width:16px;text-align:center;">·</span>Gödel incompleteness</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid var(--golddim);border-radius:10px;padding:24px;background:linear-gradient(180deg,rgba(212,175,55,0.04),transparent);">
+              <div style="font-family:var(--font-display);font-size:13px;font-weight:600;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;text-align:center;">Translation</div>
+              <div style="font-size:11px;color:var(--golddim);margin-bottom:6px;text-align:center;">PRESERVED / LOST / INTRODUCED / FORBIDDEN</div>
+              <div style="font-size:13px;color:var(--green);padding:8px 0;border-bottom:1px solid rgba(42,37,32,0.4);display:flex;align-items:baseline;gap:8px;"><span style="font-size:11px;width:16px;text-align:center;">✓</span>Boundary requirement</div>
+              <div style="font-size:13px;color:var(--green);padding:8px 0;border-bottom:1px solid rgba(42,37,32,0.4);display:flex;align-items:baseline;gap:8px;"><span style="font-size:11px;width:16px;text-align:center;">✓</span>Work differential</div>
+              <div style="font-size:13px;color:var(--green);padding:8px 0;border-bottom:1px solid rgba(42,37,32,0.4);display:flex;align-items:baseline;gap:8px;"><span style="font-size:11px;width:16px;text-align:center;">✓</span>Non-closure</div>
+              <div style="font-size:13px;color:var(--red);padding:8px 0;border-bottom:1px solid rgba(42,37,32,0.4);display:flex;align-items:baseline;gap:8px;text-decoration:line-through;opacity:0.6;"><span style="font-size:11px;width:16px;text-align:center;">✗</span>Specific heat engine mechanism</div>
+              <div style="font-size:13px;color:var(--amber);padding:8px 0;border-bottom:1px solid rgba(42,37,32,0.4);display:flex;align-items:baseline;gap:8px;"><span style="font-size:11px;width:16px;text-align:center;">+</span>χ-field operator formalism</div>
+              <div style="font-size:13px;color:var(--textfaint);padding:8px 0;display:flex;align-items:baseline;gap:8px;text-decoration:line-through;"><span style="font-size:11px;width:16px;text-align:center;">⊘</span>Perpetual motion</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:24px;">
+              <div style="font-family:var(--font-display);font-size:13px;font-weight:600;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;text-align:center;">Descent</div>
+              <div style="font-size:13px;color:var(--textdim);padding:8px 0;border-bottom:1px solid rgba(42,37,32,0.4);display:flex;align-items:baseline;gap:8px;"><span style="font-size:11px;width:16px;text-align:center;">·</span>Law V: Self-Limitation</div>
+              <div style="font-size:13px;color:var(--textdim);padding:8px 0;border-bottom:1px solid rgba(42,37,32,0.4);display:flex;align-items:baseline;gap:8px;"><span style="font-size:11px;width:16px;text-align:center;">·</span>Law VIII: Negentropic Work</div>
+              <div style="font-size:13px;color:var(--textdim);padding:8px 0;display:flex;align-items:baseline;gap:8px;"><span style="font-size:11px;width:16px;text-align:center;">·</span>C0 grade label</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: Bridges -->
+        <div class="tab-pane" id="tab-bridges" data-tab-pane="bridges">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:24px;position:relative;overflow:hidden;margin-bottom:16px;">
+            <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--golddim),var(--gold),var(--golddim));opacity:0.5;"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span style="font-family:var(--font-mono);font-size:12px;font-weight:600;padding:4px 12px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);">PHY</span>
+                <span style="color:var(--golddim);font-size:16px;">→</span>
+                <span style="font-family:var(--font-mono);font-size:12px;font-weight:600;padding:4px 12px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);">THE</span>
+              </div>
+              <span style="font-size:10px;padding:3px 12px;border-radius:4px;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;background:rgba(127,199,127,0.12);color:var(--green);border:1px solid rgba(127,199,127,0.3);">Admitted</span>
+            </div>
+            <div style="font-size:10px;color:var(--textfaint);margin-bottom:6px;">PHY → THE</div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+              <div style="background:var(--deep);border-radius:6px;padding:12px;">
+                <div style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--textfaint);margin-bottom:8px;">Preserved</div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px;">
+                  <span style="font-size:10px;padding:3px 8px;border-radius:3px;border:1px solid;background:rgba(127,199,127,0.08);color:var(--green);border-color:rgba(127,199,127,0.25);">Boundary</span>
+                  <span style="font-size:10px;padding:3px 8px;border-radius:3px;border:1px solid;background:rgba(127,199,127,0.08);color:var(--green);border-color:rgba(127,199,127,0.25);">Work</span>
+                  <span style="font-size:10px;padding:3px 8px;border-radius:3px;border:1px solid;background:rgba(127,199,127,0.08);color:var(--green);border-color:rgba(127,199,127,0.25);">Conservation</span>
+                </div>
+              </div>
+              <div style="background:var(--deep);border-radius:6px;padding:12px;">
+                <div style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--textfaint);margin-bottom:8px;">Lost</div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px;">
+                  <span style="font-size:10px;padding:3px 8px;border-radius:3px;border:1px solid;background:rgba(201,64,64,0.08);color:var(--red);border-color:rgba(201,64,64,0.25);text-decoration:line-through;">Mechanistic detail</span>
+                </div>
+              </div>
+              <div style="background:var(--deep);border-radius:6px;padding:12px;">
+                <div style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--textfaint);margin-bottom:8px;">Introduced</div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px;">
+                  <span style="font-size:10px;padding:3px 8px;border-radius:3px;border:1px solid;background:rgba(215,169,75,0.08);color:var(--amber);border-color:rgba(215,169,75,0.25);">+ Grace operator semantics</span>
+                </div>
+              </div>
+              <div style="background:var(--deep);border-radius:6px;padding:12px;">
+                <div style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--textfaint);margin-bottom:8px;">Forbidden</div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px;">
+                  <span style="font-size:10px;padding:3px 8px;border-radius:3px;border:1px solid;background:rgba(201,64,64,0.08);color:var(--red);border-color:rgba(201,64,64,0.25);text-decoration:line-through;">⊘ Magic / violation of conservation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: Reality Mirror -->
+        <div class="tab-pane" id="tab-reality" data-tab-pane="reality">
+          <div style="background:linear-gradient(135deg,var(--surface),var(--deep));border:1px solid var(--border);border-radius:10px;padding:32px;text-align:center;position:relative;">
+            <div style="position:absolute;top:16px;right:20px;font-size:20px;opacity:0.3;">⚓</div>
+            <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.15em;color:var(--golddim);margin-bottom:12px;">N — Natural / Physical</div>
+            <div style="font-family:var(--font-display);font-size:20px;font-weight:600;color:var(--gold);margin-bottom:8px;">Thermodynamic second law</div>
+            <div style="font-size:13px;color:var(--textdim);">High — derived independently across 3 domains</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERIOR VIEW (Atom Dossier — 9 tabs) -->
+    <div id="view-interior" class="resolution-view hidden">
+      <div class="hero">
+        <div class="atomcard">
+          <span class="marker m1">χA</span>
+          <span class="marker m2 dom">CON</span>
+          <span class="marker m3 dom">PHY</span>
+          <span class="marker m4 dom">MAT</span>
+          <span class="marker m5 sem">EQ</span>
+          <span class="marker m6 sem">REL</span>
+          <span class="marker m7 sem">CLM</span>
+          <span class="marker m8 epi">INT</span>
+          <span class="marker m9 epi">ADP</span>
+          <span class="marker m10 warn">WRK</span>
+          <span class="marker m11 warn">ACT</span>
+          <span class="marker m12">—</span>
+          <span class="marker m13">—</span>
+          <span class="marker m14">—</span>
+          <span class="marker m15 warn">!</span>
+          <div class="center">
+            <div class="sym">Sχ</div>
+            <div class="aname">Minimal χ-Field Action</div>
+            <div class="asub">One address on the Atlas; full dossier behind it</div>
+          </div>
+        </div>
+        <div class="identity">
+          <div class="kicker">Atom Interior · Full Evidence Object</div>
+          <h1>Minimal χ-Field Action</h1>
+          <div class="subtitle">This is the page the periodic-table tile opens. The tile stays compact; the complete claim, derivation, proof, translation, graph, provenance, falsifier and audit machinery lives here.</div>
+          <div class="pills">
+            <span class="pill">Home · Consciousness</span>
+            <span class="pill">Native · Physics</span>
+            <span class="pill">Native · Mathematics</span>
+            <span class="pill">Working packet</span>
+            <span class="pill">Source · Internal</span>
+          </div>
+          <div class="contract">
+            <div><b>Object</b><span>Equation / model</span></div>
+            <div><b>Claim family</b><span>Relation / structure</span></div>
+            <div><b>Function</b><span>Claim + derivation</span></div>
+            <div><b>Standing</b><span>Working</span></div>
+            <div><b>Dispute</b><span>Active audit</span></div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav" id="tabs">
+        <button class="active" data-tab="source" onclick="switchInteriorTab('source')">Source Text</button>
+        <button data-tab="derivation" onclick="switchInteriorTab('derivation')">Derivation</button>
+        <button data-tab="proofs" onclick="switchInteriorTab('proofs')">Proof / Evidence</button>
+        <button data-tab="translation" onclick="switchInteriorTab('translation')">Math Translation</button>
+        <button data-tab="map" onclick="switchInteriorTab('map')">Local Map</button>
+        <button data-tab="bridges2" onclick="switchInteriorTab('bridges2')">Domains / Bridges</button>
+        <button data-tab="receipts" onclick="switchInteriorTab('receipts')">Receipts / Runs</button>
+        <button data-tab="audit" onclick="switchInteriorTab('audit')">Audit / Kill</button>
+        <button data-tab="markers" onclick="switchInteriorTab('markers')">15-Marker Contract</button>
+      </nav>
+
+      <section class="panel active" id="source">
+        <div class="layout">
+          <div>
+            <div class="card">
+              <div class="ctitle">Exact source sentence in context</div>
+              <div class="source">Abstract — <span class="claim" id="claimAnchor" onclick="toggleDrawer()">We construct the minimal Lagrangian for the χ-field (Logos Field) as a physical scalar field with independent dynamical degrees of freedom.</span> The field is massive at the Hubble scale, self-interacting with quartic stabilization, and non-minimally coupled to spacetime curvature.</div>
+              <div class="drawer open" id="drawer">
+                <div class="dhead">
+                  <span class="cid">CON-CHI-FIELD-ACTION-C001</span>
+                  <span class="status">draft</span>
+                </div>
+                <div class="formal">The χ-field is a physical scalar field with its own kinetic, potential, and coupling terms in the Lagrangian, giving it independent dynamics.</div>
+                <div class="ctitle">Derivation chain</div>
+                <div class="step"><span>1</span><p>The Lagrangian includes a kinetic term, mass term, self-interaction term, and non-minimal coupling to curvature.</p></div>
+                <div class="step"><span>2</span><p>Each term contributes to the field's equations of motion and stress-energy tensor.</p></div>
+                <div class="step"><span>3</span><p>The field propagates and carries energy-momentum, satisfying the definition of a dynamical degree of freedom.</p></div>
+                <div class="ctitle" style="margin-top:13px">Supporting proof / evidence</div>
+                <div class="proof"><b>Minimal χ-Field Action and Properties</b><p>This proof establishes that the χ-field action is a valid physical scalar-tensor theory with dynamical degrees of freedom, diffeomorphism invariance, and correct GR limit. It does not prove the consciousness interpretation or the existence of the field.</p></div>
+                <div class="kill"><strong>Kill condition — </strong>If the χ-field Lagrangian can be eliminated by a field redefinition without changing observable physics, then it is not an independent degree of freedom.</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ctitle">Atom content / defining equation</div>
+              <div class="eq">S_χ = ∫ d⁴x √(-g) [ (1 + ξ κ₀ χ²) R / (2 κ₀) - (1/2) g^{μν} ∂_μ χ ∂_ν χ - (1/2) m_χ² χ² - (λ/4) χ⁴ + L_matter ]</div>
+            </div>
+          </div>
+          <aside>
+            <div class="card">
+              <div class="ctitle">Why this matters</div>
+              <p class="note">The sentence is no longer merely text in a paper. It is an <strong>addressable claim object</strong>. Clicking it exposes its formal restatement, derivation, proof links, translation, and kill condition without losing the source paragraph.</p>
+            </div>
+            <div class="card">
+              <div class="ctitle">Current atom envelope</div>
+              <div class="metric"><span>Source</span><span>Internal</span></div>
+              <div class="metric"><span>Commitment</span><span>Adopted / Working</span></div>
+              <div class="metric"><span>Standing</span><span>Working</span></div>
+              <div class="metric"><span>Dispute</span><span>Active</span></div>
+              <div class="metric"><span>Alert</span><span>Audit findings</span></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="panel" id="derivation">
+        <div class="layout">
+          <div class="card">
+            <div class="ctitle">Claim → derivation chain</div>
+            <div class="step"><span>1</span><p>The Lagrangian includes a kinetic term, mass term, self-interaction term, and non-minimal coupling to curvature.</p></div>
+            <div class="step"><span>2</span><p>Each term contributes to the field's equations of motion and stress-energy tensor.</p></div>
+            <div class="step"><span>3</span><p>The field propagates and carries energy-momentum, satisfying the definition of a dynamical degree of freedom.</p></div>
+            <div class="eq" style="margin-top:15px">S_χ = ∫ d⁴x √(-g) [ (1 + ξ κ₀ χ²) R / (2 κ₀) - (1/2) g^{μν} ∂_μ χ ∂_ν χ - (1/2) m_χ² χ² - (λ/4) χ⁴ + L_matter ]</div>
+          </div>
+          <aside class="card">
+            <div class="ctitle">Dependency rule</div>
+            <p class="note">Every step becomes a typed edge. A derivation step may itself resolve to another atom. This is where the local periodic table becomes executable rather than decorative.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="panel" id="proofs">
+        <div class="layout">
+          <div>
+            <div class="card">
+              <div class="ctitle">Supporting proof objects</div>
+              <div class="proof"><b>Minimal χ-Field Action and Properties</b><p>This proof establishes that the χ-field action is a valid physical scalar-tensor theory with dynamical degrees of freedom, diffeomorphism invariance, and correct GR limit. It does not prove the consciousness interpretation or the existence of the field.</p></div>
+              <div class="proof"><b>Experimental Constraints and Stability</b><p>This proof shows that the χ-field action passes all current experimental bounds (fifth-force, solar system, gravitational waves, cosmology) and is free of ghost and tachyonic instabilities in the physical regime. It does not prove the field exists, only that it is not ruled out.</p></div>
+            </div>
+            <div class="card">
+              <div class="ctitle">Related claims from same atom dossier</div>
+              <div class="proof"><b>CON-CHI-FIELD-ACTION-C002</b><p>The field is massive at the Hubble scale (m_χ ~ H_0 ~ 10^{-33} eV), self-interacting with quartic stabilization, and non-minimally coupled to spacetime curvature.</p></div>
+              <div class="proof"><b>CON-CHI-FIELD-ACTION-C003</b><p>We demonstrate that this action: (1) preserves diffeomorphism invariance, (2) reduces exactly to Einstein-Hilbert gravity when χ → constant, (3) is free of ghost instabilities for appropriate parameter ranges, and (4) is consistent with all current experimental bounds (Eöt-Wash, Cassini, LIGO, cosmology).</p></div>
+            </div>
+          </div>
+          <aside class="card">
+            <div class="ctitle">Evidence semantics</div>
+            <p class="note">Claims and proofs remain separate objects. A proof supports one or more claims; it does not silently turn the whole page into a verified object.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="panel" id="translation">
+        <div class="card">
+          <div class="ctitle">Math Translation Layer</div>
+          <div class="eq">S_χ = ∫ d⁴x √(-g) [ (1 + ξ κ₀ χ²) R / (2 κ₀) - (1/2) g^{μν} ∂_μ χ ∂_ν χ - (1/2) m_χ² χ² - (λ/4) χ⁴ + L_matter ]</div>
+          <p class="note" style="margin-top:12px"><strong>Plain:</strong> This equation says χ is not just a metaphor. It has an action spread over spacetime: gravity coupling, motion, mass, self-stabilization, and ordinary matter all sit in one rulebook.</p>
+          <p class="note"><strong>Structural insight:</strong> The bracket is a ledger. Every term contributes to the total behavior, and the signs tell which parts add structure and which parts resist runaway behavior.</p>
+          <p class="note"><strong>Boundary:</strong> This translates the mathematical structure. It does not by itself prove the theological interpretation or the consciousness ontology.</p>
+        </div>
+        <div class="card">
+          <div class="ctitle">Term ledger</div>
+          <table>
+            <thead><tr><th>Symbol</th><th>Name</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td class='mono'>S_χ</td><td>chi action</td><td>The total action for the chi-field, which determines its dynamics.</td></tr>
+              <tr><td class='mono'>ξ</td><td>non-minimal coupling</td><td>A constant that controls how strongly the chi-field couples directly to spacetime curvature.</td></tr>
+              <tr><td class='mono'>κ₀</td><td>gravity constant</td><td>Einstein's gravitational constant, related to Newton's constant.</td></tr>
+              <tr><td class='mono'>χ</td><td>chi field</td><td>The scalar field representing the consciousness substrate.</td></tr>
+              <tr><td class='mono'>R</td><td>curvature</td><td>The Ricci scalar, a measure of spacetime curvature.</td></tr>
+              <tr><td class='mono'>g^{μν}</td><td>metric</td><td>The spacetime metric, which describes distances and times.</td></tr>
+              <tr><td class='mono'>∂_μ χ</td><td>change of chi</td><td>The gradient of the chi-field, representing how it changes in space and time.</td></tr>
+              <tr><td class='mono'>m_χ</td><td>chi mass</td><td>The mass of the chi-field, set to the Hubble scale.</td></tr>
+              <tr><td class='mono'>λ</td><td>self coupling</td><td>The strength of the chi-field's self-interaction.</td></tr>
+              <tr><td class='mono'>L_matter</td><td>matter rules</td><td>The Lagrangian for all other matter fields.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="map">
+        <div class="card">
+          <div class="ctitle">Local atom topology</div>
+          <div class="map">
+            <div class="node">Source sentence<br><span class="mono">C001</span></div>
+            <div class="arrow">→</div>
+            <div class="node centerNode"><b>Minimal χ-Field Action</b><br><span class="mono">Sχ</span></div>
+            <div class="arrow">→</div>
+            <div class="node">Proof object<br><span class="mono">P001</span></div>
+          </div>
+          <div class="map" style="margin-top:10px">
+            <div class="node">Kinetic term</div>
+            <div class="node">Mass term</div>
+            <div class="node">Self-interaction</div>
+            <div class="node">Curvature coupling</div>
+            <div class="node">Matter sector</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="bridges2">
+        <div class="layout">
+          <div class="card">
+            <div class="ctitle">Domain placement</div>
+            <table>
+              <thead><tr><th>Domain</th><th>Role</th><th>Meaning here</th></tr></thead>
+              <tbody>
+                <tr><td>Consciousness</td><td>Home</td><td>Corpus context / interpretation</td></tr>
+                <tr><td>Physics</td><td>Native formal domain</td><td>Scalar-tensor field structure</td></tr>
+                <tr><td>Mathematics</td><td>Native formal domain</td><td>Action, variation, equations</td></tr>
+                <tr><td>Theology</td><td>Candidate bridge</td><td>Must be represented by an explicit bridge record, not inferred from naming</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="card">
+            <div class="ctitle">Bridge rule</div>
+            <p class="note">A domain color on the tile is not automatically a bridge proof. Native domain membership and earned cross-domain translation remain separate. Directionality belongs to the bridge record.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="panel" id="receipts">
+        <div class="layout">
+          <div class="card">
+            <div class="ctitle">Receipts / run registry</div>
+            <div class="metric"><span>Lean receipts</span><span>—</span></div>
+            <div class="metric"><span>Python runs</span><span>—</span></div>
+            <div class="metric"><span>Colab runs</span><span>—</span></div>
+            <div class="metric"><span>Literature receipts</span><span>—</span></div>
+            <div class="metric"><span>Heuristic version</span><span>—</span></div>
+            <div class="metric"><span>Corpus commit</span><span>—</span></div>
+            <div class="metric"><span>Prompt / model hash</span><span>—</span></div>
+          </div>
+          <aside class="card">
+            <div class="ctitle">Deliberately blank</div>
+            <p class="note">This prototype does not fabricate run counts. These values should be computed from the Ledger / Run Registry when ingestion is wired.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="panel" id="audit">
+        <div class="card">
+          <div class="ctitle">Existing page audit imported into atom interior</div>
+          <div class="auditgrid">
+            <div class="acol right">
+              <h3>Supported / Right</h3>
+              <ul>
+                <li>The article correctly identifies that a massless scalar field with gravitational-strength coupling is ruled out by Eöt-Wash torsion balance experiments, and correctly notes that a Hubble-scale mass (m_χ ~ H0 ~ 10^-33 eV) naturally screens the field at laboratory and solar system scales.</li>
+                <li>The article correctly derives the GR limit: when χ → constant, the non-minimal coupling term renormalizes Newton's constant and the potential acts as an effective cosmological constant, recovering standard GR exactly.</li>
+                <li>The article correctly states that the kinetic term is positive definite (no ghost) for the χ-field itself, and correctly identifies the condition for ghost-freedom in the graviton sector (1 + ξκ0χ^2 > 0), noting it is satisfied for physically reasonable field values.</li>
+              </ul>
+            </div>
+            <div class="acol over">
+              <h3>Overstated</h3>
+              <ul>
+                <li>The article claims DESI DR2 'confirms' quintessence-like behavior at 4.2σ, but 4.2σ is the significance of deviation from a cosmological constant (w = -1), not a confirmation of the specific χ-field model. The article overstates the degree of support for its particular parameter values.</li>
+                <li>The article states that the χ-field 'resolves' the cosmological constant problem via dynamical relaxation, but this is the standard quintessence mechanism, which does not actually solve the fine-tuning problem — it merely shifts it to the initial conditions and potential parameters.</li>
+                <li>The article claims the χ-field 'explains' the H0 tension and σ8 tension, but the cited reductions (to ~1.9σ and qualitative suppression) are based on parameter choices not derived from first principles and not yet tested against the full dataset.</li>
+              </ul>
+            </div>
+            <div class="acol wrong">
+              <h3>Wrong / Needs repair</h3>
+              <ul>
+                <li>The article claims that the χ-field 'reduces exactly to Einstein-Hilbert gravity when χ → constant,' but the GR limit also requires that the constant VEV be zero or that the potential be fine-tuned to avoid a large cosmological constant — the article does not address this fine-tuning.</li>
+                <li>The article states that the non-minimal coupling term ξχ^2R is 'the mathematical expression of 'consciousness curves spacetime,'' but this is a category error: the term is a standard scalar-tensor coupling with no inherent connection to consciousness — the article provides no argument linking the mathematical structure to subjective experience.</li>
+                <li>The article claims that the χ-field 'explains something current physics cannot' (requirement 2) and lists the hard problem of consciousness, but the action provides no explanatory mechanism for consciousness — it merely posits a field labeled 'consciousness' without bridging the explanatory gap.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ctitle">Atom kill condition</div>
+          <div class="kill">If the χ-field Lagrangian can be eliminated by a field redefinition without changing observable physics, then it is not an independent degree of freedom.</div>
+        </div>
+      </section>
+
+      <section class="panel" id="markers">
+        <div class="card">
+          <div class="ctitle">Fixed marker positions — same semantics Global and Local</div>
+          <div class="markergrid">
+            <div class="mk"><b>01</b><span>Atom ID</span></div>
+            <div class="mk"><b>02</b><span>Home domain</span></div>
+            <div class="mk"><b>03</b><span>Native domains</span></div>
+            <div class="mk"><b>04</b><span>Bridged domains</span></div>
+            <div class="mk"><b>05</b><span>Object type</span></div>
+            <div class="mk"><b>06</b><span>Claim family</span></div>
+            <div class="mk"><b>07</b><span>Function kind</span></div>
+            <div class="mk"><b>08</b><span>Source</span></div>
+            <div class="mk"><b>09</b><span>Commitment</span></div>
+            <div class="mk"><b>10</b><span>Standing</span></div>
+            <div class="mk"><b>11</b><span>Dispute</span></div>
+            <div class="mk"><b>12</b><span>Evidence grade</span></div>
+            <div class="mk"><b>13</b><span>Usage / runs</span></div>
+            <div class="mk"><b>14</b><span>Graph degree</span></div>
+            <div class="mk"><b>15</b><span>Alert / anomaly state</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- RIGHT RAIL -->
+  <aside class="side-rail" data-section="right-rail">
+    <div class="rail-card">
+      <div class="rail-title">Alerts / Open Items</div>
+      <div class="alert-item warn">C0 grade label pending formal adjudication</div>
+      <div class="alert-item">Bridge to THE domain under periodic review</div>
+    </div>
+    <div class="rail-card">
+      <div class="rail-title">Quick Actions</div>
+      <button class="nabla-decode-btn" style="width:100%;margin-bottom:6px;" onclick="alert('Find Resonance')">Find Resonance</button>
+      <button class="nabla-decode-btn" style="width:100%;" onclick="alert('Launch Φ Comparison')">Launch Φ Comparison</button>
+    </div>
+  </aside>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     GLOBAL OVERLAY (Full Axiom Graph)
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="global-overlay" id="globalOverlay">
+  <button class="close-global" onclick="setResolution('atom')">← Close Global</button>
+  <div class="global-header">
+    <div class="global-eyebrow">Theophysics · Formal Spine</div>
+    <h1 class="global-title">The Axiom-Node Graph — 188 nodes, real dependency web</h1>
+    <p class="global-sub">Every node in <code>_Theophysics_v5\00_AXIOMS</code>, wired by the union of its <span class="mono">depends_on</span> field <b>and</b> the prerequisites named in its <b>Assumes</b> section — the true web, not a single thread. Click a node to open it; hover + <b class="mono">✕</b> to knock it out and watch the cascade.</p>
+  </div>
+  <div class="global-stage">
+    <div class="global-canvas" id="globalCanvas">
+      <!-- Stage 0 -->
+      <div class="global-tier">
+        <div class="global-tl">Stage 0 · Primitives & Universals</div>
+        <div class="global-row">
+          <div class="global-node k-primitive"><div class="gn-id">P0</div><div class="gn-title">Origin Stage</div><div class="gn-claim">There is Something rather than Nothing.</div><div class="gn-tag">primitive</div></div>
+          <div class="global-node k-primitive"><div class="gn-id">P1</div><div class="gn-title">Consciousness Stage</div><div class="gn-claim">To exist is to be distinguishable. Distinction requires a Distinguisher.</div><div class="gn-tag">primitive</div></div>
+          <div class="global-node k-primitive"><div class="gn-id">P2</div><div class="gn-title">Information Stage</div><div class="gn-claim">Observer + Existence generates Information. It from Bit.</div><div class="gn-tag">primitive</div></div>
+          <div class="global-node k-primitive"><div class="gn-id">P3</div><div class="gn-title">Coherence Stage</div><div class="gn-claim">Information must be organized. Random info is noise.</div><div class="gn-tag">primitive</div></div>
+          <div class="global-node k-primitive"><div class="gn-id">P4</div><div class="gn-title">Agency Stage</div><div class="gn-claim">Coherence implies collapse of potentiality into actuality.</div><div class="gn-tag">primitive</div></div>
+          <div class="global-node k-primitive"><div class="gn-id">P5</div><div class="gn-title">Incompleteness Stage</div><div class="gn-claim">Any system containing P0-P4 is Gödel Incomplete.</div><div class="gn-tag">primitive</div></div>
+          <div class="global-node k-empirical"><div class="gn-id">U1</div><div class="gn-title">Coherence Universal</div><div class="gn-claim">Coherence is the fundamental organizing principle of reality.</div><div class="gn-tag">universal</div></div>
+          <div class="global-node k-empirical"><div class="gn-id">U2</div><div class="gn-title">Decoherence Universal</div><div class="gn-claim">Decoherence is the mechanism of coherence loss.</div><div class="gn-tag">universal</div></div>
+        </div>
+      </div>
+      <!-- Stage 1 -->
+      <div class="global-tier">
+        <div class="global-tl">Stage 1 · Existence & Information</div>
+        <div class="global-row">
+          <div class="global-node k-axiom"><div class="gn-id">A1.1</div><div class="gn-title">Existence</div><div class="gn-claim">Something exists rather than nothing.</div><div class="gn-tag">axiom</div></div>
+          <div class="global-node k-axiom"><div class="gn-id">A1.2</div><div class="gn-title">Distinction</div><div class="gn-claim">Anything describable must be distinguishable.</div><div class="gn-tag">axiom</div></div>
+          <div class="global-node k-axiom"><div class="gn-id">A1.3</div><div class="gn-title">Information Primacy</div><div class="gn-claim">Distinguishability IS information; info is ontologically primitive.</div><div class="gn-tag">axiom</div></div>
+          <div class="global-node k-definition"><div class="gn-id">D1.1</div><div class="gn-title">Information Definition</div><div class="gn-claim">Information ≡ that which reduces uncertainty.</div><div class="gn-tag">definition</div></div>
+          <div class="global-node k-definition"><div class="gn-id">D1.2</div><div class="gn-title">Bit Definition</div><div class="gn-claim">Bit = minimal unit of distinction (binary choice).</div><div class="gn-tag">definition</div></div>
+          <div class="global-node k-theorem"><div class="gn-id">LN1.1</div><div class="gn-title">Matter-Energy Derivative</div><div class="gn-claim">If information is primitive, matter/energy are derivative.</div><div class="gn-tag">theorem</div></div>
+          <div class="global-node k-theorem"><div class="gn-id">LN1.2</div><div class="gn-title">It From Bit</div><div class="gn-claim">Physical reality supervenes on information.</div><div class="gn-tag">theorem</div></div>
+        </div>
+      </div>
+      <!-- Stage 2 -->
+      <div class="global-tier">
+        <div class="global-tl">Stage 2 · Logos Field</div>
+        <div class="global-row">
+          <div class="global-node k-axiom"><div class="gn-id">A2.1</div><div class="gn-title">Substrate Requirement</div><div class="gn-claim">Information requires a substrate for instantiation.</div><div class="gn-tag">axiom</div></div>
+          <div class="global-node k-axiom"><div class="gn-id">A2.2</div><div class="gn-title">Self-Grounding</div><div class="gn-claim">The fundamental substrate must be self-instantiating.</div><div class="gn-tag">axiom</div></div>
+          <div class="global-node k-definition"><div class="gn-id">D2.1</div><div class="gn-title">Logos Field Definition</div><div class="gn-claim">χ(x,t) = self-grounding informational substrate.</div><div class="gn-tag">definition</div></div>
+          <div class="global-node k-definition"><div class="gn-id">D2.2</div><div class="gn-title">Chi Field Properties</div><div class="gn-claim">χ is prior to spacetime, carries semantic content.</div><div class="gn-tag">definition</div></div>
+          <div class="global-node k-theorem"><div class="gn-id">E2.1</div><div class="gn-title">Master Equation First Form</div><div class="gn-claim">χ = ∫(G·K)dΩ</div><div class="gn-tag">equation</div></div>
+        </div>
+      </div>
+      <!-- Stage 7-8 (Theological core) -->
+      <div class="global-tier">
+        <div class="global-tl">Stage 7-8 · Boundary Conditions & Sign</div>
+        <div class="global-row">
+          <div class="global-node k-empirical"><div class="gn-id">BC1</div><div class="gn-title">Terminal Observer Exists</div><div class="gn-claim">Global measurement chain terminates in a terminal observer.</div><div class="gn-tag">boundary</div></div>
+          <div class="global-node k-empirical"><div class="gn-id">BC2</div><div class="gn-title">Grace External To System</div><div class="gn-claim">Grace is an exogenous coupling term.</div><div class="gn-tag">boundary</div></div>
+          <div class="global-node k-empirical"><div class="gn-id">BC3</div><div class="gn-title">Measurement Orthogonality</div><div class="gn-claim">[O, Φ] = 0 — measurement does not disturb.</div><div class="gn-tag">boundary</div></div>
+          <div class="global-node k-empirical"><div class="gn-id">BC4</div><div class="gn-title">Three Observers Required</div><div class="gn-claim">N_observers = 3 for minimal closure.</div><div class="gn-tag">boundary</div></div>
+          <div class="global-node k-axiom"><div class="gn-id">A8.1</div><div class="gn-title">Binary Distinction</div><div class="gn-claim">Moral orientation is binary (+1 or -1).</div><div class="gn-tag">axiom</div></div>
+          <div class="global-node k-axiom"><div class="gn-id">A8.2</div><div class="gn-title">Sign Conservation</div><div class="gn-claim">Self-generated operations cannot change sign.</div><div class="gn-tag">axiom</div></div>
+          <div class="global-node k-theorem"><div class="gn-id">T8.1</div><div class="gn-title">Sign Invariance Theorem</div><div class="gn-claim">[σ̂, Û] = 0 for any self-generated unitary.</div><div class="gn-tag">theorem</div></div>
+          <div class="global-node k-theorem"><div class="gn-id">C8.1</div><div class="gn-title">Self-Flip Impossible</div><div class="gn-claim">Self-operations cannot flip sign from -1 to +1.</div><div class="gn-tag">corollary</div></div>
+        </div>
+      </div>
+      <!-- Stage 9 -->
+      <div class="global-tier">
+        <div class="global-tl">Stage 9 · Grace & Salvation</div>
+        <div class="global-row">
+          <div class="global-node k-axiom"><div class="gn-id">A9.1</div><div class="gn-title">External Intervention Required</div><div class="gn-claim">Sign-flip requires operator external to the system.</div><div class="gn-tag">axiom</div></div>
+          <div class="global-node k-axiom"><div class="gn-id">A9.2</div><div class="gn-title">Non-Unitarity Of Grace</div><div class="gn-claim">Grace operator Ĝ is non-unitary (information added).</div><div class="gn-tag">axiom</div></div>
+          <div class="global-node k-definition"><div class="gn-id">D9.1</div><div class="gn-title">Grace Operator Definition</div><div class="gn-claim">Ĝ_total = I_identity ⊗ Ĝ_sigma.</div><div class="gn-tag">definition</div></div>
+          <div class="global-node k-theorem"><div class="gn-id">E9.1</div><div class="gn-title">Grace Function G(t)</div><div class="gn-claim">Ĝ = [[1,0],[1,0]] in {|+1⟩, |-1⟩} basis.</div><div class="gn-tag">equation</div></div>
+          <div class="global-node k-theorem"><div class="gn-id">C8.2</div><div class="gn-title">Works Salvation Impossible</div><div class="gn-claim">Works-based salvation is mathematically impossible.</div><div class="gn-tag">corollary</div></div>
+        </div>
+      </div>
+      <!-- Stage 12 -->
+      <div class="global-tier">
+        <div class="global-tl">Stage 12 · Eschatology</div>
+        <div class="global-row">
+          <div class="global-node k-axiom"><div class="gn-id">A12.1</div><div class="gn-title">Asymptotic Behavior</div><div class="gn-claim">All trajectories have limiting behavior as t → ∞.</div><div class="gn-tag">axiom</div></div>
+          <div class="global-node k-axiom"><div class="gn-id">A12.2</div><div class="gn-title">Bimodal Outcome</div><div class="gn-claim">Sign determines asymptotic fate (no neutral terminus).</div><div class="gn-tag">axiom</div></div>
+          <div class="global-node k-definition"><div class="gn-id">D12.1</div><div class="gn-title">Integration Attractor</div><div class="gn-claim">Coherent terminus = eternal life (infinite coherence).</div><div class="gn-tag">definition</div></div>
+          <div class="global-node k-definition"><div class="gn-id">D12.2</div><div class="gn-title">Fragmentation Attractor</div><div class="gn-claim">Decoherent terminus = eternal death (information loss).</div><div class="gn-tag">definition</div></div>
+          <div class="global-node k-theorem"><div class="gn-id">E12.1</div><div class="gn-title">Destiny Equation</div><div class="gn-claim">dΦ/dt = σ·γ·(Φ_max - Φ)·Φ</div><div class="gn-tag">equation</div></div>
+          <div class="global-node k-axiom"><div class="gn-id">OMEGA</div><div class="gn-title">Omega Point</div><div class="gn-claim">All coherence returns to the Logos.</div><div class="gn-tag">terminal</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════════════════ -->
+<footer class="atlas-footer">
+  THEOPHYSICS ATLAS — AX.GI.09.CONSCIOUSNESS-AS-WITNESS — generated from the paper pipeline<br>
+  Global · Series · Atom · Interior
+</footer>
+
+<script>
+// Periodic-15 data
+const p15Data = {
+  m01_identity: "ATOM.ME.L5.C1",
+  m02_home_domain: "MAT",
+  m03_native_domains: ["MAT","PHY","INF"],
+  m04_bridged_domains: ["THE"],
+  m05_object_type: "OBJ.CLAIM",
+  m06_claim_family: "Closure",
+  m07_function_kind: "Claim",
+  m08_source: "Internal / Master Equation derivation",
+  m09_commitment: "Canon",
+  m10_standing: "Admitted",
+  m11_dispute: "None",
+  m12_evidence_grade: "B+",
+  m13_usage_runs: 47,
+  m14_graph_degree: 12,
+  m15_alert_state: "Open item: C0 grade pending"
+};
+
+function renderP15() {
+  const grid = document.getElementById('p15-grid');
+  const labels = {
+    m01_identity:'Identity', m02_home_domain:'Home', m03_native_domains:'Native',
+    m04_bridged_domains:'Bridged', m05_object_type:'Type', m06_claim_family:'Family',
+    m07_function_kind:'Function', m08_source:'Source', m09_commitment:'Commitment',
+    m10_standing:'Standing', m11_dispute:'Dispute', m12_evidence_grade:'Grade',
+    m13_usage_runs:'Runs', m14_graph_degree:'Degree', m15_alert_state:'Alert'
+  };
+  const keys = Object.keys(p15Data).sort();
+  grid.innerHTML = keys.map((k,i) => {
+    const v = p15Data[k];
+    const isComputed = ['m12','m13','m14','m15'].some(p => k.startsWith(p));
+    const isAlert = k === 'm15_alert_state' && v && v !== 'None' && !v.includes('pending');
+    let display = v;
+    if (Array.isArray(v)) display = v.join(' ');
+    return `<div class="p15-cell ${isComputed?'computed':''} ${isAlert?'alert':''}" data-marker="${k}" data-marker-index="${i+1}">
+      <span class="p15-num">${String(i+1).padStart(2,'0')}</span>
+      <span class="p15-key">${labels[k]||k}</span>
+      <span class="p15-val ${String(display).length>12?'small':''}">${display}</span>
+    </div>`;
+  }).join('');
+}
+renderP15();
+
+// Resolution switching
+function setResolution(res) {
+  document.querySelectorAll('.res-btn').forEach(b => b.classList.toggle('active', b.dataset.res === res));
+  document.querySelectorAll('.resolution-view').forEach(v => v.classList.add('hidden'));
+  if (res === 'global') {
+    document.getElementById('globalOverlay').classList.add('active');
+  } else {
+    document.getElementById('globalOverlay').classList.remove('active');
+    const viewId = 'view-' + (res === 'interior' ? 'interior' : res === 'atom' ? 'atom' : 'series');
+    document.getElementById(viewId).classList.remove('hidden');
+  }
+  // Update breadcrumb
+  const crumbs = {global:'GLOBAL', series:'SERIES', atom:'PAPER', interior:'ATOM'};
+  document.querySelector('.breadcrumb').innerHTML = 
+    `<a onclick="setResolution('global')">GLOBAL</a><span class="sep">›</span>
+     <a onclick="setResolution('series')">SERIES</a><span class="sep">›</span>
+     <a onclick="setResolution('atom')">PAPER</a><span class="sep">›</span>
+     <span style="color:var(--gold);">${crumbs[res]}</span>`;
+}
+
+function enterAtom(id) {
+  setResolution('interior');
+}
+
+function switchTab(id) {
+  document.querySelectorAll('#view-atom .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  document.querySelectorAll('#view-atom .tab-pane').forEach(p => p.classList.toggle('active', p.dataset.tabPane === id));
+}
+
+function switchInteriorTab(id) {
+  document.querySelectorAll('#view-interior .nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  document.querySelectorAll('#view-interior .panel').forEach(p => p.classList.toggle('active', p.id === id));
+}
+
+function toggleDrawer() {
+  document.getElementById('drawer').classList.toggle('open');
+}
+
+function setGraphState(state) {
+  document.querySelectorAll('[data-toggle="graph-state"] .toggle-btn').forEach(b => b.classList.toggle('active', b.dataset.state === state));
+}
+
+// Initialize
+switchInteriorTab('source');
+</script>
+
+<script>window.ATLAS = {"series": "GOD_IS", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "generated": "2026-12-10 03:14Z", "atoms": [{"type": "CLAIM", "text": "The world is not only measured; it is experienced.", "domain": "CONSCIOUSNESS", "family": "ONTOLOGICAL", "status": "DRAFT", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "atom": {"id": "ATOM.GOD_IS.09.CLM-001", "title": "World Measured and Experienced", "claim": "The world is not solely characterizable by third-person measurement; it also contains first-person experiential presence.", "claim_plain": "The world is not just something we measure; it is also something that is experienced.", "home": "CONSCIOUSNESS", "native_domains": ["PHENOMENOLOGY", "ONTOLOGY"], "bridged_domains": ["THEOLOGY", "NEUROSCIENCE"], "object_type": "CLAIM", "commitment": "REALIST", "standing": "CANDIDATE", "dispute": "HIGH", "grade": null, "source": {"document": "AX_GI_09_FL_01_CONSCIOUSNESS_AS_WITNESS.md", "span": "The world is not only measured.\n\nIt is experienced."}, "kill_conditions": ["Demonstration that all first-person reports are fully explainable as third-person measurement without remainder.", "Proof that no subject ever experiences anything (logically impossible to prove empirically)."], "dynamics": {"coherence": {"a": "Fits with personal God worldview", "s": "PROPOSED"}, "measurement": {"a": "First-person reports", "s": "OBSERVED"}, "counterexample": {"a": "Eliminativism", "s": "PROPOSED"}}, "atd": null, "reality": null, "neighbors": [{"id": "ATOM.GOD_IS.09.CLM-002", "role": "premise", "title": "Consciousness is witness from the inside", "edge": "supports"}, {"id": "ATOM.GOD_IS.09.CLM-003", "role": "claim", "title": "A personal world fits a personal root", "edge": "inferred_from"}, {"id": "P-001", "role": "proof", "title": "\"The world is not only measured; it is experienced.\"", "edge": "derives"}, {"id": "P-002", "role": "proof", "title": "\"You are not only a system that receives input; you know that you are ", "edge": "derives"}, {"id": "P-003", "role": "proof", "title": "\"Consciousness is witness from the inside.\"", "edge": "derives"}, {"id": "P-004", "role": "proof", "title": "\"Describing the machinery of experience is not the same as becoming th", "edge": "derives"}, {"id": "P-007", "role": "proof", "title": "\"If reality is finally impersonal, then persons are latecomers — mind ", "edge": "derives"}, {"id": "OBJ-001", "role": "audit", "title": "\"The world is not only measured; it is experienced. Both third-person ", "edge": "challenges"}], "rivals": [{"rival_id": "R1", "statement": "The world is only measured; experience is an emergent illusion or epiphenomenon with no ontological addition.", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}, {"rival_id": "R2", "statement": "Experience is identical to certain measurement processes (e.g., functional states), so the world is both measured and experienced in the same sense.", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}], "unresolved_fields": ["preservation.author_or_witness", "preservation.date_received", "dependencies.hidden_premise_check", "rivals.selection_rule_fixed_before_results", "gauntlet.permutation_tests_done", "gauntlet.label_removal_test_done", "gauntlet.collapse_tests_done", "gauntlet.translation_tests_done", "gauntlet.holdout_behavior", "grading.non_restatement_pass"], "alerts": ["Candidate only — no human ruling"], "markers": {"home": "CONSCIOUSNESS", "objectType": "CLAIM", "commitment": "REALIST", "standing": "CANDIDATE", "evidenceGrade": "ungraded (10 open fields)"}, "role": "Atom · AXIOM"}, "claim_id": "CLM-001", "kind": "atom", "related": [{"id": "P-001", "type": "PROOF", "text": "\"The world is not only measured; it is experienced.\""}, {"id": "P-002", "type": "PROOF", "text": "\"You are not only a system that receives input; you know that you are receiving it.\""}, {"id": "P-003", "type": "PROOF", "text": "\"Consciousness is witness from the inside.\""}, {"id": "P-004", "type": "PROOF", "text": "\"Describing the machinery of experience is not the same as becoming the experience.\""}, {"id": "P-007", "type": "PROOF", "text": "\"If reality is finally impersonal, then persons are latecomers — mind appears after matter has already spent billions of years not caring whether anything is true, good, beautiful, responsible, or loved.\""}, {"id": "OBJ-001", "type": "AUDIT", "text": "\"The world is not only measured; it is experienced. Both third-person description and first-person presence are real features of the world.\""}, {"id": "OBJ-011", "type": "AUDIT", "text": "\"Both third-person description and first-person presence are real features of the world we actually inhabit.\""}, {"id": "OBJ-014", "type": "AUDIT", "text": "\"Consciousness is witness from the inside; consciousness witnesses that the world contains interiority, self-reference, interpretation, relation, and responsibility.\""}, {"id": "OBJ-020", "type": "AUDIT", "text": "\"The world is not only measured; it is experienced. A world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "P-001", "type": "LEAN", "text": "\"The world is not only measured; it is experienced.\""}, {"id": "P-002", "type": "LEAN", "text": "\"You are not only a system that receives input; you know that you are receiving it.\""}, {"id": "P-003", "type": "LEAN", "text": "\"Consciousness is witness from the inside.\""}, {"id": "P-004", "type": "LEAN", "text": "\"Describing the machinery of experience is not the same as becoming the experience.\""}, {"id": "P-007", "type": "LEAN", "text": "\"If reality is finally impersonal, then persons are latecomers — mind appears after matter has already spent billions of years not caring whether anything is true, good, beautiful, responsible, or loved.\""}]}, {"type": "CLAIM", "text": "You are not only a system that receives input; you know that you are receiving it.", "domain": "CONSCIOUSNESS", "family": "self-reference", "status": "DRAFT", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "atom": {"id": "ATOM.GOD_IS.09.CLM-002", "title": "You Know You Receive Input", "claim": "A conscious human subject is not merely an input-receiving system but also possesses first-person knowledge that it is receiving input.", "claim_plain": "You are not just a machine that takes in information; you are aware that you are taking it in.", "home": "CONSCIOUSNESS", "native_domains": ["CONSCIOUSNESS"], "bridged_domains": [], "object_type": "CLAIM", "commitment": "candidate", "standing": "OPEN", "dispute": "UNKNOWN", "grade": null, "source": {"document": "AX_GI_09_FL_01_CONSCIOUSNESS_AS_WITNESS.md", "span": "You are not only a system that receives input.\n\nYou know that you are receiving it."}, "kill_conditions": ["Demonstration of a human subject who receives input but has no knowledge of receiving under ordinary waking conditions", "Proof that all first-person reports of knowing reception are confabulations with no epistemic standing"], "dynamics": {"counterexample": {"a": "Blindsight-like cases where input is received without knowledge of receiving", "s": "PROPOSED"}}, "atd": null, "reality": null, "neighbors": [{"id": "P-002", "role": "proof", "title": "\"You are not only a system that receives input; you know that you are ", "edge": "derives"}, {"id": "P-003", "role": "proof", "title": "\"Consciousness is witness from the inside.\"", "edge": "derives"}, {"id": "OBJ-007", "role": "audit", "title": "\"You know that you are receiving input; consciousness is witness from ", "edge": "challenges"}, {"id": "P-002", "role": "lean", "title": "\"You are not only a system that receives input; you know that you are ", "edge": "formal job"}, {"id": "P-003", "role": "lean", "title": "\"Consciousness is witness from the inside.\"", "edge": "formal job"}, {"id": "KILL.CLM-002", "role": "audit", "title": "Demonstration of a human subject who receives input but has no knowled", "edge": "kill condition"}], "rivals": [{"rival_id": "R1", "statement": "The subject is only a system that receives input; the sense of 'knowing that you are receiving' is an additional informational state fully constituted by input processing.", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}, {"rival_id": "R2", "statement": "The subject receives input and has meta-awareness, but this meta-awareness is an illusion or confabulation with no first-person fact of the matter.", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}], "unresolved_fields": ["preservation.author_or_witness", "preservation.date_received", "dependencies.hidden_premise_check", "rivals.selection_rule_fixed_before_results", "gauntlet.permutation_tests_done", "gauntlet.label_removal_test_done", "gauntlet.collapse_tests_done", "gauntlet.translation_tests_done", "gauntlet.holdout_behavior", "grading.non_restatement_pass"], "alerts": ["Candidate only — no human ruling"], "markers": {"home": "CONSCIOUSNESS", "objectType": "CLAIM", "commitment": "candidate", "standing": "OPEN", "evidenceGrade": "ungraded (10 open fields)"}, "role": "Atom · IDENTIFICATION"}, "claim_id": "CLM-002", "kind": "atom", "related": [{"id": "P-002", "type": "PROOF", "text": "\"You are not only a system that receives input; you know that you are receiving it.\""}, {"id": "P-003", "type": "PROOF", "text": "\"Consciousness is witness from the inside.\""}, {"id": "OBJ-007", "type": "AUDIT", "text": "\"You know that you are receiving input; consciousness is witness from the inside.\""}, {"id": "P-002", "type": "LEAN", "text": "\"You are not only a system that receives input; you know that you are receiving it.\""}, {"id": "P-003", "type": "LEAN", "text": "\"Consciousness is witness from the inside.\""}]}, {"type": "CLAIM", "text": "Consciousness is witness from the inside.", "domain": "CONSCIOUSNESS", "family": "DEFINITION", "status": "DRAFT", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "atom": {"id": "ATOM.GOD_IS.09.CLM-003", "title": "Consciousness as Witness from Inside", "claim": "Consciousness is essentially characterized as first-person witnessing (subjective experience from an interior perspective).", "claim_plain": "Consciousness is the experience of witnessing from a first-person perspective.", "home": "CONSCIOUSNESS", "native_domains": ["PHENOMENOLOGY", "PHILOSOPHY_OF_MIND"], "bridged_domains": ["THEOLOGY", "NEUROSCIENCE"], "object_type": "CLAIM", "commitment": "CANDIDATE", "standing": "OPEN", "dispute": "UNKNOWN", "grade": null, "source": {"document": "AX_GI_09_FL_01_CONSCIOUSNESS_AS_WITNESS.md", "span": "Consciousness is witness from the inside."}, "kill_conditions": ["A coherent, empirically adequate account of consciousness that fully explains all data without positing first-person experience.", "Demonstration that first-person reports are entirely explicable as third-person mechanisms with no irreducible subjective character."], "dynamics": {}, "atd": null, "reality": null, "neighbors": [{"id": "P-003", "role": "proof", "title": "\"Consciousness is witness from the inside.\"", "edge": "derives"}, {"id": "P-004", "role": "proof", "title": "\"Describing the machinery of experience is not the same as becoming th", "edge": "derives"}, {"id": "P-011", "role": "proof", "title": "\"Consciousness is not automatic goodness — a person can be aware and s", "edge": "derives"}, {"id": "P-012", "role": "proof", "title": "\"Consciousness witnesses that reality contains interiority, interpreta", "edge": "derives"}, {"id": "OBJ-007", "role": "audit", "title": "\"You know that you are receiving input; consciousness is witness from ", "edge": "challenges"}, {"id": "OBJ-014", "role": "audit", "title": "\"Consciousness is witness from the inside; consciousness witnesses tha", "edge": "challenges"}, {"id": "KILL.CLM-003", "role": "audit", "title": "A coherent, empirically adequate account of consciousness that fully e", "edge": "kill condition"}], "rivals": [{"rival_id": "R1", "statement": "Consciousness is not essentially first-person; it is a functional/behavioral capacity that can be fully described in third-person terms.", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}, {"rival_id": "R2", "statement": "Consciousness is an illusion; the sense of first-person witness is a user illusion generated by information processing.", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}], "unresolved_fields": ["preservation.author_or_witness", "preservation.date_received", "dependencies.hidden_premise_check", "rivals.selection_rule_fixed_before_results", "gauntlet.permutation_tests_done", "gauntlet.label_removal_test_done", "gauntlet.collapse_tests_done", "gauntlet.translation_tests_done", "gauntlet.holdout_behavior", "grading.non_restatement_pass"], "alerts": ["Candidate only — no human ruling"], "markers": {"home": "CONSCIOUSNESS", "objectType": "CLAIM", "commitment": "CANDIDATE", "standing": "OPEN", "evidenceGrade": "ungraded (10 open fields)"}, "role": "Atom · DEFINITION"}, "claim_id": "CLM-003", "kind": "atom", "related": [{"id": "P-003", "type": "PROOF", "text": "\"Consciousness is witness from the inside.\""}, {"id": "P-004", "type": "PROOF", "text": "\"Describing the machinery of experience is not the same as becoming the experience.\""}, {"id": "P-011", "type": "PROOF", "text": "\"Consciousness is not automatic goodness — a person can be aware and still lie, be brilliant and cruel, know himself and still refuse truth.\""}, {"id": "P-012", "type": "PROOF", "text": "\"Consciousness witnesses that reality contains interiority, interpretation, intention, responsibility, and relation.\""}, {"id": "OBJ-007", "type": "AUDIT", "text": "\"You know that you are receiving input; consciousness is witness from the inside.\""}, {"id": "OBJ-014", "type": "AUDIT", "text": "\"Consciousness is witness from the inside; consciousness witnesses that the world contains interiority, self-reference, interpretation, relation, and responsibility.\""}, {"id": "P-003", "type": "LEAN", "text": "\"Consciousness is witness from the inside.\""}, {"id": "P-004", "type": "LEAN", "text": "\"Describing the machinery of experience is not the same as becoming the experience.\""}, {"id": "P-011", "type": "LEAN", "text": "\"Consciousness is not automatic goodness — a person can be aware and still lie, be brilliant and cruel, know himself and still refuse truth.\""}, {"id": "P-012", "type": "LEAN", "text": "\"Consciousness witnesses that reality contains interiority, interpretation, intention, responsibility, and relation.\""}]}, {"type": "CLAIM", "text": "Describing the machinery of experience is not the same as becoming the experience.", "domain": "BRIDGE", "family": "CONSCIOUSNESS", "status": "DRAFT", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "atom": {"id": "ATOM.GOD_IS.09.CLM-004", "title": "Description is not experience", "claim": "A complete third-person mechanistic description of an experience is not identical to the first-person phenomenal presence of that experience.", "claim_plain": "Explaining how an experience works is not the same as actually having it.", "home": "BRIDGE", "native_domains": ["PHENOMENOLOGY", "PHILOSOPHY_OF_MIND"], "bridged_domains": ["NEUROSCIENCE", "THEOLOGY"], "object_type": "CLAIM", "commitment": "CANDIDATE", "standing": "OPEN", "dispute": "HIGH", "grade": null, "source": {"document": "AX_GI_09_FL_01_CONSCIOUSNESS_AS_WITNESS.md", "span": "But describing the machinery of experience is not the same as becoming the experience."}, "kill_conditions": ["A complete mechanistic description of an experience is shown to be identical to the experience itself.", "It is demonstrated that describing the machinery of experience necessarily entails becoming the experience."], "dynamics": {"coherence": {"a": "The claim coheres with first-person reports and explanatory gap arguments.", "s": "PROPOSED"}, "asymmetric": {"a": "Description does not entail experience, but experience may be described.", "s": "PROPOSED"}, "counterexample": {"a": "Mary's Room and philosophical zombie thought experiments.", "s": "PROPOSED"}}, "atd": null, "reality": null, "neighbors": [{"id": "ATOM.GOD_IS.09.CLM-003", "role": "premise", "title": "Science gives third-person descriptions", "edge": "supports"}, {"id": "ATOM.GOD_IS.09.CLM-005", "role": "claim", "title": "Consciousness includes first-person presence", "edge": "supports"}, {"id": "P-001", "role": "proof", "title": "\"The world is not only measured; it is experienced.\"", "edge": "derives"}, {"id": "P-004", "role": "proof", "title": "\"Describing the machinery of experience is not the same as becoming th", "edge": "derives"}, {"id": "P-005", "role": "proof", "title": "\"A chart of pain is not pain. A scan of grief is not grief. A model of", "edge": "derives"}, {"id": "P-006", "role": "proof", "title": "\"Science gives powerful third-person descriptions. Consciousness inclu", "edge": "derives"}, {"id": "P-016", "role": "proof", "title": "\"A machine that models self-reference is not thereby proven conscious;", "edge": "derives"}, {"id": "OBJ-001", "role": "audit", "title": "\"The world is not only measured; it is experienced. Both third-person ", "edge": "challenges"}], "rivals": [{"rival_id": "R1", "statement": "A complete mechanistic description of an experience is identical to the experience itself (strong reductionism).", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}, {"rival_id": "R2", "statement": "Describing the machinery of experience inevitably produces or constitutes becoming the experience (performative identity).", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}], "unresolved_fields": ["preservation.author_or_witness", "preservation.date_received", "dependencies.hidden_premise_check", "rivals.selection_rule_fixed_before_results", "gauntlet.permutation_tests_done", "gauntlet.label_removal_test_done", "gauntlet.collapse_tests_done", "gauntlet.translation_tests_done", "gauntlet.holdout_behavior", "grading.non_restatement_pass"], "alerts": ["Candidate only — no human ruling"], "markers": {"home": "BRIDGE", "objectType": "CLAIM", "commitment": "CANDIDATE", "standing": "OPEN", "evidenceGrade": "ungraded (10 open fields)"}, "role": "Atom · BRIDGE"}, "claim_id": "CLM-004", "kind": "atom", "related": [{"id": "P-001", "type": "PROOF", "text": "\"The world is not only measured; it is experienced.\""}, {"id": "P-004", "type": "PROOF", "text": "\"Describing the machinery of experience is not the same as becoming the experience.\""}, {"id": "P-005", "type": "PROOF", "text": "\"A chart of pain is not pain. A scan of grief is not grief. A model of love is not the act of loving. A recording of laughter is not joy.\""}, {"id": "P-006", "type": "PROOF", "text": "\"Science gives powerful third-person descriptions. Consciousness includes first-person presence. Both are real features of the world we actually inhabit.\""}, {"id": "P-016", "type": "PROOF", "text": "\"A machine that models self-reference is not thereby proven conscious; a machine that speaks about grace is not thereby receiving grace; a machine that describes grief is not thereby grieving.\""}, {"id": "OBJ-001", "type": "AUDIT", "text": "\"The world is not only measured; it is experienced. Both third-person description and first-person presence are real features of the world.\""}, {"id": "OBJ-002", "type": "AUDIT", "text": "\"Describing the machinery of experience is not the same as becoming the experience; a chart of pain is not pain.\""}, {"id": "OBJ-008", "type": "AUDIT", "text": "\"A machine that models self-reference is not thereby proven conscious; the honest position on AI is restraint — do not canonize either 'AI is conscious' or 'AI cannot be conscious'.\""}, {"id": "OBJ-011", "type": "AUDIT", "text": "\"Both third-person description and first-person presence are real features of the world we actually inhabit.\""}, {"id": "OBJ-016", "type": "AUDIT", "text": "\"Describing the machinery of experience is not the same as becoming the experience; a machine that describes grief is not thereby grieving.\""}, {"id": "P-001", "type": "LEAN", "text": "\"The world is not only measured; it is experienced.\""}, {"id": "P-004", "type": "LEAN", "text": "\"Describing the machinery of experience is not the same as becoming the experience.\""}, {"id": "P-005", "type": "LEAN", "text": "\"A chart of pain is not pain. A scan of grief is not grief. A model of love is not the act of loving. A recording of laughter is not joy.\""}, {"id": "P-006", "type": "LEAN", "text": "\"Science gives powerful third-person descriptions. Consciousness includes first-person presence. Both are real features of the world we actually inhabit.\""}, {"id": "P-016", "type": "LEAN", "text": "\"A machine that models self-reference is not thereby proven conscious; a machine that speaks about grace is not thereby receiving grace; a machine that describes grief is not thereby grieving.\""}]}, {"type": "CLAIM", "text": "A chart of pain is not pain. A scan of grief is not grief. A model of love is not the act of loving. A recording of laughter is not joy.", "domain": "PHILOSOPHICAL", "family": "CONCEPTUAL_DISTINCTION", "status": "DRAFT", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "atom": {"id": "ATOM.GOD_IS.09.CLM-005", "title": "Representations Are Not Experiences", "claim": "Representational artifacts (charts, scans, models, recordings) are not identical to the experiential states they represent.", "claim_plain": "A picture or recording of a feeling is not the feeling itself.", "home": "PHILOSOPHICAL", "native_domains": ["PHILOSOPHICAL"], "bridged_domains": [], "object_type": "CLAIM", "commitment": "CANDIDATE", "standing": "OPEN", "dispute": "UNKNOWN", "grade": null, "source": {"document": "AX_GI_09_FL_01_CONSCIOUSNESS_AS_WITNESS.md", "span": "A chart of pain is not pain. A scan of grief is not grief. A model of love is not the act of loving. A recording of laughter is not joy."}, "kill_conditions": ["Demonstration that a chart of pain is identical to pain (e.g., by showing that the chart has all properties of pain).", "Demonstration that a scan of grief is identical to grief.", "Demonstration that a model of love is identical to the act of loving.", "Demonstration that a recording of laughter is identical to joy."], "dynamics": {}, "atd": null, "reality": null, "neighbors": [{"id": "P-005", "role": "proof", "title": "\"A chart of pain is not pain. A scan of grief is not grief. A model of", "edge": "derives"}, {"id": "OBJ-002", "role": "audit", "title": "\"Describing the machinery of experience is not the same as becoming th", "edge": "challenges"}, {"id": "OBJ-016", "role": "audit", "title": "\"Describing the machinery of experience is not the same as becoming th", "edge": "challenges"}, {"id": "P-005", "role": "lean", "title": "\"A chart of pain is not pain. A scan of grief is not grief. A model of", "edge": "formal job"}, {"id": "KILL.CLM-005", "role": "audit", "title": "Demonstration that a chart of pain is identical to pain (e.g., by show", "edge": "kill condition"}], "rivals": [{"rival_id": "R1", "statement": "Representations are identical to the experiences they represent; a chart of pain is pain, etc.", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}, {"rival_id": "R2", "statement": "Representations and experiences are not distinct in kind; the distinction is merely linguistic or conventional.", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}], "unresolved_fields": ["typing.register", "dependencies.hidden_premise_check", "rivals.selection_rule_fixed_before_results", "gauntlet.permutation_tests_done", "gauntlet.label_removal_test_done", "gauntlet.collapse_tests_done", "gauntlet.translation_tests_done", "gauntlet.holdout_behavior", "grading.non_restatement_pass"], "alerts": ["Candidate only — no human ruling"], "markers": {"home": "PHILOSOPHICAL", "objectType": "CLAIM", "commitment": "CANDIDATE", "standing": "OPEN", "evidenceGrade": "ungraded (9 open fields)"}, "role": "Atom · DERIVATION"}, "claim_id": "CLM-005", "kind": "atom", "related": [{"id": "P-005", "type": "PROOF", "text": "\"A chart of pain is not pain. A scan of grief is not grief. A model of love is not the act of loving. A recording of laughter is not joy.\""}, {"id": "OBJ-002", "type": "AUDIT", "text": "\"Describing the machinery of experience is not the same as becoming the experience; a chart of pain is not pain.\""}, {"id": "OBJ-016", "type": "AUDIT", "text": "\"Describing the machinery of experience is not the same as becoming the experience; a machine that describes grief is not thereby grieving.\""}, {"id": "P-005", "type": "LEAN", "text": "\"A chart of pain is not pain. A scan of grief is not grief. A model of love is not the act of loving. A recording of laughter is not joy.\""}]}, {"type": "CLAIM", "text": "Science gives powerful third-person descriptions. Consciousness includes first-person presence. Both are real features of the world we actually inhabit.", "domain": "BRIDGE", "family": "BRIDGE", "status": "DRAFT", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "atom": {"id": "ATOM.GOD_IS.09.CLM-006", "title": "Science and Consciousness Both Real", "claim": "Science provides powerful third-person descriptions, and consciousness includes first-person presence; both are real features of the actual world.", "claim_plain": "Science describes the world from the outside, and consciousness is experienced from the inside; both are real parts of the world we live in.", "home": "BRIDGE", "native_domains": ["SCIENCE", "CONSCIOUSNESS"], "bridged_domains": ["SCIENCE", "CONSCIOUSNESS"], "object_type": "CLAIM", "commitment": "CANDIDATE_DRAFT", "standing": "OPEN", "dispute": "UNKNOWN", "grade": null, "source": {"document": "AX_GI_09_FL_01_CONSCIOUSNESS_AS_WITNESS.md", "span": "Science gives powerful third-person descriptions. Consciousness includes first-person presence. Both are real features of the world we actually inhabit."}, "kill_conditions": ["Demonstration that science cannot produce powerful third-person descriptions.", "Demonstration that consciousness does not include first-person presence.", "Demonstration that either third-person descriptions or first-person presence is not a real feature of the actual world."], "dynamics": {}, "atd": null, "reality": null, "neighbors": [{"id": "P-001", "role": "proof", "title": "\"The world is not only measured; it is experienced.\"", "edge": "derives"}, {"id": "P-004", "role": "proof", "title": "\"Describing the machinery of experience is not the same as becoming th", "edge": "derives"}, {"id": "P-006", "role": "proof", "title": "\"Science gives powerful third-person descriptions. Consciousness inclu", "edge": "derives"}, {"id": "OBJ-001", "role": "audit", "title": "\"The world is not only measured; it is experienced. Both third-person ", "edge": "challenges"}, {"id": "OBJ-011", "role": "audit", "title": "\"Both third-person description and first-person presence are real feat", "edge": "challenges"}, {"id": "OBJ-020", "role": "audit", "title": "\"The world is not only measured; it is experienced. A world with perso", "edge": "challenges"}, {"id": "KILL.CLM-006", "role": "audit", "title": "Demonstration that science cannot produce powerful third-person descri", "edge": "kill condition"}], "rivals": [{"rival_id": "R1", "statement": "Science gives powerful third-person descriptions, but first-person presence is not a real feature of the world; it is an illusion or epiphenomenon.", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}, {"rival_id": "R2", "statement": "First-person presence is real, but science does not give powerful third-person descriptions; scientific descriptions are merely instrumental or fictional.", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}, {"rival_id": "R3", "statement": "Both third-person descriptions and first-person presence are real, but they are not features of the same world; they belong to different realms.", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}], "unresolved_fields": ["preservation.author_or_witness", "preservation.date_received", "dependencies.hidden_premise_check", "native_expansion.claim_anatomy.formalization_boundary", "rivals.selection_rule_fixed_before_results", "gauntlet.permutation_tests_done", "gauntlet.label_removal_test_done", "gauntlet.collapse_tests_done", "gauntlet.translation_tests_done", "gauntlet.holdout_behavior", "grading.non_restatement_pass"], "alerts": ["Candidate only — no human ruling"], "markers": {"home": "BRIDGE", "objectType": "CLAIM", "commitment": "CANDIDATE_DRAFT", "standing": "OPEN", "evidenceGrade": "ungraded (11 open fields)"}, "role": "Atom · BRIDGE"}, "claim_id": "CLM-006", "kind": "atom", "related": [{"id": "P-001", "type": "PROOF", "text": "\"The world is not only measured; it is experienced.\""}, {"id": "P-004", "type": "PROOF", "text": "\"Describing the machinery of experience is not the same as becoming the experience.\""}, {"id": "P-006", "type": "PROOF", "text": "\"Science gives powerful third-person descriptions. Consciousness includes first-person presence. Both are real features of the world we actually inhabit.\""}, {"id": "OBJ-001", "type": "AUDIT", "text": "\"The world is not only measured; it is experienced. Both third-person description and first-person presence are real features of the world.\""}, {"id": "OBJ-011", "type": "AUDIT", "text": "\"Both third-person description and first-person presence are real features of the world we actually inhabit.\""}, {"id": "OBJ-020", "type": "AUDIT", "text": "\"The world is not only measured; it is experienced. A world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "P-001", "type": "LEAN", "text": "\"The world is not only measured; it is experienced.\""}, {"id": "P-004", "type": "LEAN", "text": "\"Describing the machinery of experience is not the same as becoming the experience.\""}, {"id": "P-006", "type": "LEAN", "text": "\"Science gives powerful third-person descriptions. Consciousness includes first-person presence. Both are real features of the world we actually inhabit.\""}]}, {"type": "CLAIM", "text": "If reality is finally impersonal, then persons are latecomers — mind appears after matter has already spent billions of years not caring whether anything is true, good, beautiful, responsible, or loved.", "domain": "BRIDGE", "family": "CONDITIONAL", "status": "DRAFT", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "atom": {"id": "ATOM.GOD_IS.09.CLM-007", "title": "Persons as Latecomers in Impersonal Reality", "claim": "If fundamental reality is impersonal, then persons are temporally and ontologically derivative, emerging after a long period of matter devoid of axiological properties.", "claim_plain": "If the universe is fundamentally impersonal, then people are late arrivals—minds show up only after billions of years of matter that didn't care about anything.", "home": "BRIDGE", "native_domains": ["METAPHYSICS", "COSMOLOGY"], "bridged_domains": ["AXIOLOGY", "ANTHROPOLOGY"], "object_type": "CLAIM", "commitment": "CANDIDATE", "standing": "OPEN", "dispute": "UNKNOWN", "grade": null, "source": {"document": "AX_GI_09_FL_01_CONSCIOUSNESS_AS_WITNESS.md", "span": "If reality is finally impersonal, then persons are latecomers. Mind appears after matter has already spent billions of years not caring whether anything is true, good, beautiful, responsible, or loved."}, "kill_conditions": ["Evidence that fundamental reality is impersonal yet persons are not latecomers (e.g., panpsychism is true).", "Evidence that matter prior to mind possessed axiological properties (e.g., intrinsic value).", "Evidence that mind is co-fundamental with matter (e.g., quantum consciousness theories)."], "dynamics": {}, "atd": null, "reality": null, "neighbors": [{"id": "P-007", "role": "proof", "title": "\"If reality is finally impersonal, then persons are latecomers — mind ", "edge": "derives"}, {"id": "P-010", "role": "proof", "title": "\"A personal world fits a personal root.\"", "edge": "derives"}, {"id": "OBJ-003", "role": "audit", "title": "\"If reality is finally impersonal, persons are latecomers carrying a h", "edge": "challenges"}, {"id": "OBJ-015", "role": "audit", "title": "\"If reality is finally impersonal, persons are latecomers; Christianit", "edge": "challenges"}, {"id": "OBJ-018", "role": "audit", "title": "\"Consciousness witnesses that reality contains interiority, interpreta", "edge": "challenges"}, {"id": "P-007", "role": "lean", "title": "\"If reality is finally impersonal, then persons are latecomers — mind ", "edge": "formal job"}, {"id": "KILL.CLM-007", "role": "audit", "title": "Evidence that fundamental reality is impersonal yet persons are not la", "edge": "kill condition"}], "rivals": [{"rival_id": "R1", "statement": "Reality is impersonal, but persons are not latecomers because consciousness is a fundamental feature of reality (panpsychism).", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}, {"rival_id": "R2", "statement": "Matter has always contained axiological properties (e.g., as dispositions or values) even without minds, so it was not 'not caring'.", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}, {"rival_id": "R3", "statement": "The universe is not temporally linear in the way assumed; mind and matter are co-eternal.", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}], "unresolved_fields": ["preservation.author_or_witness", "preservation.date_received", "dependencies.hidden_premise_check", "rivals.selection_rule_fixed_before_results", "gauntlet.permutation_tests_done", "gauntlet.label_removal_test_done", "gauntlet.collapse_tests_done", "gauntlet.translation_tests_done", "gauntlet.holdout_behavior", "grading.non_restatement_pass"], "alerts": ["Candidate only — no human ruling"], "markers": {"home": "BRIDGE", "objectType": "CLAIM", "commitment": "CANDIDATE", "standing": "OPEN", "evidenceGrade": "ungraded (10 open fields)"}, "role": "Atom · DERIVATION"}, "claim_id": "CLM-007", "kind": "atom", "related": [{"id": "P-007", "type": "PROOF", "text": "\"If reality is finally impersonal, then persons are latecomers — mind appears after matter has already spent billions of years not caring whether anything is true, good, beautiful, responsible, or loved.\""}, {"id": "P-010", "type": "PROOF", "text": "\"A personal world fits a personal root.\""}, {"id": "OBJ-003", "type": "AUDIT", "text": "\"If reality is finally impersonal, persons are latecomers carrying a heavy explanatory burden; a personal world fits a personal root; a world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "OBJ-015", "type": "AUDIT", "text": "\"If reality is finally impersonal, persons are latecomers; Christianity begins with the living God; a personal world fits a personal root.\""}, {"id": "OBJ-018", "type": "AUDIT", "text": "\"Consciousness witnesses that reality contains interiority, interpretation, intention, responsibility, and relation; a world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "P-007", "type": "LEAN", "text": "\"If reality is finally impersonal, then persons are latecomers — mind appears after matter has already spent billions of years not caring whether anything is true, good, beautiful, responsible, or loved.\""}, {"id": "P-010", "type": "LEAN", "text": "\"A personal world fits a personal root.\""}]}, {"type": "CLAIM", "text": "Complexity, information, emergence, and evolution are serious attempts to explain consciousness and should not be mocked.", "domain": "BRIDGE", "family": "NORMATIVE_ASSESSMENT", "status": "DRAFT", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "atom": {"id": "ATOM.GOD_IS.09.CLM-008", "title": "Serious Naturalistic Explanations Deserve Respect", "claim": "There exist serious explanatory attempts to account for consciousness in terms of complexity, information, emergence, or evolution, and such attempts ought not to be mocked.", "claim_plain": "Attempts to explain consciousness using complexity, information, emergence, or evolution are serious and should not be mocked.", "home": "BRIDGE", "native_domains": ["PHILOSOPHY_OF_MIND", "SCIENCE"], "bridged_domains": ["THEOLOGY", "ETHICS"], "object_type": "CLAIM", "commitment": "CANDIDATE", "standing": "OPEN", "dispute": "UNKNOWN", "grade": null, "source": {"document": "AX_GI_09_FL_01_CONSCIOUSNESS_AS_WITNESS.md", "span": "That view may try to explain consciousness through complexity, information, emergence, or evolution. Those are serious attempts and should not be mocked."}, "kill_conditions": ["Demonstration that no explanatory program using the listed strategies exists", "Demonstration that all such programs fail minimal criteria of seriousness (e.g., are not empirically constrained, not peer-reviewed, not internally coherent)", "Demonstration that mocking such programs is ethically or epistemically required"], "dynamics": {}, "atd": null, "reality": null, "neighbors": [{"id": "P-008", "role": "proof", "title": "\"Complexity, information, emergence, and evolution are serious attempt", "edge": "derives"}, {"id": "P-008", "role": "lean", "title": "\"Complexity, information, emergence, and evolution are serious attempt", "edge": "formal job"}, {"id": "KILL.CLM-008", "role": "audit", "title": "Demonstration that no explanatory program using the listed strategies ", "edge": "kill condition"}], "rivals": [{"rival_id": "R1", "statement": "The listed explanatory programs are not serious attempts but rather category errors or pseudo-problems, and thus may be dismissed (or mocked).", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}, {"rival_id": "R2", "statement": "No explanatory program employing complexity, information, emergence, or evolution has yet been formulated with sufficient rigor to count as a serious attempt.", "generates_same_signature": "UNKNOWN", "naturalistic_alternative": "UNKNOWN"}], "unresolved_fields": ["preservation.author_or_witness", "preservation.date_received", "dependencies.inference_licenses", "dependencies.hidden_premise_check", "rivals.selection_rule_fixed_before_results", "gauntlet.permutation_tests_done", "gauntlet.label_removal_test_done", "gauntlet.collapse_tests_done", "gauntlet.translation_tests_done", "gauntlet.holdout_behavior", "grading.non_restatement_pass"], "alerts": ["Candidate only — no human ruling"], "markers": {"home": "BRIDGE", "objectType": "CLAIM", "commitment": "CANDIDATE", "standing": "OPEN", "evidenceGrade": "ungraded (11 open fields)"}, "role": "Atom · DISCLOSURE"}, "claim_id": "CLM-008", "kind": "atom", "related": [{"id": "P-008", "type": "PROOF", "text": "\"Complexity, information, emergence, and evolution are serious attempts to explain consciousness and should not be mocked.\""}, {"id": "P-008", "type": "LEAN", "text": "\"Complexity, information, emergence, and evolution are serious attempts to explain consciousness and should not be mocked.\""}]}, {"type": "CLAIM", "text": "\"Christianity begins with the living God — Father, Son, and Spirit are already personal, relational, knowing, loving, and self-giving before creation exists.\"", "domain": "structural", "family": "axiom", "status": "PROSE", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "claim_id": "CLM-009", "kind": "claim", "atom": {"id": "CLM-009", "role": "Claim (no atom yet)", "title": "\"Christianity begins with the living God — Father, Son, and Spirit are already p", "claim": "\"Christianity begins with the living God — Father, Son, and Spirit are already personal, relational, knowing, loving, and self-giving before creation exists.\"", "kill_conditions": ["\"NONE_NAMED — asserted as the Christian starting point, not argued; the paper offers no observation that would defeat it.\""], "markers": {"home": "not yet run", "objectType": "axiom", "commitment": "not yet run", "standing": "not atomized", "evidenceGrade": "none (no atom)"}, "neighbors": [{"id": "P-009", "role": "proof", "title": "\"Christianity begins with the living God — Father, Son, and Spirit are", "edge": "about"}, {"id": "P-010", "role": "proof", "title": "\"A personal world fits a personal root.\"", "edge": "about"}, {"id": "P-013", "role": "proof", "title": "\"Human beings are made in the image of God — meaning humans can know, ", "edge": "about"}, {"id": "OBJ-004", "role": "audit", "title": "\"A personal world fits a personal root; a world with persons makes dee", "edge": "about"}, {"id": "OBJ-009", "role": "audit", "title": "\"Christianity begins with the living God, already personal and relatio", "edge": "about"}, {"id": "OBJ-015", "role": "audit", "title": "\"If reality is finally impersonal, persons are latecomers; Christianit", "edge": "about"}]}, "related": [{"id": "P-009", "type": "PROOF", "text": "\"Christianity begins with the living God — Father, Son, and Spirit are already personal, relational, knowing, loving, and self-giving before creation exists.\""}, {"id": "P-010", "type": "PROOF", "text": "\"A personal world fits a personal root.\""}, {"id": "P-013", "type": "PROOF", "text": "\"Human beings are made in the image of God — meaning humans can know, love, answer, represent, rule, receive, speak, and be addressed by God; not that God has a human-shaped body.\""}, {"id": "OBJ-004", "type": "AUDIT", "text": "\"A personal world fits a personal root; a world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "OBJ-009", "type": "AUDIT", "text": "\"Christianity begins with the living God, already personal and relational before creation; humans are made in the image of God, able to know, love, answer, represent, rule, receive, speak, and be addressed.\""}, {"id": "OBJ-015", "type": "AUDIT", "text": "\"If reality is finally impersonal, persons are latecomers; Christianity begins with the living God; a personal world fits a personal root.\""}, {"id": "P-009", "type": "LEAN", "text": "\"Christianity begins with the living God — Father, Son, and Spirit are already personal, relational, knowing, loving, and self-giving before creation exists.\""}, {"id": "P-010", "type": "LEAN", "text": "\"A personal world fits a personal root.\""}, {"id": "P-013", "type": "LEAN", "text": "\"Human beings are made in the image of God — meaning humans can know, love, answer, represent, rule, receive, speak, and be addressed by God; not that God has a human-shaped body.\""}]}, {"type": "CLAIM", "text": "\"A personal world fits a personal root.\"", "domain": "structural", "family": "bridge", "status": "PROSE", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "claim_id": "CLM-010", "kind": "claim", "atom": {"id": "CLM-010", "role": "Claim (no atom yet)", "title": "\"A personal world fits a personal root.\"", "claim": "\"A personal world fits a personal root.\"", "kill_conditions": ["\"A demonstration that a personal world fits an impersonal root at least as well — i.e. that the fit is not evidence of a personal root. The paper does not name this falsifier.\""], "markers": {"home": "not yet run", "objectType": "bridge", "commitment": "not yet run", "standing": "not atomized", "evidenceGrade": "none (no atom)"}, "neighbors": [{"id": "P-010", "role": "proof", "title": "\"A personal world fits a personal root.\"", "edge": "about"}, {"id": "P-019", "role": "proof", "title": "\"Consciousness witnesses that the world contains interiority, self-ref", "edge": "about"}, {"id": "OBJ-003", "role": "audit", "title": "\"If reality is finally impersonal, persons are latecomers carrying a h", "edge": "about"}, {"id": "OBJ-004", "role": "audit", "title": "\"A personal world fits a personal root; a world with persons makes dee", "edge": "about"}, {"id": "OBJ-015", "role": "audit", "title": "\"If reality is finally impersonal, persons are latecomers; Christianit", "edge": "about"}, {"id": "P-010", "role": "lean", "title": "\"A personal world fits a personal root.\"", "edge": "about"}]}, "related": [{"id": "P-010", "type": "PROOF", "text": "\"A personal world fits a personal root.\""}, {"id": "P-019", "type": "PROOF", "text": "\"Consciousness witnesses that the world contains interiority, self-reference, interpretation, relation, and responsibility. A world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "OBJ-003", "type": "AUDIT", "text": "\"If reality is finally impersonal, persons are latecomers carrying a heavy explanatory burden; a personal world fits a personal root; a world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "OBJ-004", "type": "AUDIT", "text": "\"A personal world fits a personal root; a world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "OBJ-015", "type": "AUDIT", "text": "\"If reality is finally impersonal, persons are latecomers; Christianity begins with the living God; a personal world fits a personal root.\""}, {"id": "P-010", "type": "LEAN", "text": "\"A personal world fits a personal root.\""}, {"id": "P-019", "type": "LEAN", "text": "\"Consciousness witnesses that the world contains interiority, self-reference, interpretation, relation, and responsibility. A world with persons makes deeper sense if reality is rooted in a personal God.\""}]}, {"type": "CLAIM", "text": "\"Consciousness is not automatic goodness — a person can be aware and still lie, be brilliant and cruel, know himself and still refuse truth.\"", "domain": "local", "family": "disclosure", "status": "PROSE", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "claim_id": "CLM-011", "kind": "claim", "atom": {"id": "CLM-011", "role": "Claim (no atom yet)", "title": "\"Consciousness is not automatic goodness — a person can be aware and still lie, ", "claim": "\"Consciousness is not automatic goodness — a person can be aware and still lie, be brilliant and cruel, know himself and still refuse truth.\"", "kill_conditions": ["\"NOT_APPLICABLE — a guard against overclaim, stated as a limit on the paper's own thesis; it is not a factual claim about the world that could be defeated.\""], "markers": {"home": "not yet run", "objectType": "disclosure", "commitment": "not yet run", "standing": "not atomized", "evidenceGrade": "none (no atom)"}, "neighbors": [{"id": "P-011", "role": "proof", "title": "\"Consciousness is not automatic goodness — a person can be aware and s", "edge": "about"}, {"id": "OBJ-021", "role": "audit", "title": "\"Consciousness is not automatic goodness; this paper has not proven th", "edge": "about"}, {"id": "P-011", "role": "lean", "title": "\"Consciousness is not automatic goodness — a person can be aware and s", "edge": "about"}]}, "related": [{"id": "P-011", "type": "PROOF", "text": "\"Consciousness is not automatic goodness — a person can be aware and still lie, be brilliant and cruel, know himself and still refuse truth.\""}, {"id": "OBJ-021", "type": "AUDIT", "text": "\"Consciousness is not automatic goodness; this paper has not proven the soul by pointing at feelings, has not denied neuroscience, has not claimed consciousness equals God.\""}, {"id": "P-011", "type": "LEAN", "text": "\"Consciousness is not automatic goodness — a person can be aware and still lie, be brilliant and cruel, know himself and still refuse truth.\""}]}, {"type": "CLAIM", "text": "\"Consciousness witnesses that reality contains interiority, interpretation, intention, responsibility, and relation.\"", "domain": "structural", "family": "identification", "status": "PROSE", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "claim_id": "CLM-012", "kind": "claim", "atom": {"id": "CLM-012", "role": "Claim (no atom yet)", "title": "\"Consciousness witnesses that reality contains interiority, interpretation, inte", "claim": "\"Consciousness witnesses that reality contains interiority, interpretation, intention, responsibility, and relation.\"", "kill_conditions": ["\"A demonstration that interiority, interpretation, intention, responsibility and relation are not features of reality but only of the reporting system — i.e. that consciousness witnesses nothing beyond itself. The paper does not name this falsifier.\""], "markers": {"home": "not yet run", "objectType": "identification", "commitment": "not yet run", "standing": "not atomized", "evidenceGrade": "none (no atom)"}, "neighbors": [{"id": "P-002", "role": "proof", "title": "\"You are not only a system that receives input; you know that you are ", "edge": "about"}, {"id": "P-003", "role": "proof", "title": "\"Consciousness is witness from the inside.\"", "edge": "about"}, {"id": "P-004", "role": "proof", "title": "\"Describing the machinery of experience is not the same as becoming th", "edge": "about"}, {"id": "P-006", "role": "proof", "title": "\"Science gives powerful third-person descriptions. Consciousness inclu", "edge": "about"}, {"id": "P-012", "role": "proof", "title": "\"Consciousness witnesses that reality contains interiority, interpreta", "edge": "about"}, {"id": "P-019", "role": "proof", "title": "\"Consciousness witnesses that the world contains interiority, self-ref", "edge": "about"}]}, "related": [{"id": "P-002", "type": "PROOF", "text": "\"You are not only a system that receives input; you know that you are receiving it.\""}, {"id": "P-003", "type": "PROOF", "text": "\"Consciousness is witness from the inside.\""}, {"id": "P-004", "type": "PROOF", "text": "\"Describing the machinery of experience is not the same as becoming the experience.\""}, {"id": "P-006", "type": "PROOF", "text": "\"Science gives powerful third-person descriptions. Consciousness includes first-person presence. Both are real features of the world we actually inhabit.\""}, {"id": "P-012", "type": "PROOF", "text": "\"Consciousness witnesses that reality contains interiority, interpretation, intention, responsibility, and relation.\""}, {"id": "P-019", "type": "PROOF", "text": "\"Consciousness witnesses that the world contains interiority, self-reference, interpretation, relation, and responsibility. A world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "P-021", "type": "PROOF", "text": "\"A universe with conscious persons is a universe where reality becomes aware, accountable, and capable of response.\""}, {"id": "OBJ-005", "type": "AUDIT", "text": "\"Consciousness witnesses that reality contains interiority, interpretation, intention, responsibility, and relation; a universe with conscious persons is a universe where reality becomes aware, accountable, and capable of response.\""}, {"id": "OBJ-012", "type": "AUDIT", "text": "\"Consciousness witnesses that reality contains interiority, interpretation, intention, responsibility, and relation.\""}, {"id": "OBJ-018", "type": "AUDIT", "text": "\"Consciousness witnesses that reality contains interiority, interpretation, intention, responsibility, and relation; a world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "P-002", "type": "LEAN", "text": "\"You are not only a system that receives input; you know that you are receiving it.\""}, {"id": "P-003", "type": "LEAN", "text": "\"Consciousness is witness from the inside.\""}, {"id": "P-004", "type": "LEAN", "text": "\"Describing the machinery of experience is not the same as becoming the experience.\""}, {"id": "P-006", "type": "LEAN", "text": "\"Science gives powerful third-person descriptions. Consciousness includes first-person presence. Both are real features of the world we actually inhabit.\""}, {"id": "P-012", "type": "LEAN", "text": "\"Consciousness witnesses that reality contains interiority, interpretation, intention, responsibility, and relation.\""}, {"id": "P-019", "type": "LEAN", "text": "\"Consciousness witnesses that the world contains interiority, self-reference, interpretation, relation, and responsibility. A world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "P-021", "type": "LEAN", "text": "\"A universe with conscious persons is a universe where reality becomes aware, accountable, and capable of response.\""}]}, {"type": "CLAIM", "text": "\"Human beings are made in the image of God — meaning humans can know, love, answer, represent, rule, receive, speak, and be addressed by God; not that God has a human-shaped body.\"", "domain": "structural", "family": "axiom", "status": "PROSE", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "claim_id": "CLM-013", "kind": "claim", "atom": {"id": "CLM-013", "role": "Claim (no atom yet)", "title": "\"Human beings are made in the image of God — meaning humans can know, love, answ", "claim": "\"Human beings are made in the image of God — meaning humans can know, love, answer, represent, rule, receive, speak, and be addressed by God; not that God has a human-shaped body.\"", "kill_conditions": ["\"NONE_NAMED — presented as an old Christian claim, not argued; the paper offers no observation that would defeat it.\""], "markers": {"home": "not yet run", "objectType": "axiom", "commitment": "not yet run", "standing": "not atomized", "evidenceGrade": "none (no atom)"}, "neighbors": [{"id": "P-013", "role": "proof", "title": "\"Human beings are made in the image of God — meaning humans can know, ", "edge": "about"}, {"id": "P-014", "role": "proof", "title": "\"A mirror does not create the face it reflects; it receives and shows ", "edge": "about"}, {"id": "OBJ-009", "role": "audit", "title": "\"Christianity begins with the living God, already personal and relatio", "edge": "about"}, {"id": "OBJ-019", "role": "audit", "title": "\"Humans are made in the image of God — able to know, love, answer, rep", "edge": "about"}, {"id": "P-013", "role": "lean", "title": "\"Human beings are made in the image of God — meaning humans can know, ", "edge": "about"}, {"id": "P-014", "role": "lean", "title": "\"A mirror does not create the face it reflects; it receives and shows ", "edge": "about"}]}, "related": [{"id": "P-013", "type": "PROOF", "text": "\"Human beings are made in the image of God — meaning humans can know, love, answer, represent, rule, receive, speak, and be addressed by God; not that God has a human-shaped body.\""}, {"id": "P-014", "type": "PROOF", "text": "\"A mirror does not create the face it reflects; it receives and shows it. Consciousness is mirror-like: we do not generate the ground of our own being.\""}, {"id": "OBJ-009", "type": "AUDIT", "text": "\"Christianity begins with the living God, already personal and relational before creation; humans are made in the image of God, able to know, love, answer, represent, rule, receive, speak, and be addressed.\""}, {"id": "OBJ-019", "type": "AUDIT", "text": "\"Humans are made in the image of God — able to know, love, answer, represent, rule, receive, speak, and be addressed; consciousness is mirror-like, receiving and showing the face it does not create.\""}, {"id": "P-013", "type": "LEAN", "text": "\"Human beings are made in the image of God — meaning humans can know, love, answer, represent, rule, receive, speak, and be addressed by God; not that God has a human-shaped body.\""}, {"id": "P-014", "type": "LEAN", "text": "\"A mirror does not create the face it reflects; it receives and shows it. Consciousness is mirror-like: we do not generate the ground of our own being.\""}]}, {"type": "CLAIM", "text": "\"A mirror does not create the face it reflects; it receives and shows it. Consciousness is mirror-like: we do not generate the ground of our own being.\"", "domain": "structural", "family": "bridge", "status": "PROSE", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "claim_id": "CLM-014", "kind": "claim", "atom": {"id": "CLM-014", "role": "Claim (no atom yet)", "title": "\"A mirror does not create the face it reflects; it receives and shows it. Consci", "claim": "\"A mirror does not create the face it reflects; it receives and shows it. Consciousness is mirror-like: we do not generate the ground of our own being.\"", "kill_conditions": ["\"A demonstration that consciousness does generate the ground of its own being — i.e. that the mirror analogy fails because the reflecting system is also the source. The paper does not name this falsifier.\""], "markers": {"home": "not yet run", "objectType": "bridge", "commitment": "not yet run", "standing": "not atomized", "evidenceGrade": "none (no atom)"}, "neighbors": [{"id": "P-014", "role": "proof", "title": "\"A mirror does not create the face it reflects; it receives and shows ", "edge": "about"}, {"id": "P-015", "role": "proof", "title": "\"We wake up inside a life we did not author, with a mind we did not as", "edge": "about"}, {"id": "OBJ-006", "role": "audit", "title": "\"A mirror does not create the face it reflects; consciousness is mirro", "edge": "about"}, {"id": "OBJ-019", "role": "audit", "title": "\"Humans are made in the image of God — able to know, love, answer, rep", "edge": "about"}, {"id": "P-014", "role": "lean", "title": "\"A mirror does not create the face it reflects; it receives and shows ", "edge": "about"}, {"id": "P-015", "role": "lean", "title": "\"We wake up inside a life we did not author, with a mind we did not as", "edge": "about"}]}, "related": [{"id": "P-014", "type": "PROOF", "text": "\"A mirror does not create the face it reflects; it receives and shows it. Consciousness is mirror-like: we do not generate the ground of our own being.\""}, {"id": "P-015", "type": "PROOF", "text": "\"We wake up inside a life we did not author, with a mind we did not assemble, in a world we did not create, under a truth we did not invent — yet we can know that, turn toward the Source, or turn away.\""}, {"id": "OBJ-006", "type": "AUDIT", "text": "\"A mirror does not create the face it reflects; consciousness is mirror-like — we do not generate the ground of our own being; we wake up inside a life we did not author.\""}, {"id": "OBJ-019", "type": "AUDIT", "text": "\"Humans are made in the image of God — able to know, love, answer, represent, rule, receive, speak, and be addressed; consciousness is mirror-like, receiving and showing the face it does not create.\""}, {"id": "P-014", "type": "LEAN", "text": "\"A mirror does not create the face it reflects; it receives and shows it. Consciousness is mirror-like: we do not generate the ground of our own being.\""}, {"id": "P-015", "type": "LEAN", "text": "\"We wake up inside a life we did not author, with a mind we did not assemble, in a world we did not create, under a truth we did not invent — yet we can know that, turn toward the Source, or turn away.\""}]}, {"type": "CLAIM", "text": "\"We wake up inside a life we did not author, with a mind we did not assemble, in a world we did not create, under a truth we did not invent — yet we can know that, turn toward the Source, or turn away.\"", "domain": "structural", "family": "derivation", "status": "PROSE", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "claim_id": "CLM-015", "kind": "claim", "atom": {"id": "CLM-015", "role": "Claim (no atom yet)", "title": "\"We wake up inside a life we did not author, with a mind we did not assemble, in", "claim": "\"We wake up inside a life we did not author, with a mind we did not assemble, in a world we did not create, under a truth we did not invent — yet we can know that, turn toward the Source, or turn away.\"", "kill_conditions": ["\"A demonstration that we do author our own life, mind, world or truth — i.e. that the receiving relation is false. The paper does not name this falsifier.\""], "markers": {"home": "not yet run", "objectType": "derivation", "commitment": "not yet run", "standing": "not atomized", "evidenceGrade": "none (no atom)"}, "neighbors": [{"id": "P-014", "role": "proof", "title": "\"A mirror does not create the face it reflects; it receives and shows ", "edge": "about"}, {"id": "P-015", "role": "proof", "title": "\"We wake up inside a life we did not author, with a mind we did not as", "edge": "about"}, {"id": "P-022", "role": "proof", "title": "\"The mirror can turn toward the light or turn away — which is why the ", "edge": "about"}, {"id": "OBJ-006", "role": "audit", "title": "\"A mirror does not create the face it reflects; consciousness is mirro", "edge": "about"}, {"id": "OBJ-011", "role": "audit", "title": "\"Both third-person description and first-person presence are real feat", "edge": "about"}, {"id": "OBJ-013", "role": "audit", "title": "\"The mirror can turn toward the light or turn away — which is why the ", "edge": "about"}]}, "related": [{"id": "P-014", "type": "PROOF", "text": "\"A mirror does not create the face it reflects; it receives and shows it. Consciousness is mirror-like: we do not generate the ground of our own being.\""}, {"id": "P-015", "type": "PROOF", "text": "\"We wake up inside a life we did not author, with a mind we did not assemble, in a world we did not create, under a truth we did not invent — yet we can know that, turn toward the Source, or turn away.\""}, {"id": "P-022", "type": "PROOF", "text": "\"The mirror can turn toward the light or turn away — which is why the next question is freedom.\""}, {"id": "OBJ-006", "type": "AUDIT", "text": "\"A mirror does not create the face it reflects; consciousness is mirror-like — we do not generate the ground of our own being; we wake up inside a life we did not author.\""}, {"id": "OBJ-011", "type": "AUDIT", "text": "\"Both third-person description and first-person presence are real features of the world we actually inhabit.\""}, {"id": "OBJ-013", "type": "AUDIT", "text": "\"The mirror can turn toward the light or turn away — which is why the next question is freedom.\""}, {"id": "P-014", "type": "LEAN", "text": "\"A mirror does not create the face it reflects; it receives and shows it. Consciousness is mirror-like: we do not generate the ground of our own being.\""}, {"id": "P-015", "type": "LEAN", "text": "\"We wake up inside a life we did not author, with a mind we did not assemble, in a world we did not create, under a truth we did not invent — yet we can know that, turn toward the Source, or turn away.\""}, {"id": "P-022", "type": "LEAN", "text": "\"The mirror can turn toward the light or turn away — which is why the next question is freedom.\""}]}, {"type": "CLAIM", "text": "\"A machine that models self-reference is not thereby proven conscious; a machine that speaks about grace is not thereby receiving grace; a machine that describes grief is not thereby grieving.\"", "domain": "local", "family": "disclosure", "status": "PROSE", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "claim_id": "CLM-016", "kind": "claim", "atom": {"id": "CLM-016", "role": "Claim (no atom yet)", "title": "\"A machine that models self-reference is not thereby proven conscious; a machine", "claim": "\"A machine that models self-reference is not thereby proven conscious; a machine that speaks about grace is not thereby receiving grace; a machine that describes grief is not thereby grieving.\"", "kill_conditions": ["\"NOT_APPLICABLE — a caution against overclaim, stated as a limit; it is not a factual claim that could be defeated.\""], "markers": {"home": "not yet run", "objectType": "disclosure", "commitment": "not yet run", "standing": "not atomized", "evidenceGrade": "none (no atom)"}, "neighbors": [{"id": "P-016", "role": "proof", "title": "\"A machine that models self-reference is not thereby proven conscious;", "edge": "about"}, {"id": "P-017", "role": "proof", "title": "\"The honest position on AI consciousness is restraint: AI belongs in t", "edge": "about"}, {"id": "OBJ-008", "role": "audit", "title": "\"A machine that models self-reference is not thereby proven conscious;", "edge": "about"}, {"id": "OBJ-016", "role": "audit", "title": "\"Describing the machinery of experience is not the same as becoming th", "edge": "about"}, {"id": "P-016", "role": "lean", "title": "\"A machine that models self-reference is not thereby proven conscious;", "edge": "about"}, {"id": "P-017", "role": "lean", "title": "\"The honest position on AI consciousness is restraint: AI belongs in t", "edge": "about"}]}, "related": [{"id": "P-016", "type": "PROOF", "text": "\"A machine that models self-reference is not thereby proven conscious; a machine that speaks about grace is not thereby receiving grace; a machine that describes grief is not thereby grieving.\""}, {"id": "P-017", "type": "PROOF", "text": "\"The honest position on AI consciousness is restraint: AI belongs in the open category until mechanisms, boundaries and evidence are clearer. Do not canonize 'AI is conscious' or 'AI cannot be conscious.'\""}, {"id": "OBJ-008", "type": "AUDIT", "text": "\"A machine that models self-reference is not thereby proven conscious; the honest position on AI is restraint — do not canonize either 'AI is conscious' or 'AI cannot be conscious'.\""}, {"id": "OBJ-016", "type": "AUDIT", "text": "\"Describing the machinery of experience is not the same as becoming the experience; a machine that describes grief is not thereby grieving.\""}, {"id": "P-016", "type": "LEAN", "text": "\"A machine that models self-reference is not thereby proven conscious; a machine that speaks about grace is not thereby receiving grace; a machine that describes grief is not thereby grieving.\""}, {"id": "P-017", "type": "LEAN", "text": "\"The honest position on AI consciousness is restraint: AI belongs in the open category until mechanisms, boundaries and evidence are clearer. Do not canonize 'AI is conscious' or 'AI cannot be conscious.'\""}]}, {"type": "CLAIM", "text": "\"The honest position on AI consciousness is restraint: AI belongs in the open category until mechanisms, boundaries and evidence are clearer. Do not canonize 'AI is conscious' or 'AI cannot be conscious.'\"", "domain": "structural", "family": "disclosure", "status": "PROSE", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "claim_id": "CLM-017", "kind": "claim", "atom": {"id": "CLM-017", "role": "Claim (no atom yet)", "title": "\"The honest position on AI consciousness is restraint: AI belongs in the open ca", "claim": "\"The honest position on AI consciousness is restraint: AI belongs in the open category until mechanisms, boundaries and evidence are clearer. Do not canonize 'AI is conscious' or 'AI cannot be conscious.'\"", "kill_conditions": ["\"NOT_APPLICABLE — an epistemic-posture statement (restraint), not a factual claim about the world.\""], "markers": {"home": "not yet run", "objectType": "disclosure", "commitment": "not yet run", "standing": "not atomized", "evidenceGrade": "none (no atom)"}, "neighbors": [{"id": "P-017", "role": "proof", "title": "\"The honest position on AI consciousness is restraint: AI belongs in t", "edge": "about"}, {"id": "OBJ-008", "role": "audit", "title": "\"A machine that models self-reference is not thereby proven conscious;", "edge": "about"}, {"id": "OBJ-017", "role": "audit", "title": "\"The honest position on AI is restraint: AI belongs in the open catego", "edge": "about"}, {"id": "P-017", "role": "lean", "title": "\"The honest position on AI consciousness is restraint: AI belongs in t", "edge": "about"}]}, "related": [{"id": "P-017", "type": "PROOF", "text": "\"The honest position on AI consciousness is restraint: AI belongs in the open category until mechanisms, boundaries and evidence are clearer. Do not canonize 'AI is conscious' or 'AI cannot be conscious.'\""}, {"id": "OBJ-008", "type": "AUDIT", "text": "\"A machine that models self-reference is not thereby proven conscious; the honest position on AI is restraint — do not canonize either 'AI is conscious' or 'AI cannot be conscious'.\""}, {"id": "OBJ-017", "type": "AUDIT", "text": "\"The honest position on AI is restraint: AI belongs in the open category until mechanisms, boundaries and evidence are clearer.\""}, {"id": "P-017", "type": "LEAN", "text": "\"The honest position on AI consciousness is restraint: AI belongs in the open category until mechanisms, boundaries and evidence are clearer. Do not canonize 'AI is conscious' or 'AI cannot be conscious.'\""}]}, {"type": "CLAIM", "text": "\"This paper has not solved consciousness, has not proven the soul by pointing at feelings, has not denied neuroscience, has not ranked animals/machines/humans by one simple scale, and has not claimed consciousness equals God.\"", "domain": "local", "family": "disclosure", "status": "PROSE", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "claim_id": "CLM-018", "kind": "claim", "atom": {"id": "CLM-018", "role": "Claim (no atom yet)", "title": "\"This paper has not solved consciousness, has not proven the soul by pointing at", "claim": "\"This paper has not solved consciousness, has not proven the soul by pointing at feelings, has not denied neuroscience, has not ranked animals/machines/humans by one simple scale, and has not claimed consciousness equals God.\"", "kill_conditions": ["\"NOT_APPLICABLE — a list of honest limits on the paper's own claims; not a factual claim about the world.\""], "markers": {"home": "not yet run", "objectType": "disclosure", "commitment": "not yet run", "standing": "not atomized", "evidenceGrade": "none (no atom)"}, "neighbors": [{"id": "P-018", "role": "proof", "title": "\"This paper has not solved consciousness, has not proven the soul by p", "edge": "about"}, {"id": "OBJ-007", "role": "audit", "title": "\"You know that you are receiving input; consciousness is witness from ", "edge": "about"}, {"id": "OBJ-009", "role": "audit", "title": "\"Christianity begins with the living God, already personal and relatio", "edge": "about"}, {"id": "OBJ-014", "role": "audit", "title": "\"Consciousness is witness from the inside; consciousness witnesses tha", "edge": "about"}, {"id": "OBJ-019", "role": "audit", "title": "\"Humans are made in the image of God — able to know, love, answer, rep", "edge": "about"}, {"id": "OBJ-021", "role": "audit", "title": "\"Consciousness is not automatic goodness; this paper has not proven th", "edge": "about"}]}, "related": [{"id": "P-018", "type": "PROOF", "text": "\"This paper has not solved consciousness, has not proven the soul by pointing at feelings, has not denied neuroscience, has not ranked animals/machines/humans by one simple scale, and has not claimed consciousness equals God.\""}, {"id": "OBJ-007", "type": "AUDIT", "text": "\"You know that you are receiving input; consciousness is witness from the inside.\""}, {"id": "OBJ-009", "type": "AUDIT", "text": "\"Christianity begins with the living God, already personal and relational before creation; humans are made in the image of God, able to know, love, answer, represent, rule, receive, speak, and be addressed.\""}, {"id": "OBJ-014", "type": "AUDIT", "text": "\"Consciousness is witness from the inside; consciousness witnesses that the world contains interiority, self-reference, interpretation, relation, and responsibility.\""}, {"id": "OBJ-019", "type": "AUDIT", "text": "\"Humans are made in the image of God — able to know, love, answer, represent, rule, receive, speak, and be addressed; consciousness is mirror-like, receiving and showing the face it does not create.\""}, {"id": "OBJ-021", "type": "AUDIT", "text": "\"Consciousness is not automatic goodness; this paper has not proven the soul by pointing at feelings, has not denied neuroscience, has not claimed consciousness equals God.\""}, {"id": "P-018", "type": "LEAN", "text": "\"This paper has not solved consciousness, has not proven the soul by pointing at feelings, has not denied neuroscience, has not ranked animals/machines/humans by one simple scale, and has not claimed consciousness equals God.\""}]}, {"type": "CLAIM", "text": "\"Consciousness witnesses that the world contains interiority, self-reference, interpretation, relation, and responsibility. A world with persons makes deeper sense if reality is rooted in a personal God.\"", "domain": "structural", "family": "bridge", "status": "PROSE", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "claim_id": "CLM-019", "kind": "claim", "atom": {"id": "CLM-019", "role": "Claim (no atom yet)", "title": "\"Consciousness witnesses that the world contains interiority, self-reference, in", "claim": "\"Consciousness witnesses that the world contains interiority, self-reference, interpretation, relation, and responsibility. A world with persons makes deeper sense if reality is rooted in a personal God.\"", "kill_conditions": ["\"A demonstration that a world with persons makes equal or deeper sense under an impersonal root — i.e. that the 'deeper sense' comparison fails. The paper does not name this falsifier.\""], "markers": {"home": "not yet run", "objectType": "bridge", "commitment": "not yet run", "standing": "not atomized", "evidenceGrade": "none (no atom)"}, "neighbors": [{"id": "P-003", "role": "proof", "title": "\"Consciousness is witness from the inside.\"", "edge": "about"}, {"id": "P-004", "role": "proof", "title": "\"Describing the machinery of experience is not the same as becoming th", "edge": "about"}, {"id": "P-006", "role": "proof", "title": "\"Science gives powerful third-person descriptions. Consciousness inclu", "edge": "about"}, {"id": "P-010", "role": "proof", "title": "\"A personal world fits a personal root.\"", "edge": "about"}, {"id": "P-012", "role": "proof", "title": "\"Consciousness witnesses that reality contains interiority, interpreta", "edge": "about"}, {"id": "P-019", "role": "proof", "title": "\"Consciousness witnesses that the world contains interiority, self-ref", "edge": "about"}]}, "related": [{"id": "P-003", "type": "PROOF", "text": "\"Consciousness is witness from the inside.\""}, {"id": "P-004", "type": "PROOF", "text": "\"Describing the machinery of experience is not the same as becoming the experience.\""}, {"id": "P-006", "type": "PROOF", "text": "\"Science gives powerful third-person descriptions. Consciousness includes first-person presence. Both are real features of the world we actually inhabit.\""}, {"id": "P-010", "type": "PROOF", "text": "\"A personal world fits a personal root.\""}, {"id": "P-012", "type": "PROOF", "text": "\"Consciousness witnesses that reality contains interiority, interpretation, intention, responsibility, and relation.\""}, {"id": "P-019", "type": "PROOF", "text": "\"Consciousness witnesses that the world contains interiority, self-reference, interpretation, relation, and responsibility. A world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "OBJ-003", "type": "AUDIT", "text": "\"If reality is finally impersonal, persons are latecomers carrying a heavy explanatory burden; a personal world fits a personal root; a world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "OBJ-004", "type": "AUDIT", "text": "\"A personal world fits a personal root; a world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "OBJ-009", "type": "AUDIT", "text": "\"Christianity begins with the living God, already personal and relational before creation; humans are made in the image of God, able to know, love, answer, represent, rule, receive, speak, and be addressed.\""}, {"id": "OBJ-010", "type": "AUDIT", "text": "\"A world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "OBJ-014", "type": "AUDIT", "text": "\"Consciousness is witness from the inside; consciousness witnesses that the world contains interiority, self-reference, interpretation, relation, and responsibility.\""}, {"id": "OBJ-015", "type": "AUDIT", "text": "\"If reality is finally impersonal, persons are latecomers; Christianity begins with the living God; a personal world fits a personal root.\""}, {"id": "OBJ-018", "type": "AUDIT", "text": "\"Consciousness witnesses that reality contains interiority, interpretation, intention, responsibility, and relation; a world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "OBJ-020", "type": "AUDIT", "text": "\"The world is not only measured; it is experienced. A world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "OBJ-021", "type": "AUDIT", "text": "\"Consciousness is not automatic goodness; this paper has not proven the soul by pointing at feelings, has not denied neuroscience, has not claimed consciousness equals God.\""}, {"id": "OBJ-022", "type": "AUDIT", "text": "\"A world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "P-003", "type": "LEAN", "text": "\"Consciousness is witness from the inside.\""}, {"id": "P-004", "type": "LEAN", "text": "\"Describing the machinery of experience is not the same as becoming the experience.\""}, {"id": "P-006", "type": "LEAN", "text": "\"Science gives powerful third-person descriptions. Consciousness includes first-person presence. Both are real features of the world we actually inhabit.\""}, {"id": "P-010", "type": "LEAN", "text": "\"A personal world fits a personal root.\""}, {"id": "P-012", "type": "LEAN", "text": "\"Consciousness witnesses that reality contains interiority, interpretation, intention, responsibility, and relation.\""}, {"id": "P-019", "type": "LEAN", "text": "\"Consciousness witnesses that the world contains interiority, self-reference, interpretation, relation, and responsibility. A world with persons makes deeper sense if reality is rooted in a personal God.\""}]}, {"type": "CLAIM", "text": "\"The support layer has to do the harder work: neuroscience, animal consciousness, AI boundaries, image-of-God theology, self-reference, moral awareness, and the difference between model, analogy, and proof.\"", "domain": "local", "family": "disclosure", "status": "PROSE", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "claim_id": "CLM-020", "kind": "claim", "atom": {"id": "CLM-020", "role": "Claim (no atom yet)", "title": "\"The support layer has to do the harder work: neuroscience, animal consciousness", "claim": "\"The support layer has to do the harder work: neuroscience, animal consciousness, AI boundaries, image-of-God theology, self-reference, moral awareness, and the difference between model, analogy, and proof.\"", "kill_conditions": ["\"NOT_APPLICABLE — a statement of what remains to be done, not a factual claim about the world.\""], "markers": {"home": "not yet run", "objectType": "disclosure", "commitment": "not yet run", "standing": "not atomized", "evidenceGrade": "none (no atom)"}, "neighbors": [{"id": "P-020", "role": "proof", "title": "\"The support layer has to do the harder work: neuroscience, animal con", "edge": "about"}, {"id": "OBJ-020", "role": "audit", "title": "\"The world is not only measured; it is experienced. A world with perso", "edge": "about"}, {"id": "OBJ-021", "role": "audit", "title": "\"Consciousness is not automatic goodness; this paper has not proven th", "edge": "about"}, {"id": "P-020", "role": "lean", "title": "\"The support layer has to do the harder work: neuroscience, animal con", "edge": "about"}]}, "related": [{"id": "P-020", "type": "PROOF", "text": "\"The support layer has to do the harder work: neuroscience, animal consciousness, AI boundaries, image-of-God theology, self-reference, moral awareness, and the difference between model, analogy, and proof.\""}, {"id": "OBJ-020", "type": "AUDIT", "text": "\"The world is not only measured; it is experienced. A world with persons makes deeper sense if reality is rooted in a personal God.\""}, {"id": "OBJ-021", "type": "AUDIT", "text": "\"Consciousness is not automatic goodness; this paper has not proven the soul by pointing at feelings, has not denied neuroscience, has not claimed consciousness equals God.\""}, {"id": "P-020", "type": "LEAN", "text": "\"The support layer has to do the harder work: neuroscience, animal consciousness, AI boundaries, image-of-God theology, self-reference, moral awareness, and the difference between model, analogy, and proof.\""}]}, {"type": "CLAIM", "text": "\"A universe with conscious persons is a universe where reality becomes aware, accountable, and capable of response.\"", "domain": "structural", "family": "derivation", "status": "PROSE", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "claim_id": "CLM-021", "kind": "claim", "atom": {"id": "CLM-021", "role": "Claim (no atom yet)", "title": "\"A universe with conscious persons is a universe where reality becomes aware, ac", "claim": "\"A universe with conscious persons is a universe where reality becomes aware, accountable, and capable of response.\"", "kill_conditions": ["\"A demonstration that conscious persons do not make reality aware/accountable/responsive — i.e. that awareness, accountability and response are not features of the universe but only of local systems. The paper does not name this falsifier.\""], "markers": {"home": "not yet run", "objectType": "derivation", "commitment": "not yet run", "standing": "not atomized", "evidenceGrade": "none (no atom)"}, "neighbors": [{"id": "P-002", "role": "proof", "title": "\"You are not only a system that receives input; you know that you are ", "edge": "about"}, {"id": "P-012", "role": "proof", "title": "\"Consciousness witnesses that reality contains interiority, interpreta", "edge": "about"}, {"id": "P-021", "role": "proof", "title": "\"A universe with conscious persons is a universe where reality becomes", "edge": "about"}, {"id": "OBJ-005", "role": "audit", "title": "\"Consciousness witnesses that reality contains interiority, interpreta", "edge": "about"}, {"id": "OBJ-012", "role": "audit", "title": "\"Consciousness witnesses that reality contains interiority, interpreta", "edge": "about"}, {"id": "P-002", "role": "lean", "title": "\"You are not only a system that receives input; you know that you are ", "edge": "about"}]}, "related": [{"id": "P-002", "type": "PROOF", "text": "\"You are not only a system that receives input; you know that you are receiving it.\""}, {"id": "P-012", "type": "PROOF", "text": "\"Consciousness witnesses that reality contains interiority, interpretation, intention, responsibility, and relation.\""}, {"id": "P-021", "type": "PROOF", "text": "\"A universe with conscious persons is a universe where reality becomes aware, accountable, and capable of response.\""}, {"id": "OBJ-005", "type": "AUDIT", "text": "\"Consciousness witnesses that reality contains interiority, interpretation, intention, responsibility, and relation; a universe with conscious persons is a universe where reality becomes aware, accountable, and capable of response.\""}, {"id": "OBJ-012", "type": "AUDIT", "text": "\"Consciousness witnesses that reality contains interiority, interpretation, intention, responsibility, and relation.\""}, {"id": "P-002", "type": "LEAN", "text": "\"You are not only a system that receives input; you know that you are receiving it.\""}, {"id": "P-012", "type": "LEAN", "text": "\"Consciousness witnesses that reality contains interiority, interpretation, intention, responsibility, and relation.\""}, {"id": "P-021", "type": "LEAN", "text": "\"A universe with conscious persons is a universe where reality becomes aware, accountable, and capable of response.\""}]}, {"type": "CLAIM", "text": "\"The mirror can turn toward the light or turn away — which is why the next question is freedom.\"", "domain": "structural", "family": "bridge", "status": "PROSE", "receipt": "—", "paper": "AX.GI.09.CONSCIOUSNESS-AS-WITNESS", "claim_id": "CLM-022", "kind": "claim", "atom": {"id": "CLM-022", "role": "Claim (no atom yet)", "title": "\"The mirror can turn toward the light or turn away — which is why the next quest", "claim": "\"The mirror can turn toward the light or turn away — which is why the next question is freedom.\"", "kill_conditions": ["\"A demonstration that the turning toward or away is not a free act — i.e. that the mirror cannot in fact turn. The paper does not name this falsifier.\""], "markers": {"home": "not yet run", "objectType": "bridge", "commitment": "not yet run", "standing": "not atomized", "evidenceGrade": "none (no atom)"}, "neighbors": [{"id": "P-015", "role": "proof", "title": "\"We wake up inside a life we did not author, with a mind we did not as", "edge": "about"}, {"id": "P-022", "role": "proof", "title": "\"The mirror can turn toward the light or turn away — which is why the ", "edge": "about"}, {"id": "OBJ-011", "role": "audit", "title": "\"Both third-person description and first-person presence are real feat", "edge": "about"}, {"id": "OBJ-013", "role": "audit", "title": "\"The mirror can turn toward the light or turn away — which is why the ", "edge": "about"}, {"id": "P-015", "role": "lean", "title": "\"We wake up inside a life we did not author, with a mind we did not as", "edge": "about"}, {"id": "P-022", "role": "lean", "title": "\"The mirror can turn toward the light or turn away — which is why the ", "edge": "about"}]}, "related": [{"id": "P-015", "type": "PROOF", "text": "\"We wake up inside a life we did not author, with a mind we did not assemble, in a world we did not create, under a truth we did not invent — yet we can know that, turn toward the Source, or turn away.\""}, {"id": "P-022", "type": "PROOF", "text": "\"The mirror can turn toward the light or turn away — which is why the next question is freedom.\""}, {"id": "OBJ-011", "type": "AUDIT", "text": "\"Both third-person description and first-person presence are real features of the world we actually inhabit.\""}, {"id": "OBJ-013", "type": "AUDIT", "text": "\"The mirror can turn toward the light or turn away — which is why the next question is freedom.\""}, {"id": "P-015", "type": "LEAN", "text": "\"We wake up inside a life we did not author, with a mind we did not assemble, in a world we did not create, under a truth we did not invent — yet we can know that, turn toward the Source, or turn away.\""}, {"id": "P-022", "type": "LEAN", "text": "\"The mirror can turn toward the light or turn away — which is why the next question is freedom.\""}]}]};</script>
+
+<style>
+#atlasTable{max-width:1480px;margin:0 auto 40px;padding:0 22px}
+#atlasTable .wrap{border:1px solid var(--border);border-radius:10px;background:var(--surface);max-height:46vh;overflow:auto}
+#atlasTable table{font-size:12px}#atlasTable tr{cursor:pointer}#atlasTable tr:hover{background:var(--surface2)}
+#atlasTable tr.sel{background:rgba(212,175,55,.09);box-shadow:inset 3px 0 0 var(--gold)}
+#atlasTable h3{font:10px var(--font-mono);letter-spacing:.16em;color:var(--golddim);text-transform:uppercase;margin:0 0 8px}
+</style>
+<section id="atlasTable"><h3 id="atlasTableTitle">Atoms in this paper</h3><div class="wrap"><table>
+<thead><tr><th>#</th><th>Atom</th><th>Claim</th><th>Home</th><th>Standing</th><th>Grade</th><th>Open fields</th></tr></thead>
+<tbody id="atlasBody"></tbody></table></div></section>
+<script>
+(function(){
+var A = window.ATLAS, cur = 0;
+function e(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function q(s){return document.querySelector(s);}
+function set(sel,v){var n=q(sel);if(n)n.textContent=v;}
+function list(arr){return (arr||[]).map(function(x){return '<li>'+e(typeof x==='string'?x:JSON.stringify(x))+'</li>';}).join('')||'<li>not yet run</li>';}
+function tile(n){return '<div class="atom-tile" onclick="atlasGo(\''+e(n.id)+'\')"><span class="tile-hiero">'+e(n.role||'')+'</span><span class="tile-sym">'+e((n.id||'').split('.').pop())+'</span><span class="tile-name">'+e(n.title||'')+'</span></div>';}
+function render(i){
+  cur=i; var r=A.atoms[i], a=r.atom; if(!a)return;
+  set('[data-field="identity.semantic_code"]',a.id); set('[data-field="identity.human_label"]',a.title||a.id);
+  var pub=q('[data-field="identity.publication_state"]'); if(pub){pub.className='meta-pill status-draft';pub.innerHTML='<span class="dot"></span> '+e(r.status);}
+  set('[data-field="identity.version"]',A.paper); set('[data-field="identity.source_hash"]',(a.source&&a.source.document)||'source');
+  set('[data-field="identity.last_computed"]',A.generated); set('[data-field="identity.uuid"]','SERIES: '+A.series);
+  set('[data-field="resolution"]','Resolution: ATOM');
+  set('[data-field="nabla.address"]',[A.series,A.paper,a.home||'',r.claim_id||''].join('/'));
+  if(typeof p15Data!=='undefined'){
+    var nd=a.native_domains||[], bd=a.bridged_domains||[], open=(a.unresolved_fields||[]).length;
+    p15Data.m01_identity=a.id; p15Data.m02_home_domain=a.home||'—'; p15Data.m03_native_domains=nd.length?nd:['—'];
+    p15Data.m04_bridged_domains=bd.length?bd:['—']; p15Data.m05_object_type=a.object_type||'CLAIM';
+    p15Data.m06_claim_family=r.family||'—'; p15Data.m07_function_kind=a.role||'Claim';
+    p15Data.m08_source=(a.source&&a.source.document)||'—'; p15Data.m09_commitment=a.commitment||'—';
+    p15Data.m10_standing=a.standing||'—'; p15Data.m11_dispute=a.dispute||'—';
+    p15Data.m12_evidence_grade=a.grade||'ungraded'; p15Data.m13_usage_runs=(r.related||[]).length;
+    p15Data.m14_graph_degree=(a.neighbors||[]).length; p15Data.m15_alert_state=open?open+' open fields':'None';
+    renderP15();
+  }
+  var w=q('#tab-warrant'); if(w) w.innerHTML='<div class="card"><div class="ctitle">Claim</div><p style="font-size:13px;line-height:1.6">'+e(a.claim)+'</p><p class="note" style="margin-top:8px"><strong>Plain:</strong> '+e(a.claim_plain||'')+'</p></div>'
+    +'<div class="card"><div class="ctitle">Kill conditions</div>'+((a.kill_conditions||[]).map(function(k){return '<div class="kill" style="margin-bottom:6px">'+e(k)+'</div>';}).join('')||'<p class="note">not yet run</p>')+'</div>'
+    +'<div class="card"><div class="ctitle">Rivals</div><ul class="note">'+list((a.rivals||[]).map(function(x){return x.statement||x;}))+'</ul></div>';
+  var d=q('#tab-dynamics tbody'); if(d){var dy=a.dynamics||{}, ks=Object.keys(dy);
+    d.innerHTML=ks.length?ks.map(function(k,j){var v=dy[k]||{};return '<tr><td>'+(j+1)+'</td><td style="color:var(--text);font-weight:600">'+e(k)+'</td><td style="color:var(--textdim)">'+e(v.a||v)+'</td><td>'+e(v.s||'')+'</td></tr>';}).join(''):'<tr><td colspan="4">not yet run</td></tr>';}
+  var nb=a.neighbors||[], up=nb.filter(function(n){return /premise|inferred|depends|builds/.test(n.role+n.edge);}), dn=nb.filter(function(n){return up.indexOf(n)<0;});
+  var sp=q('#tab-dependency'); if(sp) sp.innerHTML='<div class="card"><div class="ctitle">Upstream</div><div style="display:flex;flex-wrap:wrap;gap:8px">'+(up.map(tile).join('')||'<span class="note">none recorded</span>')+'</div></div><div class="spine-arrow">▼</div>'
+    +'<div class="card" style="text-align:center"><div class="ctitle">Selected</div><div style="display:flex;justify-content:center">'+tile({id:a.id,title:a.title,role:'atom'}).replace('atom-tile','atom-tile center-node')+'</div></div><div class="spine-arrow">▼</div>'
+    +'<div class="card"><div class="ctitle">Connected records (proof · formal job · challenge)</div><div style="display:flex;flex-wrap:wrap;gap:8px">'+(dn.map(tile).join('')||'<span class="note">none recorded</span>')+'</div></div>';
+  set('#view-interior .aname',a.title||a.id); set('#view-interior .asub',a.id); set('#view-interior .sym',(r.claim_id||'').replace('CLM-','C'));
+  set('#view-interior .identity h1',a.title||a.id); set('#view-interior .subtitle',a.claim_plain||a.claim||'');
+  var pills=q('#view-interior .pills'); if(pills) pills.innerHTML=['Home · '+(a.home||'—'),'Standing · '+(a.standing||'—'),'Commitment · '+(a.commitment||'—'),'Status · '+r.status,'Source · Internal'].map(function(p){return '<span class="pill">'+e(p)+'</span>';}).join('');
+  var src=q('#view-interior #source .source'); if(src) src.innerHTML='<span class="claim">'+e((a.source&&a.source.span)||a.claim)+'</span>';
+  set('#view-interior .cid',a.id); set('#view-interior .status',r.status); set('#view-interior .formal',a.claim);
+  var rel=r.related||[];
+  var pr=q('#proofs .card'); if(pr) pr.innerHTML='<div class="ctitle">Records about this claim (from the API calls)</div>'+(rel.map(function(x){return '<div class="proof"><b>'+e(x.id+' · '+x.type)+'</b><p>'+e(x.text)+'</p></div>';}).join('')||'<p class="note">No proof, formal-job or adversary record names this claim yet.</p>');
+  var ag=q('#audit .auditgrid'); if(ag) ag.innerHTML='<div class="acol right"><h3>Proof records</h3><ul>'+list(rel.filter(function(x){return x.type==='PROOF';}).map(function(x){return x.text;}))+'</ul></div>'
+    +'<div class="acol over"><h3>Open fields (atom cannot be graded)</h3><ul>'+list(a.unresolved_fields)+'</ul></div>'
+    +'<div class="acol wrong"><h3>Challenges</h3><ul>'+list(rel.filter(function(x){return x.type==='AUDIT';}).map(function(x){return x.text;}))+'</ul></div>';
+  var kills=document.querySelectorAll('#view-interior .kill'); kills.forEach(function(k){k.innerHTML='<strong>Kill condition — </strong>'+e((a.kill_conditions||['not yet run'])[0]);});
+  var rails=document.querySelectorAll('.side-rail');
+  var stat=function(l,v){return '<div class="rail-stat"><span class="lbl">'+e(l)+'</span><span class="val">'+e(v)+'</span></div>';};
+  if(rails[0]) rails[0].innerHTML='<div class="rail-card"><div class="rail-title">Graph Signature</div>'+stat('Neighbors',(a.neighbors||[]).length)+stat('Records about it',rel.length)+stat('Upstream',up.length)+stat('Downstream',dn.length)+'</div>'
+    +'<div class="rail-card"><div class="rail-title">Receipts</div>'+stat('Human ruling','not yet')+stat('Lean / Z3','not run')+stat('Python','not run')+stat('Outside evidence','not run')+'</div>';
+  if(rails[1]) rails[1].innerHTML='<div class="rail-card"><div class="rail-title">Alerts / Open Items</div>'+((a.unresolved_fields||[]).slice(0,6).map(function(f){return '<div class="alert-item warn">Open: '+e(f)+'</div>';}).join('')||'<div class="alert-item warn">No atom yet for this claim</div>')+'</div>';
+  var nv=q('.nabla-vector'); if(nv) nv.innerHTML='<span class="nabla-v" title="not computed">—</span>';
+  set('.nabla-hash','vector not computed yet');
+  document.querySelectorAll('#atlasBody tr').forEach(function(tr){tr.classList.toggle('sel',+tr.dataset.i===i);});
+}
+window.atlasGo=function(id){var i=A.atoms.findIndex(function(r){return r.atom.id===id||r.claim_id===id;}); if(i>=0){render(i);}};
+window.enterAtom=function(id){setResolution('interior'); if(id) atlasGo(id);};
+var series=q('#view-series .journey-spine'); if(series){
+  set('#view-series .series-title',A.paper); set('#view-series .series-subtitle',A.atoms.length+' claims in this paper. Click any node to open its atom interior.');
+  series.innerHTML='<div class="journey-tier">'+A.atoms.map(function(r){var a=r.atom;return '<div class="journey-node'+(r.kind==='atom'?'':' ')+'" onclick="enterAtom(\''+e(a.id)+'\')"><div class="node-hiero">'+e(r.claim_id||'')+'</div><div class="node-sym">'+e(r.kind==='atom'?'◆':'○')+'</div><div class="node-name">'+e((a.title||'').slice(0,40))+'</div><span class="node-grade" style="color:var(--gold);border:1px solid var(--golddim)">'+e(r.status)+'</span></div>';}).join('')+'</div>';}
+set('#atlasTableTitle', A.paper+' · '+A.atoms.length+' claims · click a row to load it above');
+q('#atlasBody').innerHTML=A.atoms.map(function(r,i){var a=r.atom;return '<tr data-i="'+i+'"><td>'+(i+1)+'</td><td class="mono">'+e(a.id)+'</td><td>'+e(a.claim)+'</td><td>'+e(a.home||'—')+'</td><td>'+e(a.standing||r.status)+'</td><td>'+e(a.grade||'—')+'</td><td>'+e((a.unresolved_fields||[]).length)+'</td></tr>';}).join('');
+document.querySelectorAll('#atlasBody tr').forEach(function(tr){tr.addEventListener('click',function(){render(+tr.dataset.i);window.scrollTo({top:0,behavior:'smooth'});});});
+render(0);
+})();
+</script>
+</body>
+</html>

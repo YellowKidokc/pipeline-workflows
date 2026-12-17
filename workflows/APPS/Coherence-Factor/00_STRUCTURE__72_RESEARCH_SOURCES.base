@@ -1,0 +1,20 @@
+filters:
+  and:
+  - file.ext == "md"
+  - note.record_type != "template"
+  - note.record_type == "source"
+views:
+- type: table
+  name: Research sources
+  order:
+  - file.name
+  - note.title
+  - note.author
+  - note.year
+  - note.url
+  - note.doi
+  - note.supports
+  - note.citation_state
+  sort:
+  - property: file.name
+    direction: ASC

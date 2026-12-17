@@ -1,0 +1,18 @@
+filters:
+  and:
+  - file.ext == "md"
+  - note.record_type != "template"
+  - note.record_type == "review"
+views:
+- type: table
+  name: Reviews
+  order:
+  - file.name
+  - note.subject
+  - note.reviewer
+  - note.review_state
+  - note.objection
+  - note.next_action
+  sort:
+  - property: file.name
+    direction: ASC

@@ -1,0 +1,12 @@
+filters:
+  and:
+  - file.ext == "mp3" || file.ext == "wav" || file.ext == "m4a" || file.ext == "mp4"
+    || file.ext == "webm"
+views:
+- type: table
+  name: Audio and video
+  order:
+  - file.name
+  - file.path
+  - file.ext
+  - file.size

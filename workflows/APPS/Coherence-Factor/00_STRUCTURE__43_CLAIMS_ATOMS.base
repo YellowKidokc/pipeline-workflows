@@ -1,0 +1,14 @@
+filters:
+  and:
+  - file.ext == "md"
+  - note.record_type == "claim"
+views:
+- type: table
+  name: Claim records
+  order:
+  - file.name
+  - note.claim_id
+  - note.paper_code
+  - note.statement
+  - note.review_state
+  - note.receipt

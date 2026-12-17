@@ -1,0 +1,14 @@
+filters:
+  and:
+  - file.ext == "md"
+  - note.record_type == "export_packet"
+views:
+- type: table
+  name: Export packets
+  order:
+  - file.name
+  - note.paper_code
+  - note.destination
+  - note.version
+  - note.processing_state
+  - note.receipt

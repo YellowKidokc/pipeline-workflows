@@ -1,0 +1,13 @@
+filters:
+  and:
+  - file.ext == "md"
+  - note.record_type == "dependency"
+views:
+- type: table
+  name: Typed dependencies
+  order:
+  - file.name
+  - note.source_id
+  - note.target_id
+  - note.relationship
+  - note.review_state

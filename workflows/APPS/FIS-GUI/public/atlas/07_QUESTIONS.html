@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07 · Questions — Click-Down Atlas</title>
+<link rel="stylesheet" href="atlas-shell.css">
+<style>
+  .shell{max-width:900px;margin:0 auto;padding:40px 26px 90px}
+  .head{margin-bottom:8px}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 22px}
+  .qchain{position:relative;margin-top:10px}
+  .q{position:relative;border:1px solid var(--line);border-left:3px solid var(--dim);border-radius:10px;
+    background:linear-gradient(160deg,var(--p2),var(--p));padding:12px 16px;margin:0 0 26px 18px;cursor:pointer;transition:.14s}
+  .q:hover{border-color:rgba(212,168,83,.5)}
+  .q.open{border-left-color:var(--gold)}
+  .q.done{border-left-color:var(--green)}
+  .q.openq{border-left-color:var(--red)}
+  .q::before{content:"";position:absolute;left:-18px;top:-26px;height:26px;width:14px;border-left:1.5px dashed rgba(212,168,83,.4);border-bottom:1.5px dashed rgba(212,168,83,.4)}
+  .q:first-child::before{display:none}
+  .q .qh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .q .qt{font:18px var(--serif);margin:4px 0 2px}
+  .q .qa{font-size:12.5px;color:#c9cdd4;line-height:1.5;margin-top:6px}
+  .q .qa b{color:var(--gold2)}
+  .st{font:700 8.5px var(--mono);letter-spacing:.1em;border-radius:5px;padding:3px 8px;border:1px solid;text-transform:uppercase;white-space:nowrap}
+  .st.done{color:var(--green);border-color:rgba(62,207,155,.5);background:rgba(62,207,155,.07)}
+  .st.open{color:var(--gold);border-color:rgba(212,168,83,.5);background:rgba(212,168,83,.07)}
+  .st.openq{color:var(--red);border-color:rgba(224,92,92,.55);background:rgba(224,92,92,.07)}
+  .q .src{font:600 9.5px var(--mono);letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+  .detail{display:none;margin-top:8px;border-top:1px solid var(--line);padding-top:8px;font-size:12px;color:var(--mut);line-height:1.55}
+  .q.exp .detail{display:block}
+  .detail .rc{color:var(--dim);font-family:var(--mono);font-size:10.5px}
+  .paperhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:26px 0 4px}
+  .paperhead h2{font:20px var(--serif);margin:0}
+  .paperhead .pid{font:600 10px var(--mono);color:var(--dim);letter-spacing:.1em}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,83,.35),transparent);margin:30px 0 6px}
+  .viewseg{display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden}
+  .viewseg button{border:0;background:var(--p);color:var(--mut);padding:7px 13px;cursor:pointer;font:700 10px var(--mono);letter-spacing:.08em}
+  .viewseg button.on{background:rgba(212,168,83,.14);color:var(--gold)}
+</style></head>
+<body>
+<div class="gframe"><i class="tl">?</i><i class="tr">?</i><i class="bl">?</i><i class="br">?</i></div>
+<main class="shell">
+  <div class="head">
+    <a class="k" style="text-decoration:none" href="index.html">← ATLAS</a>
+    <h1>07 · Questions</h1>
+    <p class="sub">The simple form. No axioms, no master equation — just what each paper asks, what it resolves, and what it leaves hanging. A hanging question either points to the paper that answers it, or stands open on the record.</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="chips" id="seriesChips"><button class="chip on" data-v="">ALL SERIES</button></div>
+    <div class="viewseg"><button id="vChain" class="on">CHAIN · questions only</button><button id="vPaper">BY PAPER</button></div>
+    <div style="flex:1"></div>
+    <span id="qcount" style="font:600 10px var(--mono);color:var(--dim);letter-spacing:.08em"></span>
+  </div>
+
+  <section id="chainView"></section>
+  <section id="paperView" style="display:none"></section>
+
+  <div class="note"><strong>Prototype records.</strong> Each record names its paper and receipt; nothing here is a ruling. OPEN questions are deliberately visible — an unanswered question is data, not an embarrassment. New papers extend the chain by declaring their <em>question_in</em> (what they answer) and <em>question_out</em> (what they leave hanging).</div>
+</main>
+
+<script>
+/* QUESTIONS v0.1 — the question form. Every paper: question_in → resolves → question_out.
+   status: done (answered in-corpus) · open (hanging, answerer named) · openq (hanging, no paper yet). */
+var QUESTIONS=[
+ {id:'Q1',series:'MDA',text:'Is American social coherence actually declining?',
+  asked_by:'Moral Coherence Project',status:'done',answered_by:'MDA-1',
+  answer:'Yes — a phase transition from high-constraint order to low-constraint entropy (1900–2025). UTDS 49.7/100; aggregate 70.8.',
+  receipt:'MDA Series Home · metric pages',where:'MDA-1'},
+ {id:'Q2',series:'MDA',text:'What mechanism reverses a low-constraint phase?',
+  asked_by:'MDA-1',status:'open',answered_by:'LAWS',
+  answer:'Partially — Laws 1–9 formalized (TenLawIsomorphism, 9/10 gates green). The reversal family exists; its capstone is still prose.',
+  receipt:'TenLawIsomorphism · lake build CI',where:'LAWS'},
+ {id:'Q3',series:'Ten Laws',text:'Law 10 — the Kingdom / Shalom family chain: what is it, formally?',
+  asked_by:'LAWS',status:'openq',answered_by:null,
+  answer:'Never formalized. The single highest-priority gap in the corpus; its demo kill test is filed at the wrong layer on purpose — the detector catches it.',
+  receipt:'AX-LAW-10 · PROSE',where:null},
+ {id:'Q4',series:'ISO',text:'Do physics and theology share structure — or only resemblance?',
+  asked_by:'Theophysics program',status:'done',answered_by:'ISO-R',
+  answer:'Structure, where graded: 61 pages on file; five graded — ISO-038 C7 (reproduced 2026-12-16), ISO-043/044/045 first-pass C7, ISO-046 honest C4.',
+  receipt:'CONSILIENCE_LADDER.md · first grading pass',where:'ISO-R'},
+ {id:'Q5',series:'ISO',text:'Are the older registry pages isomorphisms or analogies?',
+  asked_by:'ISO-R',status:'openq',answered_by:null,
+  answer:'Ungraded. Sharpshooter check owed on every page: was the mapping fixed before the fit was checked? Division 10’s standing next task.',
+  receipt:'AUDIT-REGISTRY · iso-series/',where:null},
+ {id:'Q6',series:'Grace',text:'Is restoring grace the mirror of corruption?',
+  asked_by:'Grace packet',status:'done',answered_by:'ISO-038',
+  answer:'Yes — iso01 machine-checked (Lean 4.33.0, T0 axioms): the conjugacy holds, and grace is a reset, not an undo (G∘D ≠ id). Six fresh negatives refuted.',
+  receipt:'Lean 4.33.0 · iso01 · reproduced 2026-12-16',where:'ISO-038'},
+ {id:'Q7',series:'Grace',text:'Is the belt (spiritual) reading as fixed as the formal map?',
+  asked_by:'ISO-038',status:'openq',answered_by:null,
+  answer:'No — the belt reading was partly sought after the fit (C5 vs C7). Filed honestly as the standing caution on every bridge.',
+  receipt:'CONSILIENCE_LADDER.md · ISO-038 row',where:null},
+ {id:'Q8',series:'WVW',text:'Does fine-tuning prove God?',
+  asked_by:'WVW · consilience lines',status:'done',answered_by:'WVW-FT',
+  answer:'Not alone — but it converges: intelligibility of the universe to mathematics, consciousness, the moral argument, the historical resurrection case. Different fields, same direction. Guardrail applied: the framework’s own outputs count as one line.',
+  receipt:'00_CONSILIENCE_SIMPLE.md · two-line format',where:'WVW-FT'},
+ {id:'Q9',series:'WVW',text:'Answer the points-away list: divine hiddenness, the problem of evil.',
+  asked_by:'WVW-FT',status:'openq',answered_by:null,
+  answer:'Filed beside the line, not hidden. Unanswered on the record.',
+  receipt:'WVW-FT-BUNDLE · filed_with: points-away',where:null},
+ {id:'Q10',series:'WVW',text:'One God — or many, or none?',
+  asked_by:'WVW · consilience lines',status:'done',answered_by:'WVW-SHEMA',
+  answer:'One confessed across independent lines: Deut 6:4 × Maimonides’ Principles × Qur’an 112 × the Nicene Creed — three traditions, three scriptures, different centuries.',
+  receipt:'00_CONSILIENCE_SIMPLE.md · Shema example',where:'WVW-SHEMA'},
+ {id:'Q11',series:'WVW',text:'Trace the independence: do the four traditions share a hidden source?',
+  asked_by:'WVW-SHEMA',status:'openq',answered_by:null,
+  answer:'Unaudited. Shared source-dependence would demote C3 → C2. The kill test is written; the pass is owed.',
+  receipt:'WVW-SHEMA-LINE · killtest',where:null},
+ {id:'Q12',series:'Agency',text:'Is a hardened heart detectable — from the record?',
+  asked_by:'Working Architecture',status:'openq',answered_by:null,
+  answer:'Pre-registered 2026-12-16, deliberately unresolved: build the drift audit, then blind-test it. A failure kills the prediction on the record; a success is the framework’s first C10. C9/C10 count stays zero until then.',
+  receipt:'PRED-DRIFT-001 · registered 2026-12-16',where:null},
+ {id:'Q13',series:'Ring 0',text:'Does the frame explain facts it was not built to explain?',
+  asked_by:'Theophysics program',status:'open',answered_by:'RING0',
+  answer:'Claimed — C8 candidate (Whewell’s unintended fit). Contested: partially retrofitted. The ledger pass decides whether the claim stands.',
+  receipt:'RING0-C8 · contested',where:'RING0'}
+];
+var PAPERS={
+ 'MDA-1':{series:'MDA',title:'Is America in Moral Decline? — series home'},
+ 'LAWS':{series:'Ten Laws',title:'Ten-Law Isomorphism · Laws 1–9'},
+ 'ISO-R':{series:'ISO',title:'The Isomorphism Registry'},
+ 'ISO-038':{series:'Grace',title:'Decay ↔ Restoring Grace (Grace packet)'},
+ 'WVW-FT':{series:'WVW',title:'The fine-tuning convergence bundle'},
+ 'WVW-SHEMA':{series:'WVW',title:'The Shema convergence line'},
+ 'RING0':{series:'Ring 0',title:'Ring 0 frame claim'}};
+
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+var state={series:'',view:'chain'};
+var chain=document.getElementById('chainView'),paperView=document.getElementById('paperView');
+
+/* series chips */
+var series={};QUESTIONS.forEach(function(q){series[q.series]=1});
+var sc=document.getElementById('seriesChips');
+Object.keys(series).forEach(function(s){
+  var b=document.createElement('button');b.className='chip';b.textContent=s.toUpperCase();b.dataset.v=s;
+  b.addEventListener('click',function(){state.series=s;
+    sc.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');render()});
+  sc.appendChild(b)});
+
+function filt(){return QUESTIONS.filter(function(q){return !state.series||q.series===state.series})}
+function stChip(q){
+  if(q.status==='done')return '<span class="st done">RESOLVED · '+esc(q.where)+'</span>';
+  if(q.status==='open')return '<span class="st open">HANGING → '+esc(q.answered_by)+'</span>';
+  return '<span class="st openq">OPEN · NO PAPER YET</span>'}
+
+function render(){
+  var rows=filt();
+  document.getElementById('qcount').textContent=rows.length+' questions · '+rows.filter(function(q){return q.status!=='done'}).length+' hanging';
+  /* chain view */
+  chain.innerHTML=rows.map(function(q){
+    var p=q.answered_by?PAPERS[q.answered_by]:null;
+    return '<div class="q '+q.status+'" data-id="'+q.id+'">'
+      +'<div class="qh"><span class="src">'+esc(q.id)+' · '+esc(q.series)+'</span>'+stChip(q)+'</div>'
+      +'<div class="qt">'+esc(q.text)+'</div>'
+      +'<div class="qa"><b>'+(q.status==='done'?'Answer':'Where it stands')+':</b> '+esc(q.answer)+'</div>'
+      +(q.status!=='done'&&p?'<div class="qa" style="color:var(--gold)">→ next: <b>'+esc(p.title)+'</b> ('+esc(q.answered_by)+')</div>':'')
+      +'<div class="detail">asked by '+esc(q.asked_by)
+      +(p?'<br>resolved in: '+esc(p.title)+' ('+esc(p.series)+' series)':'')
+      +'<br><span class="rc">receipt · '+esc(q.receipt)+'</span></div>'
+      +'</div>'}).join('');
+  chain.querySelectorAll('.q').forEach(function(el){
+    el.addEventListener('click',function(){el.classList.toggle('exp')})});
+  /* paper view */
+  var grouped={};
+  rows.forEach(function(q){var k=q.where||q.asked_by;(grouped[k]=grouped[k]||[]).push(q)});
+  paperView.innerHTML=Object.keys(grouped).map(function(k){
+    var p=PAPERS[k],qs=grouped[k];
+    return '<div class="paperhead"><span class="pid">'+esc(k)+'</span><h2>'+esc(p?p.title:k)+'</h2>'
+      +(p?'<span class="src" style="font:600 9.5px var(--mono);color:var(--dim);letter-spacing:.08em">'+esc(p.series).toUpperCase()+' SERIES</span>':'')
+      +'</div>'+qs.map(function(q){
+      return '<div class="q '+q.status+'" data-id="'+q.id+'"><div class="qh"><span class="src">'+esc(q.id)+'</span>'+stChip(q)+'</div>'
+        +'<div class="qt">'+esc(q.text)+'</div>'
+        +'<div class="qa">'+esc(q.answer)+'</div></div>'}).join('')}).join('');
+}
+document.getElementById('vChain').addEventListener('click',function(){state.view='chain';
+  document.getElementById('vChain').classList.add('on');document.getElementById('vPaper').classList.remove('on');
+  chain.style.display='';paperView.style.display='none'});
+document.getElementById('vPaper').addEventListener('click',function(){state.view='paper';
+  document.getElementById('vPaper').classList.add('on');document.getElementById('vChain').classList.remove('on');
+  chain.style.display='none';paperView.style.display=''});
+render();
+</script>
+</body></html>

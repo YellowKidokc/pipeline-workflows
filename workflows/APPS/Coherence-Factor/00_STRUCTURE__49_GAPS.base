@@ -1,0 +1,14 @@
+filters:
+  and:
+  - file.ext == "md"
+  - note.record_type == "gap"
+views:
+- type: table
+  name: Gaps and next actions
+  order:
+  - file.name
+  - note.paper_code
+  - note.question
+  - note.next_action
+  - note.owner
+  - note.processing_state

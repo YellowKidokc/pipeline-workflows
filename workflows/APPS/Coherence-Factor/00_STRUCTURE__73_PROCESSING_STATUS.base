@@ -1,0 +1,20 @@
+filters:
+  and:
+  - file.ext == "md"
+  - note.record_type != "template"
+views:
+- type: table
+  name: Processing status
+  order:
+  - file.name
+  - note.record_type
+  - note.paper_code
+  - formula.processing
+  - note.review_state
+  - note.receipt
+  - note.source_hash
+  sort:
+  - property: file.name
+    direction: ASC
+formulas:
+  processing: if(note.processing_state, note.processing_state, "UNKNOWN")

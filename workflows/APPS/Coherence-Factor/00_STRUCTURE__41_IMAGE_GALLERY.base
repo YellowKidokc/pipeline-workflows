@@ -1,0 +1,14 @@
+filters:
+  and:
+  - file.ext == "png" || file.ext == "jpg" || file.ext == "jpeg" || file.ext == "webp"
+    || file.ext == "gif" || file.ext == "bmp"
+views:
+- type: table
+  name: Visible image files
+  order:
+  - file.name
+  - formula.preview
+  - file.path
+  - file.size
+formulas:
+  preview: image(file)

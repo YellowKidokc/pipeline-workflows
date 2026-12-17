@@ -1,0 +1,16 @@
+filters:
+  and:
+  - file.ext == "md"
+  - note.record_type != "template"
+  - file.hasLink(this.file)
+views:
+- type: table
+  name: Notes linking to this topic
+  order:
+  - file.name
+  - note.record_type
+  - note.paper_code
+  - file.path
+  sort:
+  - property: file.name
+    direction: ASC

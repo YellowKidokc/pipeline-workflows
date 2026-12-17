@@ -1,0 +1,14 @@
+filters:
+  and:
+  - file.ext == "md"
+  - note.record_type == "hypothesis"
+views:
+- type: table
+  name: Hypotheses
+  order:
+  - file.name
+  - note.prediction
+  - note.baseline
+  - note.kill_condition
+  - note.execution_state
+  - note.claim_assessment

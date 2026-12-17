@@ -1,0 +1,16 @@
+filters:
+  and:
+  - file.ext == "md"
+  - note.record_type == "paper"
+  - note.inventory_projection == true
+views:
+- type: table
+  name: Generated paper inventory
+  order:
+  - file.name
+  - note.paper_code
+  - note.title
+  - note.version_count
+  - note.processing_state
+  - note.review_state
+  - note.canon_state

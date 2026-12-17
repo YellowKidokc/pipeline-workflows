@@ -1,0 +1,13 @@
+filters:
+  and:
+  - file.ext == "md"
+  - note.record_type == "quote"
+views:
+- type: table
+  name: Verified quotes
+  order:
+  - file.name
+  - note.quote
+  - note.author
+  - note.source
+  - note.verification_state

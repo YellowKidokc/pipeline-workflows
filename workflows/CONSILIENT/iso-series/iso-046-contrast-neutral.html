@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<title>ISO-046: Contrast ↔ Neutral Background | Theophysics Registry</title>
+    
+    <style>
+.serif{font-family:'Crimson Text',serif;}
+.display{font-family:'Oswald',sans-serif;}
+.mono{font-family:'JetBrains Mono',monospace;}
+
+        :root {
+            --void: #050508;
+            --ink: #0a0a0f;
+            --surface: #111118;
+            --surface-2: #1a1a24;
+            --surface-3: #222230;
+            --gold: #c9a84c;
+            --gold-dim: #8a7a3a;
+            --gold-bright: #e8d78a;
+            --gold-glow: rgba(201, 168, 76, 0.15);
+            --crimson: #8b2e2e;
+            --crimson-glow: rgba(139, 46, 46, 0.2);
+            --text: #d0d0d8;
+            --text-dim: #6a6a78;
+            --text-bright: #f0f0f5;
+            --accent: #4a9eff;
+            --accent-dim: #2a5a8a;
+            --grid: rgba(201, 168, 76, 0.06);
+            --border: rgba(201, 168, 76, 0.12);
+            --border-hover: rgba(201, 168, 76, 0.3);
+            --success: #4a9e6a;
+            --warning: #c9a84c;
+            --danger: #c94a4a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--void);
+            color: var(--text);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Background Grid */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Ambient Glow */
+        .ambient-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            pointer-events: none;
+            z-index: 0;
+            animation: pulse-glow 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .registry-header {
+            padding: 40px 0 30px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 40px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .registry-brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .registry-logo {
+            width: 48px;
+            height: 48px;
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--gold);
+            background: var(--surface);
+            box-shadow: 0 0 20px var(--gold-glow);
+        }
+
+        .registry-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gold-dim);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .registry-subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-bright);
+            margin-top: 4px;
+        }
+
+        .header-meta {
+            text-align: right;
+        }
+
+        .meta-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-bottom: 6px;
+        }
+
+        .meta-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .meta-value {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            color: var(--gold);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-confirmed {
+            background: rgba(74, 158, 106, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(74, 158, 106, 0.3);
+        }
+
+        .status-candidate {
+            background: rgba(201, 168, 76, 0.15);
+            color: var(--warning);
+            border: 1px solid rgba(201, 168, 76, 0.3);
+        }
+
+        .status-pending {
+            background: rgba(201, 74, 74, 0.15);
+            color: var(--danger);
+            border: 1px solid rgba(201, 74, 74, 0.3);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Navigation Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        .breadcrumb a {
+            color: var(--gold-dim);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+
+        .breadcrumb-sep {
+            color: var(--text-dim);
+        }
+
+        .breadcrumb-current {
+            color: var(--text);
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gold);
+            min-width: 32px;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-bright);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border), transparent);
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, var(--surface) 0%, var(--ink) 100%);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-dim), var(--gold));
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-left {
+            position: relative;
+            z-index: 1;
+        }
+
+        .iso-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .iso-badge .icon {
+            font-size: 14px;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-bright);
+            line-height: 1.2;
+            margin-bottom: 16px;
+            text-shadow: 0 0 40px var(--gold-glow);
+        }
+
+        .hero-title .arrow {
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .hero-subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-dim);
+            margin-bottom: 24px;
+        }
+
+        .hero-claim {
+            background: var(--surface-2);
+            border-left: 3px solid var(--gold);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .hero-right {
+            position: relative;
+        }
+
+        .equation-card {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+            position: relative;
+        }
+
+        .equation-card::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 12px;
+            padding: 1px;
+            background: linear-gradient(135deg, var(--gold), transparent, var(--gold-dim));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .eq-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .equation {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 22px;
+            color: var(--gold-bright);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .equation .var {
+            color: var(--accent);
+        }
+
+        .equation .op {
+            color: var(--text-dim);
+        }
+
+        .eq-meta {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: var(--text-dim);
+        }
+
+        .eq-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .eq-meta .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        /* Cross-Genesis Table */
+        .cross-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            font-size: 14px;
+        }
+
+        .cross-table th {
+            background: var(--surface-2);
+            padding: 16px 20px;
+            text-align: left;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .cross-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+            line-height: 1.7;
+        }
+
+        .cross-table tr:hover td {
+            background: var(--surface-2);
+            transition: background 0.3s;
+        }
+
+        .cross-table .verse-ref {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: var(--gold-dim);
+            display: block;
+            margin-top: 4px;
+        }
+
+        .cross-table .arrow-cell {
+            text-align: center;
+            color: var(--gold);
+            font-size: 18px;
+            width: 60px;
+        }
+
+        /* Domain Cards */
+        .domain-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 24px 0;
+        }
+
+        .domain-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 28px;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .domain-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            transform: translateY(-2px);
+        }
+
+        .domain-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            border-radius: 10px 0 0 10px;
+        }
+
+        .domain-a::before { background: linear-gradient(180deg, var(--accent), var(--accent-dim)); }
+        .domain-b::before { background: linear-gradient(180deg, var(--gold), var(--gold-dim)); }
+
+        .domain-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .domain-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .domain-a .domain-icon { background: rgba(74, 158, 255, 0.15); }
+        .domain-b .domain-icon { background: rgba(201, 168, 76, 0.15); }
+
+        .domain-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .domain-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-bright);
+        }
+
+        .domain-desc {
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* Mapping Section */
+        .mapping-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .mapping-node {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 28px;
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .mapping-node .node-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .mapping-node .node-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-bright);
+        }
+
+        .mapping-arrow {
+            font-size: 24px;
+            color: var(--gold);
+            animation: pulse-arrow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-arrow {
+            0%, 100% { opacity: 0.6; transform: translateX(0); }
+            50% { opacity: 1; transform: translateX(4px); }
+        }
+
+        .mapping-arrow.reverse {
+            animation: pulse-arrow-reverse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-arrow-reverse {
+            0%, 100% { opacity: 0.6; transform: translateX(0); }
+            50% { opacity: 1; transform: translateX(-4px); }
+        }
+
+        /* Tests Grid */
+        .tests-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 24px 0;
+        }
+
+        .test-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .test-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .test-card.pass {
+            border-left: 3px solid var(--success);
+        }
+
+        .test-card.fail {
+            border-left: 3px solid var(--danger);
+        }
+
+        .test-card.partial {
+            border-left: 3px solid var(--warning);
+        }
+
+        .test-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .test-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .test-card.pass .test-icon { background: rgba(74, 158, 106, 0.2); color: var(--success); }
+        .test-card.fail .test-icon { background: rgba(201, 74, 74, 0.2); color: var(--danger); }
+        .test-card.partial .test-icon { background: rgba(201, 168, 76, 0.2); color: var(--warning); }
+
+        .test-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-bright);
+        }
+
+        .test-desc {
+            font-size: 13px;
+            color: var(--text);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .test-result {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .result-pass { background: rgba(74, 158, 106, 0.15); color: var(--success); }
+        .result-fail { background: rgba(201, 74, 74, 0.15); color: var(--danger); }
+        .result-partial { background: rgba(201, 168, 76, 0.15); color: var(--warning); }
+
+        /* Classification Panel */
+        .class-panel {
+            background: linear-gradient(135deg, var(--surface) 0%, var(--ink) 100%);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            margin: 24px 0;
+        }
+
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .class-item {
+            text-align: center;
+            padding: 20px;
+            background: var(--surface-2);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .class-item .class-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .class-item .class-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-bright);
+        }
+
+        .class-item .class-detail {
+            font-size: 12px;
+            color: var(--text-dim);
+            margin-top: 4px;
+        }
+
+        /* Evidence Bar */
+        .evidence-bar {
+            display: flex;
+            gap: 16px;
+            margin: 24px 0;
+            flex-wrap: wrap;
+        }
+
+        .evidence-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            color: var(--text);
+            transition: all 0.3s;
+        }
+
+        .evidence-chip:hover {
+            border-color: var(--gold);
+            color: var(--gold-bright);
+        }
+
+        .evidence-chip .chip-icon {
+            font-size: 14px;
+        }
+
+        /* Laws Invoked */
+        .laws-grid {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .law-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, var(--surface-2), var(--surface-3));
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            color: var(--gold);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .law-badge:hover {
+            border-color: var(--gold);
+            box-shadow: 0 0 16px var(--gold-glow);
+            transform: translateY(-1px);
+        }
+
+        .law-badge .law-num {
+            font-weight: 700;
+            color: var(--gold-bright);
+        }
+
+        /* Falsification Box */
+        .falsification-box {
+            background: linear-gradient(135deg, rgba(139, 46, 46, 0.1), rgba(139, 46, 46, 0.05));
+            border: 1px solid rgba(139, 46, 46, 0.3);
+            border-radius: 10px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+
+        .falsification-box .fals-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--danger);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .falsification-box .fals-content {
+            font-size: 14px;
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .falsification-box .fals-content strong {
+            color: var(--danger);
+        }
+
+        /* Quote Block */
+        .quote-block {
+            background: var(--surface-2);
+            border-left: 3px solid var(--gold);
+            padding: 20px 24px;
+            border-radius: 0 8px 8px 0;
+            margin: 24px 0;
+            font-style: italic;
+            color: var(--text-bright);
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: '"';
+            position: absolute;
+            top: 8px;
+            left: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            color: var(--gold);
+            opacity: 0.2;
+            line-height: 1;
+        }
+
+        .quote-block p {
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-attribution {
+            margin-top: 12px;
+            font-style: normal;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: var(--gold-dim);
+        }
+
+        /* Related ISOs */
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .related-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s;
+            display: block;
+        }
+
+        .related-card:hover {
+            border-color: var(--border-hover);
+            background: var(--surface-2);
+            transform: translateY(-2px);
+        }
+
+        .related-card .rel-id {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .related-card .rel-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-bright);
+            margin-bottom: 6px;
+        }
+
+        .related-card .rel-level {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        .registry-footer {
+            margin-top: 60px;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            color: var(--gold-dim);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .footer-meta {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: var(--text-dim);
+        }
+
+        .footer-seal {
+            margin-top: 20px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            color: var(--text-dim);
+            opacity: 0.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .domain-grid { grid-template-columns: 1fr; }
+            .tests-grid { grid-template-columns: 1fr; }
+            .class-grid { grid-template-columns: 1fr; }
+            .related-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 24px; }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 0 16px; }
+            .hero-banner { padding: 24px; }
+            .registry-header { padding: 24px 0 20px; }
+            .section { margin-bottom: 30px; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--void); }
+        ::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold-dim); }
+
+        /* Selection */
+        ::selection { background: var(--gold-glow); color: var(--gold-bright); }
+    </style>
+<base target="_blank">
+  <script defer src="https://analytics.faiththruphysics.com/script.js" data-website-id="2f2e3a0f-e8e5-4900-a1e0-1b33592403ee"></script>
+  <link rel="canonical" href="https://faiththruphysics.com/genesis-to-quantum/iso/iso-001-gravity-sin.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:image" content="https://faiththruphysics.com/genesis-to-quantum/images/gtq-01-collapse-infographic.png"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<!-- RING NAVIGATION -->
+<style>
+.ring-nav{margin:4rem auto;max-width:1100px;padding:3rem 1.5rem;}
+.ring-nav .ring-header{text-align:center;margin-bottom:2.5rem;}
+.ring-nav .ring-header h2{font-family:'Oswald',sans-serif;font-size:1.6rem;color:var(--highlight,#d4af37);text-transform:uppercase;letter-spacing:3px;margin-bottom:.5rem;}
+.ring-nav .ring-header p{color:var(--text-secondary,#a0a0a0);font-size:.9rem;}
+.ring-tier{border:1px solid var(--border,#333);border-radius:8px;margin-bottom:1rem;overflow:hidden;}
+.ring-tier-header{display:flex;align-items:center;gap:.75rem;padding:1rem 1.25rem;cursor:pointer;transition:background .2s;}
+.ring-tier-header:hover{background:rgba(255,255,255,0.03);}
+.ring-tier-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.ring-1 .ring-tier-dot{background:#d4af37;}
+.ring-2 .ring-tier-dot{background:#4a9eff;}
+.ring-3 .ring-tier-dot{background:#8b7fc2;}
+.ring-tier-label{font-family:'Oswald',sans-serif;font-size:.85rem;text-transform:uppercase;letter-spacing:2px;color:var(--text-primary,#e0e0e0);}
+.ring-tier-desc{color:var(--text-secondary,#a0a0a0);font-size:.8rem;margin-left:auto;}
+.ring-tier-chevron{color:var(--text-secondary,#a0a0a0);font-size:.7rem;transition:transform .3s;margin-left:.5rem;}
+.ring-tier.open .ring-tier-chevron{transform:rotate(90deg);}
+.ring-tier-cards{display:none;padding:1rem 1.25rem;}
+.ring-tier.open .ring-tier-cards{display:block;}
+.ring-empty{color:#666;font-size:.85rem;font-style:italic;}
+</style>
+</head>
+<body>
+<nav class="tp-ribbon" style="position:sticky;top:0;z-index:1000;background:#0a0a0a;border-bottom:2px solid #d4af3733;padding:.5rem 1.5rem;display:flex;align-items:center;justify-content:space-between;font-family:'Inter',sans-serif;font-size:.8rem;">
+  <div style="display:flex;gap:1rem;align-items:center;">
+    <a href="/index.html" style="color:#999;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#d4af37'" onmouseout="this.style.color='#999'">&larr; Main Index</a>
+    <span style="color:#333;">|</span>
+    <span style="color:#d4af37;font-weight:500;">Genesis to Quantum</span>
+  </div>
+</nav>
+    <div class="ambient-glow"></div>
+    <div class="container">
+        <header class="registry-header">
+            <div class="header-top">
+                <div class="registry-brand">
+                    <div class="registry-logo">Φ</div>
+                    <div>
+                        <div class="registry-title">Theophysics Registry</div>
+                        <div class="registry-subtitle">ISO-046: Contrast ↔ Neutral Background</div>
+                    </div>
+                </div>
+                <div class="header-meta">
+                    <div class="meta-row"><span class="meta-label">Classification</span><span class="status-badge status-candidate"><span class="status-dot"></span>Level 2.5 — Strong Correspondence</span></div>
+                    <div class="meta-row"><span class="meta-label">Confidence</span><span class="meta-value">HIGH — formal core</span></div>
+                    <div class="meta-row"><span class="meta-label">Version</span><span class="meta-value">v1.0 | December 2026</span></div>
+                </div>
+            </div>
+            <nav class="breadcrumb"><a href="/">Registry Home</a><span class="breadcrumb-sep">›</span><a href="/isomorphisms">Isomorphisms</a><span class="breadcrumb-sep">›</span><a href="/level-2-5">Level 2.5 — Strong Correspondence</a><span class="breadcrumb-sep">›</span><span class="breadcrumb-current">ISO-046</span></nav>
+        </header>
+
+        <div class="hero-banner">
+            <div class="hero-grid">
+                <div class="hero-left">
+                    <div class="iso-badge"><span class="icon">⚛</span><span>LEAN 4 — VERIFIED CONJUGACY</span></div>
+                    <h1 class="hero-title">Contrast <span class="arrow">↔</span> Neutral Background</h1>
+                    <p class="hero-subtitle">Every Measurement Declares Its Zero — ORBITS iso05</p>
+                    <div class="hero-claim">"Nothing is large or small, hot or cold, growing or decaying, except against a declared background. The conjugacy proves the centering operation is exact — and the honest finding of the adversarial review is that this card's weight is technical: it is the instrument the other nineteen cards hold. Instruments get filed at the level of what they carry. This one carries the others."</div>
+                </div>
+                <div class="hero-right">
+                    <div class="equation-card">
+                        <div class="eq-label">Isomorphic Mapping</div>
+                        <div class="equation">f(c) = qc + <span class="var">(1−q)/2</span></div>
+                        <div style="color: var(--gold); font-size: 20px; margin: 12px 0;">↓ h(c) = c−1/2, k(z) = z+1/2</div>
+                        <div class="equation">g(z) = <span class="var">q</span>z</div>
+                        <div class="eq-meta">
+                            <span><span class="dot"></span> Fixed point 1/2 → origin</span>
+                            <span><span class="dot"></span> Background is a choice</span>
+                            <span><span class="dot"></span> Lean 4.33.0 · T0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="section-header"><span class="section-number">01</span><h2 class="section-title">The Declared-Zero Bridge</h2><div class="section-line"></div></div>
+            <p style="margin-bottom: 20px; color: var(--text); line-height: 1.7;">Every coherence reading, every growth measure, every contrast claim in the framework silently assumes a zero. This card makes the assumption explicit: <strong style="color: var(--gold);">measurement is always relative to a declared background</strong>, and the algebra of centering is exact.</p>
+            <table class="cross-table">
+                <thead><tr><th style="width: 45%;">Dynamics Side — Centering</th><th style="width: 10%;"></th><th style="width: 45%;">Theological Side — Background &amp; Contrast</th></tr></thead>
+                <tbody>
+                    <tr><td><strong style="color: var(--text-bright);">The fixed point 1/2 is moved to the origin; dynamics become deviation-from-neutral</strong><span class="verse-ref">The centering map h(c) = c−1/2</span></td><td class="arrow-cell">→</td><td><strong style="color: var(--text-bright);">"Common grace" as the undeclared baseline — rain and sun on just and unjust alike</strong><span class="verse-ref">Matthew 5:45 — the background against which contrast is even visible</span></td></tr>
+                    <tr><td><strong style="color: var(--text-bright);">A shifted background enters as a forcing term: the same law, plus the offset</strong><span class="verse-ref">The card's own caveat, exact in the algebra</span></td><td class="arrow-cell">→</td><td><strong style="color: var(--text-bright);">Judgments of decline or growth are meaningless without naming the baseline</strong><span class="verse-ref">"To whom much is given, much will be required" — Luke 12:48: the baseline sets the scale of the debt</span></td></tr>
+                    <tr><td><strong style="color: var(--text-bright);">q scales deviation from background; it does not move the background itself</strong><span class="verse-ref">The linear part of the centered dynamics</span></td><td class="arrow-cell">→</td><td><strong style="color: var(--text-bright);">Change measured against a moving reference is change of reference, not of subject</strong><span class="verse-ref">The discipline of declared baselines in every honest comparison</span></td></tr>
+                    <tr><td><strong style="color: var(--text-bright);">At q = 0 both sides collapse to the constant 1/2 — the review's negative caught exactly this</strong><span class="verse-ref">negA4's first (wrong) witness: q=0 makes everything equal at the neutral point</span></td><td class="arrow-cell">→</td><td><strong style="color: var(--text-bright);">At zero rate of change, every measurement reads the background — a standing warning for snapshot instruments</strong><span class="verse-ref">The discipline receipt: the proof assistant caught the reviewer's own witness error</span></td></tr>
+                    <tr><td><strong style="color: var(--text-bright);">The dictionary is canonical for centering, but centering itself is a modeling choice</strong><span class="verse-ref">The honest limit — see Separator Test B</span></td><td class="arrow-cell">→</td><td><strong style="color: var(--text-bright);">Choosing the theological baseline (what counts as neutral) is an interpretive act the algebra cannot make for you</strong><span class="verse-ref">Why this card holds at 2.5</span></td></tr>
+                </tbody>
+            </table>
+            <div class="quote-block"><p>The least dramatic card in the packet, and in a sense the most important: it is the metrology. Every other isomorphism reports a contrast; this one states the rule that contrasts require declared zeros. Filed at Level 2.5 not because its algebra is weak — it is machine-checked like the rest — but because its non-arbitrariness is thin: centering is a choice the conjugacy performs exactly, not a discovery the conjugacy forces.</p><div class="quote-attribution">— ORBITS-20 proof card 05 · verified in Lean 4 (iso05) · review grade: 2.5, honestly</div></div>
+        </section>
+
+        <section class="section">
+            <div class="section-header"><span class="section-number">02</span><h2 class="section-title">Domain Specifications</h2><div class="section-line"></div></div>
+            <div class="domain-grid">
+                <div class="domain-card domain-a">
+                    <div class="domain-header"><div class="domain-icon">⚛</div><div><div class="domain-label">Domain A — Dynamical Systems</div><div class="domain-name">Affine Maps About a Fixed Point</div></div></div>
+                    <div class="domain-desc"><strong>Centering.</strong> f(c) = q·c + (1−q)/2 has fixed point 1/2 for every rate q; shifting coordinates by h(c) = c−1/2 turns it into its linear part g(z) = q·z. Iso f g h k (Lean, T0 axioms) proves the conjugacy for all rational q. This is the standard reduction of affine dynamics to linear dynamics about a fixed point — exact, elementary, and the reason the card classifies as an instrument rather than a discovery.</div>
+                </div>
+                <div class="domain-card domain-b">
+                    <div class="domain-header"><div class="domain-icon">✝</div><div><div class="domain-label">Domain B — Theology</div><div class="domain-name">Background, Baseline, Common Grace</div></div></div>
+                    <div class="domain-desc"><strong>Every judgment has a baseline.</strong> Scripture constantly names its zeros: grace given to all (the rain), the law as tutor, "to whom much is given." The theological content of this card is the demand that baselines be declared: a claim of decline, growth, or contrast is well-formed only against a named background. The algebra supplies the exactness; the tradition supplies the discipline; neither replaces the other's work.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header"><span class="section-number">03</span><h2 class="section-title">The Isomorphic Mapping</h2><div class="section-line"></div></div>
+            <div class="mapping-flow">
+                <div class="mapping-node"><div class="node-label">Physical Variable (P)</div><div class="node-value">Affine map, fixed point 1/2</div></div>
+                <div class="mapping-arrow">→</div>
+                <div class="mapping-node"><div class="node-label">Mapped Variable (M)</div><div class="node-value">Shift h(c) = c−1/2</div></div>
+                <div class="mapping-arrow">→</div>
+                <div class="mapping-node"><div class="node-label">Theological Target (T)</div><div class="node-value">Declared background / contrast</div></div>
+            </div>
+            <div class="quote-block"><p><strong>Shared Structure:</strong> one operation — subtract the background, and dynamics becomes deviation. The conjugacy is the statement that nothing is lost in the subtraction: the centered dynamics carries every structural fact of the original. A shifting background enters the centered law as a forcing term, which is the exact form of the everyday warning: if your zero moved, your "changes" are partly the zero's.</p></div>
+            <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin: 20px 0;">
+                <div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px;">What Is NOT Claimed</div>
+                <p style="color: var(--text); line-height: 1.7; font-size: 14px;">The card does <strong style="color: var(--danger);">not</strong> tell you which background to declare — choosing the theological zero is an interpretive act (hence Level 2.5, not 3). It does <strong style="color: var(--danger);">not</strong> make any contrast spiritually load-bearing by itself; its role is to keep the other cards honest. And it does <strong style="color: var(--danger);">not</strong> survive q-as-background conflation: the rate q scales deviations; it is not the background.</p>
+            </div>
+            <div class="mapping-flow" style="margin-top: 30px;">
+                <div class="mapping-node"><div class="node-label">Dynamics → Theology</div><div class="node-value">No contrast without a declared zero</div></div>
+                <div class="mapping-arrow reverse">←</div>
+                <div class="mapping-node"><div class="node-label">Theology → Dynamics</div><div class="node-value">"Much given, much required" — baseline sets scale</div></div>
+            </div>
+            <p style="text-align: center; margin-top: 12px; font-size: 13px; color: var(--text-dim);">The math insists baselines be named; the theology insists they be just. The card holds both without pretending the choice is made for you.</p>
+        </section>
+
+        <section class="section">
+            <div class="section-header"><span class="section-number">04</span><h2 class="section-title">Separator Tests</h2><div class="section-line"></div></div>
+            <p style="margin-bottom: 20px; color: var(--text); line-height: 1.7;">Graded against AAA-000. Two pass fully, two pass thinly — and thinness at the separator is what Level 2.5 means.</p>
+            <div class="tests-grid">
+                <div class="test-card pass"><div class="test-header"><div class="test-icon">✓</div><div class="test-name">Test A — Structural Preservation</div></div><div class="test-desc">Machine-checked: Iso f g h k compiles (Lean 4.33.0, T0) for all q. Centering preserves the dynamics exactly — the linear part is a perfect image of the affine original about its fixed point.</div><div class="test-result result-pass">PASS — Relations Preserved (Lean-verified)</div></div>
+                <div class="test-card pass"><div class="test-header"><div class="test-icon">~</div><div class="test-name">Test B — Non-Arbitrariness</div></div><div class="test-desc">THIN — stated plainly. Within the affine world the centering dictionary is canonical (any other center is absorbed as reparametrization). But centering itself is a modeling choice, and the theological target (which background counts as neutral) is interpretive. The review's wrong-offset negative (negA4) refutes a specific mis-dictionary, but no formal argument forces the theological reading itself. This is the test that holds the card at 2.5.</div><div class="test-result result-pass">THIN — Canonical Form, Chosen Center</div></div>
+                <div class="test-card pass"><div class="test-header"><div class="test-icon">~</div><div class="test-name">Test C — Constraint</div></div><div class="test-desc">MODERATE. The mapping forbids undeclared-zero readings: any coherence, growth, or decline claim made without a named background is, by this card, ill-formed. At q = 0 the dynamics collapses to the background constant — a formal floor under the warning that zero-rate measurements read the instrument, not the subject. Constraint content beyond that is thin; it forbids sloppiness more than it forbids rival theories.</div><div class="test-result result-pass">MODERATE — Forbids Undeclared Zeros</div></div>
+                <div class="test-card pass"><div class="test-header"><div class="test-icon">✓</div><div class="test-name">Test D — Bidirectionality</div></div><div class="test-desc">PASS per AAA-000. The shift dictionary is lossless both ways (h and k mutual inverses, machine-checked). Theology → mathematics: "much given, much required" makes baseline-declaration a condition of any honest measure, ruling out absolute readings. Mathematics → theology: every contrast claim inherits a dependency on its zero, which is a real, transferable constraint. Full bidirectionality at the formal level throughout.</div><div class="test-result result-pass">PASS — Bidirectional Consequence</div></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header"><span class="section-number">05</span><h2 class="section-title">Classification & Evidence</h2><div class="section-line"></div></div>
+            <div class="class-panel">
+                <div style="text-align: center; margin-bottom: 8px;"><span class="status-badge status-candidate" style="font-size: 13px; padding: 6px 16px;"><span class="status-dot"></span>Level 2.5 — Strong Correspondence</span></div>
+                <div style="text-align: center; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--text-dim); margin-bottom: 20px;">Group A adversarial review: HELD · promotion path below</div>
+                <div class="class-grid">
+                    <div class="class-item"><div class="class-label">Type</div><div class="class-value">Conjugacy (formal)</div><div class="class-detail">Affine centering about a fixed point</div></div>
+                    <div class="class-item"><div class="class-label">Confidence</div><div class="class-value" style="color: var(--success);">HIGH — formal</div><div class="class-detail">Machine-checked; review reproduced</div></div>
+                    <div class="class-item"><div class="class-label">Kill Condition</div><div class="class-value" style="color: var(--danger); font-size: 14px;">ACTIVE</div><div class="class-detail">See falsification criteria below</div></div>
+                </div>
+            </div>
+            <div style="margin: 24px 0;">
+                <div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px;">Verification Evidence</div>
+                <div class="evidence-bar">
+                    <div class="evidence-chip"><span class="chip-icon">▣</span><span>Lean 4.33.0 · iso05 compiled, T0 axioms</span></div>
+                    <div class="evidence-chip"><span class="chip-icon">⚔</span><span>Wrong-offset negative refuted (negA4, after witness fix)</span></div>
+                    <div class="evidence-chip"><span class="chip-icon">⊙</span><span>Instrument card — carries the other nineteen</span></div>
+                    <div class="evidence-chip"><span class="chip-icon">↻</span><span>Independent clean-room reproduction</span></div>
+                </div>
+            </div>
+            <div style="margin: 24px 0;">
+                <div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px;">Records Invoked</div>
+                <div class="laws-grid">
+                    <a href="/iso/orbits-20" class="law-badge"><span class="law-num">ISO 05</span><span>ORBITS-20 proof card 05 — contrast</span></a>
+                    <a href="/iso/b10" class="law-badge"><span class="law-num">B10</span><span>Bridge Register row — contrast</span></a>
+                    <a href="iso-038-decay-restoring-grace.html" class="law-badge"><span class="law-num">ISO-038</span><span>Decay ↔ Restoring Grace</span></a>
+                </div>
+            </div>
+            <div class="falsification-box">
+                <div class="fals-title"><span>⚠</span>Falsification Criteria</div>
+                <div class="fals-content">
+                    <p style="margin-bottom: 12px;">Demote or revise on any of the following:</p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px; padding-left: 20px; position: relative;"><span style="position: absolute; left: 0; color: var(--danger);">›</span><strong>Conjugacy counterexample:</strong> any q, c with h(f(c)) ≠ g(h(c)). Attempts failed; a success would be decisive.</li>
+                        <li style="margin-bottom: 8px; padding-left: 20px; position: relative;"><span style="position: absolute; left: 0; color: var(--danger);">›</span><strong>Undeclared-zero claim:</strong> any framework measurement (χ, coherence, growth) published without a named background invokes this card's core rule and fails it.</li>
+                        <li style="padding-left: 20px; position: relative;"><span style="position: absolute; left: 0; color: var(--danger);">›</span><strong>Promotion:</strong> to Level 3 this card needs a non-arbitrariness argument for the theological center itself — not a better algebra, a forced one.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header"><span class="section-number">06</span><h2 class="section-title">Predictions & Consequences</h2><div class="section-line"></div></div>
+            <div class="domain-grid">
+                <div class="domain-card domain-a">
+                    <div class="domain-header"><div class="domain-icon">⚛</div><div><div class="domain-label">Dynamics → Theology</div><div class="domain-name">Structural Consequence</div></div></div>
+                    <div class="domain-desc"><strong>Every contrast claim carries its zero with it.</strong> Therefore: any framework instrument that reports coherence, growth, or decline must state its background in the same breath, or the number is unfalsifiable. A shifting background enters as a forcing term — so a "change" measured across a baseline move is partly instrument error, and the card gives the exact decomposition.</div>
+                </div>
+                <div class="domain-card domain-b">
+                    <div class="domain-header"><div class="domain-icon">✝</div><div><div class="domain-label">Theology → Dynamics</div><div class="domain-name">Structural Consequence</div></div></div>
+                    <div class="domain-desc"><strong>The baseline scales the debt.</strong> "To whom much is given, much will be required" makes the measure of obligation proportional to the declared endowment — the theological version of measurement-relative-to-background. Any account of judgment that omits the baseline is not stricter; it is malformed.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header"><span class="section-number">07</span><h2 class="section-title">Related Isomorphisms</h2><div class="section-line"></div></div>
+            <div class="related-grid">
+                <a href="iso-038-decay-restoring-grace.html" class="related-card"><div class="rel-id">ISO-038</div><div class="rel-title">Decay ↔ Restoring Grace</div><div class="rel-level">Level 3 — Isomorphism</div></a>
+                <a href="iso-043-formation-error.html" class="related-card"><div class="rel-id">ISO-043</div><div class="rel-title">Formation ↔ Error Correction</div><div class="rel-level">Level 3 — Isomorphism</div></a>
+                <a href="iso-044-binary-channel-agreement.html" class="related-card"><div class="rel-id">ISO-044</div><div class="rel-title">Corruption Cascade ↔ Signed Agreement</div><div class="rel-level">Level 3 — Isomorphism</div></a>
+                <a href="iso-045-habit-occupancy.html" class="related-card"><div class="rel-id">ISO-045</div><div class="rel-title">Habit Formation ↔ Two-State Occupancy</div><div class="rel-level">Level 3 — Isomorphism</div></a>
+            </div>
+        </section>
+
+        <footer class="registry-footer">
+            <div class="footer-brand">Theophysics Research Program</div>
+            <div class="footer-meta">POF 2828 | ISO-046 v1.0 | December 2026 | Prepared by kimi-code<br>Canonical: MIND_BODY_SOUL_SIN_GRACE\OUTPUT\GPT\ORBITS_L4_1215A\Orbits.lean (iso05) · Review: OUTPUT\KIMI\ORBITS_REVIEW_A_KIMI-CODE_20261216.md</div>
+            <div class="footer-seal">The math points to God. The math does not contain God.</div>
+        </footer>
+    </div>
+<script src="/glossary-linker.js" defer></script>
+<section class="ring-nav">
+  <div class="ring-header"><h2>Related Work</h2><p>Core article, supporting evidence, and broader context</p></div>
+  <div class="ring-tier ring-1 open"><div class="ring-tier-header" onclick="this.parentElement.classList.toggle('open')"><div class="ring-tier-dot"></div><span class="ring-tier-label">Ring 1 — This Article</span><span class="ring-tier-desc">The core argument</span><i class="fas fa-chevron-right ring-tier-chevron"></i></div><div class="ring-tier-cards"><p class="ring-empty">You are here.</p></div></div>
+  <div class="ring-tier ring-2"><div class="ring-tier-header" onclick="this.parentElement.classList.toggle('open')"><div class="ring-tier-dot"></div><span class="ring-tier-label">Ring 2 — Supporting Evidence</span><span class="ring-tier-desc">Deeper dives and formal treatments</span><i class="fas fa-chevron-right ring-tier-chevron"></i></div><div class="ring-tier-cards"><p class="ring-empty">ORBITS_L4_1215A packet: Orbits.lean (iso05); the χ-meter baseline discussion in the ORBITS-20 verification section.</p></div></div>
+  <div class="ring-tier ring-3"><div class="ring-tier-header" onclick="this.parentElement.classList.toggle('open')"><div class="ring-tier-dot"></div><span class="ring-tier-label">Ring 3 — Broader Context</span><span class="ring-tier-desc">Related topics across the framework</span><i class="fas fa-chevron-right ring-tier-chevron"></i></div><div class="ring-tier-cards"><p class="ring-empty">Symbol dictionary discipline (OP-12 lane); measurement hygiene in the Unified Model Contract.</p></div></div>
+</section>
+</body>
+</html>
