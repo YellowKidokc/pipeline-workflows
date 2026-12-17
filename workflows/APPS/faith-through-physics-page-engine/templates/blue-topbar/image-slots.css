@@ -1,0 +1,18 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMAGE PLACEHOLDER SYSTEM
+   Drop a PNG/JPG into /assets/images/ with the matching filename.
+   The placeholder disappears automatically. No code changes needed.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.img-slot{border:1px dashed var(--border);border-radius:8px;overflow:hidden;margin:1.5rem 0;background:var(--surface);position:relative;min-height:120px}
+.img-slot img{width:100%;display:block;min-height:60px}
+.img-slot .ph{display:none;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;text-align:center;gap:.5rem;min-height:120px}
+.img-slot .ph-file{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-l);background:rgba(196,154,64,.1);padding:.3em .8em;border-radius:4px}
+.img-slot .ph-desc{font-family:'Crimson Text',Georgia,serif;font-size:.9rem;color:var(--text-d);font-style:italic;max-width:400px;line-height:1.5}
+.img-slot .ph-size{font-family:'JetBrains Mono',monospace;font-size:.5rem;color:var(--text-m);letter-spacing:.05em}
+
+/* When image fails to load, show placeholder */
+.img-slot img[src]:not([src=""]){display:block}
+.img-slot img[src=""],.img-slot img:not([src]){display:none}
+.img-slot img[src=""]+.ph,.img-slot img:not([src])+.ph{display:flex}
+.img-slot img[onerror]{display:block}

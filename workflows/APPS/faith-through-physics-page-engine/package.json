@@ -1,0 +1,17 @@
+{
+  "name": "faith-through-physics-page-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Markdown to JSON to HTML publishing engine for Faith Through Physics paper families",
+  "scripts": {
+    "ingest": "node scripts/markdown-to-page.mjs",
+    "render": "node scripts/render-page.mjs",
+    "check:secrets": "node scripts/secret-scan.mjs",
+    "test": "node scripts/self-test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
+

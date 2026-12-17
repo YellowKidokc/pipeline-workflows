@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Faith Through Physics Page Engine</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07121f;--panel:#0d2035;--line:#234c70;--cyan:#65d9ff;--gold:#edc76a;--text:#eaf5ff;--muted:#9eb5c9}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#12385a 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 Inter,Segoe UI,sans-serif;min-height:100vh}
+    main{width:min(920px,calc(100% - 32px));margin:48px auto}.eyebrow{color:var(--cyan);letter-spacing:.18em;text-transform:uppercase;font-size:.75rem}h1{font:500 clamp(2rem,5vw,4.4rem)/1.02 Georgia,serif;margin:.25rem 0}p{color:var(--muted)}
+    .panel{margin-top:32px;background:linear-gradient(145deg,rgba(17,45,72,.94),rgba(8,23,39,.96));border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 24px 80px #0008}
+    label{display:block;margin:18px 0 7px;color:#dcecff;font-weight:600}.hint{font-size:.82rem;color:var(--muted);font-weight:400}input,select{width:100%;padding:13px 14px;border-radius:9px;border:1px solid #315c7d;background:#071524;color:var(--text);font:inherit}
+    .templates{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.template{border:1px solid #315c7d;border-radius:12px;padding:14px;background:#091a2b}.template input{width:auto;margin-right:8px}.template strong{color:var(--gold)}
+    button{margin-top:24px;border:0;border-radius:999px;padding:13px 24px;background:linear-gradient(90deg,var(--cyan),#6f9cff);color:#04101a;font-weight:800;font-size:1rem;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+    #result{white-space:pre-wrap;margin-top:20px;padding:14px;border-radius:10px;background:#06101c;color:var(--muted);min-height:54px}.success{color:#91f0bc!important}.error{color:#ff9a9a!important}a{color:var(--cyan)}
+    @media(max-width:650px){.templates{grid-template-columns:1fr}main{margin-top:24px}}
+  </style>
+</head>
+<body><main>
+  <div class="eyebrow">Local publishing control</div>
+  <h1>Page Engine</h1>
+  <p>Choose the manuscript, choose its structured data if it has any, then pour it into the appropriate Faith Through Physics template. The source paper is never modified.</p>
+  <form class="panel" id="builder">
+    <label for="markdown">Markdown paper <span class="hint">full Windows or NAS path</span></label>
+    <input id="markdown" required placeholder="H:\Obsidian\MIM\...\paper.md">
+    <label for="sidecar">JSON sidecar <span class="hint">optional; leave blank for Markdown-only</span></label>
+    <input id="sidecar" placeholder="H:\Obsidian\MIM\...\paper.json">
+    <label>Page family</label>
+    <div class="templates">
+      <label class="template"><input type="radio" name="template" value="blue-topbar" checked><strong>Blue top-bar paper</strong><br><span class="hint">True blue navigation shell with the Markdown article.</span></label>
+      <label class="template"><input type="radio" name="template" value="mim-blue"><strong>Black/gold MIM paper</strong><br><span class="hint">God-as-root shell and structured MIM story payload.</span></label>
+      <label class="template"><input type="radio" name="template" value="canonical"><strong>Canonical research paper</strong><br><span class="hint">Full verification shell and 24-key structured payload.</span></label>
+    </div>
+    <button id="build" type="submit">Build and preview</button>
+    <div id="result" aria-live="polite">Ready.</div>
+  </form>
+</main><script>
+const form=document.querySelector('#builder'), result=document.querySelector('#result'), button=document.querySelector('#build');
+form.addEventListener('submit',async event=>{event.preventDefault();button.disabled=true;result.className='';result.textContent='Building…';try{const response=await fetch('/api/build',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({markdown:document.querySelector('#markdown').value,sidecar:document.querySelector('#sidecar').value,template:new FormData(form).get('template')})});const data=await response.json();if(!data.ok)throw new Error(data.error||data.stderr||JSON.stringify(data));result.className='success';result.innerHTML=`Built successfully.\n${data.output}\n\n<a href="${data.preview}" target="_blank">Open preview</a>`;window.open(data.preview,'_blank');}catch(error){result.className='error';result.textContent='Build stopped: '+error.message;}finally{button.disabled=false;}});
+</script></body></html>
+

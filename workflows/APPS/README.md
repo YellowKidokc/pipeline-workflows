@@ -11,6 +11,7 @@ committed — the first `RUN.bat` does `npm ci` for you.
 | `Coherence-Factor` | Moral Coherence Project (physics of cultural decoherence) | `Coherence-Factor\RUN.bat` → http://127.0.0.1:5000 |
 | `Kimi-Agent-Cloudflare-Modular-Template` | Cloudflare-style template app (Vite/React) | `npm ci` then `npx vite` → http://127.0.0.1:5173 |
 | `Kimi-Agent-Deployment-v1_2` | Static build ("Theophysics Engine v2") | serve with any static server, e.g. `python -m http.server 5174` |
+| `faith-through-physics-page-engine` | **Page Assembler** — Markdown + JSON sidecar → finished HTML in three page families (blue top-bar / black-gold MIM / canonical research). Zero dependencies, `node server.mjs` → http://127.0.0.1:8971 | `RUN.bat` inside the folder |
 
 ## House rule (the .APP rhythm)
 

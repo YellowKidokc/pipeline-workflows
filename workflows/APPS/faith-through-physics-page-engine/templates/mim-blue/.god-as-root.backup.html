@@ -1,0 +1,5029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <title>God as Root — Faith Through Physics</title>
+
+  <meta
+    name="description"
+    content="Canonical Faith Through Physics article shell with verification, audio, term pills, inline claims, proofs and math translation."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+       ============================================================ */
+
+    :root {
+      --bg: #050505;
+      --surface: #0a0a0a;
+      --surface-2: #111111;
+      --surface-3: #181818;
+      --surface-4: #202020;
+
+      --border: #262626;
+      --border-high: #3b3b3b;
+
+      --text: #e8e6e1;
+      --text-dim: #aaa7a0;
+      --text-muted: #69665f;
+
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.08);
+      --gold-medium: rgba(212, 175, 55, 0.15);
+      --gold-border: rgba(212, 175, 55, 0.34);
+      --gold-glow: rgba(212, 175, 55, 0.2);
+
+      --teal: #34c7a1;
+      --teal-soft: rgba(52, 199, 161, 0.1);
+
+      --blue: #6eb2ff;
+      --blue-soft: rgba(110, 178, 255, 0.1);
+
+      --purple: #aa8cff;
+      --purple-soft: rgba(170, 140, 255, 0.1);
+
+      --red: #e26464;
+      --red-soft: rgba(226, 100, 100, 0.1);
+
+      --orange: #e8a34b;
+      --orange-soft: rgba(232, 163, 75, 0.1);
+
+      --green: #7fca86;
+      --green-soft: rgba(127, 202, 134, 0.1);
+
+      --serif: "Crimson Text", Georgia, serif;
+      --sans: "Inter", system-ui, sans-serif;
+      --display: "Oswald", "Inter", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+
+      --shell-max: 1400px;
+      --article-max: 760px;
+
+      --top-height: 58px;
+      --panel-toggle-height: 36px;
+      --top-clearance:
+        calc(
+          var(--top-height)
+          + var(--panel-toggle-height)
+          + 28px
+        );
+    }
+
+    /* ============================================================
+       RESET
+       ============================================================ */
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      scroll-padding-top:
+        calc(
+          var(--top-height)
+          + var(--panel-toggle-height)
+          + 20px
+        );
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+
+      color: var(--text);
+
+      background:
+        radial-gradient(
+          circle at 50% 0,
+          rgba(212, 175, 55, 0.055),
+          transparent 32rem
+        ),
+        var(--bg);
+
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.dialog-open {
+      overflow: hidden;
+    }
+
+    button,
+    select,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    ::selection {
+      color: #ffffff;
+      background: rgba(212, 175, 55, 0.24);
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #090909;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #484848;
+      border-radius: 999px;
+    }
+
+    /* ============================================================
+       TOP SHELL
+       ============================================================ */
+
+    .ftp-top {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1000;
+
+      height: var(--top-height);
+
+      background: rgba(5, 5, 5, 0.95);
+      border-bottom: 1px solid var(--border);
+
+      backdrop-filter: blur(16px);
+    }
+
+    .ftp-top-inner {
+      width: min(100%, var(--shell-max));
+      height: 100%;
+      margin: auto;
+      padding: 0 1rem;
+
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .ftp-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .ftp-brand-chi {
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      line-height: 1;
+    }
+
+    .ftp-brand-name {
+      color: var(--text-dim);
+      font-family: var(--display);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .ftp-divider {
+      width: 1px;
+      height: 22px;
+      flex-shrink: 0;
+      margin: 0 0.15rem;
+      background: var(--border);
+    }
+
+    .ftp-domain-list {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-shrink: 0;
+    }
+
+    .ftp-domain {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+
+      padding: 0.28rem 0.5rem;
+
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      white-space: nowrap;
+    }
+
+    .ftp-domain-dot {
+      width: 6px;
+      height: 6px;
+      flex-shrink: 0;
+      border-radius: 50%;
+    }
+
+    .ftp-domain[data-domain="theology"] .ftp-domain-dot {
+      background: var(--gold);
+    }
+
+    .ftp-domain[data-domain="physics"] .ftp-domain-dot {
+      background: var(--blue);
+    }
+
+    .ftp-domain[data-domain="information"] .ftp-domain-dot {
+      background: var(--teal);
+    }
+
+    .ftp-domain[data-domain="evidence"] .ftp-domain-dot {
+      background: var(--green);
+    }
+
+    .ftp-spacer {
+      flex: 1;
+      min-width: 0.5rem;
+    }
+
+    .ftp-reading-levels {
+      display: flex;
+      gap: 2px;
+      flex-shrink: 0;
+
+      padding: 2px;
+
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+
+    .ftp-reading-level {
+      padding: 0.37rem 0.62rem;
+
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 5px;
+
+      font-family: var(--display);
+      font-size: 0.57rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .ftp-reading-level:hover:not(:disabled) {
+      color: var(--text);
+    }
+
+    .ftp-reading-level.active {
+      color: var(--gold);
+      background: var(--surface-3);
+      border-color: var(--gold-border);
+    }
+
+    .ftp-reading-level:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+
+    .ftp-top-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-shrink: 0;
+    }
+
+    .ftp-top-tool,
+    .ftp-search-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+
+      min-height: 31px;
+      padding: 0.32rem 0.55rem;
+
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 5px;
+
+      font-family: var(--mono);
+      font-size: 0.58rem;
+    }
+
+    .ftp-top-tool:hover,
+    .ftp-search-button:hover {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+
+    .ftp-search-button {
+      border-color: var(--border-high);
+    }
+
+    .ftp-search-button kbd {
+      padding: 0.06rem 0.3rem;
+
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+
+      font-family: var(--mono);
+      font-size: 0.51rem;
+    }
+
+    /* ============================================================
+       VERIFICATION PANEL
+       This panel is intentionally independent from the article modes.
+       ============================================================ */
+
+    .ftp-panel-toggle {
+      position: fixed;
+      top: var(--top-height);
+      left: 0;
+      right: 0;
+      z-index: 999;
+
+      height: var(--panel-toggle-height);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+
+      color: var(--text-muted);
+      background: rgba(8, 8, 8, 0.97);
+      border: 0;
+      border-bottom: 1px solid var(--border);
+
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .ftp-panel-toggle:hover {
+      color: var(--gold);
+    }
+
+    .ftp-panel-toggle-icon {
+      transition: transform 0.25s ease;
+    }
+
+    .ftp-panel-toggle[aria-expanded="true"]
+    .ftp-panel-toggle-icon {
+      transform: rotate(180deg);
+    }
+
+    .ftp-panel-status {
+      padding: 0.12rem 0.45rem;
+
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+    }
+
+    .ftp-panel {
+      position: fixed;
+      top:
+        calc(
+          var(--top-height)
+          + var(--panel-toggle-height)
+        );
+      left: 0;
+      right: 0;
+      z-index: 998;
+
+      max-height: 0;
+      overflow: hidden;
+
+      background: rgba(8, 8, 8, 0.988);
+      border-bottom: 1px solid transparent;
+
+      backdrop-filter: blur(14px);
+
+      transition:
+        max-height 0.35s ease,
+        border-color 0.25s ease;
+    }
+
+    .ftp-panel.open {
+      max-height: 76vh;
+      overflow-y: auto;
+      border-bottom-color: var(--border);
+    }
+
+    .ftp-panel-inner {
+      width: min(100%, var(--shell-max));
+      margin: auto;
+      padding: 1rem;
+    }
+
+    .ftp-panel-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ftp-panel-tab {
+      padding: 0.42rem 0.72rem;
+
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 5px;
+
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .ftp-panel-tab:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .ftp-panel-tab.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+
+    .ftp-panel-section {
+      display: none;
+    }
+
+    .ftp-panel-section.active {
+      display: block;
+    }
+
+    .ftp-verification-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(
+          auto-fit,
+          minmax(235px, 1fr)
+        );
+      gap: 0.75rem;
+    }
+
+    .ftp-stat-card {
+      padding: 1rem;
+
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .ftp-stat-title {
+      margin-bottom: 0.7rem;
+
+      color: var(--gold);
+
+      font-family: var(--display);
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .ftp-stat-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+
+      padding: 0.34rem 0;
+
+      border-bottom:
+        1px solid rgba(255, 255, 255, 0.045);
+
+      font-size: 0.78rem;
+    }
+
+    .ftp-stat-row:last-child {
+      border-bottom: 0;
+    }
+
+    .ftp-stat-row span:first-child {
+      color: var(--text-muted);
+    }
+
+    .ftp-stat-row span:last-child {
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-align: right;
+    }
+
+    .ftp-panel-list {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .ftp-panel-list-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+
+      color: var(--text-dim);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+
+      text-align: left;
+    }
+
+    .ftp-panel-list-row:hover {
+      color: #ffffff;
+      border-color: var(--gold-border);
+    }
+
+    .ftp-panel-list-id {
+      flex-shrink: 0;
+
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 0.57rem;
+    }
+
+    .ftp-panel-list-text {
+      flex: 1;
+      min-width: 0;
+
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       MAIN PAGE
+       ============================================================ */
+
+    .ftp-main {
+      padding-top: var(--top-clearance);
+    }
+
+    /* ============================================================
+       AUDIO PLAYER
+       ============================================================ */
+
+    .ftp-audio {
+      width: min(calc(100% - 2rem), 620px);
+      margin: 0 auto 1.35rem;
+      overflow: hidden;
+
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .ftp-audio-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ftp-audio-tab {
+      min-height: 42px;
+
+      color: var(--text-muted);
+      background: transparent;
+      border: 0;
+      border-right: 1px solid var(--border);
+
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .ftp-audio-tab:last-child {
+      border-right: 0;
+    }
+
+    .ftp-audio-tab:hover:not(:disabled) {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .ftp-audio-tab.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .ftp-audio-tab:disabled {
+      opacity: 0.27;
+      cursor: not-allowed;
+    }
+
+    .ftp-audio-controls {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      align-items: center;
+      gap: 0.75rem;
+
+      padding: 0.75rem 0.9rem;
+    }
+
+    .ftp-audio-play {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+
+      color: var(--gold);
+      background: transparent;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+    }
+
+    .ftp-audio-track {
+      height: 5px;
+      overflow: hidden;
+
+      background: #252525;
+      border-radius: 999px;
+
+      cursor: pointer;
+    }
+
+    .ftp-audio-fill {
+      width: 0;
+      height: 100%;
+      background: var(--gold);
+    }
+
+    .ftp-audio-times {
+      display: flex;
+      justify-content: space-between;
+
+      margin-top: 0.28rem;
+
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 0.5rem;
+    }
+
+    .ftp-audio-mute {
+      padding: 0.35rem 0.5rem;
+
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+
+      font-family: var(--mono);
+      font-size: 0.57rem;
+    }
+
+    .ftp-audio-speed {
+      height: 31px;
+
+      color: var(--text-dim);
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+
+      font-family: var(--mono);
+      font-size: 0.6rem;
+    }
+
+    .ftp-gold-rail {
+      width: min(calc(100% - 2rem), 980px);
+      height: 1px;
+      margin: 0 auto 2rem;
+
+      background:
+        linear-gradient(
+          90deg,
+          transparent,
+          rgba(212, 175, 55, 0.42),
+          transparent
+        );
+    }
+
+    /* ============================================================
+       ARTICLE HEADER
+       ============================================================ */
+
+    .ftp-article {
+      width: min(
+        calc(100% - 2rem),
+        var(--article-max)
+      );
+      margin: auto;
+      padding-bottom: 3rem;
+    }
+
+    .ftp-kicker {
+      margin-bottom: 0.8rem;
+
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 0.61rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .ftp-title {
+      margin: 0 0 0.55rem;
+
+      color: #ffffff;
+
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.04;
+    }
+
+    .ftp-subtitle {
+      max-width: 680px;
+      margin: 0;
+
+      color: var(--text-dim);
+
+      font-family: var(--serif);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-style: italic;
+      line-height: 1.45;
+    }
+
+    .ftp-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+
+      margin-top: 1rem;
+      padding-bottom: 1.15rem;
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ftp-byline {
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       TERM PILLS
+       ============================================================ */
+
+    .ftp-term-system {
+      margin: 0.85rem 0 0;
+    }
+
+    .ftp-term-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+
+      margin: 0;
+      padding: 0;
+
+      list-style: none;
+    }
+
+    .ftp-term-pill {
+      --term-color: var(--gold);
+      --term-tint: var(--gold-soft);
+
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+
+      min-height: 28px;
+      padding: 0.26rem 0.54rem;
+
+      color: var(--text-muted);
+      background: transparent;
+      border:
+        1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 999px;
+
+      font-family: var(--mono);
+      font-size: 0.56rem;
+
+      transition:
+        color 0.16s ease,
+        border-color 0.16s ease,
+        background 0.16s ease,
+        transform 0.16s ease;
+    }
+
+    .ftp-term-pill:hover,
+    .ftp-term-pill[aria-expanded="true"] {
+      color: #ffffff;
+      background: var(--term-tint);
+      border-color: var(--term-color);
+      transform: translateY(-1px);
+    }
+
+    .ftp-term-dot {
+      width: 5px;
+      height: 5px;
+      flex-shrink: 0;
+
+      background: var(--term-color);
+      border-radius: 50%;
+
+      box-shadow: 0 0 7px var(--term-color);
+    }
+
+    .ftp-term-pill[data-tone="gold"] {
+      --term-color: var(--gold);
+      --term-tint: var(--gold-soft);
+    }
+
+    .ftp-term-pill[data-tone="teal"] {
+      --term-color: var(--teal);
+      --term-tint: var(--teal-soft);
+    }
+
+    .ftp-term-pill[data-tone="blue"] {
+      --term-color: var(--blue);
+      --term-tint: var(--blue-soft);
+    }
+
+    .ftp-term-pill[data-tone="purple"] {
+      --term-color: var(--purple);
+      --term-tint: var(--purple-soft);
+    }
+
+    .ftp-term-pill[data-tone="red"] {
+      --term-color: var(--red);
+      --term-tint: var(--red-soft);
+    }
+
+    .ftp-term-pill[data-tone="orange"] {
+      --term-color: var(--orange);
+      --term-tint: var(--orange-soft);
+    }
+
+    /* ============================================================
+       PAGE MODE TOOLBAR
+       These switches control the College article only.
+       They never open the top verification panel.
+       ============================================================ */
+
+    .ftp-page-tools {
+      position: sticky;
+      top:
+        calc(
+          var(--top-height)
+          + var(--panel-toggle-height)
+          + 10px
+        );
+      z-index: 30;
+
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+
+      margin: 1rem 0 1.5rem;
+      padding: 0.65rem;
+
+      background: rgba(8, 8, 8, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+
+      backdrop-filter: blur(12px);
+    }
+
+    .ftp-page-mode {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+
+      min-height: 36px;
+      padding: 0.48rem 0.72rem;
+
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+
+      font-family: var(--mono);
+      font-size: 0.61rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+
+      transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .ftp-page-mode:hover {
+      color: var(--text);
+      border-color: var(--border-high);
+    }
+
+    .ftp-page-mode[aria-pressed="true"] {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--gold);
+
+      box-shadow:
+        0 0 0 1px rgba(212, 175, 55, 0.4),
+        0 0 15px rgba(212, 175, 55, 0.14);
+    }
+
+    .ftp-page-mode-dot {
+      width: 6px;
+      height: 6px;
+
+      background: currentColor;
+      border-radius: 50%;
+    }
+
+    .ftp-page-mode-note {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 0.54rem;
+    }
+
+    /* ============================================================
+       COLLEGE ARTICLE TYPOGRAPHY
+       ============================================================ */
+
+    .ftp-college-article h2 {
+      margin: 2.35rem 0 0.72rem;
+      padding-top: 0.85rem;
+
+      color: #ffffff;
+      border-top: 1px solid var(--border);
+
+      font-family: var(--serif);
+      font-size: 1.48rem;
+      font-weight: 400;
+    }
+
+    .ftp-college-article h3 {
+      margin: 1.7rem 0 0.5rem;
+
+      color: var(--text-dim);
+
+      font-family: var(--serif);
+      font-size: 1.12rem;
+    }
+
+    .ftp-college-article p,
+    .ftp-college-article li {
+      color: var(--text-dim);
+
+      font-family: var(--serif);
+      font-size: 1.04rem;
+      line-height: 1.72;
+    }
+
+    .ftp-college-article p {
+      margin: 0 0 1.25rem;
+    }
+
+    .ftp-college-article ol,
+    .ftp-college-article ul {
+      margin: 1rem 0 1.5rem 1.5rem;
+    }
+
+    .ftp-college-article li {
+      margin-bottom: 0.5rem;
+    }
+
+    .ftp-college-article blockquote {
+      margin: 1.6rem 0;
+      padding: 0.9rem 1.15rem;
+
+      color: var(--text-dim);
+      background: var(--gold-soft);
+      border-left: 3px solid var(--gold);
+
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-style: italic;
+    }
+
+    .ftp-insight {
+      margin: 1.7rem 0;
+      padding: 1.15rem;
+
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 9px 9px 0;
+    }
+
+    .ftp-insight-title {
+      margin-bottom: 0.5rem;
+
+      color: var(--gold);
+
+      font-family: var(--display);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .ftp-insight p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ============================================================
+       CLAIMS + PROOFS
+       Hidden until the page mode is switched on.
+       ============================================================ */
+
+    .ftp-claim {
+      color: inherit;
+      border-bottom: 1px solid transparent;
+
+      transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    body.claims-mode .ftp-claim {
+      padding: 0 0.13rem;
+
+      color: var(--text);
+      background:
+        linear-gradient(
+          90deg,
+          transparent,
+          rgba(212, 175, 55, 0.07),
+          transparent
+        );
+
+      border-bottom-color:
+        rgba(212, 175, 55, 0.55);
+
+      cursor: pointer;
+    }
+
+    body.claims-mode .ftp-claim:hover,
+    body.claims-mode .ftp-claim.open {
+      color: #ffffff;
+      background: var(--gold-soft);
+      border-bottom-color: var(--gold);
+    }
+
+    .ftp-claim-drawer {
+      display: none;
+      max-height: 0;
+      overflow: hidden;
+
+      margin: 0.25rem 0 0;
+      padding: 0 1rem;
+
+      opacity: 0;
+
+      background:
+        linear-gradient(
+          140deg,
+          var(--surface-2),
+          rgba(212, 175, 55, 0.035)
+        );
+
+      border: 0 solid var(--border);
+      border-left: 2px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+
+      transition:
+        max-height 0.45s ease,
+        opacity 0.25s ease,
+        padding 0.35s ease,
+        margin 0.35s ease;
+    }
+
+    body.claims-mode .ftp-claim-drawer {
+      display: block;
+    }
+
+    body.claims-mode .ftp-claim-drawer.open {
+      max-height: 1200px;
+
+      margin-bottom: 1.5rem;
+      padding: 1.2rem;
+
+      opacity: 1;
+
+      border-width: 1px 1px 1px 2px;
+    }
+
+    .ftp-claim-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.6rem;
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ftp-claim-id {
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 0.6rem;
+    }
+
+    .ftp-status {
+      flex-shrink: 0;
+
+      padding: 0.15rem 0.43rem;
+
+      border: 1px solid var(--border);
+      border-radius: 4px;
+
+      font-family: var(--mono);
+      font-size: 0.53rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .ftp-status.supported,
+    .ftp-status.verified {
+      color: var(--teal);
+      background: var(--teal-soft);
+      border-color: rgba(52, 199, 161, 0.32);
+    }
+
+    .ftp-status.partial {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+
+    .ftp-status.overstated {
+      color: var(--red);
+      background: var(--red-soft);
+      border-color: rgba(226, 100, 100, 0.32);
+    }
+
+    .ftp-claim-formal {
+      margin-bottom: 0.9rem;
+
+      color: var(--text);
+
+      font-family: var(--serif);
+      font-size: 1rem;
+      line-height: 1.62;
+    }
+
+    .ftp-drawer-section {
+      margin-top: 0.85rem;
+    }
+
+    .ftp-drawer-label {
+      margin-bottom: 0.4rem;
+
+      color: var(--text-muted);
+
+      font-family: var(--display);
+      font-size: 0.57rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .ftp-derivation {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+
+    .ftp-derivation span {
+      padding: 0.24rem 0.48rem;
+
+      color: var(--text-dim);
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+
+      font-family: var(--mono);
+      font-size: 0.62rem;
+    }
+
+    .ftp-kill-condition {
+      padding: 0.65rem 0.8rem;
+
+      color: var(--text-dim);
+      background: var(--red-soft);
+      border: 1px solid rgba(226, 100, 100, 0.25);
+      border-radius: 6px;
+
+      font-family: var(--serif);
+      font-size: 0.9rem;
+    }
+
+    .ftp-proof-box {
+      padding: 0.75rem;
+
+      color: var(--text-dim);
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .ftp-proof-box strong {
+      display: block;
+      margin-bottom: 0.22rem;
+      color: var(--gold);
+    }
+
+    /* ============================================================
+       MATH TRANSLATION LAYER
+       The base equation always shows.
+       Translation content shows only when MTL mode is active.
+       ============================================================ */
+
+    .ftp-math {
+      margin: 1.45rem 0;
+      overflow: hidden;
+
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .ftp-math-head {
+      padding: 1rem;
+    }
+
+    .ftp-math-kicker {
+      margin-bottom: 0.45rem;
+
+      color: var(--gold);
+
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .ftp-math-equation {
+      color: #ffffff;
+
+      font-family: var(--serif);
+      font-size: clamp(1.08rem, 2vw, 1.34rem);
+      font-weight: 600;
+      line-height: 1.4;
+      overflow-x: auto;
+    }
+
+    .ftp-mtl-content {
+      display: none;
+    }
+
+    body.mtl-mode .ftp-mtl-content {
+      display: block;
+    }
+
+    .ftp-word-equation,
+    .ftp-math-translation,
+    .ftp-math-boundary {
+      margin: 0 1rem 0.75rem;
+      padding: 0.7rem 0.8rem;
+
+      border-radius: 7px;
+
+      font-family: var(--serif);
+      font-size: 0.97rem;
+      line-height: 1.55;
+    }
+
+    .ftp-word-equation {
+      color: var(--text);
+      background: #090909;
+      border: 1px solid var(--border);
+    }
+
+    .ftp-math-translation {
+      color: var(--text-dim);
+      background: var(--blue-soft);
+      border: 1px solid rgba(110, 178, 255, 0.22);
+    }
+
+    .ftp-math-boundary {
+      color: var(--text-dim);
+      background: var(--red-soft);
+      border: 1px solid rgba(226, 100, 100, 0.22);
+    }
+
+    .ftp-math-label {
+      display: block;
+      margin-bottom: 0.25rem;
+
+      color: var(--gold);
+
+      font-family: var(--mono);
+      font-size: 0.57rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .ftp-symbol-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(
+          auto-fit,
+          minmax(180px, 1fr)
+        );
+      gap: 0.5rem;
+
+      padding: 0 1rem 1rem;
+    }
+
+    .ftp-symbol-card {
+      padding: 0.7rem;
+
+      color: var(--text-dim);
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .ftp-symbol-card strong {
+      display: block;
+      margin-bottom: 0.18rem;
+
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 0.67rem;
+    }
+
+    /* ============================================================
+       EVIDENCE TABLE
+       ============================================================ */
+
+    .ftp-table-wrap {
+      width: 100%;
+      margin: 1.5rem 0;
+      overflow-x: auto;
+
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .ftp-evidence-table {
+      width: 100%;
+      min-width: 700px;
+      border-collapse: collapse;
+
+      font-family: var(--sans);
+      font-size: 0.8rem;
+    }
+
+    .ftp-evidence-table th {
+      padding: 0.7rem 0.8rem;
+
+      color: var(--gold);
+      background: var(--surface-3);
+      border-bottom: 1px solid var(--gold-border);
+
+      font-family: var(--display);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    .ftp-evidence-table td {
+      padding: 0.7rem 0.8rem;
+
+      color: var(--text-dim);
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .ftp-evidence-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* ============================================================
+       BOTTOM SHELL
+       ============================================================ */
+
+    .ftp-bottom-shell {
+      border-top: 1px solid var(--border);
+    }
+
+    .ftp-wide-section {
+      width: min(calc(100% - 2rem), 1100px);
+      margin: 1.5rem auto;
+    }
+
+    .ftp-wide-card {
+      padding: clamp(1.2rem, 4vw, 2rem);
+
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+
+    .ftp-section-kicker {
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 0.59rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .ftp-section-title {
+      margin: 0.3rem 0 0.65rem;
+
+      color: #ffffff;
+
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 400;
+    }
+
+    .ftp-section-intro {
+      max-width: 760px;
+      margin: 0 0 1.2rem;
+
+      color: var(--text-dim);
+      font-size: 0.88rem;
+    }
+
+    .ftp-audit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .ftp-audit-column {
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .ftp-audit-column h3 {
+      margin: 0 0 0.6rem;
+
+      font-family: var(--mono);
+      font-size: 0.61rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .ftp-audit-column ul {
+      margin: 0;
+      padding-left: 1.1rem;
+
+      color: var(--text-dim);
+      font-size: 0.82rem;
+    }
+
+    .ftp-audit-column li {
+      margin-bottom: 0.42rem;
+    }
+
+    .ftp-audit-column.right h3 {
+      color: var(--teal);
+    }
+
+    .ftp-audit-column.over h3 {
+      color: var(--gold);
+    }
+
+    .ftp-audit-column.wrong h3 {
+      color: var(--red);
+    }
+
+    .ftp-light-nav {
+      width: min(calc(100% - 2rem), var(--shell-max));
+      margin: 2rem auto 1.5rem;
+      padding: 0 1rem;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .ftp-light-nav a {
+      padding: 0.42rem 0.62rem;
+
+      color: var(--text-muted);
+      border-radius: 4px;
+
+      font-family: var(--mono);
+      font-size: 0.68rem;
+    }
+
+    .ftp-light-nav a:hover {
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .ftp-nav-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .ftp-series-home {
+      border: 1px solid var(--border);
+
+      font-family: var(--display) !important;
+      font-size: 0.58rem !important;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .ftp-site-home {
+      font-size: 0.56rem !important;
+      letter-spacing: 0.1em;
+    }
+
+    .ftp-series-nav {
+      width: min(calc(100% - 2rem), var(--shell-max));
+      margin: 1rem auto 2rem;
+      padding: 0 1rem;
+    }
+
+    .ftp-series-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+
+      padding: 0.75rem;
+
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ftp-series-strip a {
+      padding: 0.35rem 0.6rem;
+
+      color: var(--text-muted);
+      border-radius: 4px;
+
+      font-family: var(--mono);
+      font-size: 0.58rem;
+    }
+
+    .ftp-series-strip a:hover,
+    .ftp-series-strip a.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .ftp-footer {
+      width: min(calc(100% - 2rem), var(--shell-max));
+      margin: auto;
+      padding: 0 1rem 1.25rem;
+
+      text-align: center;
+    }
+
+    .ftp-footer-equation {
+      margin-bottom: 0.5rem;
+
+      color: var(--gold);
+
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
+
+      opacity: 0.56;
+    }
+
+    .ftp-footer-copy {
+      margin: 0.2rem 0;
+
+      color: var(--text-muted);
+      font-size: 0.65rem;
+    }
+
+    .ftp-footer-vow {
+      margin-top: 0.6rem;
+
+      color: var(--text-muted);
+
+      font-family: var(--serif);
+      font-size: 0.78rem;
+      font-style: italic;
+    }
+
+    .ftp-door {
+      position: relative;
+      overflow: hidden;
+
+      margin-top: 1rem;
+      padding: 2.5rem 1rem 3rem;
+
+      text-align: center;
+
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .ftp-door::before {
+      content: "";
+
+      position: absolute;
+      top: 50%;
+      left: 50%;
+
+      width: 300px;
+      height: 300px;
+
+      background:
+        radial-gradient(
+          circle,
+          rgba(212, 175, 55, 0.08),
+          transparent 70%
+        );
+
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .ftp-door-number {
+      position: relative;
+
+      margin-bottom: 0.4rem;
+
+      color: var(--gold);
+
+      font-family: var(--mono);
+      font-size: 2rem;
+      letter-spacing: 0.15em;
+    }
+
+    .ftp-door-subtitle {
+      position: relative;
+
+      max-width: 400px;
+      margin: auto;
+
+      color: var(--text-muted);
+
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    /* ============================================================
+       TERM DIALOG
+       ============================================================ */
+
+    .ftp-term-dialog {
+      width: min(94vw, 650px);
+      max-height: 90vh;
+      margin: auto;
+      padding: 0;
+      overflow: visible;
+
+      color: var(--text);
+      background: transparent;
+      border: 0;
+    }
+
+    .ftp-term-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(7px);
+    }
+
+    .ftp-dialog-shell {
+      --active-term: var(--gold);
+      --active-tint: var(--gold-soft);
+
+      position: relative;
+      overflow: hidden;
+
+      max-height: 86vh;
+
+      background:
+        linear-gradient(
+          145deg,
+          color-mix(
+            in srgb,
+            var(--active-term) 5%,
+            var(--surface-3)
+          ),
+          var(--surface-2) 40%
+        );
+
+      border: 1px solid var(--border-high);
+      border-radius: 18px;
+
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.62);
+    }
+
+    .ftp-dialog-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+
+      color: var(--text-dim);
+      background: var(--surface-3);
+      border: 1px solid var(--border-high);
+      border-radius: 50%;
+
+      font-size: 1.25rem;
+    }
+
+    .ftp-dialog-content {
+      max-height: 86vh;
+      padding: clamp(1.4rem, 4vw, 2rem);
+      overflow-y: auto;
+    }
+
+    .ftp-dialog-eyebrow {
+      display: inline-flex;
+      width: fit-content;
+
+      margin-bottom: 1rem;
+      padding: 0.34rem 0.7rem;
+
+      color: var(--active-term);
+      background:
+        color-mix(
+          in srgb,
+          var(--active-term) 12%,
+          transparent
+        );
+
+      border:
+        1px solid
+        color-mix(
+          in srgb,
+          var(--active-term) 28%,
+          transparent
+        );
+
+      border-radius: 999px;
+
+      font-family: var(--mono);
+      font-size: 0.61rem;
+      letter-spacing: 0.08em;
+    }
+
+    .ftp-dialog-title {
+      margin: 0;
+
+      color: #ffffff;
+
+      font-family: var(--serif);
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .ftp-dialog-subtitle {
+      margin: 0.3rem 0 1.1rem;
+
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 0.67rem;
+    }
+
+    .ftp-dialog-equation {
+      margin-bottom: 1rem;
+      padding: 1rem;
+
+      color: var(--blue);
+      background: #080808;
+      border: 1px solid #1a1a1a;
+      border-radius: 10px;
+
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .ftp-dialog-summary {
+      margin: 0 0 1rem;
+
+      color: var(--text-dim);
+
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      line-height: 1.65;
+    }
+
+    .ftp-dialog-row {
+      display: grid;
+      grid-template-columns: minmax(95px, 0.32fr) 1fr;
+      gap: 0.8rem;
+
+      padding: 0.72rem 0;
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ftp-dialog-row dt {
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 0.64rem;
+    }
+
+    .ftp-dialog-row dd {
+      margin: 0;
+
+      color: var(--text-dim);
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+
+    @media (max-width: 950px) {
+      .ftp-domain-list {
+        display: none;
+      }
+
+      .ftp-brand-name {
+        display: none;
+      }
+
+      .ftp-top-tool span {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .ftp-top-inner {
+        gap: 0.3rem;
+        padding: 0 0.55rem;
+      }
+
+      .ftp-divider {
+        display: none;
+      }
+
+      .ftp-reading-level {
+        padding: 0.34rem 0.42rem;
+        font-size: 0.5rem;
+      }
+
+      .ftp-search-button kbd {
+        display: none;
+      }
+
+      .ftp-audio-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ftp-audio-controls {
+        grid-template-columns: auto 1fr auto;
+      }
+
+      .ftp-audio-speed {
+        grid-column: 2 / 4;
+      }
+
+      .ftp-meta-row {
+        flex-direction: column;
+      }
+
+      .ftp-page-mode-note {
+        width: 100%;
+        margin-left: 0;
+      }
+
+      .ftp-audit-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ftp-light-nav {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .ftp-light-nav a {
+        justify-content: center;
+      }
+
+      .ftp-dialog-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+
+  <style id="ftp-black">
+    /* 066 build: blacker shell + extra sections */
+    :root{--bg:#000;--surface:#030303;--surface-2:#080808;--surface-3:#0e0e0e;--surface-4:#151515;--border:#1d1d1d;--border-high:#2e2e2e}
+    body{background:radial-gradient(circle at 50% 0,rgba(212,175,55,.035),transparent 30rem),#000}
+    .ftp-layer{display:none}.ftp-layer.active{display:block}
+    .ftp-extra h2{margin:2.35rem 0 .72rem;padding-top:.85rem;color:#fff;border-top:1px solid var(--border);font-family:var(--serif);font-size:1.48rem;font-weight:400}
+    .ftp-extra p,.ftp-extra li{color:var(--text-dim);font-family:var(--serif);font-size:1rem;line-height:1.65}
+    .ftp-gloss{display:grid;gap:.5rem}.ftp-gloss div{padding:.6rem .8rem;background:var(--surface-2);border:1px solid var(--border);border-radius:7px}
+    .ftp-gloss strong{color:var(--gold);font-family:var(--mono);font-size:.7rem;display:block}
+    .ftp-verse{margin:.6rem 0;padding:.7rem .9rem;background:var(--gold-soft);border-left:3px solid var(--gold);border-radius:0 7px 7px 0}
+    .ftp-verse b{color:var(--gold);font-family:var(--mono);font-size:.62rem;display:block;margin-bottom:.2rem}
+  </style>
+
+  <style id="ftp-header-v2">
+    /* header v2: bigger brand, expandable series title, domains under title, audio under header, mini player */
+    .ftp-brand-chi{font-size:1.9rem}.ftp-brand-name{font-size:.74rem;color:var(--text)}
+    .ftp-series-head{margin:0 0 .4rem}
+    .ftp-series-head>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:.6rem;font-size:clamp(2.6rem,6vw,4rem)}
+    .ftp-series-head>summary::-webkit-details-marker{display:none}
+    .ftp-series-caret{font-size:1.1rem;color:var(--gold);transition:transform .25s}
+    .ftp-series-head[open] .ftp-series-caret{transform:rotate(180deg)}
+    .ftp-series-card{margin:.6rem 0 1rem;padding:1rem 1.1rem;background:var(--surface-2);border:1px solid var(--gold-border);border-radius:10px}
+    .ftp-series-card-row{display:flex;gap:.8rem;align-items:center;color:var(--text-dim);font-family:var(--mono);font-size:.72rem;margin-bottom:.8rem}
+    .ftp-series-code{color:var(--gold)}
+    .ftp-series-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.8rem}
+    .ftp-series-stats div{background:var(--surface-3);border:1px solid var(--border);border-radius:7px;padding:.6rem;text-align:center}
+    .ftp-series-stats b{display:block;color:var(--gold);font-family:var(--serif);font-size:1.6rem;line-height:1}
+    .ftp-series-stats span{color:var(--text-muted);font-family:var(--mono);font-size:.55rem;text-transform:uppercase;letter-spacing:.08em}
+    .ftp-series-map{display:inline-block;padding:.45rem .7rem;border:1px solid var(--gold-border);border-radius:6px;color:var(--gold);font-family:var(--mono);font-size:.62rem}
+    .ftp-series-map:hover{background:var(--gold-soft)}
+    .ftp-domain-under{display:flex!important;margin:.9rem 0 1.1rem;flex-wrap:wrap}
+    .ftp-domain-under .ftp-domain{font-size:.62rem;padding:.34rem .7rem}
+    .ftp-audio-slot{margin:2.35rem 0 1.6rem;padding:1.2rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    .ftp-audio-slot .ftp-audio{width:100%;margin:0}
+    .ftp-layer>h2:first-child{border-top:0;margin-top:0;padding-top:0}
+    .ftp-audio-slot .ftp-gold-rail{width:100%;margin-bottom:1.4rem}
+    #ftpMiniPlayer{position:fixed;right:18px;bottom:18px;z-index:1200;width:56px;height:56px;display:none;place-items:center;color:var(--gold);background:rgba(8,8,8,.96);border:1.5px solid var(--gold);border-radius:12px;font-size:1.15rem;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+    #ftpMiniPlayer.on{display:grid}#ftpMiniPlayer:disabled{opacity:.35;cursor:not-allowed}
+  </style>
+</head>
+
+<body>
+
+  <!-- ==========================================================
+       PERMANENT TOP SHELL
+       ========================================================== -->
+
+  <header class="ftp-top" id="ftpTopBar">
+    <div class="ftp-top-inner">
+
+      <a class="ftp-brand" href="/">
+        <span class="ftp-brand-chi">χ</span>
+        <span class="ftp-brand-name">
+          Faith Through Physics
+        </span>
+      </a>
+
+      <span class="ftp-divider"></span>
+<span class="ftp-spacer"></span>
+
+      <!--
+        High School and PhD are deliberately reserved but inactive.
+        College is the only complete article layer in this prototype.
+      -->
+      <div
+        class="ftp-reading-levels"
+        role="tablist"
+        aria-label="Reading level"
+      >
+        <button
+          class="ftp-reading-level"
+          type="button"
+          disabled
+          title="Reserved for the High School article layer"
+        >
+          High School
+        </button>
+
+        <button
+          class="ftp-reading-level active"
+          type="button"
+          aria-selected="true"
+        >
+          College
+        </button>
+
+        <button
+          class="ftp-reading-level"
+          type="button"
+          disabled
+          title="Reserved for the PhD article layer"
+        >
+          PhD
+        </button>
+      </div>
+
+      <span class="ftp-divider"></span>
+
+      <div class="ftp-top-tools">
+        <button
+          class="ftp-top-tool"
+          type="button"
+          id="ftpTopClaimsButton"
+          title="Jump to article controls"
+        >
+          ◇
+          <span>Claims</span>
+        </button>
+
+        <button
+          class="ftp-top-tool"
+          type="button"
+          id="ftpTopMtlButton"
+          title="Jump to article controls"
+        >
+          √
+          <span>MTL</span>
+        </button>
+
+        <button
+          class="ftp-search-button"
+          type="button"
+          id="ftpSearchButton"
+          title="Search"
+        >
+          ⌕
+          <kbd>Ctrl K</kbd>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <button
+    class="ftp-panel-toggle"
+    id="ftpPanelToggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="ftpPanel"
+  >
+    <span>
+      Verification and Audit
+    </span>
+
+    <span
+      class="ftp-panel-status"
+      id="ftpPanelStatus"
+    >
+      Pending API
+    </span>
+
+    <span
+      class="ftp-panel-toggle-icon"
+      aria-hidden="true"
+    >
+      ▾
+    </span>
+  </button>
+
+  <section
+    class="ftp-panel"
+    id="ftpPanel"
+    aria-label="Verification panel"
+  >
+    <div class="ftp-panel-inner">
+
+      <div
+        class="ftp-panel-tabs"
+        role="tablist"
+      >
+        <button
+          class="ftp-panel-tab active"
+          type="button"
+          data-panel-tab="verification"
+        >
+          Verification
+        </button>
+
+        <button
+          class="ftp-panel-tab"
+          type="button"
+          data-panel-tab="claims"
+        >
+          Claims
+        </button>
+
+        <button
+          class="ftp-panel-tab"
+          type="button"
+          data-panel-tab="math"
+        >
+          Equations
+        </button>
+
+        <button
+          class="ftp-panel-tab"
+          type="button"
+          data-panel-tab="audit"
+        >
+          Audit
+        </button>
+      </div>
+
+      <div
+        class="ftp-panel-section active"
+        data-panel-section="verification"
+      >
+        <div
+          class="ftp-verification-grid"
+          id="ftpVerificationGrid"
+        ></div>
+      </div>
+
+      <div
+        class="ftp-panel-section"
+        data-panel-section="claims"
+      >
+        <div
+          class="ftp-panel-list"
+          id="ftpPanelClaimList"
+        ></div>
+      </div>
+
+      <div
+        class="ftp-panel-section"
+        data-panel-section="math"
+      >
+        <div
+          class="ftp-panel-list"
+          id="ftpPanelMathList"
+        ></div>
+      </div>
+
+      <div
+        class="ftp-panel-section"
+        data-panel-section="audit"
+      >
+        <div
+          class="ftp-verification-grid"
+          id="ftpPanelAuditGrid"
+        ></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       MAIN / REPLACEABLE MIDDLE
+       ========================================================== -->
+
+  <main class="ftp-main">
+
+    <!-- ========================================================
+         AUDIO PLAYER
+         ======================================================== -->
+
+
+    <!-- FTP_PAGE_CONTENT:START (066 build) -->
+    <article class="ftp-article" id="ftpPageContent">
+      <div class="ftp-kicker">Faith Through Physics</div>
+      <div class="ftp-idpill" id="ftpIdPill">
+        <button class="ftp-idpill-btn" id="ftpIdPillBtn" type="button" aria-expanded="false" aria-controls="ftpIdPillCard">
+          <span class="ftp-idpill-code" id="ftpIdCode">GOD.01.ROOT</span>
+          <span class="ftp-idpill-sub" id="ftpIdSub">God IS · paper 01 of 20</span>
+          <span class="ftp-idpill-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="ftp-idpill-card" id="ftpIdPillCard">
+          <div class="ftp-series-card-row"><span class="ftp-series-code" id="ftpSeriesCode">GOD.01.ROOT</span><span id="ftpSeriesName">God IS series</span></div>
+          <div class="ftp-series-stats" id="ftpSeriesStats">
+            <div><b id="ftpStatPapers">20</b><span>main papers</span></div>
+            <div><b id="ftpStatPos">01</b><span>this paper</span></div>
+            <div><b id="ftpStatChapel">10</b><span>questions per paper</span></div>
+          </div>
+          <div class="ftp-idpill-aliases" id="ftpIdAliases">aliases · AX_GI_01 · GOD_AS_ROOT_SHORT — recorded, not equated; nothing renamed</div>
+          <a class="ftp-series-map" id="ftpSeriesMap" href="map.html" target="_blank" title="The God IS series map">◉ Open the series map — every paper, what rests on what</a>
+        </div>
+      </div>
+      <div class="ftp-domain-list ftp-domain-under" id="ftpDomains"></div>
+      <div class="ftp-dom-note" id="ftpDomNote" hidden></div>
+      <div class="ftp-title-row">
+        <h1 class="ftp-title" id="ftpTitle">God as Root</h1>
+        <span class="ftp-canon-chip" id="ftpCanonChip" data-stage="draft" role="note" title="Canon is a human ruling — nothing moves its own grade.">CANON · DRAFT</span>
+      </div>
+      <p class="ftp-subtitle">Most arguments begin too late.</p>
+      <div class="ftp-meta-row"><div class="ftp-byline">David Lowe · Faith Through Physics<br>GOD_AS_ROOT_SHORT · 2026</div></div>
+      
+
+
+      <section class="ftp-term-system" aria-label="Terms"><ul class="ftp-term-list" id="ftpTermList"></ul></section>
+      <div class="ftp-page-tools" id="ftpPageTools" style="display:none">
+        <button class="ftp-page-mode" id="ftpClaimsModeButton" type="button" aria-pressed="false"><span class="ftp-page-mode-dot"></span>Claims + Proofs</button>
+        <button class="ftp-page-mode" id="ftpMtlModeButton" type="button" aria-pressed="false"><span class="ftp-page-mode-dot"></span>Math Translation Layer</button>
+        <div class="ftp-page-mode-note">Claims live on the College layer · switches stay on until turned off</div>
+
+      </div>
+      <div class="ftp-record" id="ftpRecord">
+        <button class="ftp-record-btn" id="ftpRecordBtn" type="button" aria-expanded="false">
+          <span class="ftp-record-glyph" aria-hidden="true">⌬</span>
+          <span class="ftp-record-label"><b>The Record</b><small>machine-readable header · claims · proofs · math · the ten questions</small></span>
+          <span class="ftp-record-stats" id="ftpRecordStats"></span>
+          <span class="ftp-record-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="ftp-record-panel" id="ftpRecordPanel" hidden>
+          <div class="ftp-record-switches" id="ftpRecordSwitches">
+            <button type="button" class="ftp-rsw" id="ftpRswClaims" aria-pressed="false"><i></i>Show claims on the page</button>
+            <button type="button" class="ftp-rsw" id="ftpRswMtl" aria-pressed="false"><i></i>Show math translation on the page</button>
+          </div>
+          <nav class="ftp-record-tabs" id="ftpRecordTabs">
+            <button data-t="id" class="on">Identity</button><button data-t="q">Ten Questions</button><button data-t="claims">Claims</button><button data-t="orbits">ORBITS</button><button data-t="math">Math</button><button data-t="audit">Audit</button><button data-t="raw">Raw</button>
+          </nav>
+          <div class="ftp-record-body" id="ftpRecordBody"></div>
+        </div>
+      </div>
+      <div class="ftp-college-article">
+        <div class="ftp-audio-slot" id="ftpAudioSlot">
+
+    <section
+      class="ftp-audio"
+      aria-label="Article audio player"
+    >
+      <div
+        class="ftp-audio-tabs"
+        id="ftpAudioTabs"
+      ></div>
+
+      <div class="ftp-audio-controls">
+
+        <button
+          class="ftp-audio-play"
+          id="ftpAudioPlay"
+          type="button"
+          aria-label="Play audio"
+        >
+          ▶
+        </button>
+
+        <div>
+          <div
+            class="ftp-audio-track"
+            id="ftpAudioTrack"
+          >
+            <div
+              class="ftp-audio-fill"
+              id="ftpAudioFill"
+            ></div>
+          </div>
+
+          <div class="ftp-audio-times">
+            <span id="ftpAudioCurrent">
+              0:00
+            </span>
+
+            <span id="ftpAudioDuration">
+              0:00
+            </span>
+          </div>
+        </div>
+
+        <button
+          class="ftp-audio-mute"
+          id="ftpAudioMute"
+          type="button"
+        >
+          Audio
+        </button>
+
+        <select
+          class="ftp-audio-speed"
+          id="ftpAudioSpeed"
+          aria-label="Playback speed"
+        >
+          <option value="0.75">
+            0.75x
+          </option>
+
+          <option
+            value="1"
+            selected
+          >
+            1x
+          </option>
+
+          <option value="1.25">
+            1.25x
+          </option>
+
+          <option value="1.5">
+            1.5x
+          </option>
+
+          <option value="2">
+            2x
+          </option>
+        </select>
+
+      </div>
+    </section>
+
+    </div>
+        <div class="ftp-layer" id="ftpLayer-hs">
+<h2>Most arguments begin too late.</h2>
+<p>One person says God exists. Another says God does not. They argue about evidence, miracles, morality, science, history, evil, consciousness, and the Bible. The room fills with claims. But underneath every claim, both people are already standing on something they did not create.</p>
+<p>They expect reasons to matter.</p>
+<p>They expect contradictions to count against an argument. They expect truth to be better than error. They expect words to mean something. They expect the world to be stable enough that evidence from yesterday can still matter today.</p>
+<p>Before they disagree about God, they are already cooperating with truth.</p>
+<p>That is where this story begins.</p>
+<p>Not with a telescope. Not with a microscope. Not with a laboratory gap where science has not reached yet. Those arguments usually shrink God down to the size of whatever we have not explained. Then science explains more, and the god of the gap gets smaller.</p>
+<p>This is the opposite.</p>
+<p>The more science succeeds, the stranger the world becomes. Not because science is weak, but because it is strong. Science keeps showing us a universe that is lawful, intelligible, ordered, mathematical, information-bearing, and open to minds that can read it.</p>
+<p>Science can describe that order with astonishing power.</p>
+<p>But science does not explain why there is an order to describe.</p>
+<h2>Every system starts somewhere</h2>
+<p>Every formal system has a floor it cannot dig beneath. Set theory has axioms. Arithmetic has axioms. Geometry has postulates. Physics has starting assumptions about measurement, lawfulness, mathematics, and repeatability.</p>
+<p>Nobody thinks a system becomes dishonest because it admits its starting point.</p>
+<p>The dishonesty begins when a system hides its starting point and pretends it began from nowhere.</p>
+<p>No one begins from nowhere.</p>
+<p>The question is not whether we will begin somewhere. The question is whether the place we begin can bear the weight of everything built on it.</p>
+<p>This framework begins with one sentence:</p>
+<blockquote><strong>God Is.</strong></blockquote>
+<p>Not as a theorem proved from something beneath God. Not as a scientific measurement. Not as a trick where we define God as everything we need and then congratulate ourselves for deriving Him later.</p>
+<p>God is the admitted root.</p>
+<p>That means the burden is immediate. If we start here, we have to show what actually follows, what requires more premises, what comes from Scripture, what belongs to science, what belongs to mathematics, what remains analogy, and what remains open.</p>
+<p>But hiding the root would not make us more honest.</p>
+<p>It would only make the reader hunt for the place where we stopped asking why.</p>
+<h2>The four debts</h2>
+<p>Every worldview uses four things it cannot finally pay for from inside itself.</p>
+<p>First: <strong>existence</strong>.</p>
+<p>Something is. Before any argument can deny existence, the denial itself has to exist. Existence is the one door every thought has already walked through.</p>
+<p>Second: <strong>distinction</strong>.</p>
+<p>This is not that. Truth is not falsehood. Signal is not noise. A word is not every other word. Without distinction, there is no information, no measurement, no thought, no sentence, no world.</p>
+<p>Third: <strong>relation</strong>.</p>
+<p>Distinct things do not merely sit there. They interact. They hold together. They affect one another lawfully enough that science can be done at all. A universe where relation is not stable is not a universe where evidence survives.</p>
+<p>Fourth: <strong>orientation</strong>.</p>
+<p>Some states are better than others. Truth is better than error. Coherence is better than contradiction. Healing is better than decay. If someone says that statement is false, they have already used the very gradient they are denying.</p>
+<p>These four debts sit beneath every argument.</p>
+<p>Materialism uses them. Idealism uses them. Mathematics uses them. Science uses them. Atheism uses them. Religion uses them. Every denial uses them.</p>
+<p>The options are not “God or no assumptions.”</p>
+<p>The options are: carry the debts as brute facts, or ask whether one root can pay them together.</p>
+<h2>Why one root matters</h2>
+<p>Maybe reality is just many brute things sitting beside each other: matter, laws, logic, consciousness, value, relation, time, information. Maybe there is no deeper unity. That possibility should not be mocked.</p>
+<p>But it has a cost.</p>
+<p>If several things are ultimate, we can still ask why there are several, why they fit together, what distinguishes them, what lets them relate, and why their relation is intelligible.</p>
+<p>If something deeper explains why those supposed ultimates belong together, then they were not ultimate.</p>
+<p>The deeper we go, the less we should need.</p>
+<p>A good explanation often feels like that. Many scattered facts suddenly become one thing seen from different sides. Complexity does not vanish; it becomes ordered.</p>
+<p>That is what this project claims about God.</p>
+<p>God is not one more object inside the universe. God is not a large creature at the top of the chain. God is not the strongest piece of furniture in the room.</p>
+<p>God is the reason there is a room.</p>
+<h2>Why Christianity says more</h2>
+<p>At this point, we have not proven the Trinity. We have not proven the Bible. We have not proven the resurrection. We have not proven every doctrine Christians confess.</p>
+<p>But we have found the shape of the question.</p>
+<p>If reality needs a root that can ground existence, distinction, relation, and orientation, then Christianity says something startling: those are not created emergencies. They are eternally alive in God.</p>
+<p>God is not solitary emptiness waiting for creation to give Him relation.</p>
+<p>The Father is not the Son. The Son is not the Spirit. The Spirit is not the Father. Distinction is real in God without division. Relation is real in God without dependency. Love is real in God before anything is made.</p>
+<p>Creation is not God solving loneliness.</p>
+<p>Creation is gift.</p>
+<p>That changes the whole frame. Physics is not God. Physics is not grace. Physics is not the Trinity wearing a lab coat. Physics is the lawful created medium where creatures can exist, act, choose, suffer, love, and be restored.</p>
+<p>A world without stable order cannot host meaningful freedom. A world without time cannot host patience, covenant, repentance, or hope. A world without consequence cannot make love costly. A world without embodiment cannot make love visible.</p>
+<p>God did not make physics because He needed it.</p>
+<p>He made a world where love could become action.</p>
+<h2>Science belongs in the room</h2>
+<p>Science should not be treated as an enemy here. Science is one of the reasons this argument has teeth.</p>
+<p>Science keeps finding structure where chaos would have been easier. It keeps finding law where accident could have ruled. It keeps finding mathematics in the bones of matter. It keeps finding information, constraint, symmetry, entropy, emergence, and record.</p>
+<p>That does not prove God by itself.</p>
+<p>But it does mean the world is readable.</p>
+<p>And readability is not nothing.</p>
+<p>If a child finds letters in the sand, he may not yet know who wrote them. But he is not foolish for asking whether marks that behave like language came from mind.</p>
+<p>The universe is not a sentence in any simple way. The analogy has limits. But the pressure remains: why should blind reality be so deeply open to reason?</p>
+<p>Science can tell us how light scatters in the atmosphere. The child can still ask why there is a world where light, air, mind, and explanation meet at all.</p>
+<p>Eventually every parent reaches the sentence: “That is just how it works.”</p>
+<p>The child’s question has not been defeated.</p>
+<p>It has only reached the floor.</p>
+<h2>The dangerous sentence</h2>
+<p>So here is the dangerous sentence this project is willing to say plainly:</p>
+<blockquote><strong>The God Christians worship is not a decorative answer added after the world is explained. He is the root that makes explanation possible.</strong></blockquote>
+<p>That sentence can be challenged. It should be challenged. If another root can carry more with less, we need to know. If we smuggle in a premise, it should be exposed. If a bridge from physics to theology is only an analogy, it should be labeled as analogy. If a proof only proves a formal dependency and not the living God, it should say so.</p>
+<p>But the sentence itself should not be weakened before it is heard.</p>
+<p>God is the root.</p>
+<p>Not because science failed.</p>
+<p>Because reason, science, morality, consciousness, and relation are already standing on a floor they did not build.</p>
+<h2>The story this opens</h2>
+<p>Once God is named as root, the rest of the story does not become automatic. It becomes possible to investigate.</p>
+<p>If God is root, creation is not accident. It is ordered gift.</p>
+<p>If creation is ordered gift, distinction is not a defect. It is the condition for real creatures.</p>
+<p>If creatures are real, relation can be trusted or broken.</p>
+<p>If relation can be broken, freedom is not decoration. It is dangerous.</p>
+<p>If freedom is dangerous, evil is not a rival creator. Evil is vandalism against the good.</p>
+<p>If evil creates real cost, love cannot solve the problem by pretending the cost is not there.</p>
+<p>Justice must tell the truth.</p>
+<p>Mercy must seek restoration.</p>
+<p>Grace must come from beyond the closed system.</p>
+<p>And if Christianity is true, Christ is where the root enters the story without ceasing to be the root.</p>
+<p>That is where the road goes.</p>
+<p>But this first paper has only one job.</p>
+<p>It names the beginning.</p>
+<p>Every argument begins somewhere. This one begins with God, and then accepts the burden of showing whether that beginning can bear the weight of the world.</p></div>
+        <div class="ftp-layer active" id="ftpLayer-college">
+<h2>Most arguments begin too late.</h2>
+<p>One person says God exists. Another says God does not. They argue about evidence, miracles, morality, science, history, evil, consciousness, and the Bible. The room fills with claims. But underneath every claim, both people are already standing on something they did not create.</p>
+<p>They expect reasons to matter.</p>
+<p>They expect contradictions to count against an argument. They expect truth to be better than error. They expect words to mean something. They expect the world to be stable enough that evidence from yesterday can still matter today.</p>
+<p><span class="ftp-claim" data-claim-id="GOD_AS_ROO-C001" tabindex="0">Before they disagree about God, they are already cooperating with truth.</span></p>
+<p>That is where this story begins.</p>
+<p>Not with a telescope. Not with a microscope. Not with a laboratory gap where science has not reached yet. Those arguments usually shrink God down to the size of whatever we have not explained. Then science explains more, and the god of the gap gets smaller.</p>
+<p>This is the opposite.</p>
+<p>The more science succeeds, the stranger the world becomes. Not because science is weak, but because it is strong. Science keeps showing us a universe that is lawful, intelligible, ordered, mathematical, information-bearing, and open to minds that can read it.</p>
+<p>Science can describe that order with astonishing power.</p>
+<p>But science does not explain why there is an order to describe.</p>
+<h2>Every system starts somewhere</h2>
+<p><span class="ftp-claim" data-claim-id="GOD_AS_ROO-C003" tabindex="0">Every formal system has a floor it cannot dig beneath.</span> Set theory has axioms. Arithmetic has axioms. Geometry has postulates. Physics has starting assumptions about measurement, lawfulness, mathematics, and repeatability.</p>
+<p>Nobody thinks a system becomes dishonest because it admits its starting point.</p>
+<p><span class="ftp-claim" data-claim-id="GOD_AS_ROO-C004" tabindex="0">The dishonesty begins when a system hides its starting point and pretends it began from nowhere.</span></p>
+<p>No one begins from nowhere.</p>
+<p>The question is not whether we will begin somewhere. The question is whether the place we begin can bear the weight of everything built on it.</p>
+<p>This framework begins with one sentence:</p>
+<blockquote><strong>God Is.</strong></blockquote>
+<p>Not as a theorem proved from something beneath God. Not as a scientific measurement. Not as a trick where we define God as everything we need and then congratulate ourselves for deriving Him later.</p>
+<p>God is the admitted root.</p>
+<p>That means the burden is immediate. If we start here, we have to show what actually follows, what requires more premises, what comes from Scripture, what belongs to science, what belongs to mathematics, what remains analogy, and what remains open.</p>
+<p>But hiding the root would not make us more honest.</p>
+<p>It would only make the reader hunt for the place where we stopped asking why.</p>
+<h2>The four debts</h2>
+<p><span class="ftp-claim" data-claim-id="GOD_AS_ROO-C005" tabindex="0">Every worldview uses four things it cannot finally pay for from inside itself.</span></p>
+<p>First: <strong>existence</strong>.</p>
+<p>Something is. Before any argument can deny existence, the denial itself has to exist. Existence is the one door every thought has already walked through.</p>
+<p>Second: <strong>distinction</strong>.</p>
+<p>This is not that. Truth is not falsehood. Signal is not noise. A word is not every other word. Without distinction, there is no information, no measurement, no thought, no sentence, no world.</p>
+<p>Third: <strong>relation</strong>.</p>
+<p>Distinct things do not merely sit there. They interact. They hold together. They affect one another lawfully enough that science can be done at all. A universe where relation is not stable is not a universe where evidence survives.</p>
+<p>Fourth: <strong>orientation</strong>.</p>
+<p>Some states are better than others. Truth is better than error. Coherence is better than contradiction. Healing is better than decay. If someone says that statement is false, they have already used the very gradient they are denying.</p>
+<p>These four debts sit beneath every argument.</p>
+<p>Materialism uses them. Idealism uses them. Mathematics uses them. Science uses them. Atheism uses them. Religion uses them. Every denial uses them.</p>
+<p>The options are not “God or no assumptions.”</p>
+<p>The options are: carry the debts as brute facts, or ask whether one root can pay them together.</p>
+<h2>Why one root matters</h2>
+<p>Maybe reality is just many brute things sitting beside each other: matter, laws, logic, consciousness, value, relation, time, information. Maybe there is no deeper unity. That possibility should not be mocked.</p>
+<p>But it has a cost.</p>
+<p><span class="ftp-claim" data-claim-id="GOD_AS_ROO-C006" tabindex="0">If several things are ultimate, we can still ask why there are several, why they fit together, what distinguishes them, what lets them relate, and why their relation is intelligible.</span></p>
+<p>If something deeper explains why those supposed ultimates belong together, then they were not ultimate.</p>
+<p>The deeper we go, the less we should need.</p>
+<p>A good explanation often feels like that. Many scattered facts suddenly become one thing seen from different sides. Complexity does not vanish; it becomes ordered.</p>
+<p>That is what this project claims about God.</p>
+<p>God is not one more object inside the universe. God is not a large creature at the top of the chain. God is not the strongest piece of furniture in the room.</p>
+<p>God is the reason there is a room.</p>
+<h2>Why Christianity says more</h2>
+<p>At this point, we have not proven the Trinity. We have not proven the Bible. We have not proven the resurrection. We have not proven every doctrine Christians confess.</p>
+<p>But we have found the shape of the question.</p>
+<p><span class="ftp-claim" data-claim-id="GOD_AS_ROO-C008" tabindex="0">If reality needs a root that can ground existence, distinction, relation, and orientation, then Christianity says something startling: those are not created emergencies. They are eternally alive in God.</span></p>
+<p>God is not solitary emptiness waiting for creation to give Him relation.</p>
+<p>The Father is not the Son. The Son is not the Spirit. The Spirit is not the Father. Distinction is real in God without division. Relation is real in God without dependency. Love is real in God before anything is made.</p>
+<p>Creation is not God solving loneliness.</p>
+<p>Creation is gift.</p>
+<p>That changes the whole frame. Physics is not God. Physics is not grace. Physics is not the Trinity wearing a lab coat. Physics is the lawful created medium where creatures can exist, act, choose, suffer, love, and be restored.</p>
+<p><span class="ftp-claim" data-claim-id="GOD_AS_ROO-C009" tabindex="0">A world without stable order cannot host meaningful freedom.</span> A world without time cannot host patience, covenant, repentance, or hope. A world without consequence cannot make love costly. A world without embodiment cannot make love visible.</p>
+<p>God did not make physics because He needed it.</p>
+<p>He made a world where love could become action.</p>
+<h2>Science belongs in the room</h2>
+<p>Science should not be treated as an enemy here. Science is one of the reasons this argument has teeth.</p>
+<p><span class="ftp-claim" data-claim-id="GOD_AS_ROO-C010" tabindex="0">Science keeps finding structure where chaos would have been easier.</span> It keeps finding law where accident could have ruled. It keeps finding mathematics in the bones of matter. It keeps finding information, constraint, symmetry, entropy, emergence, and record.</p>
+<p>That does not prove God by itself.</p>
+<p>But it does mean the world is readable.</p>
+<p>And readability is not nothing.</p>
+<p>If a child finds letters in the sand, he may not yet know who wrote them. But he is not foolish for asking whether marks that behave like language came from mind.</p>
+<p>The universe is not a sentence in any simple way. The analogy has limits. But the pressure remains: why should blind reality be so deeply open to reason?</p>
+<p>Science can tell us how light scatters in the atmosphere. The child can still ask why there is a world where light, air, mind, and explanation meet at all.</p>
+<p>Eventually every parent reaches the sentence: “That is just how it works.”</p>
+<p>The child’s question has not been defeated.</p>
+<p>It has only reached the floor.</p>
+<h2>The dangerous sentence</h2>
+<p>So here is the dangerous sentence this project is willing to say plainly:</p>
+<blockquote><strong><span class="ftp-claim" data-claim-id="GOD_AS_ROO-C011" tabindex="0">The God Christians worship is not a decorative answer added after the world is explained. He is the root that makes explanation possible.</span></strong></blockquote>
+<p>That sentence can be challenged. It should be challenged. If another root can carry more with less, we need to know. If we smuggle in a premise, it should be exposed. If a bridge from physics to theology is only an analogy, it should be labeled as analogy. If a proof only proves a formal dependency and not the living God, it should say so.</p>
+<p>But the sentence itself should not be weakened before it is heard.</p>
+<p>God is the root.</p>
+<p>Not because science failed.</p>
+<p>Because reason, science, morality, consciousness, and relation are already standing on a floor they did not build.</p>
+<h2>The story this opens</h2>
+<p>Once God is named as root, the rest of the story does not become automatic. It becomes possible to investigate.</p>
+<p>If God is root, creation is not accident. It is ordered gift.</p>
+<p>If creation is ordered gift, distinction is not a defect. It is the condition for real creatures.</p>
+<p>If creatures are real, relation can be trusted or broken.</p>
+<p>If relation can be broken, freedom is not decoration. It is dangerous.</p>
+<p>If freedom is dangerous, evil is not a rival creator. Evil is vandalism against the good.</p>
+<p>If evil creates real cost, love cannot solve the problem by pretending the cost is not there.</p>
+<p>Justice must tell the truth.</p>
+<p>Mercy must seek restoration.</p>
+<p>Grace must come from beyond the closed system.</p>
+<p>And if Christianity is true, Christ is where the root enters the story without ceasing to be the root.</p>
+<p>That is where the road goes.</p>
+<p>But this first paper has only one job.</p>
+<p>It names the beginning.</p>
+<p>Every argument begins somewhere. This one begins with God, and then accepts the burden of showing whether that beginning can bear the weight of the world.</p></div>
+        <div class="ftp-layer" id="ftpLayer-phd">
+<h2>Most arguments begin too late.</h2>
+<p>One party asserts that God exists. Another denies it. They dispute evidence, miracles, morality, science, history, evil, consciousness, and Scripture. The room fills with claims. But beneath every claim, both parties already stand on something they did not create.</p>
+<p>They expect reasons to matter. They expect contradictions to count against an argument. They expect truth to be preferable to error. They expect words to signify. They expect the world to be stable enough that evidence from yesterday retains force today.</p>
+<p>Before they disagree about God, they are already cooperating with truth.</p>
+<p>That is where this argument begins.</p>
+<p>Not with a telescope. Not with a microscope. Not with a laboratory gap where science has not yet reached. Arguments of that kind shrink God to the size of whatever remains unexplained; then science explains more, and the god of the gap contracts. This argument runs the opposite direction.</p>
+<p>The more science succeeds, the stranger the world becomes—not because science is weak, but because it is strong. Science keeps disclosing a universe that is lawful, intelligible, ordered, mathematical, information-bearing, and open to minds that can read it.</p>
+<p>Science can describe that order with astonishing power.</p>
+<p>But science does not explain why there is an order to describe.</p>
+<h2>Every system starts somewhere</h2>
+<p>Every formal system has a floor it cannot dig beneath. Set theory has axioms. Arithmetic has axioms. Geometry has postulates. Physics has starting assumptions about measurement, lawfulness, mathematics, and repeatability.</p>
+<p>No one thinks a system becomes dishonest because it admits its starting point.</p>
+<p>Dishonesty begins when a system conceals its starting point and pretends it began from nowhere.</p>
+<p>No one begins from nowhere.</p>
+<p>The question is not whether we will begin somewhere. The question is whether the place we begin can bear the weight of everything built on it.</p>
+<p>This framework begins with one sentence:</p>
+<blockquote><strong>God Is.</strong></blockquote>
+<p>Not as a theorem proved from something beneath God. Not as a scientific measurement. Not as a trick where we define God as everything we need and then congratulate ourselves for deriving Him later.</p>
+<p>God is the admitted root.</p>
+<p>That means the burden is immediate. If we start here, we must show what actually follows, what requires more premises, what comes from Scripture, what belongs to science, what belongs to mathematics, what remains analogy, and what remains open.</p>
+<p>But hiding the root would not make us more honest.</p>
+<p>It would only make the reader hunt for the place where we stopped asking why.</p>
+<h2>The four debts</h2>
+<p>Every worldview uses four things it cannot finally pay for from inside itself.</p>
+<p>First: <strong>existence</strong>. Something is. Before any argument can deny existence, the denial itself has to exist. Existence is the one door every thought has already walked through.</p>
+<p>Second: <strong>distinction</strong>. This is not that. Truth is not falsehood. Signal is not noise. A word is not every other word. Without distinction, there is no information, no measurement, no thought, no sentence, no world.</p>
+<p>Third: <strong>relation</strong>. Distinct things do not merely sit there. They interact. They hold together. They affect one another lawfully enough that science can be done at all. A universe where relation is not stable is not a universe where evidence survives.</p>
+<p>Fourth: <strong>orientation</strong>. Some states are better than others. Truth is better than error. Coherence is better than contradiction. Healing is better than decay. If someone says that statement is false, they have already used the very gradient they are denying.</p>
+<p>These four debts sit beneath every argument.</p>
+<p>Materialism uses them. Idealism uses them. Mathematics uses them. Science uses them. Atheism uses them. Religion uses them. Every denial uses them.</p>
+<p>The options are not “God or no assumptions.”</p>
+<p>The options are: carry the debts as brute facts, or ask whether one root can pay them together.</p>
+<h2>Why one root matters</h2>
+<p>Perhaps reality is just many brute things sitting beside each other: matter, laws, logic, consciousness, value, relation, time, information. Perhaps there is no deeper unity. That possibility should not be mocked.</p>
+<p>But it has a cost.</p>
+<p>If several things are ultimate, we can still ask why there are several, why they fit together, what distinguishes them, what lets them relate, and why their relation is intelligible.</p>
+<p>If something deeper explains why those supposed ultimates belong together, then they were not ultimate.</p>
+<p>The deeper we go, the less we should need.</p>
+<p>A good explanation often feels like that. Many scattered facts suddenly become one thing seen from different sides. Complexity does not vanish; it becomes ordered.</p>
+<p>That is what this project claims about God.</p>
+<p>God is not one more object inside the universe. God is not a large creature at the top of the chain. God is not the strongest piece of furniture in the room.</p>
+<p>God is the reason there is a room.</p>
+<h2>Why Christianity says more</h2>
+<p>At this point, we have not proven the Trinity. We have not proven the Bible. We have not proven the resurrection. We have not proven every doctrine Christians confess.</p>
+<p>But we have found the shape of the question.</p>
+<p>If reality needs a root that can ground existence, distinction, relation, and orientation, then Christianity says something startling: those are not created emergencies. They are eternally alive in God.</p>
+<p>God is not solitary emptiness waiting for creation to give Him relation.</p>
+<p>The Father is not the Son. The Son is not the Spirit. The Spirit is not the Father. Distinction is real in God without division. Relation is real in God without dependency. Love is real in God before anything is made.</p>
+<p>Creation is not God solving loneliness.</p>
+<p>Creation is gift.</p>
+<p>That changes the whole frame. Physics is not God. Physics is not grace. Physics is not the Trinity wearing a lab coat. Physics is the lawful created medium where creatures can exist, act, choose, suffer, love, and be restored.</p>
+<p>A world without stable order cannot host meaningful freedom. A world without time cannot host patience, covenant, repentance, or hope. A world without consequence cannot make love costly. A world without embodiment cannot make love visible.</p>
+<p>God did not make physics because He needed it.</p>
+<p>He made a world where love could become action.</p>
+<h2>Science belongs in the room</h2>
+<p>Science should not be treated as an enemy here. Science is one of the reasons this argument has teeth.</p>
+<p>Science keeps finding structure where chaos would have been easier. It keeps finding law where accident could have ruled. It keeps finding mathematics in the bones of matter. It keeps finding information, constraint, symmetry, entropy, emergence, and record.</p>
+<p>That does not prove God by itself.</p>
+<p>But it does mean the world is readable.</p>
+<p>And readability is not nothing.</p>
+<p>If a child finds letters in the sand, he may not yet know who wrote them. But he is not foolish for asking whether marks that behave like language came from mind.</p>
+<p>The universe is not a sentence in any simple way. The analogy has limits. But the pressure remains: why should blind reality be so deeply open to reason?</p>
+<p>Science can tell us how light scatters in the atmosphere. The child can still ask why there is a world where light, air, mind, and explanation meet at all.</p>
+<p>Eventually every parent reaches the sentence: “That is just how it works.”</p>
+<p>The child’s question has not been defeated.</p>
+<p>It has only reached the floor.</p>
+<h2>The dangerous sentence</h2>
+<p>So here is the dangerous sentence this project is willing to say plainly:</p>
+<blockquote><strong>The God Christians worship is not a decorative answer added after the world is explained. He is the root that makes explanation possible.</strong></blockquote>
+<p>That sentence can be challenged. It should be challenged. If another root can carry more with less, we need to know. If we smuggle in a premise, it should be exposed. If a bridge from physics to theology is only an analogy, it should be labeled as analogy. If a proof only proves a formal dependency and not the living God, it should say so.</p>
+<p>But the sentence itself should not be weakened before it is heard.</p>
+<p>God is the root.</p>
+<p>Not because science failed.</p>
+<p>Because reason, science, morality, consciousness, and relation are already standing on a floor they did not build.</p>
+<h2>The story this opens</h2>
+<p>Once God is named as root, the rest of the story does not become automatic. It becomes possible to investigate.</p>
+<p>If God is root, creation is not accident. It is ordered gift.</p>
+<p>If creation is ordered gift, distinction is not a defect. It is the condition for real creatures.</p>
+<p>If creatures are real, relation can be trusted or broken.</p>
+<p>If relation can be broken, freedom is not decoration. It is dangerous.</p>
+<p>If freedom is dangerous, evil is not a rival creator. Evil is vandalism against the good.</p>
+<p>If evil creates real cost, love cannot solve the problem by pretending the cost is not there.</p>
+<p>Justice must tell the truth.</p>
+<p>Mercy must seek restoration.</p>
+<p>Grace must come from beyond the closed system.</p>
+<p>And if Christianity is true, Christ is where the root enters the story without ceasing to be the root.</p>
+<p>That is where the road goes.</p>
+<p>But this first paper has only one job.</p>
+<p>It names the beginning.</p>
+<p>Every argument begins somewhere. This one begins with God, and then accepts the burden of showing whether that beginning can bear the weight of the world.</p></div>
+        <section class='ftp-extra' id='ftpExtra'><h2>Hypotheses</h2><ul><li>The four debts (existence, distinction, relation, orientation) cannot be grounded within any worldview without a transcendent root. — Test: Examine each major worldview (materialism, idealism, etc.) to see if it can provide a coherent grounding for all four without appealing to a transcendent root.</li><li>The Trinity provides a unique grounding for the four debts that no other root can match. — Test: Compare the explanatory power of Trinitarian theism with other metaphysical systems in grounding the four debts.</li><li>The intelligibility of nature is better explained by a mind than by blind necessity. — Test: Assess the probability of a highly intelligible universe under theism versus under naturalism, using Bayesian reasoning.</li></ul><h2>Falsification</h2><ul><li>A coherent worldview that grounds existence, distinction, relation, and orientation entirely from its own resources without a transcendent root.</li><li>A demonstration that the four debts are not actually universal presuppositions of thought.</li><li>A proof that the Christian God is not necessary for explanation and that another root (or no root) suffices.</li><li>Evidence that the universe's intelligibility is necessary rather than contingent, removing the need for an explanation.</li></ul><h2>Evidence</h2><p><em>No empirical evidence rows given in this paper.</em></p><h2>Lean</h2><p><em>None given in this paper.</em></p><h2>Scripture (KJV)</h2><p><em>No verses cited.</em></p><h2>Glossary</h2><div class='ftp-gloss'><div><strong>Axiom</strong>A basic statement that a system accepts as true without proving it, so that other things can be built on top of it.</div><div><strong>Postulate</strong>A rule that is accepted as a starting assumption in a system, like the rules geometry begins with before proving anything.</div><div><strong>Set theory</strong>A branch of mathematics that studies collections of things (sets) and the rules for how they combine.</div><div><strong>Formal system</strong>A set of symbols and rules for combining them, like a game with strict rules, used to build proofs or calculations.</div><div><strong>Brute fact</strong>Something that is just there with no deeper reason or explanation behind it.</div><div><strong>Materialism</strong>The view that only physical matter is real and that everything else comes from matter.</div><div><strong>Idealism</strong>The view that mind or consciousness is the most basic reality, and the physical world depends on it.</div><div><strong>Coherence</strong>When ideas or parts fit together without contradicting each other, like pieces of a puzzle that make one picture.</div><div><strong>Contradiction</strong>When two statements cannot both be true at the same time in the same way, like &#x27;it is raining&#x27; and &#x27;it is not raining&#x27;.</div><div><strong>Intelligible</strong>Something that can be understood by a mind, not random or meaningless.</div><div><strong>Lawful</strong>Behaving according to stable rules or patterns that can be relied on, like how gravity always pulls things down.</div><div><strong>Entropy</strong>A measure of how spread out or disordered energy is in a system; things tend to move toward more disorder over time.</div><div><strong>Emergence</strong>When a complex system shows new properties that its individual parts do not have on their own, like wetness from water molecules.</div><div><strong>Symmetry</strong>When something looks the same after you move, rotate, or change it in certain ways, like a snowflake.</div><div><strong>Constraint</strong>A limit or rule that restricts what can happen, which often shapes what does happen.</div><div><strong>Trinity</strong>The Christian teaching that God is one being in three persons: Father, Son, and Holy Spirit.</div><div><strong>Resurrection</strong>The Christian belief that Jesus rose from the dead after being crucified.</div><div><strong>Doctrine</strong>An official teaching or belief that a religion holds and teaches.</div><div><strong>Covenant</strong>A serious, binding promise between two parties that creates a lasting relationship.</div><div><strong>Repentance</strong>Feeling sorry for doing wrong and turning away from it toward what is good.</div><div><strong>Grace</strong>A free gift of help or forgiveness that you did not earn and cannot pay back.</div><div><strong>Vandalism</strong>Deliberately damaging or defacing something good that belongs to someone.</div><div><strong>Justice</strong>Giving each person what is right and fair, and telling the truth about what is wrong.</div><div><strong>Mercy</strong>Not giving someone the punishment they deserve, and instead seeking to restore them.</div><div><strong>Theology</strong>The study of God and religious beliefs, asking what God is like and how God relates to the world.</div><div><strong>Analogy</strong>A comparison between two things that are alike in some ways but not all ways.</div><div><strong>Premise</strong>A statement that an argument starts from and uses to reach a conclusion.</div><div><strong>Theorem</strong>A statement that has been proven true by following logical steps from starting assumptions.</div><div><strong>Worldview</strong>A person&#x27;s overall picture of what reality is like and how everything fits together.</div><div><strong>Orientation</strong>The idea that some states are better than others—truth better than error, healing better than decay.</div><div><strong>Distinction</strong>The fact that one thing is not another thing—truth is not falsehood, signal is not noise.</div><div><strong>Relation</strong>How two or more things are connected or affect each other.</div><div><strong>Existence</strong>The fact that something is real and is there at all.</div><div><strong>God of the gaps</strong>The mistake of using God to explain only what science has not yet explained, so God shrinks as science grows.</div><div><strong>Closed system</strong>A system that has no outside source of help or input, so everything must come from inside it.</div><div><strong>Formal dependency</strong>When one thing logically depends on another, like a conclusion depending on its premises.</div><div><strong>Information-bearing</strong>Carrying patterns or signals that can mean something, like letters carrying a message.</div><div><strong>Repeatability</strong>The ability to get the same result when you do the same experiment again.</div><div><strong>Measurement</strong>Assigning a number or value to something by comparing it to a standard, like using a ruler.</div><div><strong>Restoration</strong>Bringing something back to a good and healthy condition after it has been damaged.</div><div><strong>Embodiment</strong>Having a physical body through which you can act and be seen.</div><div><strong>Decorative answer</strong>An answer that is just added on for looks and does not actually hold anything up.</div><div><strong>Root</strong>The most basic starting point that everything else depends on and grows from.</div></div></section>
+      </div>
+    </article>
+    <!-- ========================================================
+         FTP_PAGE_CONTENT:END
+         ======================================================== -->
+
+<section class="ftp-series-finale" id="ftpSeriesFinale">
+  <div class="ftp-finale-eyebrow" id="ftpFinaleEyebrow">GOD.01.ROOT · where this goes</div>
+  <h2 class="ftp-finale-title" id="ftpFinaleTitle">The whole God IS series</h2>
+  <p class="ftp-finale-text" id="ftpFinaleText">This paper is the root. Everything in the series grows from it. Open the map to see every paper, every folder and every file, and how the one series expands.</p>
+  <a class="ftp-finale-btn" id="ftpFinaleBtn" href="map.html" target="_blank">◉ Open the series map</a>
+</section>
+<style id="ftp-finale-css">.ftp-series-finale{max-width:900px;margin:3rem auto 2rem;padding:2rem 1.6rem;border:1px solid var(--border);border-top:3px solid #d4af37;border-radius:14px;background:#0b0b0b;text-align:center}.ftp-finale-eyebrow{font:600 11px ui-monospace,monospace;letter-spacing:.16em;color:#d4af37;text-transform:uppercase}.ftp-finale-title{margin:.6rem 0;font-size:1.7rem}.ftp-finale-text{color:#aaa;max-width:620px;margin:0 auto 1.3rem}.ftp-finale-btn{display:inline-block;padding:.75rem 1.4rem;border:1px solid #d4af37;border-radius:10px;color:#d4af37;text-decoration:none;font-weight:600}.ftp-finale-btn:hover{background:#d4af37;color:#000}</style>
+  </main>
+
+  <!-- ==========================================================
+       PERMANENT BOTTOM SHELL
+       ========================================================== -->
+
+  <footer class="ftp-bottom-shell">
+
+    <nav class="ftp-light-nav">
+      <a href="/revolution-of-truth/">
+        ← Series Introduction
+      </a>
+
+      <div class="ftp-nav-center">
+        <a
+          class="ftp-series-home"
+          href="/revolution-of-truth/"
+        >
+          Revolution of Truth
+        </a>
+
+        <a
+          class="ftp-site-home"
+          href="/"
+        >
+          faiththruphysics.com
+        </a>
+      </div>
+
+      <a href="/revolution-of-truth/drv-01-the-architecture.html">
+        The Architecture →
+      </a>
+    </nav>
+
+    <section
+      class="ftp-wide-section"
+      id="ftpAudit"
+    >
+      <div class="ftp-wide-card">
+
+        <div class="ftp-section-kicker">
+          Faith Through Physics
+        </div>
+
+        <h2 class="ftp-section-title">
+          Final Audit
+        </h2>
+
+        <p class="ftp-section-intro">
+          Every canonical page ends with the same review:
+          what survived the check, what outran the evidence,
+          and what remains wrong or unfinished.
+        </p>
+
+        <div class="ftp-audit-grid">
+
+          <div class="ftp-audit-column right">
+            <h3>
+              What We Got Right
+            </h3>
+
+            <ul id="ftpAuditRight"></ul>
+          </div>
+
+          <div class="ftp-audit-column over">
+            <h3>
+              What We Overstated
+            </h3>
+
+            <ul id="ftpAuditOver"></ul>
+          </div>
+
+          <div class="ftp-audit-column wrong">
+            <h3>
+              What We Got Wrong
+            </h3>
+
+            <ul id="ftpAuditWrong"></ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <nav class="ftp-series-nav">
+      <div class="ftp-series-strip">
+        <a href="/">
+          Home
+        </a>
+
+        <a href="/moral-decline/">
+          MDA
+        </a>
+
+        <a href="/genesis-to-quantum/">
+          GTQ
+        </a>
+
+        <a
+          class="active"
+          href="/revolution-of-truth/"
+        >
+          Revolution of Truth
+        </a>
+
+        <a href="/Convergence_Series/">
+          Convergence
+        </a>
+
+        <a href="/Logos_Papers/">
+          Logos Papers
+        </a>
+
+        <a href="/one-page-stories/">
+          One-Page Stories
+        </a>
+      </div>
+    </nav>
+
+    <div class="ftp-footer">
+      <div class="ftp-footer-equation">
+        χ = f(G, M, E, S, T, K, R, Q, F, C)
+      </div>
+
+      <p class="ftp-footer-copy">
+        Faith Through Physics · David Lowe · 2026
+      </p>
+
+      <p class="ftp-footer-copy">
+        Plant the Flag · POF 2828
+      </p>
+
+      <p class="ftp-footer-vow">
+        “The truth will defend itself. Your job is to say it clearly.”
+      </p>
+    </div>
+
+    <div class="ftp-door">
+      <div class="ftp-door-number">
+        15 + 15 = 100
+      </div>
+
+      <div class="ftp-door-subtitle">
+        Our inputs do not match our outputs.
+        That is the point.
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- ==========================================================
+       REUSABLE TERM DIALOG
+       One dialog serves every title pill.
+       ========================================================== -->
+
+  <dialog
+    class="ftp-term-dialog"
+    id="ftpTermDialog"
+  >
+    <div
+      class="ftp-dialog-shell"
+      id="ftpDialogShell"
+    >
+      <button
+        class="ftp-dialog-close"
+        id="ftpDialogClose"
+        type="button"
+        aria-label="Close term card"
+      >
+        ×
+      </button>
+
+      <div class="ftp-dialog-content">
+
+        <div
+          class="ftp-dialog-eyebrow"
+          id="ftpDialogEyebrow"
+        >
+          Definition
+        </div>
+
+        <h2
+          class="ftp-dialog-title"
+          id="ftpDialogTitle"
+        >
+          Coherence
+        </h2>
+
+        <div
+          class="ftp-dialog-subtitle"
+          id="ftpDialogSubtitle"
+        ></div>
+
+        <div
+          class="ftp-dialog-equation"
+          id="ftpDialogEquation"
+        ></div>
+
+        <p
+          class="ftp-dialog-summary"
+          id="ftpDialogSummary"
+        ></p>
+
+        <dl id="ftpDialogRows"></dl>
+
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==========================================================
+       CANONICAL PAGE DATA
+       This is the only major block that should change per article.
+       ========================================================== -->
+
+  <script
+    id="ftpPageData"
+    type="application/json"
+  >
+{
+  "page": {
+    "id": "GOD_AS_ROOT_SHORT",
+    "title": "God as Root",
+    "series": "Faith Through Physics",
+    "auditStatus": "api_draft",
+    "built": "2026-11-21 07:00"
+  },
+  "terms": [
+    {
+      "id": "axiom",
+      "label": "Axiom",
+      "tone": "red",
+      "eyebrow": "Logic",
+      "subtitle": "Starting rule you don't prove",
+      "equation": "",
+      "summary": "A basic statement that a system accepts as true without proving it, so that other things can be built on top of it.",
+      "rows": [
+        {
+          "label": "In this paper",
+          "value": "Set theory, arithmetic, and geometry all have axioms—starting points they cannot prove from below."
+        },
+        {
+          "label": "Boundary",
+          "value": "It does not mean a random guess; it means a starting point that is admitted openly rather than hidden."
+        }
+      ],
+      "pill": true,
+      "state": "defined"
+    },
+    {
+      "id": "brute-fact",
+      "label": "Brute fact",
+      "tone": "red",
+      "eyebrow": "Philosophy",
+      "subtitle": "Something with no explanation",
+      "equation": "",
+      "summary": "Something that is just there with no deeper reason or explanation behind it.",
+      "rows": [
+        {
+          "label": "In this paper",
+          "value": "The option of carrying existence, distinction, relation, and orientation as brute facts rather than asking for one root."
+        },
+        {
+          "label": "Boundary",
+          "value": "It does not mean something is false; it means it is unexplained and treated as a stopping point."
+        }
+      ],
+      "pill": true,
+      "state": "defined"
+    },
+    {
+      "id": "coherence",
+      "label": "Coherence",
+      "tone": "red",
+      "eyebrow": "Logic",
+      "subtitle": "Parts fitting together",
+      "equation": "",
+      "summary": "When ideas or parts fit together without contradicting each other, like pieces of a puzzle that make one picture.",
+      "rows": [
+        {
+          "label": "In this paper",
+          "value": "Coherence is better than contradiction, and it is one of the four debts (orientation) that every worldview uses."
+        },
+        {
+          "label": "Boundary",
+          "value": "It does not mean something is true just because it is tidy; it means the parts do not contradict each other."
+        }
+      ],
+      "pill": true,
+      "state": "defined"
+    },
+    {
+      "id": "trinity",
+      "label": "Trinity",
+      "tone": "gold",
+      "eyebrow": "Theology",
+      "subtitle": "One God, three persons",
+      "equation": "",
+      "summary": "The Christian teaching that God is one being in three persons: Father, Son, and Holy Spirit.",
+      "rows": [
+        {
+          "label": "In this paper",
+          "value": "Christianity says distinction, relation, and love are eternally alive in God—Father, Son, and Spirit—not created emergencies."
+        },
+        {
+          "label": "Boundary",
+          "value": "It does not mean three gods; it means one God in three distinct persons."
+        }
+      ],
+      "pill": true,
+      "state": "defined"
+    },
+    {
+      "id": "grace",
+      "label": "Grace",
+      "tone": "teal",
+      "eyebrow": "Theology",
+      "subtitle": "Gift you don't earn",
+      "equation": "",
+      "summary": "A free gift of help or forgiveness that you did not earn and cannot pay back.",
+      "rows": [
+        {
+          "label": "In this paper",
+          "value": "Grace must come from beyond the closed system; creation itself is gift, not God solving loneliness."
+        },
+        {
+          "label": "Boundary",
+          "value": "It is not something you deserve or earn; it is given freely."
+        }
+      ],
+      "pill": true,
+      "state": "defined"
+    },
+    {
+      "id": "orientation",
+      "label": "Orientation",
+      "tone": "orange",
+      "eyebrow": "Philosophy",
+      "subtitle": "Better and worse direction",
+      "equation": "",
+      "summary": "The idea that some states are better than others—truth better than error, healing better than decay.",
+      "rows": [
+        {
+          "label": "In this paper",
+          "value": "Orientation is the fourth debt: some states are better than others, and even denials use this gradient."
+        },
+        {
+          "label": "Boundary",
+          "value": "It is not just direction in space; it is the 'better than' gradient between states."
+        }
+      ],
+      "pill": true,
+      "state": "defined"
+    },
+    {
+      "id": "distinction",
+      "label": "Distinction",
+      "tone": "red",
+      "eyebrow": "Logic",
+      "subtitle": "This is not that",
+      "equation": "",
+      "summary": "The fact that one thing is not another thing—truth is not falsehood, signal is not noise.",
+      "rows": [
+        {
+          "label": "In this paper",
+          "value": "Distinction is the second debt: without it there is no information, measurement, thought, sentence, or world."
+        },
+        {
+          "label": "Boundary",
+          "value": "It is not division or separation in a bad sense; it is what makes difference and meaning possible."
+        }
+      ],
+      "pill": true,
+      "state": "defined"
+    },
+    {
+      "id": "relation",
+      "label": "Relation",
+      "tone": "purple",
+      "eyebrow": "Philosophy",
+      "subtitle": "How things connect",
+      "equation": "",
+      "summary": "How two or more things are connected or affect each other.",
+      "rows": [
+        {
+          "label": "In this paper",
+          "value": "Relation is the third debt: distinct things interact and hold together lawfully enough for science to be done."
+        },
+        {
+          "label": "Boundary",
+          "value": "It is not the same as one thing; it is about how things connect."
+        }
+      ],
+      "pill": true,
+      "state": "defined"
+    }
+  ],
+  "claims": [
+    {
+      "id": "GOD_AS_ROO-C001",
+      "sentence": "Before they disagree about God, they are already cooperating with truth.",
+      "formal": "Any disagreement about God presupposes a shared commitment to truth, contradiction, and meaning.",
+      "status": "supported",
+      "derivation": [
+        "Disagreement requires that reasons matter.",
+        "Reasons require truth to be preferable to error.",
+        "Truth requires distinction between true and false.",
+        "Therefore, both parties already rely on truth before debating God."
+      ],
+      "killCondition": "A disagreement about God that proceeds without any shared commitment to truth, contradiction, or meaning.",
+      "proof": {
+        "title": "Transcendental presupposition",
+        "summary": "The paper argues that argument itself presupposes truth, distinction, and relation, which are then identified as debts."
+      }
+    },
+    {
+      "id": "GOD_AS_ROO-C002",
+      "sentence": "Science can describe that order with astonishing power. But science does not explain why there is an order to describe.",
+      "formal": "Science describes lawful regularities but does not account for the existence of intelligible order itself.",
+      "status": "supported",
+      "derivation": [
+        "Science produces descriptions of order.",
+        "Description presupposes an order to be described.",
+        "Science does not provide an explanation for why there is order rather than chaos.",
+        "Therefore, science leaves the existence of order unexplained."
+      ],
+      "killCondition": "A scientific theory that explains why there is any intelligible order at all, not merely what the order is.",
+      "proof": {
+        "title": "Explanatory gap",
+        "summary": "The paper distinguishes describing order from explaining its existence, a standard point in philosophy of science."
+      }
+    },
+    {
+      "id": "GOD_AS_ROO-C003",
+      "sentence": "Every formal system has a floor it cannot dig beneath.",
+      "formal": "Every formal system relies on unproven axioms or starting assumptions.",
+      "status": "supported",
+      "derivation": [
+        "Set theory has axioms.",
+        "Arithmetic has axioms.",
+        "Geometry has postulates.",
+        "Physics has starting assumptions.",
+        "Therefore, every formal system has a floor."
+      ],
+      "killCondition": "A formal system that proves its own axioms without circularity or infinite regress.",
+      "proof": {
+        "title": "Foundationalism in mathematics",
+        "summary": "Gödel's incompleteness theorems and standard axiomatic systems support the claim that formal systems have unprovable foundations."
+      }
+    },
+    {
+      "id": "GOD_AS_ROO-C004",
+      "sentence": "The dishonesty begins when a system hides its starting point and pretends it began from nowhere.",
+      "formal": "A worldview is dishonest if it conceals its foundational assumptions and presents itself as presuppositionless.",
+      "status": "supported",
+      "derivation": [
+        "Every system has a starting point.",
+        "Hiding the starting point misrepresents the system's foundations.",
+        "Pretending to begin from nowhere is false.",
+        "Therefore, hiding the starting point is dishonest."
+      ],
+      "killCondition": "A system that genuinely begins from nowhere and can demonstrate this without presuppositions.",
+      "proof": {
+        "title": "Presuppositional honesty",
+        "summary": "The paper advocates transparency about foundational commitments, a common theme in presuppositional apologetics."
+      }
+    },
+    {
+      "id": "GOD_AS_ROO-C005",
+      "sentence": "Every worldview uses four things it cannot finally pay for from inside itself.",
+      "formal": "All worldviews depend on existence, distinction, relation, and orientation, which cannot be grounded within the worldview itself.",
+      "status": "partial",
+      "derivation": [
+        "Existence is presupposed by any thought.",
+        "Distinction is required for information and truth.",
+        "Relation is required for interaction and science.",
+        "Orientation is required for better/worse judgments.",
+        "These four cannot be derived from within a worldview but are used by it."
+      ],
+      "killCondition": "A worldview that successfully grounds existence, distinction, relation, and orientation entirely from its own resources.",
+      "proof": {
+        "title": "Four debts",
+        "summary": "The paper asserts these four as unpayable debts, but the claim that they cannot be paid from inside any worldview is asserted rather than demonstrated."
+      }
+    },
+    {
+      "id": "GOD_AS_ROO-C006",
+      "sentence": "If several things are ultimate, we can still ask why there are several, why they fit together, what distinguishes them, what lets them relate, and why their relation is intelligible.",
+      "formal": "A plurality of ultimate things raises further questions about their unity and intelligibility, suggesting they are not truly ultimate.",
+      "status": "supported",
+      "derivation": [
+        "If multiple things are ultimate, their plurality requires explanation.",
+        "Their fitting together requires explanation.",
+        "Their distinction and relation require explanation.",
+        "Therefore, a deeper unity is needed, so they are not ultimate."
+      ],
+      "killCondition": "A coherent pluralistic ontology where multiple ultimates require no further explanation for their unity or relation.",
+      "proof": {
+        "title": "Argument from unity",
+        "summary": "The paper argues that plurality without unity is less explanatory, a common metaphysical intuition."
+      }
+    },
+    {
+      "id": "GOD_AS_ROO-C007",
+      "sentence": "God is not one more object inside the universe. God is not a large creature at the top of the chain. God is not the strongest piece of furniture in the room. God is the reason there is a room.",
+      "formal": "God is not a being among beings but the ground of all being and intelligibility.",
+      "status": "supported",
+      "derivation": [
+        "God is the root of existence, distinction, relation, and orientation.",
+        "A root is not an object within the system it grounds.",
+        "Therefore, God is not an object in the universe but its ground."
+      ],
+      "killCondition": "A demonstration that God is merely one object among others and not the ground of being.",
+      "proof": {
+        "title": "Classical theism",
+        "summary": "This aligns with classical theism's doctrine of God as ipsum esse subsistens, not a being among beings."
+      }
+    },
+    {
+      "id": "GOD_AS_ROO-C008",
+      "sentence": "If reality needs a root that can ground existence, distinction, relation, and orientation, then Christianity says something startling: those are not created emergencies. They are eternally alive in God.",
+      "formal": "The four debts are grounded in the eternal relations of the Trinity, not in creation.",
+      "status": "partial",
+      "derivation": [
+        "The four debts require a root.",
+        "Christianity posits the Trinity as eternal distinction and relation.",
+        "Therefore, the debts are grounded in God's eternal nature.",
+        "This is a specifically Christian claim, not proven by the preceding argument."
+      ],
+      "killCondition": "A demonstration that the four debts cannot be grounded in the Trinity or that Christianity does not posit eternal distinction and relation in God.",
+      "proof": {
+        "title": "Trinitarian grounding",
+        "summary": "The paper asserts that the Trinity grounds the four debts, but this is a theological interpretation not derived from the philosophical argument alone."
+      }
+    },
+    {
+      "id": "GOD_AS_ROO-C009",
+      "sentence": "A world without stable order cannot host meaningful freedom.",
+      "formal": "Meaningful freedom requires a stable, lawful world order.",
+      "status": "supported",
+      "derivation": [
+        "Freedom requires predictable consequences.",
+        "Predictable consequences require stable order.",
+        "Therefore, meaningful freedom requires stable order."
+      ],
+      "killCondition": "A coherent account of meaningful freedom in a world without stable order.",
+      "proof": {
+        "title": "Conditions for freedom",
+        "summary": "The paper argues that stable order is a precondition for meaningful choice, a common philosophical point."
+      }
+    },
+    {
+      "id": "GOD_AS_ROO-C010",
+      "sentence": "Science keeps finding structure where chaos would have been easier.",
+      "formal": "The universe exhibits pervasive structure and intelligibility that is not necessary and calls for explanation.",
+      "status": "partial",
+      "derivation": [
+        "Science discovers law, mathematics, and information in nature.",
+        "These discoveries are not logically necessary.",
+        "Therefore, the structure is contingent and calls for explanation."
+      ],
+      "killCondition": "A demonstration that the universe's structure is necessary or that chaos would be equally likely.",
+      "proof": {
+        "title": "Intelligibility of nature",
+        "summary": "The paper points to the success of science in finding order, but the claim that chaos would have been 'easier' is not rigorously defined."
+      }
+    },
+    {
+      "id": "GOD_AS_ROO-C011",
+      "sentence": "The God Christians worship is not a decorative answer added after the world is explained. He is the root that makes explanation possible.",
+      "formal": "The Christian God is the necessary precondition for explanation, not a supplementary hypothesis.",
+      "status": "overstated",
+      "derivation": [
+        "Explanation requires existence, distinction, relation, and orientation.",
+        "These require a root.",
+        "The Christian God is proposed as that root.",
+        "Therefore, the Christian God makes explanation possible."
+      ],
+      "killCondition": "A demonstration that explanation is possible without the Christian God or that another root suffices.",
+      "proof": {
+        "title": "Root vs. decoration",
+        "summary": "The paper asserts this as a programmatic claim, but the argument only establishes the need for a root, not specifically the Christian God."
+      }
+    }
+  ],
+  "mtl": [],
+  "verification": [
+    {
+      "title": "Page Contract",
+      "rows": [
+        [
+          "Reading layers",
+          "3 / 3"
+        ],
+        [
+          "Term pills",
+          "8"
+        ],
+        [
+          "Glossary terms",
+          "43"
+        ],
+        [
+          "Claims",
+          "11 (9 in text)"
+        ],
+        [
+          "Equations",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Evidence",
+      "rows": [
+        [
+          "Hypotheses",
+          "3"
+        ],
+        [
+          "Falsifiers",
+          "4"
+        ],
+        [
+          "Evidence rows",
+          "0"
+        ],
+        [
+          "Lean refs",
+          "0"
+        ],
+        [
+          "KJV verses",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Build",
+      "rows": [
+        [
+          "Engine",
+          "066_FTP_PAGE · DeepSeek"
+        ],
+        [
+          "Calls failed",
+          "1"
+        ],
+        [
+          "Claim spans missed",
+          "GOD_AS_ROO-C002, GOD_AS_ROO-C007"
+        ]
+      ]
+    }
+  ],
+  "audio": [
+    {
+      "id": "read",
+      "label": "Read Aloud",
+      "url": ""
+    },
+    {
+      "id": "debate",
+      "label": "Debate",
+      "url": ""
+    },
+    {
+      "id": "deep",
+      "label": "Deep Dive",
+      "url": ""
+    },
+    {
+      "id": "critique",
+      "label": "Critique",
+      "url": ""
+    }
+  ],
+  "audit": {
+    "right": [
+      "Every formal system has unproven axioms.",
+      "Disagreement presupposes truth and meaning.",
+      "Science describes order but does not explain its existence.",
+      "Plurality of ultimates raises further questions.",
+      "Meaningful freedom requires stable order."
+    ],
+    "overstated": [
+      "The God Christians worship is the root that makes explanation possible. → Defensible: Explanation requires some ultimate root, and the Christian God is a candidate that may ground the four debts.",
+      "Every worldview uses four things it cannot finally pay for from inside itself. → Defensible: The four debts are universal presuppositions, but whether they cannot be grounded internally is debated.",
+      "Science keeps finding structure where chaos would have been easier. → Defensible: The universe exhibits pervasive intelligibility that is contingent and calls for explanation."
+    ],
+    "wrong": [
+      "The paper does not prove that the four debts cannot be paid from inside a worldview; it asserts it.",
+      "The paper does not establish that the Trinity is the only root that can ground the four debts.",
+      "The paper does not demonstrate that the Christian God is necessary for explanation; it only argues for a root."
+    ]
+  },
+  "paper": {
+    "address": "GOD.01.ROOT",
+    "seriesName": "God IS",
+    "seriesCode": "GOD",
+    "position": "01",
+    "seriesPapers": 20,
+    "chapelQuestions": 10,
+    "mapHref": "map.html",
+    "aliases": [
+      "AX_GI_01",
+      "GOD_AS_ROOT_SHORT"
+    ]
+  },
+  "canon": {
+    "stage": "draft",
+    "label": "CANON · DRAFT",
+    "note": "Not yet ruled. Canon is a human ruling — nothing moves its own grade."
+  },
+  "domains": [
+    {
+      "id": "theology",
+      "label": "Theology",
+      "weight": 60,
+      "note": "The argument lives here: God as the admitted root every reason-giver already stands on. Scripture and doctrine carry the load."
+    },
+    {
+      "id": "information",
+      "label": "Information",
+      "weight": 20,
+      "note": "Meaning before matter: words that mean something, truth better than error, yesterday's evidence still counting today."
+    },
+    {
+      "id": "evidence",
+      "label": "Evidence",
+      "weight": 15,
+      "note": "The paper's opening move is about evidence — both debaters already trust it before they disagree about God."
+    },
+    {
+      "id": "physics",
+      "label": "Physics",
+      "weight": 5,
+      "note": "Deliberately thin in this paper: it refuses the laboratory-gap move and starts one level below physics."
+    }
+  ]
+}
+    </script>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ========================================================
+         DOM REFERENCES
+         ======================================================== */
+
+      const dom = {
+        data: document.getElementById("ftpPageData"),
+
+        panel: document.getElementById("ftpPanel"),
+        panelToggle:
+          document.getElementById("ftpPanelToggle"),
+        panelStatus:
+          document.getElementById("ftpPanelStatus"),
+
+        verificationGrid:
+          document.getElementById("ftpVerificationGrid"),
+        panelClaimList:
+          document.getElementById("ftpPanelClaimList"),
+        panelMathList:
+          document.getElementById("ftpPanelMathList"),
+        panelAuditGrid:
+          document.getElementById("ftpPanelAuditGrid"),
+
+        claimsModeButton:
+          document.getElementById("ftpClaimsModeButton"),
+        mtlModeButton:
+          document.getElementById("ftpMtlModeButton"),
+
+        topClaimsButton:
+          document.getElementById("ftpTopClaimsButton"),
+        topMtlButton:
+          document.getElementById("ftpTopMtlButton"),
+
+        pageTools:
+          document.getElementById("ftpPageTools"),
+
+        termList:
+          document.getElementById("ftpTermList"),
+        termDialog:
+          document.getElementById("ftpTermDialog"),
+        dialogShell:
+          document.getElementById("ftpDialogShell"),
+        dialogClose:
+          document.getElementById("ftpDialogClose"),
+        dialogEyebrow:
+          document.getElementById("ftpDialogEyebrow"),
+        dialogTitle:
+          document.getElementById("ftpDialogTitle"),
+        dialogSubtitle:
+          document.getElementById("ftpDialogSubtitle"),
+        dialogEquation:
+          document.getElementById("ftpDialogEquation"),
+        dialogSummary:
+          document.getElementById("ftpDialogSummary"),
+        dialogRows:
+          document.getElementById("ftpDialogRows"),
+
+        auditRight:
+          document.getElementById("ftpAuditRight"),
+        auditOver:
+          document.getElementById("ftpAuditOver"),
+        auditWrong:
+          document.getElementById("ftpAuditWrong"),
+
+        audioTabs:
+          document.getElementById("ftpAudioTabs"),
+        audioPlay:
+          document.getElementById("ftpAudioPlay"),
+        audioTrack:
+          document.getElementById("ftpAudioTrack"),
+        audioFill:
+          document.getElementById("ftpAudioFill"),
+        audioCurrent:
+          document.getElementById("ftpAudioCurrent"),
+        audioDuration:
+          document.getElementById("ftpAudioDuration"),
+        audioMute:
+          document.getElementById("ftpAudioMute"),
+        audioSpeed:
+          document.getElementById("ftpAudioSpeed"),
+
+        searchButton:
+          document.getElementById("ftpSearchButton")
+      };
+
+      const toneMap = {
+        gold: {
+          color: "#d4af37",
+          tint: "rgba(212,175,55,.1)"
+        },
+        teal: {
+          color: "#34c7a1",
+          tint: "rgba(52,199,161,.1)"
+        },
+        blue: {
+          color: "#6eb2ff",
+          tint: "rgba(110,178,255,.1)"
+        },
+        purple: {
+          color: "#aa8cff",
+          tint: "rgba(170,140,255,.1)"
+        },
+        red: {
+          color: "#e26464",
+          tint: "rgba(226,100,100,.1)"
+        },
+        orange: {
+          color: "#e8a34b",
+          tint: "rgba(232,163,75,.1)"
+        }
+      };
+
+      let pageData = null;
+      let activeTermTrigger = null;
+      let activeAudioId = null;
+
+      const audio = new Audio();
+      audio.preload = "metadata";
+
+      /* ========================================================
+         HELPERS
+         ======================================================== */
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function loadPageData() {
+        try {
+          const parsed = JSON.parse(dom.data.textContent);
+
+          if (!parsed || typeof parsed !== "object") {
+            throw new Error("Page data is not an object.");
+          }
+
+          return parsed;
+        } catch (error) {
+          console.error(
+            "[FTP] Invalid page data:",
+            error
+          );
+
+          return null;
+        }
+      }
+
+      function formatTime(seconds) {
+        if (!Number.isFinite(seconds)) {
+          return "0:00";
+        }
+
+        const minutes = Math.floor(seconds / 60);
+        const remainder = Math.floor(seconds % 60);
+
+        return (
+          minutes +
+          ":" +
+          (remainder < 10 ? "0" : "") +
+          remainder
+        );
+      }
+
+      function findClaim(claimId) {
+        return pageData.claims.find(
+          claim => claim.id === claimId
+        );
+      }
+
+      function setButtonPressed(button, pressed) {
+        button.setAttribute(
+          "aria-pressed",
+          pressed ? "true" : "false"
+        );
+      }
+
+      /* ========================================================
+         VERIFICATION PANEL
+         ======================================================== */
+
+      function togglePanel(force) {
+        const shouldOpen =
+          typeof force === "boolean"
+            ? force
+            : !dom.panel.classList.contains("open");
+
+        dom.panel.classList.toggle(
+          "open",
+          shouldOpen
+        );
+
+        dom.panelToggle.setAttribute(
+          "aria-expanded",
+          shouldOpen ? "true" : "false"
+        );
+      }
+
+      function selectPanelTab(tabName) {
+        document
+          .querySelectorAll("[data-panel-tab]")
+          .forEach(button => {
+            button.classList.toggle(
+              "active",
+              button.dataset.panelTab === tabName
+            );
+          });
+
+        document
+          .querySelectorAll("[data-panel-section]")
+          .forEach(section => {
+            section.classList.toggle(
+              "active",
+              section.dataset.panelSection === tabName
+            );
+          });
+      }
+
+      function initPanel() {
+        dom.panelToggle.addEventListener(
+          "click",
+          () => togglePanel()
+        );
+
+        document
+          .querySelectorAll("[data-panel-tab]")
+          .forEach(button => {
+            button.addEventListener(
+              "click",
+              () => {
+                selectPanelTab(
+                  button.dataset.panelTab
+                );
+              }
+            );
+          });
+
+        document.addEventListener(
+          "keydown",
+          event => {
+            if (
+              event.key === "Escape" &&
+              dom.panel.classList.contains("open") &&
+              !dom.termDialog.open
+            ) {
+              togglePanel(false);
+            }
+          }
+        );
+      }
+
+      function renderVerification() {
+        dom.verificationGrid.innerHTML =
+          pageData.verification
+            .map(card => {
+              const rows = card.rows
+                .map(([label, value]) => {
+                  return `
+                    <div class="ftp-stat-row">
+                      <span>${escapeHtml(label)}</span>
+                      <span>${escapeHtml(value)}</span>
+                    </div>
+                  `;
+                })
+                .join("");
+
+              return `
+                <section class="ftp-stat-card">
+                  <div class="ftp-stat-title">
+                    ${escapeHtml(card.title)}
+                  </div>
+                  ${rows}
+                </section>
+              `;
+            })
+            .join("");
+      }
+
+      function renderPanelClaims() {
+        dom.panelClaimList.innerHTML =
+          pageData.claims
+            .map(claim => {
+              return `
+                <button
+                  class="ftp-panel-list-row"
+                  type="button"
+                  data-panel-claim="${escapeHtml(claim.id)}"
+                >
+                  <span class="ftp-panel-list-id">
+                    ${escapeHtml(claim.id)}
+                  </span>
+
+                  <span class="ftp-panel-list-text">
+                    ${escapeHtml(claim.sentence)}
+                  </span>
+
+                  <span class="ftp-status ${escapeHtml(claim.status)}">
+                    ${escapeHtml(claim.status)}
+                  </span>
+                </button>
+              `;
+            })
+            .join("");
+
+        dom.panelClaimList
+          .querySelectorAll("[data-panel-claim]")
+          .forEach(button => {
+            button.addEventListener(
+              "click",
+              () => {
+                jumpToClaim(
+                  button.dataset.panelClaim
+                );
+              }
+            );
+          });
+      }
+
+      function renderPanelMath() {
+        dom.panelMathList.innerHTML =
+          pageData.mtl
+            .map(item => {
+              return `
+                <button
+                  class="ftp-panel-list-row"
+                  type="button"
+                  data-panel-mtl="${escapeHtml(item.id)}"
+                >
+                  <span class="ftp-panel-list-id">
+                    ${escapeHtml(item.id)}
+                  </span>
+
+                  <span class="ftp-panel-list-text">
+                    ${escapeHtml(item.title)}
+                  </span>
+
+                  <span class="ftp-status partial">
+                    translation
+                  </span>
+                </button>
+              `;
+            })
+            .join("");
+
+        dom.panelMathList
+          .querySelectorAll("[data-panel-mtl]")
+          .forEach(button => {
+            button.addEventListener(
+              "click",
+              () => {
+                jumpToMtl(
+                  button.dataset.panelMtl
+                );
+              }
+            );
+          });
+      }
+
+      function renderPanelAudit() {
+        dom.panelAuditGrid.innerHTML = `
+          <section class="ftp-stat-card">
+            <div class="ftp-stat-title">
+              Audit Summary
+            </div>
+
+            <div class="ftp-stat-row">
+              <span>Status</span>
+              <span>Pending API</span>
+            </div>
+
+            <div class="ftp-stat-row">
+              <span>Right</span>
+              <span>1</span>
+            </div>
+
+            <div class="ftp-stat-row">
+              <span>Overstated</span>
+              <span>2</span>
+            </div>
+
+            <div class="ftp-stat-row">
+              <span>Wrong</span>
+              <span>0</span>
+            </div>
+          </section>
+
+          <section class="ftp-stat-card">
+            <div class="ftp-stat-title">
+              Primary Issue
+            </div>
+
+            <div class="ftp-stat-row">
+              <span>Category</span>
+              <span>Proof strength</span>
+            </div>
+
+            <div class="ftp-stat-row">
+              <span>Universal necessity</span>
+              <span>Not established</span>
+            </div>
+
+            <div class="ftp-stat-row">
+              <span>Probability model</span>
+              <span>Not validated</span>
+            </div>
+          </section>
+        `;
+      }
+
+      /* ========================================================
+         ARTICLE MODES
+         ======================================================== */
+
+      function setClaimsMode(enabled) {
+        document.body.classList.toggle(
+          "claims-mode",
+          enabled
+        );
+
+        setButtonPressed(
+          dom.claimsModeButton,
+          enabled
+        );
+
+        try {
+          localStorage.setItem(
+            "ftp-claims-mode",
+            enabled ? "1" : "0"
+          );
+        } catch (_) {
+          // Local storage may be unavailable.
+        }
+
+        if (!enabled) {
+          document
+            .querySelectorAll(".ftp-claim.open")
+            .forEach(claim => {
+              claim.classList.remove("open");
+            });
+
+          document
+            .querySelectorAll(
+              ".ftp-claim-drawer.open"
+            )
+            .forEach(drawer => {
+              drawer.classList.remove("open");
+            });
+        }
+      }
+
+      function setMtlMode(enabled) {
+        document.body.classList.toggle(
+          "mtl-mode",
+          enabled
+        );
+
+        setButtonPressed(
+          dom.mtlModeButton,
+          enabled
+        );
+
+        try {
+          localStorage.setItem(
+            "ftp-mtl-mode",
+            enabled ? "1" : "0"
+          );
+        } catch (_) {
+          // Local storage may be unavailable.
+        }
+      }
+
+      function initPageModes() {
+        let claimsEnabled = false;
+        let mtlEnabled = false;
+
+        try {
+          claimsEnabled =
+            localStorage.getItem(
+              "ftp-claims-mode"
+            ) === "1";
+
+          mtlEnabled =
+            localStorage.getItem(
+              "ftp-mtl-mode"
+            ) === "1";
+        } catch (_) {
+          // Defaults remain false.
+        }
+
+        setClaimsMode(claimsEnabled);
+        setMtlMode(mtlEnabled);
+
+        dom.claimsModeButton.addEventListener(
+          "click",
+          () => {
+            setClaimsMode(
+              !document.body.classList.contains(
+                "claims-mode"
+              )
+            );
+          }
+        );
+
+        dom.mtlModeButton.addEventListener(
+          "click",
+          () => {
+            setMtlMode(
+              !document.body.classList.contains(
+                "mtl-mode"
+              )
+            );
+          }
+        );
+
+        dom.topClaimsButton.addEventListener(
+          "click",
+          () => {
+            dom.pageTools.scrollIntoView({
+              behavior: "smooth",
+              block: "center"
+            });
+
+            setTimeout(() => {
+              dom.claimsModeButton.focus();
+            }, 450);
+          }
+        );
+
+        dom.topMtlButton.addEventListener(
+          "click",
+          () => {
+            dom.pageTools.scrollIntoView({
+              behavior: "smooth",
+              block: "center"
+            });
+
+            setTimeout(() => {
+              dom.mtlModeButton.focus();
+            }, 450);
+          }
+        );
+      }
+
+      /* ========================================================
+         CLAIM DRAWERS
+         ======================================================== */
+
+      function buildClaimDrawer(claim) {
+        const drawer =
+          document.createElement("div");
+
+        drawer.className = "ftp-claim-drawer";
+
+        const derivation = claim.derivation
+          .map(item => {
+            return `
+              <span>${escapeHtml(item)}</span>
+            `;
+          })
+          .join("");
+
+        drawer.innerHTML = `
+          <div class="ftp-claim-drawer-head">
+            <span class="ftp-claim-id">
+              ${escapeHtml(claim.id)}
+            </span>
+
+            <span class="ftp-status ${escapeHtml(claim.status)}">
+              ${escapeHtml(claim.status)}
+            </span>
+          </div>
+
+          <div class="ftp-claim-formal">
+            ${escapeHtml(claim.formal)}
+          </div>
+
+          <div class="ftp-drawer-section">
+            <div class="ftp-drawer-label">
+              Derivation chain
+            </div>
+
+            <div class="ftp-derivation">
+              ${derivation}
+            </div>
+          </div>
+
+          <div class="ftp-drawer-section">
+            <div class="ftp-drawer-label">
+              Kill condition
+            </div>
+
+            <div class="ftp-kill-condition">
+              ${escapeHtml(claim.killCondition)}
+            </div>
+          </div>
+
+          <div class="ftp-drawer-section">
+            <div class="ftp-drawer-label">
+              Proof record
+            </div>
+
+            <div class="ftp-proof-box">
+              <strong>
+                ${escapeHtml(claim.proof.title)}
+              </strong>
+
+              ${escapeHtml(claim.proof.summary)}
+            </div>
+          </div>
+        `;
+
+        return drawer;
+      }
+
+      function toggleClaimElement(
+        claimElement,
+        force
+      ) {
+        if (
+          !document.body.classList.contains(
+            "claims-mode"
+          )
+        ) {
+          return;
+        }
+
+        const claim = findClaim(
+          claimElement.dataset.claimId
+        );
+
+        if (!claim) {
+          return;
+        }
+
+        let drawer =
+          claimElement.nextElementSibling;
+
+        if (
+          !drawer ||
+          !drawer.classList.contains(
+            "ftp-claim-drawer"
+          )
+        ) {
+          drawer = buildClaimDrawer(claim);
+
+          claimElement.insertAdjacentElement(
+            "afterend",
+            drawer
+          );
+        }
+
+        const shouldOpen =
+          typeof force === "boolean"
+            ? force
+            : !drawer.classList.contains("open");
+
+        drawer.classList.toggle(
+          "open",
+          shouldOpen
+        );
+
+        claimElement.classList.toggle(
+          "open",
+          shouldOpen
+        );
+      }
+
+      function jumpToClaim(claimId) {
+        const target =
+          document.querySelector(
+            `[data-claim-id="${claimId}"]`
+          );
+
+        if (!target) {
+          return;
+        }
+
+        togglePanel(false);
+        setClaimsMode(true);
+
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+
+        setTimeout(() => {
+          toggleClaimElement(target, true);
+        }, 450);
+      }
+
+      function initClaims() {
+        document.addEventListener(
+          "click",
+          event => {
+            const claim =
+              event.target.closest(
+                "[data-claim-id]"
+              );
+
+            if (!claim) {
+              return;
+            }
+
+            toggleClaimElement(claim);
+          }
+        );
+
+        document.addEventListener(
+          "keydown",
+          event => {
+            const claim =
+              event.target.closest(
+                "[data-claim-id]"
+              );
+
+            if (
+              claim &&
+              (
+                event.key === "Enter" ||
+                event.key === " "
+              )
+            ) {
+              event.preventDefault();
+              toggleClaimElement(claim);
+            }
+          }
+        );
+      }
+
+      /* ========================================================
+         MTL NAVIGATION
+         ======================================================== */
+
+      function jumpToMtl(mtlId) {
+        const target =
+          document.querySelector(
+            `[data-mtl-id="${mtlId}"]`
+          );
+
+        if (!target) {
+          return;
+        }
+
+        togglePanel(false);
+        setMtlMode(true);
+
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+
+        target.style.boxShadow =
+          "0 0 0 2px rgba(212,175,55,.58)";
+
+        setTimeout(() => {
+          target.style.boxShadow = "";
+        }, 1300);
+      }
+
+      /* ========================================================
+         TERM PILLS + DIALOG
+         ======================================================== */
+
+      function renderTermPills() {
+        dom.termList.innerHTML =
+          pageData.terms
+            .map(term => {
+              return `
+                <li>
+                  <button
+                    class="ftp-term-pill"
+                    type="button"
+                    data-term-id="${escapeHtml(term.id)}"
+                    data-tone="${escapeHtml(term.tone)}"
+                    data-state="${escapeHtml(term.state || 'defined')}"
+                    aria-haspopup="dialog"
+                    aria-expanded="false"
+                    aria-controls="ftpTermDialog"
+                  >
+                    <span
+                      class="ftp-term-dot"
+                      aria-hidden="true"
+                    ></span>
+
+                    <span>
+                      ${escapeHtml(term.label)}
+                    </span>
+
+                    ${term.state === 'needs'
+                      ? '<span class="ftp-term-needs">to define</span>'
+                      : '<span aria-hidden="true">+</span>'}
+
+                  </button>
+                </li>
+              `;
+            })
+            .join("");
+
+        dom.termList
+          .querySelectorAll("[data-term-id]")
+          .forEach(button => {
+            button.addEventListener(
+              "click",
+              () => {
+                openTerm(
+                  button.dataset.termId,
+                  button
+                );
+              }
+            );
+          });
+      }
+
+      function renderDialogRows(rows) {
+        dom.dialogRows.innerHTML =
+          rows
+            .map(row => {
+              return `
+                <div class="ftp-dialog-row">
+                  <dt>
+                    ${escapeHtml(row.label)}
+                  </dt>
+
+                  <dd>
+                    ${escapeHtml(row.value)}
+                  </dd>
+                </div>
+              `;
+            })
+            .join("");
+      }
+
+      function setTermPillState(termId) {
+        dom.termList
+          .querySelectorAll("[data-term-id]")
+          .forEach(button => {
+            button.setAttribute(
+              "aria-expanded",
+              button.dataset.termId === termId
+                ? "true"
+                : "false"
+            );
+          });
+      }
+
+      function openTerm(termId, trigger) {
+        const term = pageData.terms.find(
+          item => item.id === termId
+        );
+
+        if (!term) {
+          return;
+        }
+
+        const tone =
+          toneMap[term.tone] ||
+          toneMap.gold;
+
+        activeTermTrigger = trigger;
+
+        dom.dialogShell.style.setProperty(
+          "--active-term",
+          tone.color
+        );
+
+        dom.dialogShell.style.setProperty(
+          "--active-tint",
+          tone.tint
+        );
+
+        dom.dialogEyebrow.textContent =
+          term.eyebrow || "Definition";
+
+        dom.dialogTitle.textContent =
+          term.label;
+
+        dom.dialogSubtitle.textContent =
+          term.subtitle || "";
+
+        dom.dialogEquation.textContent =
+          term.equation || "";
+
+        dom.dialogSummary.textContent =
+          term.summary || "";
+
+        renderDialogRows(term.rows || []);
+        setTermPillState(termId);
+
+        document.body.classList.add(
+          "dialog-open"
+        );
+
+        if (
+          typeof dom.termDialog.showModal ===
+          "function"
+        ) {
+          dom.termDialog.showModal();
+        } else {
+          dom.termDialog.setAttribute(
+            "open",
+            ""
+          );
+        }
+
+        requestAnimationFrame(() => {
+          dom.dialogClose.focus();
+        });
+      }
+
+      function closeTermDialog() {
+        if (dom.termDialog.open) {
+          dom.termDialog.close();
+        } else {
+          dom.termDialog.removeAttribute("open");
+        }
+
+        document.body.classList.remove(
+          "dialog-open"
+        );
+
+        setTermPillState(null);
+
+        if (activeTermTrigger) {
+          activeTermTrigger.focus();
+        }
+
+        activeTermTrigger = null;
+      }
+
+      function initTermDialog() {
+        dom.dialogClose.addEventListener(
+          "click",
+          closeTermDialog
+        );
+
+        dom.termDialog.addEventListener(
+          "cancel",
+          event => {
+            event.preventDefault();
+            closeTermDialog();
+          }
+        );
+
+        dom.termDialog.addEventListener(
+          "click",
+          event => {
+            if (event.target === dom.termDialog) {
+              closeTermDialog();
+            }
+          }
+        );
+      }
+
+      /* ========================================================
+         AUDIO
+         ======================================================== */
+
+      function renderAudioTabs() {
+        dom.audioTabs.innerHTML =
+          pageData.audio
+            .map((track, index) => {
+              const disabled =
+                track.url ? "" : "disabled";
+
+              return `
+                <button
+                  class="ftp-audio-tab ${
+                    index === 0 ? "active" : ""
+                  }"
+                  type="button"
+                  data-audio-id="${escapeHtml(track.id)}"
+                  ${disabled}
+                >
+                  ${escapeHtml(track.label)}
+                </button>
+              `;
+            })
+            .join("");
+
+        const firstAvailable =
+          pageData.audio.find(
+            track => track.url
+          );
+
+        if (firstAvailable) {
+          setActiveAudio(
+            firstAvailable.id,
+            false
+          );
+        } else {
+          dom.audioPlay.disabled = true;
+          dom.audioPlay.style.opacity = "0.3";
+          dom.audioPlay.title =
+            "Add an audio URL in ftpPageData to enable playback.";
+        }
+
+        dom.audioTabs
+          .querySelectorAll("[data-audio-id]")
+          .forEach(button => {
+            button.addEventListener(
+              "click",
+              () => {
+                setActiveAudio(
+                  button.dataset.audioId,
+                  true
+                );
+              }
+            );
+          });
+      }
+
+      function setActiveAudio(
+        audioId,
+        autoplay
+      ) {
+        const track = pageData.audio.find(
+          item => item.id === audioId
+        );
+
+        if (!track || !track.url) {
+          return;
+        }
+
+        activeAudioId = audioId;
+
+        dom.audioTabs
+          .querySelectorAll("[data-audio-id]")
+          .forEach(button => {
+            button.classList.toggle(
+              "active",
+              button.dataset.audioId === audioId
+            );
+          });
+
+        audio.pause();
+        audio.src = track.url;
+        audio.playbackRate =
+          Number(dom.audioSpeed.value) || 1;
+
+        if (autoplay) {
+          audio.play().catch(error => {
+            console.warn(
+              "[FTP] Audio playback blocked:",
+              error
+            );
+          });
+        }
+      }
+
+      function initAudio() {
+        renderAudioTabs();
+
+        dom.audioPlay.addEventListener(
+          "click",
+          () => {
+            if (!audio.src) {
+              return;
+            }
+
+            if (audio.paused) {
+              audio.play().catch(error => {
+                console.warn(
+                  "[FTP] Audio playback blocked:",
+                  error
+                );
+              });
+            } else {
+              audio.pause();
+            }
+          }
+        );
+
+        dom.audioMute.addEventListener(
+          "click",
+          () => {
+            audio.muted = !audio.muted;
+
+            dom.audioMute.textContent =
+              audio.muted
+                ? "Muted"
+                : "Audio";
+          }
+        );
+
+        dom.audioSpeed.addEventListener(
+          "change",
+          () => {
+            audio.playbackRate =
+              Number(dom.audioSpeed.value) || 1;
+          }
+        );
+
+        dom.audioTrack.addEventListener(
+          "click",
+          event => {
+            if (!audio.duration) {
+              return;
+            }
+
+            const bounds =
+              dom.audioTrack.getBoundingClientRect();
+
+            const progress = Math.max(
+              0,
+              Math.min(
+                1,
+                (
+                  event.clientX -
+                  bounds.left
+                ) / bounds.width
+              )
+            );
+
+            audio.currentTime =
+              progress * audio.duration;
+          }
+        );
+
+        audio.addEventListener(
+          "play",
+          () => {
+            dom.audioPlay.textContent = "Ⅱ";
+          }
+        );
+
+        audio.addEventListener(
+          "pause",
+          () => {
+            dom.audioPlay.textContent = "▶";
+          }
+        );
+
+        audio.addEventListener(
+          "loadedmetadata",
+          () => {
+            dom.audioDuration.textContent =
+              formatTime(audio.duration);
+          }
+        );
+
+        audio.addEventListener(
+          "timeupdate",
+          () => {
+            const progress =
+              audio.duration
+                ? (
+                    audio.currentTime /
+                    audio.duration
+                  ) * 100
+                : 0;
+
+            dom.audioFill.style.width =
+              progress + "%";
+
+            dom.audioCurrent.textContent =
+              formatTime(audio.currentTime);
+          }
+        );
+
+        audio.addEventListener(
+          "ended",
+          () => {
+            dom.audioFill.style.width = "0%";
+            dom.audioCurrent.textContent =
+              "0:00";
+            dom.audioPlay.textContent = "▶";
+          }
+        );
+      }
+
+      /* ========================================================
+         FINAL AUDIT
+         ======================================================== */
+
+      function renderAudit() {
+        dom.auditRight.innerHTML =
+          pageData.audit.right
+            .map(item => {
+              return `<li>${escapeHtml(item)}</li>`;
+            })
+            .join("");
+
+        dom.auditOver.innerHTML =
+          pageData.audit.overstated
+            .map(item => {
+              return `<li>${escapeHtml(item)}</li>`;
+            })
+            .join("");
+
+        dom.auditWrong.innerHTML =
+          pageData.audit.wrong
+            .map(item => {
+              return `<li>${escapeHtml(item)}</li>`;
+            })
+            .join("");
+      }
+
+      /* ========================================================
+         SEARCH PLACEHOLDER
+         ======================================================== */
+
+      function openSearch() {
+        document.dispatchEvent(
+          new CustomEvent(
+            "ftp:open-search",
+            {
+              detail: {
+                source: dom.searchButton
+              }
+            }
+          )
+        );
+
+        alert(
+          "Search hook fired.\n\nReplace openSearch() with your site search modal."
+        );
+      }
+
+      function initSearch() {
+        dom.searchButton.addEventListener(
+          "click",
+          openSearch
+        );
+
+        document.addEventListener(
+          "keydown",
+          event => {
+            if (
+              (
+                event.ctrlKey ||
+                event.metaKey
+              ) &&
+              event.key.toLowerCase() === "k"
+            ) {
+              const tag =
+                document.activeElement?.tagName;
+
+              if (
+                tag === "INPUT" ||
+                tag === "TEXTAREA" ||
+                tag === "SELECT"
+              ) {
+                return;
+              }
+
+              event.preventDefault();
+              openSearch();
+            }
+          }
+        );
+      }
+
+      /* ========================================================
+         INITIALIZE
+         ======================================================== */
+
+      function initialize() {
+        pageData = loadPageData();
+
+        if (!pageData) {
+          return;
+        }
+
+        dom.panelStatus.textContent =
+          pageData.page.auditStatus
+            .replaceAll("_", " ")
+            .toUpperCase();
+
+        initPanel();
+
+        renderVerification();
+        renderPanelClaims();
+        renderPanelMath();
+        renderPanelAudit();
+
+        initPageModes();
+        initClaims();
+
+        renderTermPills();
+        initTermDialog();
+
+        renderAudit();
+        initAudio();
+        initSearch();
+
+        console.info(
+          `[FTP] Canonical page initialized: ${pageData.page.id}`
+        );
+      }
+
+      if (
+        document.readyState === "loading"
+      ) {
+        document.addEventListener(
+          "DOMContentLoaded",
+          initialize,
+          { once: true }
+        );
+      } else {
+        initialize();
+      }
+    })();
+  </script>
+
+
+  <script id="ftp-layers">
+    /* 066 build: reading-level switch + audit panel from page data */
+    (() => {
+      const btns = document.querySelectorAll('.ftp-reading-level');
+      const names = ['hs','college','phd'];
+      btns.forEach((b,i) => {
+        const layer = document.getElementById('ftpLayer-' + names[i]);
+        b.disabled = !layer; b.title = layer ? '' : 'Layer not built';
+        b.addEventListener('click', () => {
+          if (!layer) return;
+          document.querySelectorAll('.ftp-layer').forEach(l => l.classList.toggle('active', l === layer));
+          btns.forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+        });
+      });
+      try {
+        const d = JSON.parse(document.getElementById('ftpPageData').textContent);
+        const a = d.audit || {}, g = document.getElementById('ftpPanelAuditGrid');
+        const e = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+        if (g) g.innerHTML = '<section class="ftp-stat-card"><div class="ftp-stat-title">Audit Summary</div>' +
+          [['Right',(a.right||[]).length],['Overstated',(a.overstated||[]).length],['Wrong',(a.wrong||[]).length],['Built',d.page.built]]
+          .map(r => '<div class="ftp-stat-row"><span>'+e(r[0])+'</span><span>'+e(r[1])+'</span></div>').join('') + '</section>';
+      } catch (_) {}
+    })();
+  </script>
+
+  <button id="ftpMiniPlayer" type="button" aria-label="Play or pause audio">▶</button>
+  <script id="ftp-mini-player">
+    /* header v2: mini play/pause square appears bottom-right once the main player scrolls out of view */
+    (() => {
+      const main = document.getElementById('ftpAudioPlay'), mini = document.getElementById('ftpMiniPlayer');
+      const box = document.querySelector('#ftpAudioSlot .ftp-audio');
+      if (!main || !mini || !box) return;
+      const sync = () => { mini.textContent = main.textContent.trim() || '▶'; mini.disabled = main.disabled; };
+      new MutationObserver(sync).observe(main, {childList: true, characterData: true, subtree: true, attributes: true});
+      mini.addEventListener('click', () => main.click());
+      new IntersectionObserver(([e]) => mini.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0))
+        .observe(box);
+      sync();
+    })();
+  </script>
+<style id="ftp-record-css">
+.ftp-record{margin:1.4rem 0 .4rem}
+.ftp-record-btn{width:100%;display:flex;align-items:center;gap:14px;background:#0a0a0a;border:1px solid #2a2a2a;border-left:3px solid #d4af37;border-radius:12px;padding:12px 16px;color:#eee;cursor:pointer;text-align:left}
+.ftp-record-btn:hover{border-color:#d4af37}
+.ftp-record-glyph{font-size:26px;color:#d4af37;line-height:1}
+.ftp-record-label{flex:1}.ftp-record-label b{display:block;font-size:15px;letter-spacing:.04em}.ftp-record-label small{color:#888;font-size:12px}
+.ftp-record-stats{display:flex;gap:6px;flex-wrap:wrap}.ftp-record-stats span{font:11px ui-monospace,monospace;border:1px solid #333;border-radius:999px;padding:2px 8px;color:#aaa}
+.ftp-record-caret{color:#d4af37;transition:transform .2s}.ftp-record-btn[aria-expanded="true"] .ftp-record-caret{transform:rotate(180deg)}
+.ftp-record-panel{background:#070707;border:1px solid #2a2a2a;border-top:0;border-radius:0 0 12px 12px;padding:14px 16px;margin-top:-6px}
+.ftp-record-switches{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ftp-rsw{background:#111;border:1px solid #333;color:#ccc;border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.ftp-rsw i{width:9px;height:9px;border-radius:50%;border:1px solid #777}.ftp-rsw[aria-pressed="true"]{border-color:#d4af37;color:#d4af37}.ftp-rsw[aria-pressed="true"] i{background:#d4af37;border-color:#d4af37}
+.ftp-record-tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid #222;margin-bottom:12px}
+.ftp-record-tabs button{background:none;border:0;border-bottom:2px solid transparent;color:#888;padding:7px 11px;font-size:13px;cursor:pointer}
+.ftp-record-tabs button.on{color:#d4af37;border-bottom-color:#d4af37}
+.ftp-record-body{font-size:14px;color:#ddd}
+.ftp-rrow{display:grid;grid-template-columns:170px 1fr;gap:10px;padding:6px 0;border-bottom:1px solid #161616}.ftp-rrow b{color:#888;font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.ftp-ritem{border:1px solid #1e1e1e;border-radius:10px;margin:6px 0;background:#0c0c0c}
+.ftp-ritem>summary{cursor:pointer;padding:9px 12px;display:flex;gap:10px;align-items:baseline;list-style:none}.ftp-ritem>summary::-webkit-details-marker{display:none}
+.ftp-ritem .n{font:12px ui-monospace,monospace;color:#d4af37;min-width:64px}.ftp-ritem .st{margin-left:auto;font:11px ui-monospace,monospace;border-radius:999px;padding:1px 8px;border:1px solid #333;color:#999;white-space:nowrap}
+.st.ok{color:#6fcf8c;border-color:#2f5d3c}.st.warn{color:#dba84d;border-color:#6a5126}.st.bad{color:#df6b6b;border-color:#7b3838}.st.none{color:#777}
+.ftp-ritem .in{padding:0 12px 12px 86px;color:#bbb;font-size:13px}.ftp-ritem .in p{margin:6px 0}.ftp-ritem .in ol{margin:4px 0;padding-left:18px}
+.ftp-rgo{background:none;border:1px solid #d4af37;color:#d4af37;border-radius:6px;padding:3px 9px;font-size:12px;cursor:pointer;margin-top:6px}
+.ftp-orb{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.ftp-orb div{border:1px solid #233a52;border-radius:8px;padding:9px;font-size:12px;color:#777;text-align:center}.ftp-orb b{display:block;color:#85b7eb;font-size:18px}
+.ftp-acol h4{margin:10px 0 4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}.ftp-acol li{margin:3px 0;color:#ccc}
+.ftp-record-body pre{max-height:420px;overflow:auto;background:#000;border:1px solid #222;border-radius:8px;padding:10px;font-size:11px;color:#9a9}
+@media(max-width:720px){.ftp-rrow{grid-template-columns:1fr}.ftp-orb{grid-template-columns:repeat(3,1fr)}.ftp-ritem .in{padding-left:12px}.ftp-record-stats{display:none}}
+
+
+      /* ===== header v3 — ID pill package, weighted domains, canon chip, term states ===== */
+      .ftp-idpill { position: relative; display: inline-block; margin: 0 0 1.15rem; }
+      .ftp-idpill-btn {
+        display: inline-flex; align-items: center; gap: 0.6rem;
+        padding: 0.42rem 0.85rem; cursor: pointer;
+        background: var(--surface-2); border: 1px solid var(--gold-border); border-radius: 999px;
+        font-family: var(--mono); transition: border-color .18s, background .18s;
+      }
+      .ftp-idpill-btn:hover, .ftp-idpill.open .ftp-idpill-btn { border-color: var(--gold); background: var(--surface-3); }
+      .ftp-idpill-code { color: var(--gold); font-size: 0.72rem; letter-spacing: 0.08em; }
+      .ftp-idpill-sub { color: var(--text-muted); font-size: 0.62rem; letter-spacing: 0.06em; }
+      .ftp-idpill-caret { color: var(--text-muted); font-size: 0.6rem; transition: transform .18s; }
+      .ftp-idpill:hover .ftp-idpill-caret, .ftp-idpill.open .ftp-idpill-caret { transform: rotate(180deg); color: var(--gold); }
+      .ftp-idpill-card {
+        position: absolute; z-index: 60; top: calc(100% + 8px); left: 0;
+        width: min(430px, 86vw); padding: 1rem 1.1rem;
+        background: var(--surface-2); border: 1px solid var(--gold-border); border-radius: 12px;
+        box-shadow: 0 18px 50px rgba(0,0,0,.55);
+        opacity: 0; visibility: hidden; transform: translateY(-6px);
+        transition: opacity .18s, transform .18s, visibility .18s;
+      }
+      .ftp-idpill:hover .ftp-idpill-card, .ftp-idpill.open .ftp-idpill-card {
+        opacity: 1; visibility: visible; transform: translateY(0);
+      }
+      .ftp-idpill-aliases {
+        margin: 0.6rem 0 0.7rem; color: var(--text-muted);
+        font-family: var(--mono); font-size: 0.6rem; line-height: 1.6; letter-spacing: 0.03em;
+      }
+
+      .ftp-title-row {
+        display: flex; align-items: baseline; justify-content: space-between;
+        gap: 1rem; flex-wrap: wrap;
+      }
+      .ftp-title-row .ftp-title { margin-bottom: 0.55rem; }
+      .ftp-canon-chip {
+        flex-shrink: 0; padding: 0.34rem 0.8rem; border-radius: 999px;
+        font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.18em;
+        color: var(--orange); background: var(--orange-soft); border: 1px solid rgba(232,163,75,.4);
+        cursor: help; transform: translateY(-0.5rem);
+      }
+      .ftp-canon-chip[data-stage="canon"] { color: var(--green); background: var(--green-soft); border-color: rgba(127,202,134,.4); }
+      .ftp-canon-chip[data-stage="candidate"] { color: var(--gold); background: var(--gold-soft); border-color: var(--gold-border); }
+
+      .ftp-dom {
+        display: inline-flex; align-items: stretch; gap: 0.3rem;
+        padding: 0.42rem 0.75rem 0.5rem; cursor: pointer; min-width: 118px;
+        background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+        font-family: var(--mono); text-align: left;
+        transition: border-color .18s, background .18s;
+      }
+      .ftp-dom:hover { border-color: var(--border-high); background: var(--surface-3); }
+      .ftp-dom.on { border-color: var(--gold-border); background: var(--surface-3); }
+      .ftp-dom-top { display: flex; align-items: center; gap: 0.4rem; }
+      .ftp-dom-label { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); }
+      .ftp-dom-pct { margin-left: auto; font-size: 0.68rem; color: var(--text); }
+      .ftp-dom-bar { display: block; height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+      .ftp-dom-bar > span { display: block; height: 100%; border-radius: 2px; background: var(--text-muted); }
+      .ftp-dom[data-domain="theology"] .ftp-domain-dot { background: var(--gold); }
+      .ftp-dom[data-domain="physics"] .ftp-domain-dot { background: var(--blue); }
+      .ftp-dom[data-domain="information"] .ftp-domain-dot { background: var(--teal); }
+      .ftp-dom[data-domain="evidence"] .ftp-domain-dot { background: var(--green); }
+      .ftp-dom[data-domain="theology"] .ftp-dom-bar > span { background: var(--gold); }
+      .ftp-dom[data-domain="physics"] .ftp-dom-bar > span { background: var(--blue); }
+      .ftp-dom[data-domain="information"] .ftp-dom-bar > span { background: var(--teal); }
+      .ftp-dom[data-domain="evidence"] .ftp-dom-bar > span { background: var(--green); }
+      .ftp-dom-cap {
+        align-self: center; margin-left: 0.4rem; color: var(--text-muted);
+        font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.08em;
+      }
+      .ftp-dom-note {
+        margin: -0.35rem 0 1.1rem; padding: 0.7rem 0.95rem;
+        background: var(--surface-2); border: 1px solid var(--border); border-left: 2px solid var(--gold);
+        border-radius: 0 8px 8px 0; color: var(--text-dim);
+        font-family: var(--sans); font-size: 0.8rem; line-height: 1.55;
+      }
+      .ftp-dom-note b { color: var(--text); font-weight: 600; }
+      .ftp-dom-note[data-domain="physics"] { border-left-color: var(--blue); }
+      .ftp-dom-note[data-domain="information"] { border-left-color: var(--teal); }
+      .ftp-dom-note[data-domain="evidence"] { border-left-color: var(--green); }
+
+      .ftp-term-pill[data-state="needs"] { border-style: dashed; opacity: .85; }
+      .ftp-term-pill[data-state="needs"] .ftp-term-dot { background: transparent; border: 1px solid currentColor; }
+      .ftp-term-needs {
+        font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.1em;
+        color: var(--text-muted); font-style: normal; text-transform: uppercase;
+      }
+
+      @media (max-width: 720px) {
+        .ftp-idpill-card { position: fixed; left: 4vw; right: 4vw; top: auto; width: auto; }
+        .ftp-title-row { align-items: flex-start; flex-direction: column; gap: 0.35rem; }
+        .ftp-canon-chip { transform: none; }
+        .ftp-dom { min-width: calc(50% - 0.5rem); }
+      }
+
+</style><script id="ftp-record-js">
+(function(){
+var D=JSON.parse(document.getElementById('ftpPageData').textContent);
+var $=function(i){return document.getElementById(i)};
+var esc=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var C=D.claims||[],M=D.mtl||[],A=D.audit||{};
+var kills=C.filter(function(c){return c.killCondition}).length;
+$('ftpRecordStats').innerHTML='<span>'+C.length+' claims</span><span>'+kills+' kill conditions</span><span>'+M.length+' equations</span><span>'+(D.page.auditStatus||'')+'</span>';
+function stc(s){s=(s||'').toLowerCase();return /support|held|pass|ok|right/.test(s)?'ok':/partial|open|over|warn|draft/.test(s)?'warn':/fail|broke|wrong/.test(s)?'bad':'none'}
+var Q=[['01','Claims','What exactly are you saying?','CLS',C.length?C.length+' extracted':'not run',C.length?'ok':'none'],
+['02','Foundations','What do your words mean?','DEF',(D.terms||[]).length+' terms','warn'],
+['03','Derivations','Show me your work.','PRF',C.filter(function(c){return c.derivation&&c.derivation.length}).length+' with steps','warn'],
+['04','Sources','Who else says so, and where?','EVD','not run','none'],
+['05','Formal checks','Did a machine agree with you?','A-L4 · A-Z3','not run','none'],
+['06','Computational tests','Did you run it, and what happened?','A-PY','not run','none'],
+['07','Alternatives','What\'s the best other explanation?','RIV','not run','none'],
+['08','Failure and boundaries','What would prove you wrong?','FAL',kills+' kill conditions',kills?'warn':'none'],
+['09','Dependencies','What does this rest on, and what rests on it?','LNK · ISO','not run','none'],
+['10','Contribution','So what did you add, and how sure are you?','VER','canon undecided · David rules','warn']];
+function showClaim(i){setMode('claims',true);var els=document.querySelectorAll('.ftp-claim');var el=els[i];if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('open');}}
+var R={
+id:function(){return [['Address','GOD.01.ROOT'],['Series','God IS · position 01 · slug ROOT'],['Page id',D.page.id],['Title',D.page.title],['Built',D.page.built],['Audit status',D.page.auditStatus],['Domains','Theology · Physics · Information · Evidence'],['Register','DECLARATION (body unhedged; audit separate)'],['Canon','UNDECIDED — David rules']].map(function(r){return'<div class="ftp-rrow"><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></div>'}).join('')},
+q:function(){return Q.map(function(q){return'<details class="ftp-ritem"><summary><span class="n">'+q[0]+' · '+esc(q[3])+'</span><span><b>'+q[1]+'</b> — '+esc(q[2])+'</span><span class="st '+q[5]+'">'+esc(q[4])+'</span></summary><div class="in"><p>Station '+esc(q[3])+' feeds this question. '+(q[5]==='none'?'No receipt yet. Unknown is not zero; the page will not fill it in.':'Draft record from the 066 build; not yet receipted.')+'</p>'+(q[0]==='01'?'<button class="ftp-rgo" data-tab="claims">open the claims →</button>':'')+(q[0]==='08'?'<button class="ftp-rgo" data-tab="claims">see the kill conditions →</button>':'')+(q[0]==='10'?'<button class="ftp-rgo" data-tab="audit">open the audit →</button>':'')+'</div></details>'}).join('')},
+claims:function(){return C.map(function(c,i){return'<details class="ftp-ritem"><summary><span class="n">'+esc((c.id||'').split('-').pop())+'</span><span>'+esc(c.sentence)+'</span><span class="st '+stc(c.status)+'">'+esc(c.status)+'</span></summary><div class="in">'+(c.formal?'<p><b>Formal:</b> '+esc(c.formal)+'</p>':'')+(c.derivation&&c.derivation.length?'<p><b>Steps:</b></p><ol>'+c.derivation.map(function(d){return'<li>'+esc(d)+'</li>'}).join('')+'</ol>':'')+(c.proof?'<p><b>Proof — '+esc(c.proof.title)+':</b> '+esc(c.proof.summary)+'</p>':'')+(c.killCondition?'<p><b>Kill condition:</b> '+esc(c.killCondition)+'</p>':'')+'<button class="ftp-rgo" data-claim="'+i+'">◉ show it on the page</button></div></details>'}).join('')||'<p>No claims extracted.</p>'},
+orbits:function(){return'<div class="ftp-orb">'+[['O','Operator'],['R','Readout'],['B','Boundary'],['I','Invariant'],['T','Transition'],['S','State']].map(function(o){return'<div><b>'+o[0]+'</b>'+o[1]+'<br><small>not run</small></div>'}).join('')+'</div><p style="color:#777;font-size:12px;margin-top:8px">What is doing what, to what, under what rules — and what is not allowed to change. Empty until the ORB station runs; unknown is not zero.</p>'},
+math:function(){return M.length?M.map(function(m,i){return'<details class="ftp-ritem"><summary><span class="n">EQ '+(i+1)+'</span><span>'+esc(m.title||m.equation||'')+'</span></summary><div class="in"><pre>'+esc(JSON.stringify(m,null,1))+'</pre></div></details>'}).join(''):'<p>No equations in this paper yet. The math translation switch above stays ready for when they land.</p>'},
+audit:function(){var col=function(k,t,c){return'<div class="ftp-acol"><h4 style="color:'+c+'">'+t+'</h4><ul>'+(A[k]||[]).map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'};return col('right','What held','#6fcf8c')+col('overstated','Overstated','#dba84d')+col('wrong','What broke','#df6b6b')},
+raw:function(){return'<pre>'+esc(JSON.stringify(D,null,1))+'</pre>'}};
+var cur='id';
+function show(t){cur=t;document.querySelectorAll('#ftpRecordTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});$('ftpRecordBody').innerHTML=R[t]();}
+$('ftpRecordTabs').addEventListener('click',function(e){if(e.target.dataset.t)show(e.target.dataset.t)});
+$('ftpRecordBody').addEventListener('click',function(e){var b=e.target.closest('.ftp-rgo');if(!b)return;if(b.dataset.tab)show(b.dataset.tab);if(b.dataset.claim)showClaim(+b.dataset.claim);});
+$('ftpRecordBtn').addEventListener('click',function(){var p=$('ftpRecordPanel'),o=p.hidden;p.hidden=!o;this.setAttribute('aria-expanded',o);if(o)show(cur);});
+function isOn(m){return document.body.classList.contains(m+'-mode')}
+function setMode(m,want){var b=$(m==='claims'?'ftpClaimsModeButton':'ftpMtlModeButton');if(isOn(m)!==want&&b)b.click();sync();}
+function sync(){$('ftpRswClaims').setAttribute('aria-pressed',isOn('claims'));$('ftpRswMtl').setAttribute('aria-pressed',isOn('mtl'));}
+$('ftpRswClaims').onclick=function(){setMode('claims',!isOn('claims'))};
+$('ftpRswMtl').onclick=function(){setMode('mtl',!isOn('mtl'))};
+new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});sync();
+})();
+</script>
+<script>
+/* header v3: ID pill, weighted domains (always sum 100), canon chip — all derived from ftpPageData */
+(function(){
+  var D = JSON.parse(document.getElementById('ftpPageData').textContent);
+  var P = D.paper || {}, C = D.canon || {}, DOMS = D.domains || [];
+  var $ = function(i){ return document.getElementById(i); };
+  var esc = function(x){ return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); };
+
+  /* ID pill — derive every field from the payload */
+  if (P.address) {
+    $('ftpIdCode').textContent = P.address;
+    $('ftpSeriesCode').textContent = P.address;
+    $('ftpIdSub').textContent = P.seriesName + ' \u00b7 paper ' + P.position + ' of ' + P.seriesPapers;
+    $('ftpSeriesName').textContent = P.seriesName + ' series';
+    $('ftpStatPapers').textContent = P.seriesPapers;
+    $('ftpStatPos').textContent = P.position;
+    $('ftpStatChapel').textContent = P.chapelQuestions;
+    $('ftpIdAliases').textContent = 'aliases \u00b7 ' + (P.aliases || []).join(' \u00b7 ') + ' \u2014 recorded, not equated; nothing renamed';
+    if (P.mapHref) $('ftpSeriesMap').href = P.mapHref;
+  }
+  var pill = $('ftpIdPill'), btn = $('ftpIdPillBtn');
+  btn.addEventListener('click', function(){
+    var open = pill.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', function(e){
+    if (!pill.contains(e.target)) { pill.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
+  });
+
+  /* Canon chip */
+  if (C.label) {
+    var chip = $('ftpCanonChip');
+    chip.textContent = C.label;
+    chip.dataset.stage = C.stage || 'draft';
+    chip.title = C.note || '';
+  }
+
+  /* Domains — weights normalized to exactly 100 (largest remainder), click opens the note */
+  var list = $('ftpDomains'), note = $('ftpDomNote');
+  var total = DOMS.reduce(function(a,d){ return a + (+d.weight || 0); }, 0);
+  if (DOMS.length && total > 0) {
+    var raw = DOMS.map(function(d){ return { d: d, exact: d.weight / total * 100 }; });
+    raw.forEach(function(r){ r.pct = Math.floor(r.exact); r.frac = r.exact - r.pct; });
+    var left = 100 - raw.reduce(function(a,r){ return a + r.pct; }, 0);
+    raw.slice().sort(function(a,b){ return b.frac - a.frac; }).slice(0, left).forEach(function(r){ r.pct += 1; });
+
+    raw.forEach(function(r){
+      var d = r.d, pct = r.pct;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ftp-dom';
+      b.dataset.domain = d.id;
+      b.setAttribute('aria-expanded', 'false');
+      b.innerHTML =
+        '<span class="ftp-dom-top"><span class="ftp-domain-dot"></span>' +
+        '<span class="ftp-dom-label">' + esc(d.label) + '</span>' +
+        '<span class="ftp-dom-pct">' + pct + '%</span></span>' +
+        '<span class="ftp-dom-bar"><span style="width:' + pct + '%"></span></span>';
+      b.addEventListener('click', function(){
+        var wasOpen = b.classList.contains('on');
+        list.querySelectorAll('.ftp-dom').forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-expanded','false'); });
+        if (wasOpen) { note.hidden = true; return; }
+        b.classList.add('on'); b.setAttribute('aria-expanded','true');
+        note.hidden = false;
+        note.dataset.domain = d.id;
+        note.innerHTML = '<b>' + esc(d.label) + ' \u00b7 ' + pct + '%</b> of this paper \u2014 ' + esc(d.note || '');
+      });
+      list.appendChild(b);
+    });
+    var cap = document.createElement('span');
+    cap.className = 'ftp-dom-cap';
+    cap.textContent = 'share of this paper \u00b7 estimate \u00b7 sums to 100';
+    list.appendChild(cap);
+  }
+})();
+</script>
+</body>
+</html>
