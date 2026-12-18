@@ -1,3 +1,4 @@
+import {research} from './research'
 import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process'
 import { createInterface } from 'node:readline'
 import path from 'node:path'
@@ -44,7 +45,29 @@ export default function vaultPlugin(): Plugin {
           req.setEncoding('utf8')
           for await(const chunk of req){body+=chunk;if(body.length>1600000)throw Error()}
           const request=JSON.parse(body)
+          if(request.action==='atlasResearch'){
+            try{res.end(JSON.stringify(await research(request)))}
+            catch{res.end(JSON.stringify({error:'The service could not be reached. No automatic retry.'}))}
+            return
+          }
           if(request.action==='health'){res.end(JSON.stringify({ok:true}));return}
+          if(request.action==='inspectNote'){
+            const task=spawn('python',['-B','-X','utf8',path.resolve(server.config.root,'vault/local_notes/inspect_note.py')],{windowsHide:true})
+            const timer=setTimeout(()=>task.kill(),15000)
+            let output=''
+            task.stdout.setEncoding('utf8')
+            task.stdout.on('data',chunk=>{output+=chunk})
+            task.stderr.resume()
+            task.stdin.on('error',()=>{})
+            task.on('error',()=>{})
+            task.on('close',code=>{
+              clearTimeout(timer)
+              if(code!==0)res.statusCode=500
+              res.end(output || '{}')
+            })
+            task.stdin.end(body)
+            return
+          }
           if(request.river===true){
             const task=spawn('python',['-B','-X','utf8',path.resolve(server.config.root,'vault/river.py')],{windowsHide:true})
             const timer=setTimeout(()=>task.kill(),120000)

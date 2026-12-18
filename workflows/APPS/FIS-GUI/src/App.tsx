@@ -1,3 +1,4 @@
+import LocalFiles from './pages/LocalFiles'
 import { Routes, Route } from 'react-router'
 import {lazy,Suspense} from 'react'
 const Atlas=lazy(()=>import('./pages/Atlas'))
@@ -32,7 +33,7 @@ export default function App() {
         <Route path="prototype" element={<Home />} />
         <Route path="top-of-mind" element={<River />} />
         <Route path="prototype/top-of-mind" element={<TopOfMind />} />
-        <Route path="files" element={<FileBrowser />} />
+        <Route path="files" element={<LocalFiles />} />
         <Route path="prototype/files" element={<FileBrowser />} />
         <Route path="prototype/river-files" element={<River />} />
         <Route path="folders" element={<FolderManager />} />

@@ -40,6 +40,9 @@ const stageGroups: StageGroup[] = [
       { label: 'Overview', path: '/overview', icon: LayoutDashboard },
       { label: 'Knowledge graph', path: '/graph', icon: Network },
       { label: 'Research library', path: '/library', icon: FolderTree },
+      { label: 'Definition Atlas', path: '/definition-atlas/index.html', icon: BookOpen },
+      { label: 'Obsidian Research', path: '/definition-atlas/index.html#obsidian', icon: BookOpen },
+      { label: 'Series Atlas', path: '/definition-atlas/index.html#series/GOD-IS', icon: BookOpen },
       { label: 'Definitions', path: '/', icon: BookOpen },
       { label: 'Paper Intelligence', path: '/papers/intelligence', icon: Brain },
       { label: 'Paper tools', path: '/papers', icon: PanelsTopLeft },
@@ -178,7 +181,7 @@ export default function Navbar() {
                       ${isCollapsed ? 'justify-center px-0 py-3' : 'px-3 py-2.5'}
                       ${isActive ? 'bg-bg-elevated text-text-primary' : 'text-text-muted hover:bg-bg-elevated hover:text-text-primary'}`
                 /* Static/external pages live outside the SPA router — plain anchor opens them */
-                if (item.path.endsWith('.html') || item.path === '/engine/') {
+                if (item.path.split('#')[0].endsWith('.html') || item.path === '/engine/') {
                   return (
                     <a
                       key={item.path}
